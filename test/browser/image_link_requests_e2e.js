@@ -70,7 +70,8 @@ async function typeInto(field, text) {
     check('faction field, pasted prose: no picture shown', await builder.factionThumbnail(page).count() === 0);
   }
   for (const [label, text] of [['prose', PROSE], ['a partial scheme', 'htt'], ['a scheme with no host', 'https:/'],
-                               ['an empty host', 'http://'], ['a path on our site', '/api/x']]) {
+                               ['an empty host', 'http://'], ['a path on our site', '/api/x'],
+                               ['a scheme without its slashes', 'http:example.org']]) {
     const before = own.length;
     await attempt(`type ${label} into Faction Image URL`, () => typeInto(faction, text));
     const sent = own.slice(before);

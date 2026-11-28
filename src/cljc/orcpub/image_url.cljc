@@ -60,13 +60,14 @@
   (re-find #"(?i)\.(png|jpe?g|gif|webp|bmp)(?:[?#]|$)" url))
 
 (defn fetchable
-  "`url`, trimmed, when the platform's own parser (the browser's URL, Java's URI) reads it as an
-   http or https address with a non-empty host; else nil. Anything else would resolve against
-   the page as a path on the app's own server, one request per edit (BRANCH.md, picture-link hotfix)."
+  "`url`, trimmed, when it starts with http:// or https:// and the platform's own parser (the
+   browser's URL, Java's URI) reads a non-empty host; else nil. Anything else would resolve against
+   the page as a path on the app's own server, one request per edit (BRANCH.md, picture-link hotfix).
+   GOTCHA: `https:example.org` parses alone, but on an https page it is a path, so the slashes count."
   [url]
   (when (string? url)
     (let [u (s/trim url)]
-      (when-not (s/blank? u)
+      (when (re-find #"(?i)^https?://" u)
         #?(:cljs (try (let [p (js/URL. u)]
                         (when (and (#{"http:" "https:"} (.-protocol p)) (seq (.-hostname p))) u))
                       (catch :default _ nil))

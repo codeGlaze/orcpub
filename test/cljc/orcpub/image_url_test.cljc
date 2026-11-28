@@ -82,7 +82,10 @@
 (deftest only-a-web-address-is-fetchable
   (testing "text that would resolve against the page, as a path on our own server, is not an address"
     (doseq [typed ["Vecna causes necrotic magic to engulf one creature he can see"
-                   "htt" "https:/" "https://" "/api/x" "image.png" "www.example.com/a.png"]]
+                   "htt" "https:/" "https://" "/api/x" "image.png" "www.example.com/a.png"
+                   ;; a scheme without its slashes is a path on a page served over that scheme;
+                   ;; Java's URI reads these as opaque, so only the cljs suite catches them
+                   "https:example.org" "https:/example.org" "http:example.org" "HTTP:/example.org"]]
       (is (nil? (iu/fetchable typed)) typed)))
   (testing "other schemes are not fetched"
     (doseq [typed ["ftp://example.com/a.png" "javascript:alert(1)" "data:image/png;base64,AAAA"

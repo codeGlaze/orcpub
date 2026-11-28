@@ -42,6 +42,6 @@ now use an address only when it is a real http or https address.
 
 ## Fixed
 
-- **Characters:** typing or pasting text that is not a web address into a picture or faction image link no longer sends a request to the server with every keystroke, which could get a player blocked; the picture shows once the address is a real http or https link.
+- **Characters:** typing or pasting text that is not a web address into a picture or faction image link no longer sends a request to the server with every keystroke, which could get a player blocked; the picture shows once the address is a real http or https link. (#737)
 
 ## Security
