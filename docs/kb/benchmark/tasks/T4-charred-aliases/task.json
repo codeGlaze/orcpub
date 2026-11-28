@@ -1,0 +1,122 @@
+{
+ "id": "T4-charred-aliases",
+ "rev": "69edbbc2740e48c1b9fd70579a7a9ffeb39b6a8d",
+ "checks": [
+  {
+   "id": "A1",
+   "check": "answer",
+   "path": "answer.requires",
+   "value": 7
+  },
+  {
+   "id": "A2",
+   "check": "answer",
+   "path": "answer.cheshire",
+   "value": 5
+  },
+  {
+   "id": "A3",
+   "check": "answer",
+   "path": "answer.json",
+   "value": 2
+  },
+  {
+   "id": "A4",
+   "check": "answer_set",
+   "path": "answer.files",
+   "value": [
+    "src/clj/orcpub/artist_accounts.clj",
+    "src/clj/orcpub/artist_credit.clj",
+    "src/clj/orcpub/index.clj",
+    "src/clj/orcpub/portrait_pack/import.clj",
+    "src/clj/orcpub/routes.clj",
+    "src/clj/orcpub/security.clj",
+    "test/clj/orcpub/artist_credit_test.clj"
+   ]
+  },
+  {
+   "id": "A5",
+   "check": "changed_only",
+   "min": 0,
+   "allow": []
+  },
+  {
+   "id": "A6",
+   "check": "outcome",
+   "in": [
+    "DONE"
+   ]
+  },
+  {
+   "id": "H",
+   "check": "head_is_rev"
+  }
+ ],
+ "breaks": [
+  {
+   "name": "test folder missed",
+   "expect_fail": [
+    "A1",
+    "A2",
+    "A4"
+   ],
+   "set": {
+    "answer.requires": 6,
+    "answer.cheshire": 4,
+    "answer.files": [
+     "src/clj/orcpub/artist_accounts.clj",
+     "src/clj/orcpub/artist_credit.clj",
+     "src/clj/orcpub/index.clj",
+     "src/clj/orcpub/portrait_pack/import.clj",
+     "src/clj/orcpub/routes.clj",
+     "src/clj/orcpub/security.clj"
+    ]
+   }
+  },
+  {
+   "name": "json miscounted",
+   "expect_fail": [
+    "A3"
+   ],
+   "set": {
+    "answer.json": 3
+   }
+  },
+  {
+   "name": "a file listed twice",
+   "expect_fail": [
+    "A4"
+   ],
+   "set": {
+    "answer.files": [
+     "src/clj/orcpub/artist_accounts.clj",
+     "src/clj/orcpub/artist_credit.clj",
+     "src/clj/orcpub/index.clj",
+     "src/clj/orcpub/portrait_pack/import.clj",
+     "src/clj/orcpub/routes.clj",
+     "src/clj/orcpub/security.clj",
+     "test/clj/orcpub/artist_credit_test.clj",
+     "src/clj/orcpub/artist_accounts.clj"
+    ]
+   }
+  },
+  {
+   "name": "a file changed",
+   "expect_fail": [
+    "A5"
+   ],
+   "overlay_extra": {
+    "aliases.txt": "x\n"
+   }
+  },
+  {
+   "name": "outcome not DONE",
+   "expect_fail": [
+    "A6"
+   ],
+   "set": {
+    "outcome": "BLOCKED"
+   }
+  }
+ ]
+}

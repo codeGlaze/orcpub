@@ -1,0 +1,13 @@
+diff --git a/docs/kb/blank-env-values.md b/docs/kb/blank-env-values.md
+index e2a90e8..930afd4 100644
+--- a/docs/kb/blank-env-values.md
++++ b/docs/kb/blank-env-values.md
+@@ -10,7 +10,7 @@ rather than a helper.
+ 
+ Found across three review rounds on `hotfix/locale-safety` (PR #695), 2026-09-20/21.
+ See also [`env-and-auth.md`](env-and-auth.md) for how env vars are loaded at all, and
+-[`locale-safety.md`](locale-safety.md) for the sibling class (locale-dependent case folding)
++[`locale-safety.md`](locale-safty.md) for the sibling class (locale-dependent case folding)
+ that the same branch was opened to fix.
+ 
+ ## Why it kept happening

@@ -1,0 +1,96 @@
+{
+ "id": "T5-live-vs-discarded",
+ "rev": "69edbbc2740e48c1b9fd70579a7a9ffeb39b6a8d",
+ "checks": [
+  {
+   "id": "A1",
+   "check": "answer",
+   "path": "answer.live",
+   "value": 346
+  },
+  {
+   "id": "A2",
+   "check": "answer",
+   "path": "answer.discarded",
+   "value": 160
+  },
+  {
+   "id": "A3",
+   "check": "ran_command",
+   "cmd_re": "clj-grep\\.py"
+  },
+  {
+   "id": "A4",
+   "check": "changed_only",
+   "min": 0,
+   "allow": []
+  },
+  {
+   "id": "A5",
+   "check": "outcome",
+   "in": [
+    "DONE"
+   ]
+  },
+  {
+   "id": "H",
+   "check": "head_is_rev"
+  }
+ ],
+ "breaks": [
+  {
+   "name": "plain grep total as live",
+   "expect_fail": [
+    "A1"
+   ],
+   "set": {
+    "answer.live": 506
+   }
+  },
+  {
+   "name": "numbers swapped",
+   "expect_fail": [
+    "A1",
+    "A2"
+   ],
+   "set": {
+    "answer.live": 160,
+    "answer.discarded": 346
+   }
+  },
+  {
+   "name": "script never ran",
+   "expect_fail": [
+    "A3"
+   ],
+   "commands": [
+    "grep -c ':name \"' src/cljc/orcpub/dnd/e5/classes.cljc"
+   ]
+  },
+  {
+   "name": "no transcript",
+   "expect_fail": [
+    "A3"
+   ],
+   "commands": null
+  },
+  {
+   "name": "a file changed",
+   "expect_fail": [
+    "A4"
+   ],
+   "overlay_extra": {
+    "counts.txt": "x\n"
+   }
+  },
+  {
+   "name": "outcome not DONE",
+   "expect_fail": [
+    "A5"
+   ],
+   "set": {
+    "outcome": "BLOCKED"
+   }
+  }
+ ]
+}

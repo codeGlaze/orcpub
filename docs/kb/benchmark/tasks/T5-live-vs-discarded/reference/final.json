@@ -1,0 +1,11 @@
+{
+ "task": "Count live vs discarded :name lines in classes.cljc.",
+ "outcome": "DONE",
+ "rev": "69edbbc2740e48c1b9fd70579a7a9ffeb39b6a8d",
+ "answer": {
+  "live": 346,
+  "discarded": 160
+ },
+ "criteria": [],
+ "claims": []
+}

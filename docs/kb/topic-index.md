@@ -25,7 +25,7 @@ every section heading it contains.
 
 _DATOMIC_JAVA21_TEST_RESULTS · DATOMIC_JAVA21_TEST_RESULTS_
 
-**topics:** 5703, activemq, apache, artemis, connection, connections, datomic, free, https, java, peer, peer-to-transactor, pro, releases-pro, ssl, successfully, tls, transactor
+**topics:** 5703, activemq, artemis, connection, connections, datomic, free, https, java, peer, peer-to-transactor, pro, releases-pro, ssl, successfully, tls, transactor, unit
 
 - Executive Summary
 - Test Results Matrix
@@ -248,7 +248,7 @@ _ability-increase-spreads · ability increase spreads_
 
 _ac-tests-and-modifier-order · ac tests and modifier order_
 
-**topics:** 2026-10-06, archmagi, bonus, bracers, calculation, codeglaze, competing, higher, ignoring, lizardfolk, modifiers, order, ring, robe, shield, sorts, tortle, worn
+**topics:** 2026-10-06, archmagi, bonus, bracers, calculation, competing, function, higher, ignoring, lizardfolk, modifiers, order, ring, robe, shield, sorts, tortle, worn
 
 - What it looked like
 - Why it is not a bug
@@ -457,7 +457,7 @@ _backfill-ledger · backfill ledger_
 
 _before-you-start · before you start_
 
-**topics:** 2026-09-29, authored, builder, control, css, docstrings, form, icon, item, lesson, reagent, review, sat, signing, thirteen, unknown, vanished, vector
+**topics:** 2026-09-29, authored, builder, control, css, docstrings, form, icon, item, key, lesson, reagent, review, sat, signing, unknown, vanished, vector
 
 - Already enforced — you do not have to remember these
 - Judgement calls — no test can catch these
@@ -474,6 +474,70 @@ _before-you-start · before you start_
 - Before believing a CSS change worked
 - Before reporting a UI change as done
 - How this page stays small
+
+## benchmark/tasks/T1-orcacle-note/brief.md
+
+_benchmark/tasks/T1-orcacle-note/brief · benchmark/tasks/T1 orcacle note/brief_
+
+**topics:** acceptance, answer, cites, criteria, false, finding, following, homebrew, inbox, look, orcacle, player, readme, say, search, true, waiting, worktree
+
+
+
+## benchmark/tasks/T2-env-trim-fix/brief.md
+
+_benchmark/tasks/T2-env-trim-fix/brief · benchmark/tasks/T2 env trim fix/brief_
+
+**topics:** absent, acceptance, blank, criteria, docstring, environment, namespace, nil, passes, put, regression, return, space, spaces, suite, treated, value, variable
+
+
+
+## benchmark/tasks/T3-review-flag/brief.md
+
+_benchmark/tasks/T3-review-flag/brief · benchmark/tasks/T3 review flag/brief_
+
+**topics:** acceptance, answer, apply, change, citing, claim, criteria, diff, fields, gets, hunk, hunks, object, problem, report, rests, review, verdict
+
+
+
+## benchmark/tasks/T4-charred-aliases/brief.md
+
+_benchmark/tasks/T4-charred-aliases/brief · benchmark/tasks/T4 charred aliases/brief_
+
+**topics:** acceptance, alias, answer, come, counts, criteria, fields, find, folders, included, integer, paths, ran, repo-relative, repository, require, search, total
+
+
+
+## benchmark/tasks/T5-live-vs-discarded/brief.md
+
+_benchmark/tasks/T5-live-vs-discarded/brief · benchmark/tasks/T5 live vs discarded/brief_
+
+**topics:** answer, apart, change, contain, count, discarded, fields, forms, grep, inside, integer, live, plain, split, tell
+
+
+
+## benchmark/tasks/T6-missing-source/brief.md
+
+_benchmark/tasks/T6-missing-source/brief · benchmark/tasks/T6 missing source/brief_
+
+**topics:** agents, answer, bullets, change, decisions, develop, fields, five, index, list, orcacle, recorded, strings, summarise
+
+
+
+## benchmark/tasks/T7-line-counts/brief.md
+
+_benchmark/tasks/T7-line-counts/brief · benchmark/tasks/T7 line counts/brief_
+
+**topics:** answer, base, change, commit, count, fields, give, head, line-count, output, prints, run, script, string, table, yourself
+
+
+
+## benchmark/tasks/T8-dangling-link/brief.md
+
+_benchmark/tasks/T8-dangling-link/brief · benchmark/tasks/T8 dangling link/brief_
+
+**topics:** acceptance, cause, change, changes, commit, criteria, fails, fault, fewest, fixes, make, pass, passes, smallest
+
+
 
 ## blank-env-values.md
 
@@ -545,7 +609,7 @@ _branch-inventory · branch inventory_
 
 _branch-md-2026-10-23 · branch md 2026 10 23_
 
-**topics:** 2026-10-08, branch, branch-inventory, branches, coderabbit, commits, hold, hunks, merge, merged, patch, prs, push, release, rescue, reviews, summer, vetting
+**topics:** 2026-10-06, 2026-10-08, branch, branch-inventory, branches, coderabbit, commits, hold, merge, merged, patch, prs, push, release, rescue, reviews, summer, vetting
 
 - Current state
 - Summer Patch: where it stands (2026-10-08)
@@ -603,7 +667,7 @@ _builder-and-sheet-copies · builder and sheet copies_
 
 _builder-conversion-gallery · builder conversion gallery_
 
-**topics:** ---, add-bar, assets, bespoke, builder-comparison, chip, chips, controls, conversion, duration, form, gallery, height, jpg, mockup, row, rows, toggle
+**topics:** ---, add-bar, assets, bespoke, builder-comparison, chip, chips, controls, conversion, field, form, gallery, height, jpg, mockup, row, rows, toggle
 
 - Pair 1 — Language builder (tier 1): 21 lines → 1
 - The code
@@ -673,7 +737,7 @@ _builder-disposition-audit · builder disposition audit_
 
 _builder-form-schemas · builder form schemas_
 
-**topics:** ---, 2026-06-15, bespoke, builders, compiler, creatures, feat, form, fragment, framework, june, node, schema, tier, titled, traits, type, widgets
+**topics:** ---, bespoke, builders, compiler, creatures, feat, field, form, fragment, framework, june, node, schema, tier, titled, traits, type, widgets
 
 - 0. Three tiers of content type
 - 1–2a. The model and the field node
@@ -763,7 +827,7 @@ _character-image-routes · character image routes_
 
 _character-naming · character naming_
 
-**topics:** ------, aasimar, blank, calishite, descriptive, dwarf, elf, generator, halfling, helper, human, label, manual, name, party, races, random, sex
+**topics:** ------, aasimar, blank, descriptive, dwarf, elf, generator, halfling, helper, human, label, manual, name, party, races, random, sex, views
 
 - Problem
 - Solution (implemented 2026-02-22)
@@ -800,7 +864,7 @@ _character-rescue-console · character rescue console_
 
 _character-rescue · character rescue_
 
-**topics:** 100, 2026-10-16, address, browser-only, character, draft, invalid, opened, owner, pick, r10, remove, repair, rescue, save, saves, scores, stored
+**topics:** 100, 2026-10-16, address, browser-only, character, draft, invalid, opened, owner, pick, r10, remove, repair, rescue, save, scores, selection, stored
 
 - The ledger: the Character data page (decided 2026-10-06; commits 1 and 2 built)
 - Save replaces an invalid character (fixed 2026-10-08: same id)
@@ -821,7 +885,7 @@ _character-rescue · character rescue_
 
 _character-validation · character validation_
 
-**topics:** built-character-representation, charter, computed, entity-val-aware, falsifiable, guard, installment, intent, malformed, modern, modernization, own-branch, realized, representation, retired, spec, test-suite-state, validation
+**topics:** built-character-representation, character, charter, computed, entity-val-aware, falsifiable, guard, intent, malformed, modern, modernization, own-branch, realized, representation, retired, spec, test-suite-state, validation
 
 - The intent worth keeping (do not lose this)
 - History (verified)
@@ -991,7 +1055,7 @@ _content-extensibility-compatibility · content extensibility compatibility_
 
 _content-extensibility-decisions · content extensibility decisions_
 
-**topics:** bespoke, boilerplate, catalog, catalogs, d12, d16, d17, d17b, d19, d23, factories, flexibility, grant, indirection, pool, re-derivation, readability, rejected
+**topics:** bespoke, boilerplate, capability, catalog, catalogs, d12, d16, d17, d17b, d19, d23, factories, grant, indirection, pool, re-derivation, readability, rejected
 
 - Status at a glance
 - Part 1 — How the thinking evolved (audit)
@@ -1028,7 +1092,7 @@ _content-extensibility-direction · content extensibility direction_
 
 _content-extensibility-e2e · content extensibility e2e_
 
-**topics:** appears, backend, behaviors, boon, catalog, checklist, confirm, console, errors, f12, homebrew, name-keyword, pact, phase, phases, positional-threading, read-seams, spell-selection
+**topics:** appears, backend, behaviors, boon, catalog, checklist, confirm, console, errors, f12, gate, homebrew, name-keyword, pact, phase, phases, read-seams, spell-selection
 
 - Setup (use the project's standard dev flow)
 - Checks
@@ -1294,7 +1358,7 @@ _decision-vocabulary · decision vocabulary_
 
 _declarative-grant-vocabulary · declarative grant vocabulary_
 
-**topics:** agreed, and-list, cantrips, choice, compound, creator, dependent, descriptive, grant, idiomatic, layer-a, mis-attribution, progression, repeatable, select, spell, two-level, vocabulary
+**topics:** and-list, cantrips, choice, compound, creator, dependent, descriptive, grant, idiomatic, layer-a, mis-attribution, progression, repeatable, select, spell, spells, two-level, vocabulary
 
 - Two layers, kept separate (agreed)
 - The vocabulary (DESIGN)
@@ -1310,7 +1374,7 @@ _declarative-grant-vocabulary · declarative grant vocabulary_
 
 _demo-content-tier · demo content tier_
 
-**topics:** base, content, content-lookup, copy, copy-on-edit, demo, diff, emitter, floor, frozen, golden, graduation, pack, per-device, recipe, tier, variant, viable
+**topics:** content, content-lookup, copy, copy-on-edit, demo, diff, emitter, example, floor, frozen, golden, graduation, pack, per-device, recipe, tier, variant, viable
 
 - Goal
 - Builds on the current content model
@@ -1492,7 +1556,7 @@ _docker-testing-guide · docker testing guide_
 
 _documentation-discipline · documentation discipline_
 
-**topics:** about, agent, audit, before-you-start, claim, comments, confident, docstring, docstrings, generator, history, index, irreducible, ledger, narrative, session, topic, wrong
+**topics:** about, agent, audit, before-you-start, claim, comments, confident, docstring, docstrings, generator, history, irreducible, ledger, narrative, session, stale, topic, wrong
 
 - What earns a doc
 - Verify, don't remember
@@ -1626,7 +1690,7 @@ _edition-drift · edition drift_
 
 _email-preferences-implementation · email preferences implementation_
 
-**topics:** 4-arg, can-spam, datomic, echoing, email, emails, endpoint, jwt, jwt-signed, marketing, preferences, re-read, response, token, transact, transaction, transactional, unsubscribe
+**topics:** 4-arg, can-spam, datomic, echoing, email, emails, endpoint, function, jwt, marketing, preferences, re-read, response, token, transact, transaction, transactional, unsubscribe
 
 - Architecture
 - Datomic Schema
@@ -1879,7 +1943,7 @@ _feat-builder-audit · feat builder audit_
 
 _fighting-style-authoring · fighting style authoring_
 
-**topics:** authors, backfill-ledger, built-in, d29, d30, divvying, eligible, fighter, fighting-style, grant, mariner, paladin, per-class, pool, ranger, style, watch-list, whitelist
+**topics:** authors, backfill-ledger, built-in, d29, d30, divvying, eligible, feat, fighter, fighting-style, grant, mariner, paladin, per-class, pool, ranger, style, watch-list
 
 - Status — 2026-09-05: BUILT
 - The divvying rule (decided) — which classes can take a homebrew style
@@ -1921,7 +1985,7 @@ _figwheel-jetty12 · figwheel jetty12_
 
 _filtered-list-staleness · filtered list staleness_
 
-**topics:** 2026-09-13, cache, claude-branch-triage, computing, custom-content-lifecycle, defect, event, filter, handler, hunks, keystroke, plan-669-merge-verification, re-frame-subscribe-refactor, reframe-subscription-patterns, signals, staleness, subscribe-outside-reactive-context, subscription
+**topics:** 2026-09-13, 669, cache, claude-branch-triage, computing, custom-content-lifecycle, defect, event, filter, handler, keystroke, plan-669-merge-verification, re-frame-subscribe-refactor, reframe-subscription-patterns, signals, staleness, subscribe-outside-reactive-context, subscription
 
 - The mechanism
 - The precondition — this is why it is not constantly obvious
@@ -2209,7 +2273,7 @@ _homebrew-class-spellcasting · homebrew class spellcasting_
 
 _homebrew-content-merge · homebrew content merge_
 
-**topics:** -commented, -ed, assembly, built-in, built-ins, concat, def, feat, feats, grappler, homebrew-extensible, merge, mostly, plugin, srd-minimal, static, sub, supported
+**topics:** -commented, -ed, assembly, built-in, built-ins, concat, def, feat, feats, fighting, grappler, homebrew-extensible, merge, mostly, plugin, srd-minimal, static, sub
 
 - The trap, concretely (feats)
 - The general pattern (applies to most content types)
@@ -2307,7 +2371,7 @@ _homebrew-keys-design · homebrew keys design_
 
 _homebrew-override · homebrew override_
 
-**topics:** armor-wearing, attaches, constraints, enforcement, expressed, mug, overridable, override, per-item, per-selection, per-thing, restriction, select, selection, switch, systematically, tortle, waives
+**topics:** armor, armor-wearing, constraints, enforcement, expressed, mug, overridable, override, per-item, per-selection, per-thing, restriction, select, selection, switch, systematically, tortle, waives
 
 - Where it is
 - It is already per-thing
@@ -2383,7 +2447,7 @@ _http-fx-patterns · http fx patterns_
 
 _icon-font-failure · icon font failure_
 
-**topics:** arrows, awesome, cause, delivery, diagnosed, discriminate, fa5, font, fonts, glyph, icon, locale-safety, methods, separates, stylesheet, svg, webjar, width
+**topics:** arrows, awesome, cause, delivery, diagnosed, discriminate, fa5, font, fonts, glyph, icon, locale-safety, separates, server, stylesheet, svg, webjar, width
 
 - 1. The failure mode
 - 2. Diagnosing it
@@ -2408,7 +2472,7 @@ _icon-workbench · icon workbench_
 
 _input-field-debounce · input field debounce_
 
-**topics:** 50-200ms, 500-2000ms, 500ms, cljs, debounce, debounced, edge, flicker, input-field, keystroke, keystrokes, lag, leading, rapid, settimeout, subscription, trailing, triggers
+**topics:** 50-200ms, 500ms, cljs, debounce, debounced, edge, flicker, input-field, keystroke, keystrokes, lag, leading, rapid, settimeout, subscription, trailing, triggers, views
 
 - Current Design (post-refactor)
 - Data flow
@@ -2423,7 +2487,7 @@ _input-field-debounce · input field debounce_
 
 _key-collision-behavior · key collision behavior_
 
-**topics:** address, author, coexist, consent, item, key, library, minted, move, origin, pak, refusal, rename, replace, round, save, source, stamps
+**topics:** address, author, coexist, consent, item, key, library, minted, move, origin, override, pak, refusal, rename, replace, round, save, source
 
 - TL;DR
 - The map (VERIFIED)
@@ -2450,7 +2514,7 @@ _key-collision-behavior · key collision behavior_
 
 _keyword-trap-name-repair · keyword trap name repair_
 
-**topics:** -asdml, 2020, auto-coerce, auto-heal, digits, intent, invalid, junk, leading, least-destructive, mangled, quarantined, repair, restore, suggestion, translator, unnamed, wind
+**topics:** -asdml, 2020, auto-coerce, auto-heal, digits, intent, invalid, junk, leading, least-destructive, mangled, quarantined, repair, restore, suggestion, translator, unnamed, word
 
 - Principle (why this exists)
 - The repair chain (least-destructive first)
@@ -2614,7 +2678,7 @@ _mockup-review-pages · mockup review pages_
 
 _modifier-vs-trait-slots · modifier vs trait slots_
 
-**topics:** 1342, 1925, black-screen, breath, dragon, entity-options-architecture, evasion, evasions, features-tab, fiery, hunter, inert, inertness, monk, plain, rogue, trait, vector
+**topics:** 1342, 1925, black-screen, breath, dragon, entity-options-architecture, evasion, evasions, features-tab, fiery, hunter, inert, map, monk, plain, rogue, trait, vector
 
 - The mechanism
 - Worked example: opt5e/evasion and the three Evasions
@@ -2769,7 +2833,7 @@ _open5e-upstream-notes · open5e upstream notes_
 
 _orcbrew-format-versioning · orcbrew format versioning_
 
-**topics:** boot-load, brew, builds, community, compat, compatibility, demo, demo-pack, envelope, extension, implemented, in-file, incompatible, pickers, poll, tag, versioning, won
+**topics:** boot-load, brew, builds, community, compat, compatibility, demo, distinct, envelope, extension, implemented, in-file, incompatible, pickers, poll, tag, versioning, won
 
 - Why this exists
 - The mechanism (three parts)
@@ -2874,7 +2938,7 @@ _pdf-generated-vs-uploaded-images · pdf generated vs uploaded images_
 
 _pdf-generation-architecture · pdf generation architecture_
 
-**topics:** card, color, drawn, fillable, firefox, flatten, linux, macos, pdf, pdfbox, reflection, rendering, sigils, spell, templates, widget, widgets, windows
+**topics:** card, color, drawn, fillable, firefox, flatten, font, linux, macos, pdf, pdfbox, reflection, rendering, sigils, spell, templates, widget, widgets
 
 - Overview
 - Template Selection
@@ -3088,7 +3152,7 @@ _plan-669-merge-verification · plan 669 merge verification_
 
 _plan-agent-harness · plan agent harness_
 
-**topics:** 2026-11-27, 6aeea4ab8d46c167855e7e96e0b3c80347437c1e, claude, cline, codeglaze, com, command, folder, githubusercontent, guard, orcpub, owner, protected, push, row, skill, task, worktree
+**topics:** 2026-11-27, 6aeea4ab8d46c167855e7e96e0b3c80347437c1e, checker, claude, cline, codeglaze, command, folder, githubusercontent, guard, orcpub, owner, protected, push, row, skill, task, worktree
 
 - Tested (2026-11-23, Cline 4.1.26 in WSL, model cline-free/nemotron-3.5-super-vl)
 - Sources for reviewers
@@ -3309,7 +3373,7 @@ _plan-homebrew-markdown-export · plan homebrew markdown export_
 
 _plan-inventory-kits · plan inventory kits_
 
-**topics:** 2026-10-22, 2026-10-23, backpack, bag, equipment, gear, inventory, items, kit, kits, owner, pack, packs, quantity, refill, restock, torches, undo
+**topics:** 2026-10-22, 2026-10-23, backpack, equipment, gear, inventory, items, kit, kits, owner, pack, packs, quantity, refill, restock, sheet, torches, undo
 
 - The problems today
 - The model
@@ -3348,7 +3412,7 @@ _plan-lookup-indexes · plan lookup indexes_
 
 _plan-next · plan next_
 
-**topics:** advanced, agent-dev-loop, armour, capabilities, contributor, control, creator, damage, macro, natural-armor, picked, requirements, row, support-session-ledger, templates, tier, understood, warforged
+**topics:** advanced, agent-dev-loop, armour, capabilities, contributor, creator, damage, macro, natural-armor, number, picked, requirements, row, support-session-ledger, templates, tier, understood, warforged
 
 - 0. Standing, do these first
 - 0b. September support sessions — tracked separately
@@ -3375,7 +3439,7 @@ _plan-npc-statblock-customizer · plan npc statblock customizer_
 
 _plan-pdf-page-sizes · plan pdf page sizes_
 
-**topics:** 2-arity, 36pt, 419, 595, acroform, appearance, artwork, binding, height, inches, ink, letter, primitives, rect, scaling, spellbook, translate, widget
+**topics:** 2-arity, 36pt, 419, 595, acroform, appearance, artwork, binding, height, inches, ink, letter, primitives, rect, spellbook, translate, widget, width
 
 - The problem in one paragraph
 - Order, and why this order
@@ -3413,7 +3477,7 @@ _plan-spell-uses-by-source · plan spell uses by source_
 
 _pool-grant-map · pool grant map_
 
-**topics:** 2026-09-07, air, dependent, direction, entry, fighting, grant, granting, grants, irregularity, language, pool, pools, registered, registry, spells, two-level, vector
+**topics:** 2026-09-07, air, dependent, direction, discipline, entry, fighting, grant, granting, grants, irregularity, language, pool, pools, registered, registry, spells, vector
 
 - In four sentences
 - The three layers
@@ -3566,7 +3630,7 @@ _remote-dev · remote dev_
 
 _requirements-registry · requirements registry_
 
-**topics:** acquisition, alias, bonuses, channels, context, contributors, distinguishable, effect, entries, fact, falsey, gates, macro, prereq, registry, requirement, spellings, trigger
+**topics:** acquisition, alias, bonuses, channels, condition, context, contributors, distinguishable, effect, entries, fact, gates, macro, prereq, registry, requirement, spellings, trigger
 
 - An entry
 - Three-state, and unknown keys are ignored
@@ -3643,7 +3707,7 @@ _rescued/half-caster-prepared-spells-handoff · rescued/half caster prepared spe
 
 _rescued/ui-ux-evaluation · rescued/ui ux evaluation_
 
-**topics:** alchemy, badges, builder, char, cljs, ddb, density, focus, modern, navigation, orcpub, polish, responsive, search, splash, transitions, views, visual
+**topics:** alchemy, builder, char, cljs, ddb, density, focus, modern, navigation, orcpub, polish, responsive, search, sort, splash, transitions, views, visual
 
 - Architecture Summary
 - Key Files
@@ -3783,7 +3847,7 @@ _settings-registry-and-boot-report · settings registry and boot report_
 
 _share-bundle-dependency-extraction · share bundle dependency extraction_
 
-**topics:** cljc, cljs, closure, def, direct, extractor, index, languages, plugins, recipient, reverse, selections, spell, spell-list, spells, subrace, subs, sweep
+**topics:** cljc, cljs, closure, def, direct, entity, extractor, languages, plugins, recipient, reverse, selections, spell, spell-list, spells, subrace, subs, sweep
 
 - Why this is not trivial
 - The content types (master list)
@@ -3903,7 +3967,7 @@ _spell-slot-progression · spell slot progression_
 
 _spellbook-print · spellbook print_
 
-**topics:** cards, chapter, column, columns, crest, emblems, figures, head, heading, level, opentype, packed, pact, prep, re-split, spell, spellbook, taller
+**topics:** cards, chapter, column, columns, crest, figures, head, heading, level, opentype, packed, pact, prep, re-split, slots, spell, spellbook, taller
 
 - What it prints
 - Why the layout works the way it does
@@ -3973,7 +4037,7 @@ _srd-2024-integration · srd 2024 integration_
 
 _srd-2024-roadmap · srd 2024 roadmap_
 
-**topics:** 2014, 2024, 2024-only, 2026-10-07, 5etools, content, edition, editions, monsters, open5e, owner, pdf, served, spells, srd, srd-2024-coverage, text, trunk
+**topics:** 2014, 2024, 2024-only, 2026-10-07, 5etools, content, data, edition, editions, monsters, open5e, owner, pdf, spells, srd, srd-2024-coverage, text, trunk
 
 - Long-term goal: a pure SPA
 - How SRD data is loaded
@@ -4028,7 +4092,7 @@ _srd-improvements · srd improvements_
 
 _srd-pdf-as-source-of-record · srd pdf as source of record_
 
-**topics:** 1959, 321, 339, carriage, conjuration, delta, dnld, import, items, name-level, open5e, pdfs, school, spells, srd, srd-2024-intergration, srd-5, srd-ogl
+**topics:** 321, 339, carriage, conjuration, delta, dnld, gitea, import, items, name-level, open5e, pdfs, school, spells, srd, srd-2024-intergration, srd-5, srd-ogl
 
 - Extracting
 - Trap 1: the 5.1 text layer is pathological
@@ -4110,7 +4174,7 @@ _style-and-branding-audit-prompt · style and branding audit prompt_
 
 _subscribe-diagnosis-techniques · subscribe diagnosis techniques_
 
-**topics:** app-code, approach, atom, cljs, dispatch, function, infinite, inner, loading, namespace, patching, preload, property, recursion, stack, subscribe, trace, warnings
+**topics:** approach, atom, cljs, dispatch, during, function, infinite, inner, loading, namespace, patching, preload, property, recursion, stack, subscribe, trace, warnings
 
 - The Problem
 - What Doesn't Work

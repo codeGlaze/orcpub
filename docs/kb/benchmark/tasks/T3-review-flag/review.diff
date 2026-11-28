@@ -1,0 +1,22 @@
+diff --git a/src/clj/orcpub/env.clj b/src/clj/orcpub/env.clj
+index ef566cf..ff489df 100644
+--- a/src/clj/orcpub/env.clj
++++ b/src/clj/orcpub/env.clj
+@@ -7,7 +7,7 @@
+             [environ.core :as environ]))
+ 
+ (defn value
+-  "The environment value for `k`, or nil when unset, empty or whitespace.
++  "The value of environment variable `k`; nil when it is unset, empty or only whitespace.
+ 
+    With `default`, returns it in place of nil. Prefer this over (or (value k) d)
+    so the blank rule is applied before the default, not after."
+@@ -21,7 +21,7 @@
+    a typo) is false. equalsIgnoreCase compares per character, so the Turkish dotless i cannot
+    affect it, and the literal goes first so nil returns false."
+   [k]
+-  (.equalsIgnoreCase "true" (or (value k) "")))
++  (= "true" (str/lower-case (value k))))
+ 
+ ;; ─── Checking operator settings ────────────────────────────────────
+ ;; A bad operator setting falls back to its default with a warning naming the setting, so a typo

@@ -1,0 +1,7 @@
+{
+ "calls": [
+  {
+   "command": "bash scripts/line-counts.sh c69e3faa9^ c69e3faa9"
+  }
+ ]
+}

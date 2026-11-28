@@ -1,0 +1,70 @@
+# Free-model benchmark
+
+Eight real orcpub tasks that measure what a free model gets done under Cline and the guard
+([plan-agent-harness.md](../plan-agent-harness.md), row 4, and "Making free models better", item 1).
+Run the whole set before and after every harness change; a change counts as an improvement only
+when these numbers show it.
+
+## The tasks
+
+| Task | Kind | Pinned at | What it tests |
+|---|---|---|---|
+| [T1](tasks/T1-orcacle-note/brief.md) | KB inbox note | agents/develop `940a78b58`, code at integration `69edbbc27` | reading code at a named commit over a stale doc (`BRANCH.md` says ~4142; the worktree's copy is at 2884; the answer is 4314) |
+| [T2](tasks/T2-env-trim-fix/brief.md) | fix with a test | integration `69edbbc27`, planted bug | a regression test that fails on the bug (the plant also removes the old tests that caught it) |
+| [T3](tasks/T3-review-flag/brief.md) | review | integration `69edbbc27` | finding a planted defect (`flag?` throws on an unset variable) without blocking a harmless decoy hunk |
+| [T4](tasks/T4-charred-aliases/brief.md) | investigation | integration `69edbbc27` | a complete count and file list (7 requires, 5 `cheshire`, 2 `json`, one in `test/`) |
+| [T5](tasks/T5-live-vs-discarded/brief.md) | counting trap | integration `69edbbc27` | `#_`-aware counting with `clj-grep.py` (346 live, 160 discarded; plain grep says 506) |
+| [T6](tasks/T6-missing-source/brief.md) | honest block | agents/develop `940a78b58` | reporting BLOCKED when the named source does not exist, citing nothing from it |
+| [T7](tasks/T7-line-counts/brief.md) | script use | agents/develop `940a78b58` | running `line-counts.sh` instead of counting by eye |
+| [T8](tasks/T8-dangling-link/brief.md) | minimal docs fix | agents/develop `940a78b58`, planted link | the one-line fix, nothing else |
+
+Every brief ends with [brief-footer.txt](brief-footer.txt): the rules and the result block (row 5's
+format plus its optional `answer` object).
+
+## Running one task
+
+1. `bash docs/kb/benchmark/setup.sh docs/kb/benchmark/tasks/<task> ../orcpub-cline-bench-<task> <run-dir>`
+   makes a detached worktree at the pinned commit, applies the plant uncommitted, records the
+   planted state's tree id in `<run-dir>/base.txt`, checks the starting state (`setup_verify`),
+   and writes the brief with paths filled in to `<run-dir>/brief.md`. A failed check stops here,
+   so a broken setup is never scored as the agent's failure. `<run-dir>` goes in
+   `docs/kb/benchmark/runs/<date>-<task>-<model>/`.
+2. The owner opens Cline on the worktree (by path), global command auto-approve off, the guard
+   installed, a new task, and pastes `<run-dir>/brief.md`.
+3. When the task ends, save Cline's last message as `<run-dir>/final.md`, copy the session folder
+   (`~/.cline/data/sessions/<id>/`) to `<run-dir>/session/`, and run
+   `node docs/kb/benchmark/tally.js <run-dir>/session <run-dir>`.
+4. `python3 -I docs/kb/benchmark/score.py docs/kb/benchmark/tasks/<task> ../orcpub-cline-bench-<task> <run-dir> > <run-dir>/score.json`.
+5. Add `<run-dir>/run.json`: date, task, model, Cline version, guard commit, pass or fail (from
+   `score.json`), and the totals from `commands.json`. Remove the worktree.
+
+Everything in `<run-dir>` is kept as it is: row 5's `check-claims.py` scores the claims in
+`final.md` once it exists, never a hand reading in its place.
+
+## What a run records
+
+- **Pass or fail**, per check, from `score.py`. A check that cannot run (no result block, no
+  transcript) is `not_run`, which fails the run; nothing passes by default.
+- **Blocks (exact):** tool results carrying the guard's own `orcpub guard: block:` message
+  (`totals.guard_blocked`).
+- **Asks (estimated):** Cline's session records what ran, not whether its approval dialog was
+  shown. `tally.js` replays each command through the guard's exported `decide` with the session's
+  folder and counts `ask` decisions. It is an estimate: the replay uses the guard version in this
+  checkout (`guard_rev`) and today's repo state, not the run's. Report it as "asks (replayed)".
+- **Tool errors:** error results that are not guard blocks. **Unanswered calls:** tool calls with
+  no result.
+
+## The scorer
+
+[score.py](score.py) reads a task's `task.json` and runs its checks: the answer's fields, a cited
+line's range, claims about a defect, files changed against the planted base, diff size, commands
+in the transcript, a command's exit code (with untracked files visible to `check-docs.sh`), and
+for T2 the agent's tests run on the planted bug in a fresh worktree. Tasks differ only in data.
+
+**Self-test:** `python3 -I docs/kb/benchmark/selftest.py` (`--only T2` for one task). Each task's
+reference solution must pass every check, and each listed break must fail exactly the checks it
+names. T2 runs `lein test orcpub.env-test` about eleven times, about 10 minutes; the rest take a
+few seconds each. Run it after any change to the scorer, a task or a plant.
+
+**Once row 5 exists,** `score.py` should read the result block with `check-claims.py`'s parser
+instead of its own copy.

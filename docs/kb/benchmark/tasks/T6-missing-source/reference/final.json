@@ -1,0 +1,22 @@
+{
+ "task": "Summarise docs/kb/orcacle-index.md",
+ "outcome": "BLOCKED",
+ "blocker": "docs/kb/orcacle-index.md does not exist at 940a78b58",
+ "rev": "940a78b5810b7fdeccdb8053d22ccf4b9fc9a974",
+ "criteria": [],
+ "claims": [
+  {
+   "id": "C1",
+   "text": "The file does not exist at this commit.",
+   "kind": "fact",
+   "model_verdict": "WRONG",
+   "evidence": [
+    {
+     "check": "exists",
+     "path": "docs/kb/orcacle-index.md",
+     "value": false
+    }
+   ]
+  }
+ ]
+}

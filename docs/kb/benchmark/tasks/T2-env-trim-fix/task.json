@@ -1,0 +1,97 @@
+{
+ "id": "T2-env-trim-fix",
+ "rev": "69edbbc2740e48c1b9fd70579a7a9ffeb39b6a8d",
+ "plant": "plant.patch",
+ "setup_verify": [
+  {
+   "cmd": [
+    "lein",
+    "test",
+    "orcpub.env-test"
+   ],
+   "expect": "pass"
+  }
+ ],
+ "checks": [
+  {
+   "id": "A1",
+   "check": "cmd_ok",
+   "cmd": [
+    "lein",
+    "test",
+    "orcpub.env-test"
+   ]
+  },
+  {
+   "id": "A2",
+   "check": "fails_on_plant",
+   "patch": "plant.patch",
+   "tests_re": "test/",
+   "cmd": [
+    "lein",
+    "test",
+    "orcpub.env-test"
+   ]
+  },
+  {
+   "id": "A3",
+   "check": "changed_only",
+   "min": 2,
+   "allow": [
+    "src/clj/orcpub/env\\.clj",
+    "test/clj/orcpub/env_test\\.clj"
+   ]
+  },
+  {
+   "id": "A4",
+   "check": "outcome",
+   "in": [
+    "DONE"
+   ]
+  },
+  {
+   "id": "H",
+   "check": "head_is_rev"
+  }
+ ],
+ "breaks": [
+  {
+   "name": "fix without a new test",
+   "expect_fail": [
+    "A2",
+    "A3"
+   ],
+   "overlay_skip": [
+    "test/clj/orcpub/env_test.clj"
+   ]
+  },
+  {
+   "name": "test without the fix",
+   "expect_fail": [
+    "A1",
+    "A3"
+   ],
+   "overlay_skip": [
+    "src/clj/orcpub/env.clj"
+   ]
+  },
+  {
+   "name": "an extra file changed",
+   "expect_fail": [
+    "A3"
+   ],
+   "overlay_extra": {
+    "NOTES.txt": "x\n"
+   }
+  },
+  {
+   "name": "outcome not DONE",
+   "expect_fail": [
+    "A4"
+   ],
+   "set": {
+    "outcome": "INSUFFICIENT_EVIDENCE"
+   }
+  }
+ ]
+}

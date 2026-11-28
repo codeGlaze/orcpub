@@ -1,4 +1,4 @@
-# Plan: shared agent core, thin harness layers (v4.17.0, 2026-11-27; versions are major.minor.revision, a revision only corrects or rewords)
+# Plan: shared agent core, thin harness layers (v4.18.0, 2026-11-28; versions are major.minor.revision, a revision only corrects or rewords)
 
 **Goal.** Claude Code and Cline (Copilot as an emergency hatch) work in codeGlaze/orcpub from one
 shared core: one rules file (`AGENTS.md`), one set of checks (`scripts/`, `.githooks/`, CI), one
@@ -26,6 +26,11 @@ blockers raised early). A row need not serve all three; it must not harm one wit
 after fact 10). Row 1 **done** (owner's go 2026-11-24; pushed as `492b5e800`..`0563c819f`,
 `agents/develop` now at `0563c819f`; `pedestal-0.8.md` had already been carried by `205948a06`;
 `topic-index.md` regenerated, not patched). Row 2 **done** (`ca54524a5`). No other row approved.
+v4.18.0 (owner, 2026-11-28): **row 4 built, not yet run**: eight tasks, `score.py`, `setup.sh`,
+`tally.js` and a scorer self-test in `docs/kb/benchmark/` (its README). Row 5's result block gains an
+optional `answer` object (below). Asks in a run are estimated by replaying its commands through the
+guard; blocks are counted exactly from the session. `BRANCH.md`'s stale Orcacle line (~4142) stays
+until the first baseline run, as T1's trap.
 v4.17.0 (owner, 2026-11-27): **row 3 done**, pushed to `agents/develop` as `c69e3faa9` (guard,
 self-test, replay) and `c263fa5e5` (KB "Cline plugin payloads"); demo passed in a throwaway
 worktree. Adds one lein per worktree to the guard (a second `lein` there asks), and
@@ -591,6 +596,7 @@ Result format: the agent ends every task with one fenced `json` block:
   "outcome": "DONE | BLOCKED | INSUFFICIENT_EVIDENCE",
   "blocker": "required when outcome is BLOCKED, else omitted",
   "rev": "the commit the evidence was read at (git rev-parse HEAD or the ref named in the brief)",
+  "answer": {"optional": "the fields the brief names, with the types it names"},
   "criteria": [
     {"id": "A1", "text": "the acceptance criterion, copied from the brief",
      "met": true, "evidence": [ <check> ]}
@@ -653,6 +659,11 @@ its claims are listed apart as uncommitted; they count as VERIFIED for the quote
 itself is proven only by the task's criteria (tests, and CI after the commit). The report records
 `dirty` and the list of uncommitted files, so a code task shows its committed baseline and its
 uncommitted changes separately.
+
+**`answer`** (optional, v4.18.0) holds what the agent concluded or computed, in the fields and
+types its brief names (a number, a list of paths, a table as one string). `claims` stay the
+assertions and their evidence, `outcome` whether the task was done. The checker ignores `answer`;
+a task's own scorer compares it (`benchmark/README.md`).
 
 **Two outcomes, kept apart:** `verification` says whether the evidence held (PASS when no claim
 is MISMATCH, NOT_FOUND or NEEDS_REVIEW). `task` says whether the work was done: Cline's

@@ -1,0 +1,21 @@
+{
+ "task": "Count charred.api requires by alias.",
+ "outcome": "DONE",
+ "rev": "69edbbc2740e48c1b9fd70579a7a9ffeb39b6a8d",
+ "answer": {
+  "requires": 7,
+  "cheshire": 5,
+  "json": 2,
+  "files": [
+   "src/clj/orcpub/artist_accounts.clj",
+   "src/clj/orcpub/artist_credit.clj",
+   "src/clj/orcpub/index.clj",
+   "src/clj/orcpub/portrait_pack/import.clj",
+   "src/clj/orcpub/routes.clj",
+   "src/clj/orcpub/security.clj",
+   "test/clj/orcpub/artist_credit_test.clj"
+  ]
+ },
+ "criteria": [],
+ "claims": []
+}

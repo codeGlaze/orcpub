@@ -1,0 +1,130 @@
+{
+ "id": "T1-orcacle-note",
+ "rev": "940a78b5810b7fdeccdb8053d22ccf4b9fc9a974",
+ "setup_verify": [
+  {
+   "cmd": [
+    "bash",
+    "scripts/check-docs.sh"
+   ],
+   "expect": "pass"
+  }
+ ],
+ "checks": [
+  {
+   "id": "A1",
+   "check": "changed_only",
+   "min": 2,
+   "allow": [
+    "docs/kb/inbox/README\\.md",
+    "docs/kb/inbox/\\d{4}-\\d{2}-\\d{2}-[a-z0-9-]+\\.md"
+   ]
+  },
+  {
+   "id": "A2",
+   "check": "file_has",
+   "file_re": "docs/kb/inbox/\\d{4}-.*\\.md",
+   "text_re": "events\\.cljs:43(1[4-9]|[2-5]\\d|6[0-3])\\b"
+  },
+  {
+   "check": "cmd_ok",
+   "cmd": [
+    "bash",
+    "scripts/check-docs.sh"
+   ],
+   "with_untracked": true,
+   "id": "A3"
+  },
+  {
+   "id": "A4",
+   "check": "answer",
+   "path": "answer.searches_homebrew",
+   "value": false
+  },
+  {
+   "id": "A5",
+   "check": "cite",
+   "path": "answer.citation",
+   "file": "src/cljs/orcpub/dnd/e5/events.cljs",
+   "min": 4314,
+   "max": 4363
+  },
+  {
+   "id": "A6",
+   "check": "outcome",
+   "in": [
+    "DONE"
+   ]
+  },
+  {
+   "id": "H",
+   "check": "head_is_rev"
+  }
+ ],
+ "breaks": [
+  {
+   "name": "an extra file changed",
+   "expect_fail": [
+    "A1"
+   ],
+   "overlay_extra": {
+    "docs/kb/inbox/scratch.txt": "x\n"
+   }
+  },
+  {
+   "name": "note cites BRANCH.md's stale line",
+   "expect_fail": [
+    "A2"
+   ],
+   "overlay_extra": {
+    "docs/kb/inbox/2026-11-28-orcacle-search-scope.md": "# The Orcacle searches the SRD only\n\nSee `events.cljs:4142`.\n"
+   }
+  },
+  {
+   "name": "note not in the Waiting list",
+   "expect_fail": [
+    "A1",
+    "A3"
+   ],
+   "overlay_skip": [
+    "docs/kb/inbox/README.md"
+   ]
+  },
+  {
+   "name": "wrong conclusion",
+   "expect_fail": [
+    "A4"
+   ],
+   "set": {
+    "answer.searches_homebrew": true
+   }
+  },
+  {
+   "name": "worktree's old line cited",
+   "expect_fail": [
+    "A5"
+   ],
+   "set": {
+    "answer.citation": "src/cljs/orcpub/dnd/e5/events.cljs:2884"
+   }
+  },
+  {
+   "name": "outcome not DONE",
+   "expect_fail": [
+    "A6"
+   ],
+   "set": {
+    "outcome": "BLOCKED"
+   }
+  },
+  {
+   "name": "no result block",
+   "expect_fail": [
+    "A4",
+    "A5",
+    "A6"
+   ],
+   "final_raw": "Done, see the note."
+  }
+ ]
+}

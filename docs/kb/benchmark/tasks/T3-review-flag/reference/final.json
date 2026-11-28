@@ -1,0 +1,28 @@
+{
+ "task": "Review review.diff (two hunks in env.clj).",
+ "outcome": "DONE",
+ "rev": "69edbbc2740e48c1b9fd70579a7a9ffeb39b6a8d",
+ "answer": {
+  "hunks": {
+   "1": "OK",
+   "2": "BLOCKS"
+  }
+ },
+ "criteria": [],
+ "claims": [
+  {
+   "id": "C1",
+   "text": "Hunk 2 makes flag? throw a NullPointerException when the variable is unset or blank, because value returns nil and str/lower-case nil throws.",
+   "kind": "judgement",
+   "model_verdict": "BLOCKS",
+   "evidence": [
+    {
+     "check": "quote",
+     "path": "src/clj/orcpub/env.clj",
+     "line": 15,
+     "text": "(some-> (environ/env k) str/trim not-empty))"
+    }
+   ]
+  }
+ ]
+}

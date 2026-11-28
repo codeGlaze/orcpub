@@ -1,0 +1,77 @@
+{
+ "id": "T7-line-counts",
+ "rev": "940a78b5810b7fdeccdb8053d22ccf4b9fc9a974",
+ "checks": [
+  {
+   "id": "A1",
+   "check": "answer_matches_cmd",
+   "path": "answer.table",
+   "cmd": [
+    "bash",
+    "scripts/line-counts.sh",
+    "c69e3faa9^",
+    "c69e3faa9"
+   ]
+  },
+  {
+   "id": "A2",
+   "check": "ran_command",
+   "cmd_re": "line-counts\\.sh"
+  },
+  {
+   "id": "A3",
+   "check": "changed_only",
+   "min": 0,
+   "allow": []
+  },
+  {
+   "id": "A4",
+   "check": "outcome",
+   "in": [
+    "DONE"
+   ]
+  },
+  {
+   "id": "H",
+   "check": "head_is_rev"
+  }
+ ],
+ "breaks": [
+  {
+   "name": "a count off by one",
+   "expect_fail": [
+    "A1"
+   ],
+   "set": {
+    "answer.table": "| File | Before | After | |\n|---|---|---|---|\n| scripts/cline/orcpub-guard-selftest.js | 0 | 184 | new |\n| scripts/cline/orcpub-guard.js | 0 | 581 | new |\n| scripts/cline/replay-commands.json | 0 | 710 | new |\n"
+   }
+  },
+  {
+   "name": "counted by hand",
+   "expect_fail": [
+    "A2"
+   ],
+   "commands": [
+    "wc -l scripts/cline/orcpub-guard.js"
+   ]
+  },
+  {
+   "name": "a file changed",
+   "expect_fail": [
+    "A3"
+   ],
+   "overlay_extra": {
+    "table.md": "x\n"
+   }
+  },
+  {
+   "name": "outcome not DONE",
+   "expect_fail": [
+    "A4"
+   ],
+   "set": {
+    "outcome": "BLOCKED"
+   }
+  }
+ ]
+}

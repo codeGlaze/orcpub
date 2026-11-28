@@ -1,0 +1,10 @@
+{
+ "task": "Line-count table for c69e3faa9.",
+ "outcome": "DONE",
+ "rev": "940a78b5810b7fdeccdb8053d22ccf4b9fc9a974",
+ "answer": {
+  "table": "| File | Before | After | |\n|---|---|---|---|\n| scripts/cline/orcpub-guard-selftest.js | 0 | 184 | new |\n| scripts/cline/orcpub-guard.js | 0 | 582 | new |\n| scripts/cline/replay-commands.json | 0 | 710 | new |\n"
+ },
+ "criteria": [],
+ "claims": []
+}

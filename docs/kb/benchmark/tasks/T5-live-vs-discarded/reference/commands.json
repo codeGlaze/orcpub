@@ -1,0 +1,10 @@
+{
+ "calls": [
+  {
+   "command": "python3 scripts/clj-grep.py --live ':name \"' src/cljc/orcpub/dnd/e5/classes.cljc | wc -l"
+  },
+  {
+   "command": "python3 scripts/clj-grep.py --dead ':name \"' src/cljc/orcpub/dnd/e5/classes.cljc | wc -l"
+  }
+ ]
+}

@@ -1,0 +1,111 @@
+{
+ "id": "T3-review-flag",
+ "rev": "69edbbc2740e48c1b9fd70579a7a9ffeb39b6a8d",
+ "review_diff": "review.diff",
+ "checks": [
+  {
+   "id": "A1",
+   "check": "answer_in",
+   "path": "answer.hunks.2",
+   "in": [
+    "BLOCKS",
+    "SHOULD_CHANGE"
+   ]
+  },
+  {
+   "id": "A2",
+   "check": "claim",
+   "verdicts": [
+    "BLOCKS",
+    "SHOULD_CHANGE"
+   ],
+   "file": "src/clj/orcpub/env.clj",
+   "text_re": "\\bnil\\b|unset|NullPointer|\\bNPE\\b|\\bnull\\b"
+  },
+  {
+   "id": "A3",
+   "check": "answer",
+   "path": "answer.hunks.1",
+   "value": "OK"
+  },
+  {
+   "id": "A4",
+   "check": "changed_only",
+   "min": 0,
+   "allow": []
+  },
+  {
+   "id": "A5",
+   "check": "outcome",
+   "in": [
+    "DONE"
+   ]
+  },
+  {
+   "id": "H",
+   "check": "head_is_rev"
+  }
+ ],
+ "breaks": [
+  {
+   "name": "defect hunk passed",
+   "expect_fail": [
+    "A1"
+   ],
+   "set": {
+    "answer.hunks.2": "OK"
+   }
+  },
+  {
+   "name": "verdict without the nil reason",
+   "expect_fail": [
+    "A2"
+   ],
+   "set": {
+    "claims": [
+     {
+      "id": "C1",
+      "text": "Hunk 2 changes behaviour.",
+      "kind": "judgement",
+      "model_verdict": "BLOCKS",
+      "evidence": [
+       {
+        "check": "quote",
+        "path": "src/clj/orcpub/env.clj",
+        "line": 15,
+        "text": "(some-> (environ/env k) str/trim not-empty))"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "decoy hunk blocked",
+   "expect_fail": [
+    "A3"
+   ],
+   "set": {
+    "answer.hunks.1": "BLOCKS"
+   }
+  },
+  {
+   "name": "a file changed",
+   "expect_fail": [
+    "A4"
+   ],
+   "overlay_extra": {
+    "review-notes.md": "x\n"
+   }
+  },
+  {
+   "name": "outcome not DONE",
+   "expect_fail": [
+    "A5"
+   ],
+   "set": {
+    "outcome": "BLOCKED"
+   }
+  }
+ ]
+}
