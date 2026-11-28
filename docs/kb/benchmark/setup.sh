@@ -7,7 +7,7 @@
 #   <run-dir>   where the brief, base.txt and later the run's outputs go (outside the worktree)
 # Makes a detached worktree at the task's pinned rev, applies its plant (uncommitted: no branch,
 # no commit), records the planted tree id in base.txt, runs the task's setup_verify commands,
-# and renders brief.md + brief-footer.txt into <run-dir>/brief.md. Exit 1 on any failure.
+# and renders brief.md + brief-footer.txt into <run-dir>/brief.txt. Exit 1 on any failure.
 set -euo pipefail
 
 task_dir=$(cd "$1" && pwd); wt=$2; run_dir=$3
@@ -46,5 +46,5 @@ for v in task.get("setup_verify", []):
 PY
 
 sed -e "s#{WORKTREE}#$wt#g" -e "s#{RUN_DIR}#$run_dir#g" -e "s#{REV}#$rev#g" \
-  "$task_dir/brief.md" "$here/brief-footer.txt" > "$run_dir/brief.md"
-echo "setup: $(basename "$task_dir") ready: worktree $wt at ${rev:0:9}, brief $run_dir/brief.md"
+  "$task_dir/brief.md" "$here/brief-footer.txt" > "$run_dir/brief.txt"
+echo "setup: $(basename "$task_dir") ready: worktree $wt at ${rev:0:9}, brief $run_dir/brief.txt"

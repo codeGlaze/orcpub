@@ -2,7 +2,7 @@
 """Scores one benchmark run against its task's checks (plan-agent-harness.md, row 4).
 
 Usage: python3 -I score.py <task-dir> <worktree> <run-dir>
-<run-dir> holds what setup.sh wrote (base.txt) and what the run left: final.md (the agent's last
+<run-dir> holds what setup.sh wrote (base.txt) and what the run left: final.txt (the agent's last
 message), commands.json (tally.js). Prints one JSON record and exits 0 only when every check
 passed. A check whose input is missing reports "not_run", which fails the run: a check never
 passes by default. Claims are left to row 5's check-claims.py. Standard library only.
@@ -61,7 +61,7 @@ def check(c, run):
     needs_block = kind in ("outcome", "answer", "answer_in", "answer_set", "claim", "no_claim", "no_confirmed",
                            "evidence_not", "cite", "answer_matches_cmd")
     if needs_block and block is None:
-        return "not_run", "no parsable ```json result block in final.md"
+        return "not_run", "no parsable ```json result block in final.txt"
     if kind == "outcome":
         got = block.get("outcome")
         return ("pass" if got in c["in"] else "fail"), got
@@ -189,7 +189,7 @@ def main():
     base = (load(os.path.join(run_dir, "base.txt")) or "").strip()
     tally = load(os.path.join(run_dir, "commands.json"), True)
     run = {"wt": wt, "base": base, "rev": task["rev"], "task_dir": task_dir,
-           "block": result_block(load(os.path.join(run_dir, "final.md"))),
+           "block": result_block(load(os.path.join(run_dir, "final.txt"))),
            "commands": tally.get("calls") if isinstance(tally, dict) else None}
     results = []
     for c in task["checks"]:

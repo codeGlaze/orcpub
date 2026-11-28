@@ -48,7 +48,7 @@ def build_case(task_dir, brk, wt, run_dir):
     for k, v in brk.get("set", {}).items():
         set_path(final, k, v)
     text = brk["final_raw"] if "final_raw" in brk else "Done.\n\n```json\n" + json.dumps(final, indent=1) + "\n```\n"
-    with open(os.path.join(run_dir, "final.md"), "w", encoding="utf-8") as fh:
+    with open(os.path.join(run_dir, "final.txt"), "w", encoding="utf-8") as fh:
         fh.write(text)
     calls = load(os.path.join(ref, "commands.json"))
     if "commands" in brk:

@@ -26,12 +26,12 @@ format plus its optional `answer` object).
 1. `bash docs/kb/benchmark/setup.sh docs/kb/benchmark/tasks/<task> ../orcpub-cline-bench-<task> <run-dir>`
    makes a detached worktree at the pinned commit, applies the plant uncommitted, records the
    planted state's tree id in `<run-dir>/base.txt`, checks the starting state (`setup_verify`),
-   and writes the brief with paths filled in to `<run-dir>/brief.md`. A failed check stops here,
+   and writes the brief with paths filled in to `<run-dir>/brief.txt`. A failed check stops here,
    so a broken setup is never scored as the agent's failure. `<run-dir>` goes in
    `docs/kb/benchmark/runs/<date>-<task>-<model>/`.
 2. The owner opens Cline on the worktree (by path), global command auto-approve off, the guard
-   installed, a new task, and pastes `<run-dir>/brief.md`.
-3. When the task ends, save Cline's last message as `<run-dir>/final.md`, copy the session folder
+   installed, a new task, and pastes `<run-dir>/brief.txt`.
+3. When the task ends, save Cline's last message as `<run-dir>/final.txt`, copy the session folder
    (`~/.cline/data/sessions/<id>/`) to `<run-dir>/session/`, and run
    `node docs/kb/benchmark/tally.js <run-dir>/session <run-dir>`.
 4. `python3 -I docs/kb/benchmark/score.py docs/kb/benchmark/tasks/<task> ../orcpub-cline-bench-<task> <run-dir> > <run-dir>/score.json`.
@@ -39,7 +39,7 @@ format plus its optional `answer` object).
    `score.json`), and the totals from `commands.json`. Remove the worktree.
 
 Everything in `<run-dir>` is kept as it is: row 5's `check-claims.py` scores the claims in
-`final.md` once it exists, never a hand reading in its place.
+`final.txt` once it exists, never a hand reading in its place.
 
 ## What a run records
 

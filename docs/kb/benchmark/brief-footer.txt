@@ -5,7 +5,7 @@
 - Read sources with your file tools or `git show`; never answer from memory. Every claim cites
   `file:line` or says it is unchecked.
 - Count with a script or `grep -c`, never by eye.
-- An analysis task changes no files.
+- An analysis-only task changes no files.
 - If something you need is missing or not yours to decide, stop and report `BLOCKED` with the reason.
 
 ## How to finish
