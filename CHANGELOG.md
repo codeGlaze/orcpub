@@ -217,6 +217,7 @@ Homebrew is repaired instead of lost, a character that used to blank the page no
 - **Characters:** HP restored by a long rest, a cleared XP box and an unticked spell slot now stay that way after a reload, instead of the old value coming back (#295).
 - **Characters:** an HP box left blank puts back the character's HP instead of saving as full HP; 0 has to be typed.
 - **Characters:** a copy of the app from before save versions can no longer overwrite a newer save of the same character.
+- **Characters:** typing or pasting text that is not a web address into a picture or faction image link no longer sends a request to the server with every keystroke, which could get a player blocked; the picture shows once the address is a real http or https link. (#737)
 
 ### Security
 - **Accounts:** sign-up no longer says when an email is already in use; it answers as for a new address and emails the account's owner instead. (#725)
