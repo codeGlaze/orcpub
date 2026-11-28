@@ -73,7 +73,7 @@ else here carries live state.*
   - Merged 2026-11-27: #99 `feature/character-rescue` (Data View, the server's version check, #295;
     merge `69edbbc27`). Not on the dev site until a release PR takes `integration` into `develop`.
   - Merged 2026-11-28: #100 `test/browser-toolbox` (place map, census, shared controls; merge `502683084`; steps 7-9 go to a follow-on branch, [plan-browser-toolbox.md](docs/kb/plan-browser-toolbox.md)). Not on the dev site until a release PR.
-  - Open: #101 `hotfix/image-link-requests` into `integration` (opened 2026-11-28, CodeRabbit review requested; worktree `orcpub-hotfix`; spec above). Built and tested to spec; upstream issue to draft (it reached the DMV site).
+  - Merged 2026-11-28: #101 `hotfix/image-link-requests` (typed picture links never request our server; merge `7673e2f0d`; upstream issue Orcpub/orcpub #737). Not on the dev site until a release PR takes `integration` into `develop`.
   - Active, no PR yet:
     `feature/inventory-kits` (the `inventory` namespace and the Kits panel,
     [`plan-inventory-kits.md`](docs/kb/plan-inventory-kits.md)), `feature/srd-pipeline`.
@@ -148,7 +148,7 @@ and its Remove, Undo and Save) is in flight and carries #67's `picks.cljc`.
 **Open for the owner:** do the hold and the rescue share one mechanism or two? The rescue agent's
 view is two: the hold decides what the built character applies; Data View edits what is stored.
 
-### Next after `test/browser-toolbox`: the picture-link hotfix (IMPORTANT)
+### Done: the picture-link hotfix (merged as #101, `7673e2f0d`, 2026-11-28)
 
 **Owner, 2026-11-27: teed up for right after the toolbox wraps; do not let it slip.** A player was
 banned by CrowdSec on the DMV site: they pasted prose into a picture-link field, the app used the
