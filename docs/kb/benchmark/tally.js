@@ -12,9 +12,11 @@ const guard = require(path.join(here, "..", "..", "..", "scripts", "cline", "orc
 
 /** Reads a session folder. Args: dir. Returns {meta, messages}. */
 function readSession(dir) {
-  const id = path.basename(dir.replace(/\/+$/, ""))
+  const msgs = fs.readdirSync(dir).filter((f) => f.endsWith(".messages.json"))
+  if (msgs.length !== 1) throw new Error(`expected one *.messages.json in ${dir}, found ${msgs.length}`)
+  const id = msgs[0].slice(0, -".messages.json".length)
   const meta = JSON.parse(fs.readFileSync(path.join(dir, id + ".json"), "utf8"))
-  const raw = JSON.parse(fs.readFileSync(path.join(dir, id + ".messages.json"), "utf8"))
+  const raw = JSON.parse(fs.readFileSync(path.join(dir, msgs[0]), "utf8"))
   return { meta, messages: Array.isArray(raw) ? raw : raw.messages || [] }
 }
 
