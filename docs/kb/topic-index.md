@@ -742,6 +742,7 @@ _character-heals · character heals_
 - What a heal will and will not do
 - The spell-selection heal
 - The class binding report
+- Not covered: account-saved custom magic items
 - Tracing a heal
 - Tests
 - History
@@ -3919,7 +3920,7 @@ _spellbook-print · spellbook print_
 
 _srd-2024-coverage · srd 2024 coverage_
 
-**topics:** 2014, 2024, 313, 317, 319, 322, 5etools, armor, conditions, counterpart, editions, magic, monsters, open5e, species, srd, text, weapons
+**topics:** 2014, 2024, 285, 313, 317, 319, 322, 5etools, armor, conditions, counterpart, editions, monsters, open5e, species, srd, text, weapons
 
 - Content
 - SRD membership per 5etools (verified 2026-10-06)
