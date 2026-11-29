@@ -3759,7 +3759,7 @@ _save-dc-sources · save dc sources_
 
 _second-opinion-briefs · second opinion briefs_
 
-**topics:** accurately, brief, character-heals, chat, chatgpt, designs, fenced, github, link, linked, machine-read, owner, pasted, public, reply, reviewer, reviewers, unpushed
+**topics:** accurately, brief, character-heals, chat, chatgpt, designs, fenced, github, l460, link, linked, owner, pasted, public, reply, reviewer, reviewers, unpushed
 
 - When to write one
 - Before writing

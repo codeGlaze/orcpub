@@ -27,7 +27,11 @@ Not for: a contained fix, a question the code answers, or anything the owner has
   (`https://github.com/codeGlaze/orcpub/blob/<40-char sha>/<path>#L<n>`), never a branch name: the
   branch moves while the reviewer reads, and line numbers drift.
 - **Trace the claims yourself first.** The brief states what the code does today; a wrong premise
-  wastes the round. Read each function you cite at the pinned commit.
+  wastes the round. Read each function you cite at the pinned commit. That includes claims copied
+  from an older write-up: the first brief repeated one that the code had since reversed (which side
+  wins a shared-item key clash), and the reviewer caught it.
+- **Give every file its full path,** even in passing. "schema.clj L460" sent the reviewer to a
+  404; the file is `src/clj/orcpub/db/schema.clj`.
 
 ## What the brief contains, in order
 
@@ -57,5 +61,7 @@ it into the other model. Open the reply with the audience line.
 - **Verify every finding at its source** and recount every number before acting on it. Reviewers
   differ: ChatGPT reads live pages and has found real bypasses; Cline quotes accurately but
   misreads and miscounts; Gemini could not open GitHub.
+- **Check each finding's reach, not only its truth.** The first review flagged a function as out of
+  step with its subscription; true, but the function had no callers.
 - Report to the owner which findings held, which did not and why, then the plan. Batch review
   rounds: one per design, not one per step.
