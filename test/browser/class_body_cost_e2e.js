@@ -42,8 +42,8 @@ window.__spy = {};
       opt.memoized_spell_option = function(){ return opt.spell_option.apply(this, arguments); };
     }
     wrap(opt,'class_option','class-option');
-    // The memoized wrapper, not spell_option: spell_option is captured at
-    // definition time by the memoize, so wrapping it intercepts nothing.
+    // The alias, not spell_option: callers reach spell_option through
+    // memoized_spell_option, so wrapping spell_option intercepts nothing.
     wrap(opt,'memoized_spell_option','memoized-spell-option');
     wrap(opt,'spell_selection','spell-selection');
     wrap(ss,'make_levels','make-levels');

@@ -1438,8 +1438,6 @@
 (defn remaining-adjustments-fn [built-template character]
   #(Math/abs (entity/count-remaining built-template character %)))
 
-(def remaining-adjustments (memoize remaining-adjustments-fn))
-
 (defn sum-remaining [built-template character selections]
   (apply + (map (remaining-adjustments-fn built-template character) selections)))
 

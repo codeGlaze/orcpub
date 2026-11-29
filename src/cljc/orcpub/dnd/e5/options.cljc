@@ -697,7 +697,7 @@
       :key key
       :edit-event edit-event
       ;; A thunk: spell-help renders the whole description, most of an option's build
-      ;; cost, and memoized-spell-option keeps one per (spell x class). Renderers force it
+      ;; cost, and spell-option runs once per (spell x class). Renderers force it
       ;; with views-aux/realize-help when the peek opens; :help elsewhere is still a plain
       ;; string or hiccup. See reagent-architecture-tenets.md #1.
       :help #(spell-help spell)
@@ -714,7 +714,10 @@
       :modifiers [(modifiers/spells-known level key spellcasting-ability class-name nil qualifier nil casting)]})))
 
 
-(def memoized-spell-option (memoize spell-option))
+(def memoized-spell-option
+  "`spell-option`, uncached: the cache key holds the whole spell library, so a lookup cost about
+   ten times a rebuild (memoize-antipattern-scan.md). The name stays for the browser probes."
+  spell-option)
 
 (defn missing-spell-keys
   "Spell keys in a class's spell list (a `{level #{keys}}` map) that have no
