@@ -132,15 +132,14 @@ AGENTS.md rule: plan it and ask first.
 
 | Branch | Scope | Off of | Status |
 |--------|-------|--------|--------|
-| `refactor/data-extraction` | All Tier 1 (monsters, spells, magic_items, classes data separation) | `breaking/` | **DONE** |
+| `refactor/data-extraction` | All Tier 1 (monsters, spells, magic_items, classes data separation) | `breaking/` | Done on the branch, never merged; kept for analysis |
 | `refactor/events-decomposition` | events.cljs + subs.cljs domain split | `breaking/` | Next |
-| `refactor/views-extraction` | views.cljs + character_builder.cljs | `breaking/` | In progress |
+| `refactor/views-extraction` | views.cljs + character_builder.cljs | `breaking/` | Dead (raced the mainline); kept for analysis |
 
 **Why per-tier, not per-file:**
 
 - **Tier 1 splits are all mechanical and independent** — they can be done in a single session and committed atomically. Four small commits on one branch, one PR. Creating four branches for four data extractions adds overhead without reducing risk.
 - **Tier 2 events + subs should share a branch** — the domain boundaries must match. Splitting events into `events/character.cljs` while subs stays monolithic is inconsistent. Do both together.
-- **The current `refactor/views-extraction` branch is already the right scope** for views work.
 
 ### Exception: If any split gets complicated
 

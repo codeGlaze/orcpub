@@ -173,10 +173,10 @@ report, summarised here. This section supersedes older rows above for these bran
 | `perf/entity-build` | refactor-tree work (content extensibility, same base as `refactor/main`), not neutral; its one neutral fix (linear Kahn sort) already landed | later: refactor line, parked |
 | `feature/cross-platform-scripts`, `upgrade/datomic-pro`, `fix/windows-port-detection` | landed another way | deleted, below |
 
-**Unclear, raised with the owner 2026-11-29:** the owner remembered `refactor/data-extraction` as the newer,
-active branch and `refactor/views-extraction` as the one kept for analysis. The records and git say both
-are from February and untouched since; `data-extraction` (SRD data split into files) is the kept
-reference and `views-extraction` the dead one. Not changed until the owner answers.
+**Both extraction branches are kept for analysis** (owner, 2026-11-29). `refactor/data-extraction` (SRD
+data split into files) and `refactor/views-extraction` are both from February and untouched since;
+neither is revived or merged. Both stay on the remote as references for splitting the monoliths,
+which now goes one small extraction at a time (AGENTS.md, "Shrinking the big files").
 
 ## Deleted
 

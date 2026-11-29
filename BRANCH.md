@@ -110,9 +110,9 @@ Releases are tags, not branches, so no branch name says which release it serves.
 **After that tag, everything is Fall Update: the refactor tree.**
 
 `refactor/main` is not a release family — it predates the Summer Patch. Don't rename it after a
-release; the next one inherits the branches. `refactor/views-extraction` is dead (it raced a
-churning mainline); `refactor/data-extraction` is a reference for splitting the monoliths, not
-revived (owner, 2026-10-19). Splitting the monoliths now goes one small extraction at a time
+release; the next one inherits the branches. `refactor/views-extraction` (dead: it raced a
+churning mainline) and `refactor/data-extraction` are both kept for analysis as references for
+splitting the monoliths, neither revived (owner, 2026-10-19 and 2026-11-29). Splitting the monoliths now goes one small extraction at a time
 (AGENTS.md, "Shrinking the big files").
 
 ### Fall Update leaves

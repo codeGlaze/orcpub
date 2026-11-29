@@ -517,7 +517,7 @@ _branch-context-history · branch context history_
 
 _branch-inventory · branch inventory_
 
-**topics:** ---, 2026-02-02, 2026-11-09, attached, claude, contained, copied, develop, elsewhere, integration, landed, local-only, remote, rescued, src, superseded, tip, worktree
+**topics:** ---, 2026-02-02, attached, branches, claude, contained, copied, develop, elsewhere, integration, landed, local-only, remote, rescued, src, superseded, tip, worktree
 
 - Trunk (9)
 - Release (1)
