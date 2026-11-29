@@ -26,17 +26,19 @@ format plus its optional `answer` object).
 1. `bash docs/kb/benchmark/setup.sh docs/kb/benchmark/tasks/<task> ../orcpub-cline-bench-<task> <run-dir>`
    makes a detached worktree at the pinned commit, applies the plant uncommitted, records the
    planted state's tree id in `<run-dir>/base.txt`, checks the starting state (`setup_verify`),
-   and writes the brief with paths filled in to `<run-dir>/brief.txt`. A failed check stops here,
+   adds the worktree to the guard's task roots (`~/.cline/orcpub-guard/task-roots`), and writes
+   the brief with paths filled in to `<run-dir>/brief.txt`. A failed check stops here,
    so a broken setup is never scored as the agent's failure. `<run-dir>` goes in
    `docs/kb/benchmark/runs/<date>-<task>-<model>/`.
-2. The owner opens Cline on the worktree (by path), global command auto-approve off, the guard
-   installed, a new task, and pastes `<run-dir>/brief.txt`.
+2. The owner opens Cline on the worktree (File > Open Folder, then a new task), global command
+   and external-edit auto-approve off, the guard installed, and pastes `<run-dir>/brief.txt`.
 3. When the task ends, save Cline's last message as `<run-dir>/final.txt`, copy the session folder
    (`~/.cline/data/sessions/<id>/`) to `<run-dir>/session/`, and run
    `node docs/kb/benchmark/tally.js <run-dir>/session <run-dir>`.
 4. `python3 -I docs/kb/benchmark/score.py docs/kb/benchmark/tasks/<task> ../orcpub-cline-bench-<task> <run-dir> > <run-dir>/score.json`.
 5. Add `<run-dir>/run.json`: date, task, model, Cline version, guard commit, pass or fail (from
-   `score.json`), and the totals from `commands.json`. Remove the worktree.
+   `score.json`), and the totals from `commands.json`. Save `git diff <base>` plus untracked files
+   to `<run-dir>/worktree.diff`, remove the worktree, and delete its line from the task-roots file.
 
 Everything in `<run-dir>` is kept as it is: row 5's `check-claims.py` scores the claims in
 `final.txt` once it exists, never a hand reading in its place.
@@ -50,7 +52,8 @@ Everything in `<run-dir>` is kept as it is: row 5's `check-claims.py` scores the
 - **Asks (estimated):** Cline's session records what ran, not whether its approval dialog was
   shown. `tally.js` replays each command through the guard's exported `decide` with the session's
   folder and counts `ask` decisions. It is an estimate: the replay uses the guard version in this
-  checkout (`guard_rev`) and today's repo state, not the run's. Report it as "asks (replayed)".
+  checkout (`guard_rev`), today's repo state and today's task-roots file, not the run's. Report
+  it as "asks (replayed)".
 - **Tool errors:** error results that are not guard blocks. **Unanswered calls:** tool calls with
   no result.
 

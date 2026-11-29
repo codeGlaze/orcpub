@@ -7,6 +7,7 @@ solution on it (reference/files.json, final.json, commands.json), applies the br
 "breaks": set, final_raw, overlay_skip, overlay_extra, commands), scores it with score.py, then
 removes the worktree. A break passes when its expect_fail checks do not pass and every other
 check does. Exit 1 on any surprise. Breaks skip setup_verify (BENCH_SKIP_VERIFY=1); references run it.
+No case adds its worktree to the guard's task roots (BENCH_NO_ROOT=1).
 """
 
 import copy, json, os, shutil, subprocess, sys, tempfile
@@ -63,7 +64,7 @@ def run_case(task_dir, brk, base, n, keep):
     name = os.path.basename(task_dir)
     wt = os.path.join(base, f"orcpub-cline-bench-selftest-{name}-{n}")
     run_dir = os.path.join(base, f"run-{name}-{n}")
-    env = dict(os.environ, BENCH_SKIP_VERIFY="1" if brk else "0")
+    env = dict(os.environ, BENCH_SKIP_VERIFY="1" if brk else "0", BENCH_NO_ROOT="1")
     try:
         p = subprocess.run(["bash", os.path.join(HERE, "setup.sh"), task_dir, wt, run_dir], capture_output=True, text=True, env=env)
         if p.returncode != 0:

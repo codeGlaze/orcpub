@@ -3152,7 +3152,7 @@ _plan-669-merge-verification · plan 669 merge verification_
 
 _plan-agent-harness · plan agent harness_
 
-**topics:** 2026-11-27, 6aeea4ab8d46c167855e7e96e0b3c80347437c1e, checker, claude, cline, codeglaze, command, folder, githubusercontent, guard, orcpub, owner, protected, push, row, skill, task, worktree
+**topics:** 2026-11-27, 6aeea4ab8d46c167855e7e96e0b3c80347437c1e, checker, claude, cline, codeglaze, command, folder, githubusercontent, guard, orcpub, owner, protected, push, row, self-test, task, worktree
 
 - Tested (2026-11-23, Cline 4.1.26 in WSL, model cline-free/nemotron-3.5-super-vl)
 - Sources for reviewers
@@ -3607,7 +3607,7 @@ _registry-before-after · registry before after_
 
 _release-deploy-traps · release deploy traps_
 
-**topics:** alt-host, de-index, dmv, folder, hand-insert, host, in-browser, lag, parsers, pprinted, projects, release, robots, sigpipe, slips, start-time, swarm, unresolvable
+**topics:** alt-host, de-index, dmv, folder, hand-insert, host, in-browser, lag, logged, parsers, pprinted, projects, release, robots, sigpipe, slips, start-time, swarm
 
 - Open and unchecked
 
@@ -4174,7 +4174,7 @@ _style-and-branding-audit-prompt · style and branding audit prompt_
 
 _subscribe-diagnosis-techniques · subscribe diagnosis techniques_
 
-**topics:** approach, atom, cljs, dispatch, during, function, infinite, inner, loading, namespace, patching, preload, property, recursion, stack, subscribe, trace, warnings
+**topics:** app-code, approach, atom, cljs, dispatch, function, infinite, inner, loading, namespace, patching, preload, property, recursion, stack, subscribe, trace, warnings
 
 - The Problem
 - What Doesn't Work

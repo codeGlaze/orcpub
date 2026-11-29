@@ -1,4 +1,4 @@
-# Plan: shared agent core, thin harness layers (v4.18.0, 2026-11-28; versions are major.minor.revision, a revision only corrects or rewords)
+# Plan: shared agent core, thin harness layers (v4.19.0, 2026-11-29; versions are major.minor.revision, a revision only corrects or rewords)
 
 **Goal.** Claude Code and Cline (Copilot as an emergency hatch) work in codeGlaze/orcpub from one
 shared core: one rules file (`AGENTS.md`), one set of checks (`scripts/`, `.githooks/`, CI), one
@@ -26,6 +26,12 @@ blockers raised early). A row need not serve all three; it must not harm one wit
 after fact 10). Row 1 **done** (owner's go 2026-11-24; pushed as `492b5e800`..`0563c819f`,
 `agents/develop` now at `0563c819f`; `pedestal-0.8.md` had already been carried by `205948a06`;
 `topic-index.md` regenerated, not patched). Row 2 **done** (`ca54524a5`). No other row approved.
+v4.19.0 (owner, 2026-11-29): **row 3 fixed from row 4's findings, baseline restarts at T1.** The
+guard refuses edits outside the session folder, a task root and `/tmp` (canonical paths; an
+unresolvable one is refused), lets runners work in a task root, runs `ps`, unquoted globs for
+read-only commands, and arithmetic-only `$(( ))`. Task roots are listed by `setup.sh` in
+`~/.cline/orcpub-guard/task-roots`, a guard file no agent can write. T1 and T2 runs from
+2026-11-28/29 are kept as pre-fix evidence. Self-test 233 cases, each new rule broken once.
 v4.18.0 (owner, 2026-11-28): **row 4 built, not yet run**: eight tasks, `score.py`, `setup.sh`,
 `tally.js` and a scorer self-test in `docs/kb/benchmark/` (its README). Row 5's result block gains an
 optional `answer` object (below). Asks in a run are estimated by replaying its commands through the
@@ -366,6 +372,16 @@ hand while building this row).
    are judged as commands; `editor`, `edit`, `write` and `apply_patch` as writes, their paths taken
    from any path key and from patch text (`*** Update File: <path>`). A write whose target cannot be
    read is refused.
+   **Edit boundary** (v4.19.0): a write lands only in the session folder, a task root or `/tmp/`,
+   judged on the canonical path (symlinks resolved from the nearest existing folder); a path that
+   cannot be resolved, or anything else, is refused with a reason naming the owner. A plugin cannot
+   make Cline ask for an edit (fact 12 holds for edits too), so refusing is the fail-closed choice;
+   Cline's "edit files outside workspace" auto-approve stays off as a second layer.
+   **Task roots** (v4.19.0): extra folders, one absolute path per line in
+   `~/.cline/orcpub-guard/task-roots` (under the guard's own folder, so writing it is blocked).
+   A line counts only when it is already canonical, a checkout top with `.git`, origin
+   codeGlaze/orcpub, not claimed and not the home folder. Inside one, runners and `git add` work
+   as in the session folder. Never taken from a brief or a prompt.
 2. **Scope.** Acts only when the session folder is a checkout whose `origin` is codeGlaze/orcpub;
    elsewhere it does nothing. **Folder claim:** it refuses edits and commits in a worktree whose
    folder name holds `claude` or `copilot` as a dash-separated word (`orcpub-claude-kits`), and
@@ -482,6 +498,8 @@ hand while building this row).
    **Measured 2026-11-27** (the build in `orcpub-claude-guard`): 90 run, 27 ask (22.9%), 1 block
    (a here-doc writing text that names the guard's folder, expected). The asks left are loops,
    `$VAR`, subshells, here-docs, `env`, and writes or runners outside the session folder.
+   **v4.19.0, on row 4's real runs** (task root set): T1 2 asks to 1 (a `<( )`), T2 12 to 2
+   (`lein version`, a `{ }` group); no edit of either run refused.
    **Own-branch push runs** (owner, 2026-11-27): exactly `git push [-u] origin <current branch>`
    or `git push [-u] origin HEAD:<current branch>`, and in a detached worktree exactly
    `git push origin HEAD:agents/develop` (the `GIT_WORKFLOW.md` docs-worktree form; the only `:`
@@ -574,6 +592,26 @@ The first run of "Making free models better" item 1: 5 to 10 real tasks, each wi
 global command auto-approve off. Kept as `docs/kb/benchmark/` on `agents/develop`: the tasks, the
 raw outputs, and per run the model name, harness version, pass or fail, rule violations and tool
 errors. Unsupported claims are scored by row 5 once it exists.
+
+**Found in row 4 (2026-11-28, during T1):**
+
+- **Defect, row 3:** `decideEdit` checks only the guard's own files, `.git/`, claimed worktrees
+  and the protected list. It never checks the session folder, so an edit to any other file, in
+  another worktree or outside every repo (`~/.bashrc`), goes through. "Writes at home" holds for
+  commands only.
+- **Exposure:** Cline's own `editFilesExternally` auto-approve was on, so nothing else stopped
+  those edits.
+- **Seen in the benchmark, separately:** one of T1's two replayed asks came from the session
+  folder not matching the task worktree (`bash` outside the session folder asks). That is the
+  command rule working as specified, not the edit defect.
+- **Interim, for the baseline:** one Cline window per `orcpub-cline-bench-<task>` worktree, and
+  `editFilesExternally` off, checked by a probe write to `/tmp` that must ask. The guard stays
+  unchanged, so every baseline run uses the same guard. T1 ran with the setting on and edited
+  only its two allowed files; its run record notes the difference.
+- **Fixed in v4.19.0** (owner's yes, 2026-11-29), instead of after the baseline: T2's run showed
+  a dozen asks, most from the window folder and three rule gaps, which made unattended runs
+  impossible. The baseline restarts at T1 on the fixed guard; the earlier runs stay as pre-fix
+  evidence.
 
 ### Row 5: claim checker
 

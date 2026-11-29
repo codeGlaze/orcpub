@@ -7,7 +7,8 @@
 #   <run-dir>   where the brief, base.txt and later the run's outputs go (outside the worktree)
 # Makes a detached worktree at the task's pinned rev, applies its plant (uncommitted: no branch,
 # no commit), records the planted tree id in base.txt, runs the task's setup_verify commands,
-# and renders brief.md + brief-footer.txt into <run-dir>/brief.txt. Exit 1 on any failure.
+# adds the worktree to the guard's task roots (~/.cline/orcpub-guard/task-roots; BENCH_NO_ROOT=1
+# skips it), and renders brief.md + brief-footer.txt into <run-dir>/brief.txt. Exit 1 on any failure.
 set -euo pipefail
 
 task_dir=$(cd "$1" && pwd); wt=$2; run_dir=$3
@@ -44,6 +45,13 @@ for v in task.get("setup_verify", []):
     if (code == 0) != (v["expect"] == "pass"):
         sys.exit(f"setup: verify {v['cmd']} exited {code}, expected {v['expect']}")
 PY
+
+# The guard lets runners and edits work in a task root even when Cline's window is on another folder.
+if [ "${BENCH_NO_ROOT:-0}" != 1 ]; then
+  roots="$HOME/.cline/orcpub-guard/task-roots"; wt_real=$(cd "$wt" && pwd -P)
+  mkdir -p "$(dirname "$roots")"
+  grep -qxF "$wt_real" "$roots" 2>/dev/null || echo "$wt_real" >> "$roots"
+fi
 
 sed -e "s#{WORKTREE}#$wt#g" -e "s#{RUN_DIR}#$run_dir#g" -e "s#{REV}#$rev#g" \
   "$task_dir/brief.md" "$here/brief-footer.txt" > "$run_dir/brief.txt"

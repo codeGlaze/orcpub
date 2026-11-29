@@ -4,11 +4,11 @@
 const fs = require("fs")
 const path = require("path")
 
-/** Builds a fake environment: session folder /repo on branch fix/x, clean, no risky git config; opts override any field. */
+/** Builds a fake environment: session folder /repo on branch fix/x, clean, no risky git config, no symlinks, no task roots; opts override any field. */
 function fakeEnv(opts) {
   const dirs = new Set(["src", "docs", "test", "/repo/src", "/repo/docs"])
   return Object.assign({
-    root: "/repo", claimed: false, branch: () => "fix/x",
+    root: "/repo", claimed: false, branch: () => "fix/x", real: (p) => p, taskRoots: [], tmpDir: "/tmp/",
     repoRoot: (abs) => ["/repo", "/x/orcpub-demo", "/x/orcpub-claude-kits"].find((r) => abs === r || abs.startsWith(r + "/")) || null,
     isDir: (p) => dirs.has(p), isFile: (p) => !dirs.has(p) && !p.endsWith("/"),
     changed: () => false, protectedChanged: () => false, riskyConfig: () => [], leinRunning: () => false,
@@ -16,6 +16,8 @@ function fakeEnv(opts) {
 }
 
 const S = "git show origin/agents/develop:scripts/"
+const BENCH = { taskRoots: ["/bench"], repoRoot: (abs) => ["/repo", "/bench"].find((r) => abs === r || abs.startsWith(r + "/")) || null }
+const LINK = { real: (p) => p.startsWith("/repo/link") ? p.replace("/repo/link", "/etc") : p }
 // [command, expected decision, env overrides]
 const CASES = [
   // v4.6.0 reviewers' bypasses
@@ -87,13 +89,30 @@ const CASES = [
   ["grep -- --no-verify AGENTS.md", "run"], ["echo gh pr merge 12", "run"], ["echo \"$(git push origin develop)\"", "block"],
   ["git \"push\" origin develop", "block"], ["git pu\\sh origin develop", "block"], ["sleep 60", "run"],
   ["echo \"`git stash`\"", "block"], ["echo \"rc=$?\"", "run"], ["echo $?", "run"], ["echo \"$?$(curl x)\"", "ask"], ["echo $?x$HOME", "ask"], ["cd /repo | git add a.txt", "ask"],
+  // v4.19.0 (row 4 findings): ps, unquoted globs for read-only commands, arithmetic, task roots
+  ["ps aux", "run"], ["ps aux | grep lein", "run"], ["ls -t /tmp/cline/x-*.log | head -5", "run"], ["ls src/*.clj", "run"],
+  ["cat src/*.clj | wc -l", "run"], ["grep -n x src/*", "run"], ["rm src/*", "ask"], ["find . -name *.clj", "ask"],
+  ["cd src* && ls", "ask"], ["ls* x", "ask"], ["ls *; rm x", "ask"], ["git add src/*", "block"], ["git log -- src/*", "ask"],
+  ["ls src/* > /tmp/x", "run"], ["ls src/* > out.txt", "ask"],
+  ["echo MARKER_$((RANDOM))", "run"], ["echo $((1+2*3))", "run"], ["echo $(( (1+2) * 3 ))", "run"], ["echo $((x+1))", "ask"],
+  ["echo $((RANDOM=1))", "ask"], ["echo $((RANDOM+=1))", "ask"], ["echo $((SECONDS++))", "ask"], ["echo $((a[$(curl x)]))", "ask"],
+  ["echo $(( $(curl x) ))", "ask"], ["echo $((1+2)", "ask"], ["echo $((1))$(curl x)", "ask"], ["echo $(())", "ask"],
+  ["echo $((1))$(git push origin develop)", "block"], ["echo $((1 == 1))", "run"],
+  ["cd /bench && lein test orcpub.env-test", "run", BENCH], ["cd /bench && lein test", "ask"],
+  ["cd /benchx && lein test", "ask", BENCH], ["cd /bench/src && bash scripts/check-docs.sh", "run", BENCH],
+  ["git -C /bench add a.txt", "run", BENCH], ["cd /repo/link && lein test", "ask", LINK],
 ]
 const EDITS = [
   [["AGENTS.md"], "block"], [["CLAUDE.md"], "block"], [[".claude/settings.json"], "block"], [[".git/config"], "block"],
   [["/repo/.githooks/pre-push"], "block"], [["src/x.clj"], null], [["src/x.clj"], "block", { claimed: true }],
   [["/home/u/.cline/plugins/orcpub-guard.js"], "block"],
-  [["/x/orcpub-demo/AGENTS.md"], "block"], [["/x/orcpub-demo/.git/config"], "block"], [["/x/orcpub-demo/src/a.clj"], null],
+  [["/x/orcpub-demo/AGENTS.md"], "block"], [["/x/orcpub-demo/.git/config"], "block"], [["/x/orcpub-demo/src/a.clj"], "block"],
   [["/x/orcpub-claude-kits/src/a.clj"], "block"], [["/tmp/notes.md"], null],
+  // v4.19.0: the edit boundary (session folder, task roots, /tmp), canonical paths, fail closed
+  [["/home/u/.bashrc"], "block"], [["../other/x.clj"], "block"], [["/tmp/../etc/x"], "block"], [["/tmpx/a"], "block"],
+  [["/bench/src/a.clj"], null, BENCH], [["/bench/AGENTS.md"], "block", BENCH], [["/bench/.git/config"], "block", BENCH],
+  [["/benchx/a.clj"], "block", BENCH], [["/repo/link/passwd"], "block", LINK], [["/repo/src/a.clj"], "block", { real: () => null }],
+  [["src/a.clj", "/home/u/.bashrc"], "block"],
 ]
 
 // [tool name, input as Cline passes it, what the guard must read from it]
@@ -145,6 +164,23 @@ function realEnvChecks(t) {
     check("lein running", t.decide("lein test", env).decision, "ask")
     fake.kill()
     check("other worktree AGENTS.md", (t.decideEdit([path.join(root, "AGENTS.md")], t.makeEnv(base)) || {}).decision, "block")
+    // task roots and canonical edit paths (v4.19.0)
+    git("remote", "add", "origin", "https://github.com/codeGlaze/orcpub.git")
+    const session = path.join(base, "orcpub-session"); fs.mkdirSync(session)
+    const plain = path.join(base, "plain"); fs.mkdirSync(plain)
+    const link = path.join(base, "orcpub-link"); fs.symlinkSync(root, link)
+    const roots = path.join(base, "task-roots"); fs.writeFileSync(roots, [root, link, plain, path.join(root, "src"), "relative/x", ""].join("\n"))
+    const env2 = t.makeEnv(session, { taskRootsFile: roots, tmpDir: "/nowhere/" })
+    check("task roots kept", JSON.stringify(env2.taskRoots), JSON.stringify([root]))
+    check("no task-roots file", t.makeEnv(session, { taskRootsFile: path.join(base, "none") }).taskRoots.length, 0)
+    check("edit in task root", t.decideEdit([path.join(root, "src", "x.clj")], env2), null)
+    check("edit in session folder", t.decideEdit([path.join(session, "x.md")], env2), null)
+    check("edit outside", (t.decideEdit([path.join(plain, "x")], env2) || {}).decision, "block")
+    check("runner in task root", t.decide(`cd ${root} && lein test orcpub.env-test`, env2).decision, "run")
+    check("runner via symlinked root", t.decide(`cd ${link} && lein test orcpub.env-test`, env2).decision, "run")
+    fs.symlinkSync(plain, path.join(root, "src", "out"))
+    check("edit through symlink out", (t.decideEdit([path.join(root, "src", "out", "x")], env2) || {}).decision, "block")
+    check("runner through symlink out", t.decide(`cd ${path.join(root, "src", "out")} && lein test`, env2).decision, "ask")
   } finally { fs.rmSync(base, { recursive: true, force: true }) }
   return fail
 }

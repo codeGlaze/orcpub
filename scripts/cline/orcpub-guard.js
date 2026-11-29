@@ -12,6 +12,9 @@ const PROTECTED = ["AGENTS.md", "CLAUDE.md", "BRANCH.md", ".claude/", ".githooks
 const PROTECTED_BRANCHES = ["develop", "integration", "main"]
 const GUARD_PATHS = [".cline/plugins", ".cline/orcpub-guard"]
 const FILTERS = new Set(["head", "tail", "grep", "rg", "wc", "sort", "uniq", "cut", "tr", "sed", "cat"])
+// Commands whose every option only reads, so an unquoted glob that expands to a flag-like name is harmless.
+const GLOB_OK = new Set(["ls", "cat", "head", "tail", "wc", "stat", "grep", "echo"])
+const TASK_ROOTS_FILE = path.join(os.homedir(), ".cline", "orcpub-guard", "task-roots")
 const RISKY_GIT_CONFIG = [/^core\.fsmonitor$/, /^core\.pager$/, /^pager\./, /^diff\.external$/,
   /^diff\..*\.command$/, /\.textconv$/, /^filter\./, /^alias\./, /^core\.sshcommand$/]
 const SETUP = /^git show origin\/agents\/develop:scripts\/(agent-setup\.sh|kb-audit\.sh|line-counts\.sh) \| bash( -s -- (--check|--cline|--push|[A-Za-z0-9._\/-]+( [A-Za-z0-9._\/-]+)?))?$/
@@ -39,16 +42,31 @@ function readDouble(cmd, i) {
 }
 
 /**
+ * True when an arithmetic expansion's body is numbers, operators and RANDOM or SECONDS only: no
+ * other names (bash evaluates a variable's value as an expression), no assignment, no increment,
+ * balanced parentheses. Args: body (text between $(( and )). Returns a boolean.
+ */
+function arithmeticOnly(body) {
+  const rest = body.replace(/\b(RANDOM|SECONDS)\b/g, "0")
+  if (!/^[\s\d+\-*\/%<>=!&|^~?:()]*$/.test(rest) || !/\d/.test(rest)) return false
+  if (/(^|[^=!<>])=(?!=)|<<=|>>=|\+\+|--/.test(rest)) return false
+  let depth = 0
+  for (const ch of rest) { depth += ch === "(" ? 1 : ch === ")" ? -1 : 0; if (depth < 0) return false }
+  return depth === 0
+}
+
+/**
  * Splits a command the way bash would, refusing anything it does not fully understand.
- * Args: cmd (string). Returns {ok: true, segments: [{op, words, redirs}]} where op joined the
- * segment to the previous one ("start", "&&", "||", ";", "|", "\n") and redirs lists
+ * Args: cmd (string). Returns {ok: true, segments: [{op, words, redirs, glob}]} where op joined the
+ * segment to the previous one ("start", "&&", "||", ";", "|", "\n"), glob is true when an unquoted
+ * * ? or [ appears (decide allows it only for GLOB_OK commands), and redirs lists
  * {op: ">"|">>"|"<", target} (2>&1-style duplications are dropped), or {ok: false, why}.
  */
 function parse(cmd) {
-  const segs = []; let words = []; let redirs = []; let w = null; let op = "start"
+  const segs = []; let words = []; let redirs = []; let w = null; let op = "start"; let glob = false
   const fail = (why) => ({ ok: false, why })
   const endWord = () => { if (w !== null) { words.push(w); w = null } }
-  const endSeg = (next) => { endWord(); if (!words.length) return false; segs.push({ op, words, redirs }); words = []; redirs = []; op = next; return true }
+  const endSeg = (next) => { endWord(); if (!words.length) return false; segs.push({ op, words, redirs, glob }); words = []; redirs = []; glob = false; op = next; return true }
   for (let i = 0; i < cmd.length; i++) {
     const c = cmd[i]
     if (c === "'") {
@@ -63,9 +81,14 @@ function parse(cmd) {
     }
     if (c === "\\") return fail("backslash outside quotes")
     if (c === "$" && cmd[i + 1] === "?") { w = (w || "") + "$?"; i++; continue }
+    if (c === "$" && cmd.startsWith("$((", i)) {
+      const j = cmd.indexOf("))", i + 3)
+      if (j < 0 || !arithmeticOnly(cmd.slice(i + 3, j))) return fail("expansion")
+      w = (w || "") + "0"; i = j + 1; continue
+    }
     if (c === "$" || c === "`") return fail("expansion")
     if ("(){}".includes(c)) return fail("grouping")
-    if ("*?[".includes(c)) return fail("unquoted glob")
+    if ("*?[".includes(c)) { glob = true; w = (w || "") + c; continue }
     if (c === "~" && w === null) return fail("tilde")
     if (c === "#" && w === null) return fail("comment")
     if (c === "!" && w === null) return fail("negation or history")
@@ -100,7 +123,7 @@ function parse(cmd) {
     w = (w || "") + c
   }
   endWord()
-  if (words.length) segs.push({ op, words, redirs })
+  if (words.length) segs.push({ op, words, redirs, glob })
   else if (redirs.length) return fail("redirect without a command")
   else if (segs.length && op !== "\n") return fail("trailing operator")
   if (!segs.length) return fail("empty")
@@ -224,11 +247,18 @@ function inTmp(dir, p) {
   return r.startsWith("/tmp/") && !p.split("/").includes("..")
 }
 
-/** True when a path (relative to dir) stays inside the session folder. */
+/** True when absolute path p is folder d or below it. */
+const under = (p, d) => p === d || p.startsWith(d + path.sep)
+
+/**
+ * True when a path (relative to dir) stays inside the session folder or a task root, judged on
+ * the canonical path (symlinks resolved). Args: dir, p, env. Returns false when it cannot resolve.
+ */
 function inside(dir, p, env) {
   if (!p || p.includes("$") || p.startsWith("~")) return false
-  const r = path.resolve(dir, p)
-  return r === env.root || r.startsWith(env.root + path.sep)
+  const r = env.real(path.resolve(dir, p))
+  if (!r) return false
+  return under(r, env.real(env.root) || env.root) || env.taskRoots.some((t) => under(r, t))
 }
 
 /** True when any word is one of the flags: a long flag alone or with =value, a short flag anywhere in a cluster (-no holds -o). */
@@ -268,7 +298,7 @@ function allowWords(words, cwd, env, isFilter, home) {
   if (isFilter && !FILTERS.has(c)) return ask("pipe into " + c)
   switch (c) {
     case "ls": case "pwd": case "cat": case "head": case "tail": case "wc": case "cut": case "tr":
-    case "diff": case "stat": case "echo": case "printf": case "true": case "which": case "grep": case "test":
+    case "diff": case "stat": case "echo": case "printf": case "true": case "which": case "grep": case "test": case "ps":
       return run()
     case "uniq": return a.filter((x) => !x.startsWith("-")).length > 1 ? ask("uniq with an output file") : run()
     case "date": return forbids(a, ["-s", "--set"]) ? ask("date --set") : run()
@@ -389,6 +419,7 @@ function decide(cmd, env) {
       if (r.op === "<") continue
       if (r.target !== "/dev/null" && !inTmp(cwd, r.target)) return ask("redirect to " + r.target)
     }
+    if (s.glob && (!GLOB_OK.has(head(s.words).cmd) || s.words[0] === "cd")) return ask("parse: unquoted glob")
     if (s.words[0] === "cd") {
       if (s.words.length !== 2 || piped) return ask("cd form")
       if (!(s.op === "start" || s.op === "&&")) sure = false
@@ -409,13 +440,19 @@ function editorPaths(input) {
 }
 
 /**
- * Decides a write. Each path is judged relative to the git checkout that holds it, so a protected
- * file in another worktree is caught too. Args: paths, env. Returns a block result or null.
+ * Decides a write on canonical paths. Refuses the guard's files, protected files and .git/ in any
+ * checkout, claimed worktrees, and anything outside the session folder, a task root and /tmp, or
+ * a path it cannot resolve. Args: paths, env. Returns a block result or null (allowed).
  */
 function decideEdit(paths, env) {
   for (const p of paths) {
-    const abs = path.resolve(env.root, p)
+    const given = path.resolve(env.root, p)
+    if (GUARD_PATHS.some((g) => given.includes(g))) return block("self: the guard's own files are the owner's; tell the owner")
+    const abs = env.real(given)
+    if (!abs) return block("unresolved: could not tell where this edit lands; tell the owner")
     if (GUARD_PATHS.some((g) => abs.includes(g))) return block("self: the guard's own files are the owner's; tell the owner")
+    const home = under(abs, env.real(env.root) || env.root) || env.taskRoots.some((t) => under(abs, t))
+    if (!home && !abs.startsWith(env.tmpDir)) return block("outside: edits go only in the session folder, a task root or /tmp; tell the owner which file you need")
     const repo = env.repoRoot(abs)
     if (!repo) continue
     const rel = path.relative(repo, abs).split(path.sep).join("/")
@@ -426,11 +463,43 @@ function decideEdit(paths, env) {
   return null
 }
 
-/** Builds the real environment for a session folder: git and file-system lookups the rules need. */
-function makeEnv(root) {
+/**
+ * Canonical form of an absolute path: the nearest existing folder above it with symlinks resolved,
+ * plus the rest. Args: abs. Returns a string, or null when it cannot be resolved.
+ */
+function canonical(abs) {
+  try {
+    let d = abs; const tail = []
+    while (!fs.existsSync(d)) { if (d === path.dirname(d)) return null; tail.unshift(path.basename(d)); d = path.dirname(d) }
+    return path.join(fs.realpathSync(d), ...tail)
+  } catch (e) { return null }
+}
+
+/**
+ * Task roots the owner configured (one absolute path per line in file, default TASK_ROOTS_FILE,
+ * under the guard's own folder so an agent cannot add one). A line counts only when it is already
+ * canonical, a checkout top whose origin is codeGlaze/orcpub, not claimed and not the home folder.
+ * Args: file. Returns a list of paths.
+ */
+function readTaskRoots(file) {
+  let lines = []
+  try { lines = fs.readFileSync(file || TASK_ROOTS_FILE, "utf8").split("\n").map((l) => l.trim()).filter(Boolean) } catch (e) { return [] }
+  return lines.filter((p) => path.isAbsolute(p) && canonical(p) === p && p !== os.homedir() && !claimedPath(p) &&
+    fs.existsSync(path.join(p, ".git")) && (() => { try { return fs.statSync(p).isDirectory() } catch (e) { return false } })() && inScope(p))
+}
+
+/**
+ * Builds the real environment for a session folder: git and file-system lookups the rules need.
+ * Args: root, opts ({taskRootsFile, tmpDir}: another task-roots file, or a scratch folder other
+ * than /tmp/ where edits are allowed; both for tests).
+ */
+function makeEnv(root, opts) {
   const git = (args, dir) => { try { return cp.execFileSync("git", args, { cwd: dir || root, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"], timeout: 5000 }) } catch (e) { return "" } }
   return {
     root,
+    taskRoots: readTaskRoots(opts && opts.taskRootsFile),
+    real: canonical,
+    tmpDir: (opts && opts.tmpDir) || "/tmp/",
     claimed: claimedPath(path.basename(root)),
     branch: () => git(["branch", "--show-current"]).trim(),
     isDir: (p) => { try { return fs.statSync(path.resolve(root, p)).isDirectory() } catch (e) { return false } },
