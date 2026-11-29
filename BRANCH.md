@@ -28,6 +28,10 @@ else here carries live state.*
 - **Before #91:** on 2026-11-18, 197 commits not on `develop` (#82
   to #88, plus #89 once merged), all by codeGlaze with no agent trailers. Our `develop` is 3 behind
   upstream, all from #674's own merge. Upstream `hotfix/locale-safety` #695 is still open.
+- **Release order (owner, 2026-11-29):** finish updating `integration` first; then #98 (`integration`
+  into `develop`) merges; that merge is the trigger for the Gitea DMV pre-merge, which first takes in
+  every admin commit on `gitea/dmv` (checked 2026-11-29: the admin's CI and workflow commits up to
+  `51ea1ee3f`, 2026-11-24, are already in `premerge/integration-to-dmv`; check again at that time).
 - **Release steps, each when the owner says so:** a new release PR takes `integration` into our
   `develop` (owner, 2026-11-18: yes on our repo, after #89); the bundle-size browser test runs on
   `integration` first. **Nothing goes upstream without the owner's separate yes**; an upstream PR
