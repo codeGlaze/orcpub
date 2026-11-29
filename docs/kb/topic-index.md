@@ -530,7 +530,9 @@ _branch-inventory · branch inventory_
 - Unmerged, not triaged (27)
 - claude/ content check (2026-11-09)
 - Left alone locally
+- Triage of unmerged non-claude branches (2026-11-29)
 - Deleted
+- 2026-11-29 (3 branches)
 - 2026-11-19 (3 branches)
 - 2026-11-09, fourth batch (1 claude branch)
 - 2026-11-09, third batch (3 claude branches)
@@ -1310,7 +1312,7 @@ _declarative-grant-vocabulary · declarative grant vocabulary_
 
 _demo-content-tier · demo content tier_
 
-**topics:** base, content, content-lookup, copy, copy-on-edit, demo, diff, emitter, floor, frozen, golden, graduation, pack, per-device, recipe, tier, variant, viable
+**topics:** content, content-lookup, copy, copy-on-edit, demo, diff, emitter, example, floor, frozen, golden, graduation, pack, per-device, recipe, tier, variant, viable
 
 - Goal
 - Builds on the current content model
@@ -4253,7 +4255,7 @@ _typed-keys · typed keys_
 
 _unsaved-knowledge-on-prunable-branches · unsaved knowledge on prunable branches_
 
-**topics:** 2026-07-04, 2026-09-12, absent, auth-state-in-app-db, branches, conclusions, knowledge, multi-tab, nine, non-, patches, phrase, prunable, ranked, stringification, tip, triage, unique
+**topics:** 2026-07-04, 2026-09-12, absent, auth-state-in-app-db, branches, conclusions, knowledge, multi-tab, nine, non-, phrase, prunable, ranked, searching, stringification, tip, triage, unique
 
 - The headline: agents/develop holds 70 of the repo's 128 KB docs
 - Why the guard did not catch this
