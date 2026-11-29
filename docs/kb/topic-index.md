@@ -55,7 +55,7 @@ _DATOMIC_JAVA21_TEST_RESULTS · DATOMIC_JAVA21_TEST_RESULTS_
 
 _DEPENDENCY_VALIDATION · DEPENDENCY_VALIDATION_
 
-**topics:** 2-jre, automated, backward, com, compatibility, cves, dependencies, dependency, fasterxml, github, guava, jackson, maintain, maintains, outdated, pedestal, pre-upgrade, vulnerabilities
+**topics:** 2-jre, automated, backward, com, compatibility, cves, dependencies, dependency, fasterxml, guava, jackson, libraries, maintain, maintains, outdated, pedestal, pre-upgrade, vulnerabilities
 
 - Summary
 - Changes Made
@@ -1297,7 +1297,7 @@ _decision-vocabulary · decision vocabulary_
 
 _declarative-grant-vocabulary · declarative grant vocabulary_
 
-**topics:** agreed, and-list, cantrips, choice, compound, creator, dependent, descriptive, grant, idiomatic, layer-a, mis-attribution, progression, repeatable, select, spell, two-level, vocabulary
+**topics:** and-list, cantrips, choice, compound, creator, dependent, descriptive, grant, idiomatic, layer-a, mis-attribution, progression, repeatable, select, spell, spells, two-level, vocabulary
 
 - Two layers, kept separate (agreed)
 - The vocabulary (DESIGN)
@@ -1313,7 +1313,7 @@ _declarative-grant-vocabulary · declarative grant vocabulary_
 
 _demo-content-tier · demo content tier_
 
-**topics:** content, content-lookup, copy, copy-on-edit, demo, diff, emitter, example, floor, frozen, golden, graduation, pack, per-device, recipe, tier, variant, viable
+**topics:** base, content, content-lookup, copy, copy-on-edit, demo, diff, emitter, floor, frozen, golden, graduation, pack, per-device, recipe, tier, variant, viable
 
 - Goal
 - Builds on the current content model
@@ -1740,7 +1740,7 @@ _equipment-option-picker · equipment option picker_
 
 _equipment-parity · equipment parity_
 
-**topics:** ammunition, app, armor, damage, dash, die, equipment, gear, generator, leather, longbow, net, open5e, rations, spiked, srd, studded, weapons
+**topics:** ammunition, armor, damage, dash, die, equipment, gear, generator, leather, longbow, net, open5e, rations, spiked, srd, studded, weapons, weights
 
 - How a difference is classified
 - Findings (2026-10-15, against integration b8035afe4)
@@ -2453,7 +2453,7 @@ _key-collision-behavior · key collision behavior_
 
 _keyword-trap-name-repair · keyword trap name repair_
 
-**topics:** -asdml, 2020, auto-coerce, auto-heal, digits, intent, invalid, junk, leading, least-destructive, mangled, quarantined, repair, restore, suggestion, translator, unnamed, wind
+**topics:** -asdml, 2020, auto-coerce, auto-heal, digits, intent, invalid, junk, leading, least-destructive, mangled, quarantined, repair, restore, suggestion, translator, unnamed, word
 
 - Principle (why this exists)
 - The repair chain (least-destructive first)
@@ -2590,7 +2590,7 @@ _memoize-antipattern-scan · memoize antipattern scan_
 
 _merging-across-a-refactor · merging across a refactor_
 
-**topics:** 669, bare, branch, call, cleanly, conflict, cut, fetch, filtered-list-staleness, handler, handoff-669-final-pass, merge, merging, newer, plan-669-merge-verification, refactor, side, undeclared
+**topics:** 669, bare, call, cleanly, conflict, cut, fetch, filtered-list-staleness, handler, handoff-669-final-pass, inlines, merge, merging, newer, plan-669-merge-verification, refactor, side, undeclared
 
 - Case 1: the clean merge that was already broken
 - Case 2: the conflict whose obvious resolution restores a bug
@@ -3131,7 +3131,7 @@ _plan-agent-harness · plan agent harness_
 
 _plan-browser-toolbox · plan browser toolbox_
 
-**topics:** 2026-11-26, 2026-11-27, accessible, census, codex, control, controls, enter, journey, keyboard, preconditions, recipes, setup, suite, suites, tabs, toolbox, viewport
+**topics:** 2026-11-26, 2026-11-27, accessible, census, control, controls, enter, journey, keyboard, preconditions, recipes, role, setup, suite, suites, tabs, toolbox, viewport
 
 - The problem, measured
 - What it is
@@ -3755,6 +3755,17 @@ _save-dc-sources · save dc sources_
 
 
 
+## second-opinion-briefs.md
+
+_second-opinion-briefs · second opinion briefs_
+
+**topics:** accurately, brief, character-heals, chat, chatgpt, designs, fenced, github, link, linked, machine-read, owner, pasted, public, reply, reviewer, reviewers, unpushed
+
+- When to write one
+- Before writing
+- What the brief contains, in order
+- When the answer comes back
+
 ## secrets-in-boot-output.md
 
 _secrets-in-boot-output · secrets in boot output_
@@ -3865,7 +3876,7 @@ _spa-routing-architecture · spa routing architecture_
 
 _spell-granting-across-silos · spell granting across silos_
 
-**topics:** assembly, cast, castable, chain, class-gated, creator-declarable, magic-item, not-tested, per-silo, primitive, primitives, races, silo, spell, spells, sustainable, verified, wrapper
+**topics:** cast, castable, chain, class-gated, creator-declarable, magic-item, not-tested, per-silo, primitive, primitives, race, races, silo, spell, spells, sustainable, verified, wrapper
 
 - The two core primitives (what every bespoke spell function wraps)
 - Fixed spell — the chain per silo
@@ -3977,7 +3988,7 @@ _srd-2024-integration · srd 2024 integration_
 
 _srd-2024-roadmap · srd 2024 roadmap_
 
-**topics:** 2014, 2024, 2024-only, 2026-10-07, 5etools, content, edition, editions, monsters, open5e, owner, pdf, served, spells, srd, srd-2024-coverage, text, trunk
+**topics:** 2014, 2024, 2024-only, 2026-10-07, 5etools, diff, edition, editions, monsters, open5e, owner, pdf, served, spells, srd, srd-2024-coverage, text, trunk
 
 - Long-term goal: a pure SPA
 - How SRD data is loaded

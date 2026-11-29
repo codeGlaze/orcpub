@@ -1,4 +1,4 @@
-# Plan: shared agent core, thin harness layers (v4.17.0, 2026-11-27; versions are major.minor.revision, a revision only corrects or rewords)
+# Plan: shared agent core, thin harness layers (v4.18.0, 2026-11-29; versions are major.minor.revision, a revision only corrects or rewords)
 
 **Goal.** Claude Code and Cline (Copilot as an emergency hatch) work in codeGlaze/orcpub from one
 shared core: one rules file (`AGENTS.md`), one set of checks (`scripts/`, `.githooks/`, CI), one
@@ -26,6 +26,8 @@ blockers raised early). A row need not serve all three; it must not harm one wit
 after fact 10). Row 1 **done** (owner's go 2026-11-24; pushed as `492b5e800`..`0563c819f`,
 `agents/develop` now at `0563c819f`; `pedestal-0.8.md` had already been carried by `205948a06`;
 `topic-index.md` regenerated, not patched). Row 2 **done** (`ca54524a5`). No other row approved.
+v4.18.0 (owner, 2026-11-29) adds an eleventh skill ahead of row 7, `second-opinion-brief` (packaging a question for an online-only reviewer; steps in `second-opinion-briefs.md`), written first because the owner asked for it; row 7's citation check covers it.
+
 v4.17.0 (owner, 2026-11-27): **row 3 done**, pushed to `agents/develop` as `c69e3faa9` (guard,
 self-test, replay) and `c263fa5e5` (KB "Cline plugin payloads"); demo passed in a throwaway
 worktree. Adds one lein per worktree to the guard (a second `lein` there asks), and
