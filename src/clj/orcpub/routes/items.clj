@@ -25,13 +25,21 @@
   (map first (d/q '[:find (pull ?e [*]) :in $ ?username :where [?e ::mi5e/owner ?username]]
                   db username)))
 
+(def max-mint-candidates
+  "How many names `mint-identity-name` tries before giving up."
+  1000)
+
 (defn mint-identity-name
   "The identity name for a new item: its name, else \"<name> 2\", \"<name> 3\"... the first whose
-   keys clash with none in `taken`, a set of keys. Returns a string."
+   keys clash with none in `taken`, a set of keys. Returns a string; throws ex-info
+   `:item-name-exhausted` when none of the first `max-mint-candidates` is free."
   [item taken]
-  (let [base (mi5e/name-key item)]
-    (first (filter #(empty? (filter taken (item-keys (assoc item ::mi5e/identity-name %))))
-                   (cons base (map #(str base " " %) (iterate inc 2)))))))
+  (let [base (mi5e/name-key item)
+        free (first (filter #(empty? (filter taken (item-keys (assoc item ::mi5e/identity-name %))))
+                            (take max-mint-candidates
+                                  (cons base (map #(str base " " %) (iterate inc 2))))))]
+    (or free
+        (throw (ex-info "No free key for this item name." {:error :item-name-exhausted :name base})))))
 
 (defn identity-for-save
   "What a save of `item` by `username` adds to keep its keys stable, from `db`: for a new item,
