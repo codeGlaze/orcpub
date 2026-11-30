@@ -65,6 +65,7 @@
    time; returns what `f` returns.
    GOTCHA: the lock is per process; a second server instance would need a database-side guard."
   [username f]
-  (.putIfAbsent owner-locks username (Object.))
-  (locking (.get owner-locks username)
-    (f)))
+  (let [fresh (Object.)
+        lock (or (.putIfAbsent owner-locks username fresh) fresh)]
+    (locking lock
+      (f))))
