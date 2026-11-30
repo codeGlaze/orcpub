@@ -41,7 +41,7 @@ agents/develop.
 
 ## Changed
 
-- **Magic items:** a custom magic item's name is limited to 255 characters; an item saved earlier with a longer name keeps it until renamed.
+- **Magic items:** a custom magic item's name is limited to the site's text field length (255 characters unless the site changes it); an item saved earlier with a longer name keeps it until renamed.
 
 ## Fixed
 

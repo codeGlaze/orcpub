@@ -1432,15 +1432,18 @@
   (let [limit (:text branding/field-limits)]
     (if-let [data (spec/explain-data ::mi5e/magic-item transit-params)]
       {:status 400 :body data}
-      (if (items/name-refused? (d/db conn) transit-params limit)
-        {:status 400 :body {:error :item-name-too-long :limit limit}}
-        (let [username (:user identity)
-              result (items/with-owner-lock
-                       username
-                       #(let [{:keys [item tx]} (items/identity-for-save (d/db conn) username transit-params)]
-                          (save-entity conn username item ::mi5e/owner tx)))]
-          {:status 200
-           :body result})))))
+      (let [username (:user identity)
+            ;; the name check reads the stored name, so it runs under the lock with the save
+            result (items/with-owner-lock
+                     username
+                     #(let [db (d/db conn)]
+                        (if (items/name-refused? db transit-params limit)
+                          ::name-too-long
+                          (let [{:keys [item tx]} (items/identity-for-save db username transit-params)]
+                            (save-entity conn username item ::mi5e/owner tx)))))]
+        (if (= ::name-too-long result)
+          {:status 400 :body {:error :item-name-too-long :limit limit}}
+          {:status 200 :body result})))))
 
 (defn get-item
   "A custom item, for its owner only. Anyone else gets the 404 a missing item gets, so an id
