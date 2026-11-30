@@ -326,6 +326,20 @@
 ;; name lives under this namespaced key (mi5e/name).
 (def ^:private raw-item-name-key :orcpub.dnd.e5.magic-items/name)
 (def ^:private raw-item-owner-key :orcpub.dnd.e5.magic-items/owner)
+(def ^:private raw-item-identity-key :orcpub.dnd.e5.magic-items/identity-name)
+(def ^:private max-identity-name-length 256)
+
+(defn- checked-identity
+  "`raw` with its identity name (the name its keys come from) dropped unless that is a string of at
+   most `max-identity-name-length` characters starting with a letter."
+  [raw]
+  (let [n (get raw raw-item-identity-key ::absent)]
+    (if (or (= n ::absent)
+            (and (string? n)
+                 (<= (count n) max-identity-name-length)
+                 (common/starts-with-letter? (str/trim n))))
+      raw
+      (dissoc raw raw-item-identity-key))))
 
 (defn- shareable-item
   "A raw item as it may leave its owner's account: no :db/id at any depth and no owner.
@@ -351,8 +365,8 @@
   "Fail-closed structural gate for an UNTRUSTED shared payload. Accepts either the
    container {:plugins {...} :custom-items [...]} or (legacy) a bare plugins map.
    Returns {:plugins <whitelisted> :custom-items <vec of well-formed raw items>
-   :dropped n}. A custom item is kept only if it's a map with a letter-leading
-   name; its remaining fields are data the builder interprets defensively
+   :dropped n}. A custom item is kept only if it's a map with a letter-leading name, and
+   loses a malformed identity name; the builder reads its other fields defensively
    (safe-read already forbids code; decode caps size)."
   [data]
   (let [container? (and (map? data)
@@ -362,7 +376,7 @@
         {pb :bundle pd :dropped} (whitelist-bundle plugins-in)
         ;; A link made before ids were stripped still carries them; drop them on the way in.
         items (if (sequential? items-in)
-                (mapv shareable-item
+                (mapv (comp checked-identity shareable-item)
                  (filterv (fn [it]
                            (and (map? it)
                                 (let [nm (get it raw-item-name-key)]
