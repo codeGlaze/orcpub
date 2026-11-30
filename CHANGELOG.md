@@ -99,6 +99,7 @@ Homebrew is repaired instead of lost, a character that used to blank the page no
 - **Characters:** on phones every weapon picker opens in a bottom sheet. (#722)
 - **Character sheet:** the spell table's Attack column is gone; on a spell that makes a spell attack, its Mod. is the roll button, so the table is narrower and long names wrap less on phones.
 - **Character sheet:** the sheet's section tabs and the builder's tabs have names screen readers announce, and work from the keyboard (Tab, the arrow keys, Home, End, Enter, Space).
+- **Spells:** choosing spells is quicker in a large spell library.
 - **Homebrew:** opening the app, importing and restoring are faster with a large library. (#723)
 - **Homebrew:** a value in the wrong form whose meaning is plain (`"25"` for a speed, one trait where a list belongs) is corrected once, and the import report lists each field it fixed and each entry it sets aside for repair. (#723)
 - **Homebrew:** content imported without a source lands in the real "Default Option Source".
