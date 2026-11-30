@@ -1,4 +1,4 @@
-# Plan: shared agent core, thin harness layers (v4.20.0, 2026-11-30; versions are major.minor.revision, a revision only corrects or rewords)
+# Plan: shared agent core, thin harness layers (v4.21.0, 2026-11-30; versions are major.minor.revision, a revision only corrects or rewords)
 
 **Goal.** Claude Code and Cline (Copilot as an emergency hatch) work in codeGlaze/orcpub from one
 shared core: one rules file (`AGENTS.md`), one set of checks (`scripts/`, `.githooks/`, CI), one
@@ -26,6 +26,11 @@ blockers raised early). A row need not serve all three; it must not harm one wit
 after fact 10). Row 1 **done** (owner's go 2026-11-24; pushed as `492b5e800`..`0563c819f`,
 `agents/develop` now at `0563c819f`; `pedestal-0.8.md` had already been carried by `205948a06`;
 `topic-index.md` regenerated, not patched). Row 2 **done** (`ca54524a5`). No other row approved.
+v4.21.0 (owner, 2026-11-30): **the guard runs `cp` and `mv` inside the edit boundary.** Every path
+they write (the destination, the file each source lands on there, and for `mv` each source) must
+pass the same check as an edit; other flags than `-rRpfvn` (cp) or `-fvn` (mv) ask. Found in the
+lint task: Cline copied its file to `/tmp` and back to test the original, three taps. Self-test 256
+cases; each new rule broken once.
 v4.20.0 (owner, 2026-11-30): **the staged baseline stops incomplete; real backlog work replaces it.**
 Scored on the fixed guard: T1 7/7 (7 asks), T6 5/5 (0), T8 6/6 (0); T7 was set up but never run;
 T5, T4, T3 and T2 dropped. They stay as a controlled regression suite (row 4, "Real-work

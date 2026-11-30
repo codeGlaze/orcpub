@@ -309,6 +309,7 @@ function allowWords(words, cwd, env, isFilter, home) {
     case "sed": { const p = sedProblem(a); return p ? ask(p) : run() }
     case "sleep": return a.length === 1 && /^\d+(\.\d+)?[smh]?$/.test(a[0]) ? run() : ask("sleep")
     case "mkdir": return a.every((x) => x === "-p" || inTmp(cwd, x)) && a.some((x) => x !== "-p") ? run() : ask("mkdir outside /tmp")
+    case "cp": case "mv": { const p = copyMoveProblem(c, a, cwd, env); return p ? ask(p) : run() }
   }
   if (["python3", "bash", "lein"].includes(c) && !home) return ask("runner outside the session folder")
   switch (c) {
@@ -325,6 +326,32 @@ function allowWords(words, cwd, env, isFilter, home) {
     case "git": return allowGit(h, cwd, env, home)
   }
   return ask("not listed: " + c)
+}
+
+/**
+ * Checks cp or mv against the edit boundary: every path written (the destination, the file a
+ * source lands on inside a destination folder, and for mv every source, which it removes) must
+ * pass decideEdit. Only plain flags are accepted. Args: cmd ("cp" or "mv"), args, cwd, env.
+ * Returns a reason string when it must ask, or null.
+ */
+function copyMoveProblem(cmd, args, cwd, env) {
+  const ok = cmd === "cp" ? "rRpfvn" : "fvn"
+  const ops = []; let ended = false
+  for (const x of args) {
+    if (!ended && x === "--") { ended = true; continue }
+    if (!ended && x.startsWith("-")) {
+      if (![...x.slice(1)].every((ch) => ok.includes(ch))) return cmd + " option " + x
+      continue
+    }
+    ops.push(x)
+  }
+  if (ops.length < 2) return cmd + " needs a source and a destination"
+  const abs = (x) => path.resolve(cwd, x)
+  const dest = ops[ops.length - 1]; const srcs = ops.slice(0, -1)
+  const written = [abs(dest), ...srcs.map((x) => path.join(abs(dest), path.basename(x)))]
+  if (cmd === "mv") written.push(...srcs.map(abs))
+  const b = decideEdit(written, env)
+  return b ? cmd + " writes outside the edit boundary (" + b.reason.split(":")[0] + ")" : null
 }
 
 /**

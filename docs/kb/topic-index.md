@@ -3152,7 +3152,7 @@ _plan-669-merge-verification · plan 669 merge verification_
 
 _plan-agent-harness · plan agent harness_
 
-**topics:** 2026-11-27, 6aeea4ab8d46c167855e7e96e0b3c80347437c1e, claude, cline, codeglaze, command, commands, folder, githubusercontent, guard, orcpub, owner, protected, push, row, task, tasks, worktree
+**topics:** 2026-11-27, 6aeea4ab8d46c167855e7e96e0b3c80347437c1e, claude, cline, codeglaze, command, folder, githubusercontent, guard, orcpub, owner, protected, push, row, self-test, task, tasks, worktree
 
 - Tested (2026-11-23, Cline 4.1.26 in WSL, model cline-free/nemotron-3.5-super-vl)
 - Sources for reviewers

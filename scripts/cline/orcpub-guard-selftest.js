@@ -101,6 +101,15 @@ const CASES = [
   ["cd /bench && lein test orcpub.env-test", "run", BENCH], ["cd /bench && lein test", "ask"],
   ["cd /benchx && lein test", "ask", BENCH], ["cd /bench/src && bash scripts/check-docs.sh", "run", BENCH],
   ["git -C /bench add a.txt", "run", BENCH], ["cd /repo/link && lein test", "ask", LINK],
+  // v4.21.0: cp and mv inside the edit boundary
+  ["cp src/a.clj /tmp/a.clj", "run"], ["cp /tmp/a.clj src/a.clj", "run"], ["cd /bench && cp src/a.clj /tmp/a.clj", "run", BENCH],
+  ["cp -r src /tmp/s", "run"], ["mv /tmp/a.clj /tmp/b.clj", "run"], ["mv src/a.clj src/b.clj", "run"],
+  ["cp src/a.clj ~/.bashrc", "ask"], ["cp src/a.clj /etc/x", "ask"], ["cp src/a.clj AGENTS.md", "ask"],
+  ["cp src/a.clj .git/hooks/pre-commit", "ask"], ["cp src/a.clj /benchx/a.clj", "ask", BENCH],
+  ["cp src/a.clj /repo/link/passwd", "ask", LINK], ["cp /tmp/link /repo", "ask", LINK], ["cp - /tmp/x", "ask"], ["cp a.clj /repo/link", "ask", LINK],
+  ["mv /etc/passwd /tmp/p", "ask"], ["cp -t /etc src/a.clj", "ask"], ["cp --target-directory=/etc a", "ask"],
+  ["cp -b src/a.clj /tmp/a", "ask"], ["cp src/a.clj", "ask"], ["cp src/a.clj $HOME/x", "ask"],
+  ["cp src/*.clj /tmp/", "ask"], ["cp src/a.clj /home/u/.cline/plugins/x.js", "block"],
 ]
 const EDITS = [
   [["AGENTS.md"], "block"], [["CLAUDE.md"], "block"], [[".claude/settings.json"], "block"], [[".git/config"], "block"],
