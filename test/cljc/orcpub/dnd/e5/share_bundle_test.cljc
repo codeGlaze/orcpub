@@ -188,3 +188,14 @@
 (deftest share-base-drops-a-fragment-and-keeps-the-query
   (is (= "https://x.test/char/1?frame=true" (sb/share-base "https://x.test/char/1?frame=true#notes")))
   (is (= "https://x.test/char/1" (sb/share-base "https://x.test/char/1"))))
+
+(deftest whitelist-shared-checks-identity-names
+  (let [item (fn [idn] (cond-> {:orcpub.dnd.e5.magic-items/name "Ember Edge"}
+                         idn (assoc :orcpub.dnd.e5.magic-items/identity-name idn)))
+        kept (fn [idn] (first (:custom-items (sb/whitelist-shared {:custom-items [(item idn)]}))))]
+    (testing "a well-formed identity name rides along, so the viewer gets the owner's keys"
+      (is (= (item "Flame Blade") (kept "Flame Blade"))))
+    (testing "a malformed one is dropped and the item kept"
+      (is (= (item nil) (kept 42)))
+      (is (= (item nil) (kept "-junk")))
+      (is (= (item nil) (kept (apply str "A" (repeat 300 "a"))))))))

@@ -8,6 +8,7 @@
             [orcpub.routes :as routes]
             [orcpub.db.schema :as schema]
             [orcpub.dnd.e5.magic-items :as mi5e]
+            [orcpub.routes.items :as items]
             [orcpub.dnd.e5.weapons :as weapon5e])
   (:import [java.util UUID]))
 
@@ -85,3 +86,76 @@
           resaved (edit-and-save! conn saved #(update % ::mi5e/internal-modifiers dissoc :save))]
       (is (= {:speed {:type :increases-by :value 10}}
              (::mi5e/internal-modifiers (as-the-builder-shows resaved)))))))
+
+;; -- stable keys across renames (plan-item-stable-identity.md) --
+
+(defn- rename!
+  "Saves `saved` with its name changed to `new-name` as the builder does; returns the saved item."
+  [conn saved new-name]
+  (edit-and-save! conn saved #(assoc % ::mi5e/name new-name)))
+
+(defn- stored-before-the-fix!
+  "Transacts `item` for alice straight into the database, as items saved before identity names
+   existed are stored; returns it pulled whole."
+  [conn item]
+  (let [{:keys [tempids]} @(d/transact conn [(assoc item :db/id "i" ::mi5e/owner "alice")])]
+    (d/pull (d/db conn) '[*] (get tempids "i"))))
+
+(deftest a-new-item-gets-its-name-as-identity
+  (with-conn conn
+    (setup! conn)
+    (let [saved (save! conn {::mi5e/name "Bastard Sword" ::mi5e/type :wondrous-item
+                             ::mi5e/identity-name "Sent By The Client"})]
+      (is (= "Bastard Sword" (::mi5e/identity-name saved)) "a client-sent identity name is ignored")
+      (is (= #{:bastard-sword} (items/item-keys saved))))))
+
+(deftest renames-keep-the-keys
+  (with-conn conn
+    (setup! conn)
+    (testing "an item saved after the fix, renamed twice"
+      (let [saved (save! conn {::mi5e/name "Flame Blade" ::mi5e/type :weapon
+                               ::mi5e/subtypes [:longsword :shortsword]})
+            twice (-> (rename! conn saved "Ember Edge") (as-> s (rename! conn s "Cinder Brand")))]
+        (is (= "Cinder Brand" (::mi5e/name twice)))
+        (is (= #{:flame-blade-longsword :flame-blade-shortsword} (items/item-keys twice)))))
+    (testing "an item stored before the fix freezes its stored name in the save that renames it"
+      (let [old (stored-before-the-fix! conn {::mi5e/name "Old Shield" ::mi5e/type :wondrous-item})
+            renamed (rename! conn old "New Shield")]
+        (is (= "Old Shield" (::mi5e/identity-name renamed)))
+        (is (= #{:old-shield} (items/item-keys (rename! conn renamed "Newer Shield"))))))))
+
+(deftest new-items-are-minted-around-taken-keys
+  (with-conn conn
+    (setup! conn)
+    (testing "a new item named like a renamed one"
+      (rename! conn (save! conn {::mi5e/name "Bastard Sword" ::mi5e/type :wondrous-item}) "Bastard Blade")
+      (let [fresh (save! conn {::mi5e/name "Bastard Sword" ::mi5e/type :wondrous-item})]
+        (is (= "Bastard Sword" (::mi5e/name fresh)))
+        (is (= #{:bastard-sword-2} (items/item-keys fresh)))))
+    (testing "a name that clashes with one of a multi-variant item's keys"
+      (save! conn {::mi5e/name "Flame Blade" ::mi5e/type :weapon ::mi5e/subtypes [:longsword :shortsword]})
+      (is (= "Flame Blade Longsword 2"
+             (::mi5e/identity-name (save! conn {::mi5e/name "Flame Blade Longsword" ::mi5e/type :ring})))))
+    (testing "a name that clashes with built-in keys (Longsword, and Longsword +1 to +3)"
+      (is (= "Longsword 4" (::mi5e/identity-name (save! conn {::mi5e/name "Longsword" ::mi5e/type :ring})))))))
+
+(deftest simultaneous-saves-agree
+  (with-conn conn
+    (setup! conn)
+    (testing "two creates of one name at once get different keys"
+      (let [item {::mi5e/name "Twin Ring" ::mi5e/type :ring}
+            a (future (save! conn item))
+            b (future (save! conn item))]
+        (is (= #{"Twin Ring" "Twin Ring 2"} (set (map ::mi5e/identity-name [@a @b]))))))
+    (testing "a freeze computed from a stale read does not overwrite a newer one"
+      (let [old (stored-before-the-fix! conn {::mi5e/name "Slow Cloak" ::mi5e/type :wondrous-item})
+            stale (items/identity-for-save (d/db conn) "alice" old)]
+        (rename! conn old "Fast Cloak")
+        (is (thrown? Exception @(d/transact conn (:tx stale)))
+            "the second freeze fails its compare-and-set")
+        (is (= "Slow Cloak" (::mi5e/identity-name (d/pull (d/db conn) '[*] (:db/id old)))))))))
+
+(deftest minting-gives-up-instead-of-hanging
+  (let [taken (set (map #(keyword (str "ring" (when (> % 1) (str "-" %)))) (range 1 (inc items/max-mint-candidates))))]
+    (is (thrown-with-msg? clojure.lang.ExceptionInfo #"No free key"
+                          (items/mint-identity-name {::mi5e/name "Ring" ::mi5e/type :ring} taken)))))
