@@ -553,8 +553,6 @@
      {}
      flat-options)))
 
-(def memoized-make-path-map-aux (memoize make-path-map-aux))
-
 (defn make-path-map [character]
   (make-path-map-aux character))
 
@@ -673,8 +671,6 @@
 (defn build-aux [raw-entity template]
   (apply-options raw-entity template))
 
-(def memoized-build-aux (memoize build-aux))
-
 (defn build [raw-entity template]
   (build-aux raw-entity template))
 
@@ -742,8 +738,6 @@
           ::t/modifiers (concat (::t/modifiers %) modifiers)))))
    template
    plugins))
-
-(def memoized-build-template-aux (memoize build-template-aux))
 
 (defn build-template [raw-entity template]
   (let [plugin-map (t/make-modifier-map template)
