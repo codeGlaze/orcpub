@@ -191,19 +191,39 @@
   (is (= #{:odd-blade} (items/item-keys {::mi5e/name "Odd Blade" ::mi5e/type :weapon
                                           ::mi5e/subtypes [:no-such-weapon]}))))
 
+(defn- with-another-save-first
+  "Calls `f` with no args while the first `routes/save-entity` call made inside it first runs
+   `other` (a no-arg fn that saves something else), as another server's save landing between this
+   save's read and its write. Returns what `f` returns."
+  [other f]
+  (let [save routes/save-entity
+        first? (atom true)]
+    (with-redefs [routes/save-entity (fn [& args]
+                                       (when (compare-and-set! first? true false) (other))
+                                       (apply save args))]
+      (f))))
+
 (deftest the-name-limit-is-checked-against-the-name-stored-when-the-save-runs
   (with-conn conn
     (setup! conn)
     (let [limit (:text branding/field-limits)
           long-name (apply str "A" (repeat (+ limit 50) "a"))
-          old (stored-before-the-fix! conn {::mi5e/name long-name ::mi5e/type :ring})
-          lock items/with-owner-lock
-          other-tab-first (atom true)]
-      ;; Another tab shortens the name just as this tab's save of the old long name takes the lock.
-      (with-redefs [items/with-owner-lock (fn [username f]
-                                            (when (compare-and-set! other-tab-first true false)
-                                              (is (= 200 (first (save-status conn (assoc old ::mi5e/name "Short Ring"))))))
-                                            (lock username f))]
-        (is (= [400 {:error :item-name-too-long :limit limit}] (save-status conn old))
-            "saving the long name over the shortened one is a rename to a long name"))
+          ;; frozen already, so neither save adds an identity compare-and-set of its own
+          old (stored-before-the-fix! conn {::mi5e/name long-name ::mi5e/identity-name long-name ::mi5e/type :ring})]
+      (is (= [400 {:error :item-name-too-long :limit limit}]
+             (with-another-save-first
+               #(is (= 200 (first (save-status conn (assoc old ::mi5e/name "Short Ring")))))
+               #(save-status conn old)))
+          "saving the long name over the shortened one is a rename to a long name")
       (is (= "Short Ring" (::mi5e/name (d/pull (d/db conn) '[::mi5e/name] (:db/id old))))))))
+
+(deftest a-create-racing-another-server-still-gets-its-own-key
+  (with-conn conn
+    (setup! conn)
+    (let [ring {::mi5e/name "Twin Ring" ::mi5e/type :ring}
+          other (atom nil)
+          [status mine] (with-another-save-first #(reset! other (second (save-status conn ring)))
+                          #(save-status conn ring))]
+      (is (= 200 status))
+      (is (= #{"Twin Ring" "Twin Ring 2"} (set (map ::mi5e/identity-name [@other mine])))
+          "the save that read before the other committed mints again from a fresh read"))))
