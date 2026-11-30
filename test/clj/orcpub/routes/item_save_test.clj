@@ -190,3 +190,20 @@
   ;; Defensive: expand-weapon throws for such an item; item-keys falls back to the bare name's key.
   (is (= #{:odd-blade} (items/item-keys {::mi5e/name "Odd Blade" ::mi5e/type :weapon
                                           ::mi5e/subtypes [:no-such-weapon]}))))
+
+(deftest the-name-limit-is-checked-against-the-name-stored-when-the-save-runs
+  (with-conn conn
+    (setup! conn)
+    (let [limit (:text branding/field-limits)
+          long-name (apply str "A" (repeat (+ limit 50) "a"))
+          old (stored-before-the-fix! conn {::mi5e/name long-name ::mi5e/type :ring})
+          lock items/with-owner-lock
+          other-tab-first (atom true)]
+      ;; Another tab shortens the name just as this tab's save of the old long name takes the lock.
+      (with-redefs [items/with-owner-lock (fn [username f]
+                                            (when (compare-and-set! other-tab-first true false)
+                                              (is (= 200 (first (save-status conn (assoc old ::mi5e/name "Short Ring"))))))
+                                            (lock username f))]
+        (is (= [400 {:error :item-name-too-long :limit limit}] (save-status conn old))
+            "saving the long name over the shortened one is a rename to a long name"))
+      (is (= "Short Ring" (::mi5e/name (d/pull (d/db conn) '[::mi5e/name] (:db/id old))))))))
