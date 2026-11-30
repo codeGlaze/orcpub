@@ -57,7 +57,7 @@ function check(name, pass, detail) {
   await page.waitForSelector('#plugins-choice', { timeout: 180000 });
   await page.waitForTimeout(800);
   await page.evaluate(() => {
-    const lab = [...document.querySelectorAll('div')].find(e => e.textContent.trim() === 'Name');
+    const lab = [...document.querySelectorAll('div')].find(e => e.textContent.trim() === 'Name' && e.parentElement.querySelector('input'));
     const box = lab && lab.parentElement.querySelector('input');
     const set = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set;
     if (box) { set.call(box, 'Brand New Bolt'); box.dispatchEvent(new Event('input', { bubbles: true })); }

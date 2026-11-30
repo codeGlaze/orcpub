@@ -12,8 +12,14 @@
 // The runner sets it from `suppress: false` in its probe list.
 
 if (process.env.PROBE_SUPPRESS !== '0') {
-  let pw;
-  try { pw = require('playwright'); } catch (e) { pw = null; }
+  // Suites load playwright two ways (scripts/e2e's copy by path, or a bare require), which can
+  // be two different copies; patch every copy either way finds, or some suites miss the patch.
+  const path = require('path');
+  const copies = new Set();
+  for (const id of [path.join(process.cwd(), 'scripts/e2e/node_modules/playwright'), 'playwright']) {
+    try { copies.add(require(id)); } catch (e) { /* not installed this way */ }
+  }
+  for (const pw of copies) {
   if (pw && pw.chromium && typeof pw.chromium.launch === 'function') {
     const init = context => Promise.all([
       context.addInitScript(() => {
@@ -52,5 +58,6 @@ if (process.env.PROBE_SUPPRESS !== '0') {
         return ctx;
       };
     }
+  }
   }
 }
