@@ -6,6 +6,7 @@
             [clojure.walk :as walk]
             [datomic.api :as d]
             [orcpub.routes :as routes]
+            [orcpub.fork.branding :as branding]
             [orcpub.db.schema :as schema]
             [orcpub.dnd.e5.magic-items :as mi5e]
             [orcpub.routes.items :as items]
@@ -159,3 +160,33 @@
   (let [taken (set (map #(keyword (str "ring" (when (> % 1) (str "-" %)))) (range 1 (inc items/max-mint-candidates))))]
     (is (thrown-with-msg? clojure.lang.ExceptionInfo #"No free key"
                           (items/mint-identity-name {::mi5e/name "Ring" ::mi5e/type :ring} taken)))))
+
+(defn- save-status
+  "The status and body of saving `item` for alice through `routes/save-item`, as [status body]."
+  [conn item]
+  (let [{:keys [status body]} (routes/save-item {:conn conn :db (d/db conn)
+                                                 :identity {:user "alice"} :transit-params item})]
+    [status body]))
+
+(deftest names-over-the-text-limit-are-refused-except-an-unchanged-stored-one
+  (with-conn conn
+    (setup! conn)
+    (let [limit (:text branding/field-limits)
+          named (fn [n] (apply str "A" (repeat (dec n) "a")))
+          ring (fn [n] {::mi5e/name (named n) ::mi5e/type :ring})]
+      (testing "a new item at the limit saves; one over it is refused, and nothing is stored"
+        (is (= 200 (first (save-status conn (ring limit)))))
+        (is (= [400 {:error :item-name-too-long :limit limit}] (save-status conn (ring (inc limit)))))
+        (is (empty? (filter #(= (named (inc limit)) (::mi5e/name %)) (items/owner-items (d/db conn) "alice")))))
+      (testing "an item stored with a longer name before the limit applied"
+        (let [old (stored-before-the-fix! conn (ring (+ limit 50)))]
+          (is (= 200 (first (save-status conn (assoc old ::mi5e/description "Edited.")))) "saves with its name unchanged")
+          (is (= 400 (first (save-status conn (assoc old ::mi5e/name (named (+ limit 10)))))) "cannot be renamed to another long name")
+          (let [[status body] (save-status conn (assoc old ::mi5e/name "Short Ring"))]
+            (is (= 200 status) "can be shortened to within the limit")
+            (is (= (named (+ limit 50)) (::mi5e/identity-name body)) "and keeps its long name as its identity")))))))
+
+(deftest an-item-whose-subtypes-match-nothing-counts-with-its-bare-key
+  ;; Defensive: expand-weapon throws for such an item; item-keys falls back to the bare name's key.
+  (is (= #{:odd-blade} (items/item-keys {::mi5e/name "Odd Blade" ::mi5e/type :weapon
+                                          ::mi5e/subtypes [:no-such-weapon]}))))
