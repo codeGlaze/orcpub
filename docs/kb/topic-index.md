@@ -1297,7 +1297,7 @@ _decision-vocabulary · decision vocabulary_
 
 _declarative-grant-vocabulary · declarative grant vocabulary_
 
-**topics:** and-list, cantrips, choice, compound, creator, dependent, descriptive, grant, idiomatic, layer-a, mis-attribution, progression, repeatable, select, spell, spells, two-level, vocabulary
+**topics:** agreed, and-list, cantrips, choice, compound, creator, dependent, descriptive, grant, idiomatic, layer-a, mis-attribution, progression, repeatable, select, spell, two-level, vocabulary
 
 - Two layers, kept separate (agreed)
 - The vocabulary (DESIGN)
@@ -1546,7 +1546,7 @@ _dropdown-value-coercion · dropdown value coercion_
 
 _duplicate-key-durability-roadmap · duplicate key durability roadmap_
 
-**topics:** abbreviation, bulk, characters, dash, derivation, item, key, orphans, rebind, relink, rename, repair, rung, save, shim, trailing, trim, trimming
+**topics:** abbreviation, bulk, characters, dash, derivation, item, key, orphans, rebind, relink, rename, renames, rung, save, shim, trailing, trim, trimming
 
 - The problem, stated properly
 - The invariant to establish
@@ -1740,7 +1740,7 @@ _equipment-option-picker · equipment option picker_
 
 _equipment-parity · equipment parity_
 
-**topics:** ammunition, app, armor, damage, dash, die, equipment, gear, generator, leather, longbow, net, open5e, rations, spiked, srd, studded, weapons
+**topics:** ammunition, armor, damage, dash, die, equipment, gear, generator, leather, longbow, net, open5e, rations, spiked, srd, studded, weapons, weights
 
 - How a difference is classified
 - Findings (2026-10-15, against integration b8035afe4)
@@ -1882,7 +1882,7 @@ _feat-builder-audit · feat builder audit_
 
 _fighting-style-authoring · fighting style authoring_
 
-**topics:** authors, backfill-ledger, built-in, d29, d30, divvying, eligible, feat, fighter, fighting-style, grant, mariner, paladin, per-class, pool, ranger, style, watch-list
+**topics:** authors, backfill-ledger, built-in, d29, d30, divvying, eligible, fighter, fighting-style, grant, mariner, paladin, per-class, pool, ranger, style, watch-list, whitelist
 
 - Status — 2026-09-05: BUILT
 - The divvying rule (decided) — which classes can take a homebrew style
@@ -2027,7 +2027,7 @@ _garden-declaration-order · garden declaration order_
 
 _garden-inline-styles-harvest · garden inline styles harvest_
 
-**topics:** 648, branch, compiled, conversion, css, excluded, exit, flyout, focus-within, harvested, harvesting, hunk, inline, integration, media-scoped, mobile, no-visual-change, seeded
+**topics:** 648, branch, compiled, conversion, css, excluded, exit, flyout, focus-within, harvested, harvesting, hunk, inline, integration, media-scoped, no-visual-change, seeded, shapes
 
 - Why the branch stalled
 - The branch is healthy
@@ -2134,7 +2134,7 @@ _handoff-rest-controls · handoff rest controls_
 
 _handoff-weapons-table · handoff weapons table_
 
-**topics:** 2026-10-17, 2d6, about, blade, bullets, crit, damage, desktop, graze, mastery, owner, pdf, phone, shield, sun, weapon, weapons, weapons-extra-damage-design
+**topics:** 2026-10-17, 2d6, about, bullets, crit, damage, desktop, graze, mastery, no-roll, owner, pdf, phone, shield, sun, weapon, weapons, weapons-extra-damage-design
 
 - Where things are
 - Decisions the v5 handoff does not carry
@@ -2281,7 +2281,7 @@ _homebrew-key-map · homebrew key map_
 
 _homebrew-keys-design · homebrew keys design_
 
-**topics:** 2026-09-27, 2026-09-28, built-in, characters, gate, grant-rows, holder, item, key, languages, library, link, links, rename, revision, step, tab, write
+**topics:** 2026-09-27, 2026-09-28, built-in, characters, gate, grant-rows, holder, item, key, library, link, links, rename, renames, revision, step, tab, write
 
 - 1. What does not change (compatibility promises)
 - 2. One list of every kind of link
@@ -2534,7 +2534,7 @@ _library-management-and-conflicts · library management and conflicts_
 
 _lifting-mechanics-from-prose · lifting mechanics from prose_
 
-**topics:** became, bound, conjure, creature, decision-cr-representation, dodged, exclusion, mechanic, objects, prose, query, reincarnate, second-class, sentence, speed, stayed, table-like, unaligned
+**topics:** became, bound, conjure, creature, decision-cr-representation, describe, dodged, exclusion, mechanic, objects, prose, reincarnate, second-class, sentence, speed, stayed, table-like, unaligned
 
 - The pattern
 - Instances found so far
@@ -2577,7 +2577,7 @@ _lookup-indexes · lookup indexes_
 
 _memoize-antipattern-scan · memoize antipattern scan_
 
-**topics:** arguments, cache, closure, dead, delete, factory, heap, large, measurably, memoize, perf-homebrew-builder-loop, re-render, react, reagent-architecture-tenets, retained, scan, sites, suites
+**topics:** 354, arguments, cache, closure, dead, delete, equipment-option-picker, factory, heap, measurably, memoize, perf-homebrew-builder-loop, react, reagent-architecture-tenets, render, scan, sites, virtualisation
 
 - The defect
 - Scan
@@ -2585,12 +2585,13 @@ _memoize-antipattern-scan · memoize antipattern scan_
 - Plan (for a separate branch)
 - Analysis: what could break
 - Related
+- Builder render weight (measured, not acted on)
 
 ## merging-across-a-refactor.md
 
 _merging-across-a-refactor · merging across a refactor_
 
-**topics:** 669, bare, call, cleanly, conflict, cut, fetch, filtered-list-staleness, handler, handoff-669-final-pass, inlines, merge, merging, newer, plan-669-merge-verification, refactor, side, undeclared
+**topics:** 669, bare, branch, call, cleanly, conflict, cut, fetch, filtered-list-staleness, handler, handoff-669-final-pass, merge, merging, newer, plan-669-merge-verification, refactor, side, undeclared
 
 - Case 1: the clean merge that was already broken
 - Case 2: the conflict whose obvious resolution restores a bug
@@ -3340,14 +3341,13 @@ _plan-inventory-kits · plan inventory kits_
 
 _plan-item-stable-identity · plan item stable identity_
 
-**topics:** armour, backfill, built-in, cardinality, custom, heal, indexes, item, items, keys, legacy, mints, precedence, rollback, same-named, second-opinion-briefs, tuple, variant
+**topics:** account, bastard, blade, built-in, character-heals, expanded, frozen, identity, item, keys, multi-variant, name, per-owner, rename, second-opinion-briefs, simultaneous, single-variant, sword
 
+- The bug
 - Design
-- Migration
-- Rollback
+- Known and left alone (each is today's behaviour, not made worse)
 - Build order
 - Acceptance
-- Not in scope
 
 ## plan-lookup-indexes.md
 
@@ -3381,7 +3381,7 @@ _plan-next · plan next_
 
 _plan-npc-statblock-customizer · plan npc statblock customizer_
 
-**topics:** adjust, attack, averaged, botched, dcs, dex, extras, initiative, npc, recompute, reskin, saves, score, scores, skills, statblock, str, wis
+**topics:** adjust, attack, averaged, dcs, derivation, dex, extras, initiative, npc, recompute, reskin, saves, score, scores, skills, statblock, str, wis
 
 - The cascade
 - What the app has
@@ -3504,7 +3504,7 @@ _re-frame-subscribe-refactor · re frame subscribe refactor_
 
 _reagent-architecture-tenets · reagent architecture tenets_
 
-**topics:** 200, cache, caching, callback, dom, freeze, hand-rolled, hiccup, keyed, memoize, paint, react, rebuilds, spell, subscription, task, tenets, virtualise
+**topics:** 200, cache, caching, callback, freeze, hand-rolled, hiccup, keyed, lifetime, memoize, paint, react, rebuilds, spell, subscription, task, tenets, virtualise
 
 - 1. Build view markup in the view, never in the data layer
 - 2. Derive lazily; do not materialise the world and filter afterwards
@@ -3889,7 +3889,7 @@ _spa-routing-architecture · spa routing architecture_
 
 _spell-granting-across-silos · spell granting across silos_
 
-**topics:** cast, castable, chain, class-gated, creator-declarable, magic-item, not-tested, per-silo, primitive, primitives, race, races, silo, spell, spells, sustainable, verified, wrapper
+**topics:** assembly, cast, castable, chain, class-gated, creator-declarable, magic-item, not-tested, per-silo, primitive, primitives, races, silo, spell, spells, sustainable, verified, wrapper
 
 - The two core primitives (what every bespoke spell function wraps)
 - Fixed spell — the chain per silo
@@ -4123,7 +4123,7 @@ _starting-equipment · starting equipment_
 
 _style-and-branding-audit-prompt · style and branding audit prompt_
 
-**topics:** 2026-11-16, audit, audit-only, audits, branding, cleanup, despite, inventory, layer, messy, near-duplicate, paste, piled, plans, prompt, rails, stylesheets, went
+**topics:** 2026-11-16, audit, audit-only, audits, branding, cleanup, despite, inventory, layer, messy, near-duplicate, paste, piled, plans, prompt, rails, stylesheets, update
 
 - The job
 - Scope
@@ -4377,7 +4377,7 @@ _views-builders-split · views builders split_
 
 _weapon-damage-model · weapon damage model_
 
-**topics:** 2026-10-17, attack, blade, champion, charges, crit, damage, extra, handoff-weapons-table, mastery, period, periods, sun, sword, vorpal, weapon, weapon-data-model, weapon-mastery-plan
+**topics:** 2026-10-17, attack, blade, champion, charges, crit, damage, extra, handoff-weapons-table, mastery, period, periods, sometimes, sun, vorpal, weapon, weapon-data-model, weapon-mastery-plan
 
 - Where it lives (feature/weapons-table)
 - The fields
