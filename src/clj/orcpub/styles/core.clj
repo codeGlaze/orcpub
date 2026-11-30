@@ -2170,7 +2170,7 @@
     ;; Opt-in dark text on the amber buttons: white on this amber is 2.1:1, dark
     ;; is 7.8:1. Dark theme only; the light theme's slate buttons pass in white.
     [".app.dark-button-text:not(.light-theme)"
-     [:.form-button :.mc-btn :.roll-button
+     [:.form-button "input[type=file]::file-selector-button" :.mc-btn :.roll-button
       {:color button-ink
        :text-shadow text-lift-light}]
      ;; the ability buttons are short numbers: a stronger glow and a yellow rim to
@@ -2186,7 +2186,7 @@
      {:font-family font-family}]
 
     ;; Amber everywhere except .form-button in the light theme, which is slate.
-    [".app:not(.light-theme) .form-button" :.mc-btn :.roll-button
+    [".app:not(.light-theme) .form-button" ".app:not(.light-theme) input[type=file]::file-selector-button" :.mc-btn :.roll-button
      {:text-shadow text-lift-dark}]
 
     ;; The header tabs sit on the banner art, and the active one on amber.
@@ -2511,7 +2511,8 @@
      {:font-size "12px"
       :margin-left "5px"}]
 
-    [:.form-button
+    ;; A file input's own button is drawn as a .form-button: same colours, size and themes.
+    [:.form-button "input[type=file]::file-selector-button"
      {:color :white
       :font-weight 700
       :font-size "12px"
@@ -2521,6 +2522,8 @@
       :padding "10px 15px"
       :cursor :pointer
       :background-image "linear-gradient(to bottom, #f1a20f, #dbab50)"}]
+    ["input[type=file]" {:color :inherit :font-family font-family :font-size "14px"}]
+    ["input[type=file]::file-selector-button" {:margin-right "10px"}]
 
     ;; ── Library-header "disabled" badges ─────────────────────────────────────
     ;; A pill on a collapsed library row counting items that are OFF, coloured by reason:
@@ -2626,7 +2629,7 @@
       :cursor :pointer
       :background-image "linear-gradient(to bottom, #f1a20f, #dbab50)"}]
 
-    [:.form-button:hover
+    [:.form-button:hover "input[type=file]::file-selector-button:hover"
      {:box-shadow "0 2px 6px 0 rgba(0, 0, 0, 0.5)"}]
 
     [:.form-button.disabled
@@ -3012,7 +3015,7 @@
        :box-sizing :border-box
        :font-size "14px"}]
 
-     [:.form-button
+     [:.form-button "input[type=file]::file-selector-button"
       {:background-image "linear-gradient(to bottom, #33658A, #33658A)"}]
 
      [:.orange
