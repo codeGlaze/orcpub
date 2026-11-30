@@ -100,12 +100,12 @@
 (defn changes
   "Which pieces differ between two loom maps: {:added :changed :removed}, each
    a sorted list of [layer file]."
-  [old new]
+  [old new-loom]
   (let [pieces (fn [m] (set (for [[k fs] m [f _] fs] [k f])))
-        o (pieces old) n (pieces new)]
+        o (pieces old) n (pieces new-loom)]
     {:added (sort (remove o n))
      :removed (sort (remove n o))
-     :changed (sort (filter #(and (o %) (n %) (not= (get-in old %) (get-in new %))) n))}))
+     :changed (sort (filter #(and (o %) (n %) (not= (get-in old %) (get-in new-loom %))) n))}))
 
 (defn render-loom
   "loom.edn's text: the header, which pack the placements came from (the Loom

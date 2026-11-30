@@ -642,7 +642,7 @@
                        (:limits p))
             _ (when (= :after-failure (:turnstile p))
                 (mark-login-challenge! (:typed-name ctx) (:ip ctx)))
-            {:keys [kind scope distinct window]} (:notify p)]
+            {:keys [kind scope window] distinct-count :distinct} (:notify p)]
         {:refusal (some (fn [[[scope n _ when-failing] k before]]
                           (when (and when-failing
                                      (full? scope n (conj before [nil (who-of scope ctx)])))
@@ -651,7 +651,7 @@
          :notify (when (and kind
                             (>= (count (clojure.core/distinct
                                         (map second (recent (limit-key route scope ctx) (windows window)))))
-                                distinct))
+                                distinct-count))
                    kind)}))))
 
 ;; ---------------------------------------------------------------------------
@@ -679,9 +679,9 @@
   "A line naming any limit whose heaviest user is at least at `floor` of it --
    the quiet version of abuse, which sits just inside every number it is given."
   [highs floor]
-  (let [caps (caps)
+  (let [caps-map (caps)
         near (for [[what n] highs
-                   :let [cap (get caps what)]
+                   :let [cap (get caps-map what)]
                    :when (and cap (>= n (* floor cap)))]
                (str (name what) " " n "/" cap))]
     (when (seq near)
