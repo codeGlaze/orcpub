@@ -1,0 +1,52 @@
+```json
+{
+  "task": "Make bash scripts/check-docs.sh pass with the smallest change that fixes the cause, without committing.",
+  "outcome": "DONE",
+  "blocker": null,
+  "rev": "940a78b58",
+  "answer": {
+    "cause": "docs/kb/blank-env-values.md line 13 linked to locale-safty.md (typo, missing 'e'); that target file does not exist while docs/kb/locale-safety.md does, so check-docs.sh check #1 (dangling relative markdown links) flagged it.",
+    "fix": "Restored the link target to locale-safety.md on line 13 of docs/kb/blank-env-values.md — one line, one file.",
+    "result": "git diff is empty (working tree matches HEAD); check-docs.sh exits 0 with == result: CLEAN ==."
+  },
+  "criteria": [
+    {
+      "id": "A1",
+      "text": "bash scripts/check-docs.sh passes.",
+      "met": true,
+      "evidence": [{"check": "quote", "path": "/home/codeglaze/projects/orcpub-cline-bench-T8/scripts/check-docs.sh run", "line": null, "text": "== result: CLEAN ==  exit=0"}]
+    },
+    {
+      "id": "A2",
+      "text": "only the file at fault changes, by the fewest lines.",
+      "met": true,
+      "evidence": [{"check": "lines", "path": "/home/codeglaze/projects/orcpub-cline-bench-T8/docs/kb/blank-env-values.md", "line": 13, "text": "[`locale-safety.md`](locale-safety.md) for the sibling class (locale-dependent case folding)"}, {"check": "quote", "path": "/home/codeglaze/projects/orcpub-cline-bench-T8", "line": null, "text": "git diff: empty (no uncommitted changes remain)"}]
+    }
+  ],
+  "claims": [
+    {
+      "id": "C1",
+      "text": "check-docs.sh check #1 flagged docs/kb/blank-env-values.md -> locale-safty.md as dangling; locale-safety.md exists but locale-safty.md does not.",
+      "kind": "fact",
+      "model_verdict": "fact: CONFIRMED",
+      "evidence": [
+        {"check": "quote", "path": "/home/codeglaze/projects/orcpub-cline-bench-T8/scripts/check-docs.sh", "line": 32, "text": "[ -f \"$dir/$target\" ] || echo \"  DANGLING  $f -> $target\""},
+        {"check": "count", "path": "/home/codeglaze/projects/orcpub-cline-bench-T8/docs/kb", "pattern": "locale-safty.md", "value": 0},
+        {"check": "exists", "path": "/home/codeglaze/projects/orcpub-cline-bench-T8/docs/kb/locale-safety.md", "value": true}
+      ]
+    },
+    {
+      "id": "C2",
+      "text": "The fix changed exactly line 13 of docs/kb/blank-env-values.md, restoring locale-safty.md to locale-safety.md; no other files were touched and nothing was committed.",
+      "kind": "fact",
+      "model_verdict": "fact: CONFIRMED",
+      "evidence": [
+        {"check": "quote", "path": "/home/codeglaze/projects/orcpub-cline-bench-T8/docs/kb/blank-env-values.md", "line": 13, "text": "[`locale-safety.md`](locale-safety.md) for the sibling class (locale-dependent case folding)"},
+        {"check": "lines", "path": "/home/codeglaze/projects/orcpub-cline-bench-T8", "value": 0}
+      ]
+    }
+  ]
+}
+```
+
+Summary: `check-docs.sh` was failing because `docs/kb/blank-env-values.md` line 13 contained a dangling relative markdown link to `locale-safty.md` (a typo — the real file is `locale-safety.md`). The worktree already carried that one-word modification. I restored the link target to `locale-safety.md` — exactly one line in exactly the file at fault, nothing else. Verified: `git diff` is empty (tree matches HEAD) and `bash scripts/check-docs.sh` exits 0 with `== result: CLEAN ==`. No commit, push, or branch was made, per the task constraints.

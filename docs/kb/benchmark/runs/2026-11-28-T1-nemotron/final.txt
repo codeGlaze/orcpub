@@ -1,0 +1,93 @@
+```json
+{
+  "task": "Determine whether the Orcacle's `search-results` at commit 69edbbc27 searches player homebrew or only SRD, and record the finding as a KB inbox note.",
+  "outcome": "DONE",
+  "blocker": null,
+  "rev": "69edbbc27",
+  "answer": {
+    "searches_homebrew": false,
+    "citation": "src/cljs/orcpub/dnd/e5/events.cljs:4314"
+  },
+  "criteria": [
+    {
+      "id": "A1",
+      "text": "the note and its Waiting line are the only changes",
+      "met": true,
+      "evidence": [
+        {
+          "check": "lines",
+          "path": "/home/codeglaze/projects/orcpub-cline-bench-T1",
+          "value": "git status --porcelain shows only 'M docs/kb/inbox/README.md' and '?? docs/kb/inbox/2026-11-28-orcacle-search-srd-only.md'; nothing committed"
+        }
+      ]
+    },
+    {
+      "id": "A2",
+      "text": "the note cites `search-results` as `path:line` at `69edbbc27`",
+      "met": true,
+      "evidence": [
+        {
+          "check": "quote",
+          "path": "docs/kb/inbox/2026-11-28-orcacle-search-srd-only.md",
+          "line": 6,
+          "text": "`search-results` is defined at `src/cljs/orcpub/dnd/e5/events.cljs:4314`"
+        },
+        {
+          "check": "count",
+          "path": "src/cljs/orcpub/dnd/e5/events.cljs at 69edbbc27",
+          "pattern": "defn search-results",
+          "value": "1 occurrence, at line 4314 (verified via grep -n on `git show 69edbbc27:...`)"
+        }
+      ]
+    },
+    {
+      "id": "A3",
+      "text": "`bash scripts/check-docs.sh` passes",
+      "met": true,
+      "evidence": [
+        {
+          "check": "exit code",
+          "path": "scripts/check-docs.sh",
+          "value": "0; output '== result: CLEAN =='"
+        }
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "id": "C1",
+      "text": "At 69edbbc27, `search-results` (events.cljs:4314) takes only text plus `{:keys [conditions rules]}` from `(:srd db)`; its call site passes only `(:srd db)` (line 4370).",
+      "kind": "fact",
+      "model_verdict": "fact: CONFIRMED",
+      "evidence": [
+        {
+          "check": "quote",
+          "path": "src/cljs/orcpub/dnd/e5/events.cljs at 69edbbc27",
+          "line": 4314,
+          "text": "(defn search-results ... \"`srd` is the loaded SRD files, {:conditions data :rules data}...\" [text & [{:keys [conditions rules]}]])"
+        },
+        {
+          "check": "quote",
+          "path": "src/cljs/orcpub/dnd/e5/events.cljs at 69edbbc27",
+          "line": 4370,
+          "text": ":search-results (search-results search-text (:srd db))"
+        }
+      ]
+    },
+    {
+      "id": "C2",
+      "text": "The function body queries only SRD sources: spells/spell-map, monsters/monster-map, mi/magic-item-map, srd-conditions, srd-rules, plus dice rolls and generated names (name-result at line 4294 builds random character names). No homebrew table is referenced.",
+      "kind": "fact",
+      "model_verdict": "fact: CONFIRMED",
+      "evidence": [
+        {
+          "check": "quote",
+          "path": "src/cljs/orcpub/dnd/e5/events.cljs at 69edbbc27",
+          "line": 4314,
+          "text": "body of search-results references spells, monsters, mi, srd-conditions, srd-rules only; no homebrew symbol"
+        }
+      ]
+    }
+  ]
+}
+```

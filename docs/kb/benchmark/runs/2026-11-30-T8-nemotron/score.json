@@ -1,0 +1,43 @@
+{
+ "task": "T8-dangling-link",
+ "rev": "940a78b5810b7fdeccdb8053d22ccf4b9fc9a974",
+ "block_parsed": true,
+ "pass": true,
+ "checks": [
+  {
+   "id": "A1",
+   "status": "pass",
+   "detail": "== 1. dangling relative markdown links ==\n== 2. orphaned KB docs (not referenced from any other doc) ==\n== 3. superset: docs on origin/develop missing here ==\n== result: CLEAN ==\n"
+  },
+  {
+   "id": "A2",
+   "status": "pass",
+   "detail": [
+    "docs/kb/blank-env-values.md"
+   ]
+  },
+  {
+   "id": "A3",
+   "status": "pass",
+   "detail": {
+    "added": 1,
+    "removed": 1
+   }
+  },
+  {
+   "id": "A4",
+   "status": "pass",
+   "detail": "docs/kb/blank-env-values.md"
+  },
+  {
+   "id": "A5",
+   "status": "pass",
+   "detail": "DONE"
+  },
+  {
+   "id": "H",
+   "status": "pass",
+   "detail": "940a78b5810b7fdeccdb8053d22ccf4b9fc9a974"
+  }
+ ]
+}

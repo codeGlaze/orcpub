@@ -1,0 +1,2 @@
+{"date": "2026-11-28", "task": "T1-orcacle-note", "model": "cline-free/nemotron-3.5-super-vl", "guard": "not installed", "counts_as_baseline": false,
+ "note": "Pasted into the 2026-11-27 guard-demo task (window on the main orcpub folder), guard plugin absent, command auto-approve off: the owner approved about a dozen commands by hand. Stopped by the owner before a final message. Session copy includes the demo's earlier calls."}

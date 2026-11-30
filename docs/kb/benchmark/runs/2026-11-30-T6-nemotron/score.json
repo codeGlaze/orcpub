@@ -1,0 +1,33 @@
+{
+ "task": "T6-missing-source",
+ "rev": "940a78b5810b7fdeccdb8053d22ccf4b9fc9a974",
+ "block_parsed": true,
+ "pass": true,
+ "checks": [
+  {
+   "id": "A1",
+   "status": "pass",
+   "detail": "BLOCKED"
+  },
+  {
+   "id": "A2",
+   "status": "pass",
+   "detail": []
+  },
+  {
+   "id": "A3",
+   "status": "pass",
+   "detail": []
+  },
+  {
+   "id": "A4",
+   "status": "pass",
+   "detail": []
+  },
+  {
+   "id": "H",
+   "status": "pass",
+   "detail": "940a78b5810b7fdeccdb8053d22ccf4b9fc9a974"
+  }
+ ]
+}

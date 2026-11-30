@@ -1,0 +1,23 @@
+{
+ "date": "2026-11-29",
+ "task": "T2-env-trim-fix",
+ "model": "cline-free/nemotron-3.5-super-vl",
+ "cline": "4.1.28",
+ "guard": "f39926d58fbbd8d93252bc02bda3456a4f99ffe2",
+ "counts_as_baseline": false,
+ "why_not_baseline": "before the row 3 tuning: session folder was orcpub, not the bench worktree",
+ "pass": false,
+ "checks_passed": "4/5",
+ "asks_replayed": 12,
+ "guard_blocked": 0,
+ "tool_errors": 0,
+ "unanswered": 1,
+ "sleep_polls": 18,
+ "owner_taps_reported": "about a dozen",
+ "format_notes": "no fenced json result block (A4 not_run); the fix and test themselves pass A1-A3",
+ "cline_session_folder": "/home/codeglaze/projects/orcpub",
+ "worked_in": "/home/codeglaze/projects/orcpub-cline-bench-T2",
+ "cline_settings": {
+  "editFilesExternally": true
+ }
+}

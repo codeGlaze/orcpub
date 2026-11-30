@@ -1,4 +1,4 @@
-# Plan: shared agent core, thin harness layers (v4.19.0, 2026-11-29; versions are major.minor.revision, a revision only corrects or rewords)
+# Plan: shared agent core, thin harness layers (v4.20.0, 2026-11-30; versions are major.minor.revision, a revision only corrects or rewords)
 
 **Goal.** Claude Code and Cline (Copilot as an emergency hatch) work in codeGlaze/orcpub from one
 shared core: one rules file (`AGENTS.md`), one set of checks (`scripts/`, `.githooks/`, CI), one
@@ -26,6 +26,11 @@ blockers raised early). A row need not serve all three; it must not harm one wit
 after fact 10). Row 1 **done** (owner's go 2026-11-24; pushed as `492b5e800`..`0563c819f`,
 `agents/develop` now at `0563c819f`; `pedestal-0.8.md` had already been carried by `205948a06`;
 `topic-index.md` regenerated, not patched). Row 2 **done** (`ca54524a5`). No other row approved.
+v4.20.0 (owner, 2026-11-30): **the staged baseline stops incomplete; real backlog work replaces it.**
+Scored on the fixed guard: T1 7/7 (7 asks), T6 5/5 (0), T8 6/6 (0); T7 was set up but never run;
+T5, T4, T3 and T2 dropped. They stay as a controlled regression suite (row 4, "Real-work
+evaluation"). Every task was staged (planted bugs, a written diff, known answers), so the runs
+measure unattended running only, not whether Cline can take work off Claude.
 v4.19.0 (owner, 2026-11-29): **row 3 fixed from row 4's findings, baseline restarts at T1.** The
 guard refuses edits outside the session folder, a task root and `/tmp` (canonical paths; an
 unresolvable one is refused), lets runners work in a task root, runs `ps`, unquoted globs for
@@ -612,6 +617,29 @@ errors. Unsupported claims are scored by row 5 once it exists.
   a dozen asks, most from the window folder and three rule gaps, which made unattended runs
   impossible. The baseline restarts at T1 on the fixed guard; the earlier runs stay as pre-fix
   evidence.
+
+**Real-work evaluation (owner, 2026-11-30)**, in place of the rest of the baseline:
+
+1. Cline implements a real backlog item in the worktree of the branch that owns it, under the
+   guard and the project rules; it does not commit or push.
+2. A fresh Sonnet agent reviews the diff without Cline's history: requirements, code, tests,
+   regressions, missed cases, needless complexity, rule breaks.
+3. Cline fixes the findings; whether it adds new problems is measured.
+4. The owner decides whether it is committed; normal approval rules apply.
+
+| Tenet | Measured as |
+|-------|-------------|
+| Reliability | defects, unsupported claims, regressions, missed requirements |
+| Efficiency | elapsed time, approval asks, repeated commands, review effort, rework |
+| Efficacy | requirements met, test quality, completeness, readiness to merge |
+
+The headline number is the total cost of a change ready to merge, Claude's review and fixes
+included. Tasks get harder in turn: the `charred` alias rename (mechanical, several files), a
+shadowed-name lint fix (context), a review of an open PR (judgement), a real bug fix with a
+regression test, a small feature or refactor. A side-by-side with a Claude agent runs only when
+results call for one. The staged tasks stay as a regression suite; the guard stays as it is unless
+a real defect shows. First task: the alias rename, step 5 of `perf/srd-spells-static`'s handoff,
+in its own worktree (owner, 2026-11-30).
 
 ### Row 5: claim checker
 

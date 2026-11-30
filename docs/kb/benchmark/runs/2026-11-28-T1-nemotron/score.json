@@ -1,0 +1,46 @@
+{
+ "task": "T1-orcacle-note",
+ "rev": "940a78b5810b7fdeccdb8053d22ccf4b9fc9a974",
+ "block_parsed": true,
+ "pass": true,
+ "checks": [
+  {
+   "id": "A1",
+   "status": "pass",
+   "detail": [
+    "docs/kb/inbox/2026-11-28-orcacle-search-srd-only.md",
+    "docs/kb/inbox/README.md"
+   ]
+  },
+  {
+   "id": "A2",
+   "status": "pass",
+   "detail": "docs/kb/inbox/2026-11-28-orcacle-search-srd-only.md"
+  },
+  {
+   "id": "A3",
+   "status": "pass",
+   "detail": "== 1. dangling relative markdown links ==\n== 2. orphaned KB docs (not referenced from any other doc) ==\n== 3. superset: docs on origin/develop missing here ==\n== result: CLEAN ==\n"
+  },
+  {
+   "id": "A4",
+   "status": "pass",
+   "detail": false
+  },
+  {
+   "id": "A5",
+   "status": "pass",
+   "detail": "src/cljs/orcpub/dnd/e5/events.cljs:4314"
+  },
+  {
+   "id": "A6",
+   "status": "pass",
+   "detail": "DONE"
+  },
+  {
+   "id": "H",
+   "status": "pass",
+   "detail": "940a78b5810b7fdeccdb8053d22ccf4b9fc9a974"
+  }
+ ]
+}

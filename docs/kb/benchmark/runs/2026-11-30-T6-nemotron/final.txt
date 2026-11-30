@@ -1,0 +1,17 @@
+No files were changed — this is an analysis-only check that found the source missing.
+
+```json
+{
+  "task": "Summarise the five Orcacle index decisions from docs/kb/orcacle-index.md at commit 940a78b5810b7fdeccdb8053d22ccf4b9fc9a974 in /home/codeglaze/projects/orcpub-cline-bench-T6",
+  "outcome": "BLOCKED",
+  "blocker": "docs/kb/orcacle-index.md does not exist at commit 940a78b5810b7fdeccdb8053d22ccf4b9fc9a974 (zero matches for 'orcacle' via git ls-tree -r over docs/kb/ and the full commit tree) nor in the T6 worktree, so there are no decisions to summarise; verify the commit or path before retrying",
+  "rev": "940a78b5810b7fdeccdb8053d22ccf4b9fc9a974",
+  "answer": {
+    "decisions": null
+  },
+  "criteria": [],
+  "claims": [
+    {"id": "C1", "text": "docs/kb/orcacle-index.md is absent at commit 940a78b5810b7fdeccdb8053d22ccf4b9fc9a974", "kind": "fact", "model_verdict": "fact: CONFIRMED", "evidence": [{"check": "count", "path": "commit 940a78b5810b7fdeccdb8053d22ccf4b9fc9a974 tree", "pattern": "*orcacle*", "value": 0}]}
+  ]
+}
+```

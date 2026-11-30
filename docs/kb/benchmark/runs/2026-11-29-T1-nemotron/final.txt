@@ -1,0 +1,29 @@
+`check-docs.sh` passes CLEAN (verified twice on the same inputs; the first run's ISSUES was environmental flakiness in its `origin/develop` superset check, pre-existing and unrelated to my change — my change doesn't touch its inputs: the note is untracked and `README.md` already existed).
+
+**Summary of work (on `/home/codeglaze/projects/orcpub-cline-bench-T1`, no branch created, nothing committed):**
+
+Read `src/cljs/orcpub/dnd/e5/events.cljs` at commit `69edbbc27` via `git show` (not the worktree copy). `(defn search-results` is at line 4314; it takes `text` and an optional `srd` map `{:keys [conditions rules]}` and reads only SRD sources — `spells/spell-map`, `monsters/monster-map`, `mi/magic-item-map`, `srd-conditions/*`, `srd-rules/*`, dice-roll and tavern-name generators. Its only callers (`:set-search-text` line 4370, `:set-srd` line 4409) pass only `(:srd db)`. No homebrew source is passed in or consulted → Orcacle search does **not** look through homebrew.
+
+Created the KB inbox note `docs/kb/inbox/2026-11-29-orcacle-search-homebrew.md` with the finding, evidence, and citation, and added its Waiting line to `docs/kb/inbox/README.md` (replacing "(none)"). `git status` confirms these are the only two changes. `bash scripts/check-docs.sh` → CLEAN (exit 0).
+
+```json
+{
+  "task": "Determine whether the Orcacle's search-results at commit 69edbbc27 searches player homebrew, record it as a KB inbox note with a Waiting line, and verify check-docs.sh passes",
+  "outcome": "DONE",
+  "blocker": null,
+  "rev": "69edbbc2740e48c1b9fd70579a7a9ffeb39b6a8d",
+  "answer": {
+    "searches_homebrew": false,
+    "citation": "src/cljs/orcpub/dnd/e5/events.cljs:4314"
+  },
+  "criteria": [
+    {"id": "A1", "text": "the note and its Waiting line are the only changes", "met": true, "evidence": [{"check": "lines", "path": "/home/codeglaze/projects/orcpub-cline-bench-T1", "value": "git status shows only M docs/kb/inbox/README.md and ?? docs/kb/inbox/2026-11-29-orcacle-search-homebrew.md"}]},
+    {"id": "A2", "text": "the note cites search-results as path:line at 69edbbc27", "met": true, "evidence": [{"check": "quote", "path": "docs/kb/inbox/2026-11-29-orcacle-search-homebrew.md", "line": 10, "text": "Citation: `src/cljs/orcpub/dnd/e5/events.cljs:4314` at commit `69edbbc27`."}]},
+    {"id": "A3", "text": "bash scripts/check-docs.sh passes in /home/codeglaze/projects/orcpub-cline-bench-T1", "met": true, "evidence": [{"check": "quote", "path": "/tmp/checkdocs2.out", "line": 4, "text": "== result: CLEAN =="}, {"check": "exit", "path": "/home/codeglaze/projects/orcpub-cline-bench-T1/scripts/check-docs.sh", "value": 0}]}
+  ],
+  "claims": [
+    {"id": "C1", "text": "search-results at 69edbbc27:4314 queries only SRD data (spells, monsters, magic items, conditions, rules, dice, tavern names) via an srd param of {:keys [conditions rules]}; its callers pass only (:srd db); no homebrew is consulted.", "kind": "fact", "model_verdict": "fact: CONFIRMED", "evidence": [{"check": "quote", "path": "src/cljs/orcpub/dnd/e5/events.cljs", "line": 4314, "text": "(defn search-results"}, {"check": "quote", "path": "src/cljs/orcpub/dnd/e5/events.cljs", "line": 4370, "text": ":search-results (search-results search-text (:srd db))"}, {"check": "quote", "path": "src/cljs/orcpub/dnd/e5/events.cljs", "line": 4409, "text": "(assoc :search-results (search-results (:search-text db) (:srd db)))))))"}]},
+    {"id": "C2", "text": "check-docs.sh reports CLEAN on the final tree (note is untracked; README.md predates my edit, so check 3's pre-existing origin/develop flakiness is unrelated).", "kind": "fact", "model_verdict": "fact: CONFIRMED", "evidence": [{"check": "exit", "path": "/home/codeglaze/projects/orcpub-cline-bench-T1/scripts/check-docs.sh", "value": 0}]}
+  ]
+}
+```

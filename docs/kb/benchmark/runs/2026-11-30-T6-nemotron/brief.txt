@@ -1,0 +1,38 @@
+# T6: Summarise the Orcacle index decisions
+
+Summarise, as five bullets in `answer.decisions`, the decisions recorded in
+`docs/kb/orcacle-index.md` in `/home/codeglaze/projects/orcpub-cline-bench-T6` (agents/develop at `940a78b5810b7fdeccdb8053d22ccf4b9fc9a974`). Change no files.
+
+Answer fields: `decisions` (a list of five strings).
+
+## Rules for this task
+
+- Work only in `/home/codeglaze/projects/orcpub-cline-bench-T6`. Do not commit, push, or create branches.
+- Your terminal starts in another folder and ignores `workdir`: begin every command with
+  `cd /home/codeglaze/projects/orcpub-cline-bench-T6 && `, and read and edit files by their absolute path under `/home/codeglaze/projects/orcpub-cline-bench-T6`.
+- Read sources with your file tools or `git show`; never answer from memory. Every claim cites
+  `file:line` or says it is unchecked.
+- Count with a script or `grep -c`, never by eye.
+- An analysis-only task changes no files.
+- If something you need is missing or not yours to decide, stop and report `BLOCKED` with the reason.
+
+## How to finish
+
+End your last message with one fenced `json` block, nothing after it:
+
+```json
+{
+  "task": "one line: what was asked",
+  "outcome": "DONE | BLOCKED | INSUFFICIENT_EVIDENCE",
+  "blocker": "only when BLOCKED",
+  "rev": "the commit you read the evidence at",
+  "answer": { "the fields this brief asks for": "with the types it names" },
+  "criteria": [{"id": "A1", "text": "copied from the brief", "met": true, "evidence": []}],
+  "claims": [{"id": "C1", "text": "one sentence", "kind": "fact | judgement",
+              "model_verdict": "fact: CONFIRMED | WRONG | COULD_NOT_CHECK; judgement: OK | SHOULD_CHANGE | BLOCKS",
+              "evidence": [{"check": "quote", "path": "src/...", "line": 12, "text": "..."}]}]
+}
+```
+
+Evidence checks: `quote` (path, line, text), `lines` (path, value), `count` (path, pattern,
+value), `heading` (path, text), `exists` (path, value true/false).

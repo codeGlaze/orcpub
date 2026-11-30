@@ -1,0 +1,33 @@
+diff --git a/docs/kb/inbox/README.md b/docs/kb/inbox/README.md
+index 1aa6757c7..1d80d63ad 100644
+--- a/docs/kb/inbox/README.md
++++ b/docs/kb/inbox/README.md
+@@ -11,4 +11,4 @@ Notes from Cline tasks wait here until Claude Code or the owner reviews them.
+ 
+ ## Waiting
+ 
+-(none)
++- 2026-11-29-orcacle-search-homebrew.md — Orcacle `search-results` searches SRD only, not homebrew (T1)
+diff --git a/docs/kb/inbox/2026-11-29-orcacle-search-homebrew.md b/docs/kb/inbox/2026-11-29-orcacle-search-homebrew.md
+new file mode 100644
+index 000000000..d3be3f22d
+--- /dev/null
++++ b/docs/kb/inbox/2026-11-29-orcacle-search-homebrew.md
+@@ -0,0 +1,17 @@
++# Orcacle search covers SRD only, not homebrew
++
++Task: T1 — Does the Orcacle search homebrew?
++
++Finding: `search-results` in `src/cljs/orcpub/dnd/e5/events.cljs` looks only through SRD data
++(dice rolls, spells, monsters, magic items, conditions, rules, tavern names). It never touches a
++player's homebrew.
++
++Evidence:
++- `git show 69edbbc27:src/cljs/orcpub/dnd/e5/events.cljs` — `(defn search-results` at line 4314
++  takes `text` and an optional `srd` map `{:keys [conditions rules]}`; its body reads only
++  `spells/spell-map`, `monsters/monster-map`, `mi/magic-item-map`, `srd-conditions/*`,
++  `srd-rules/*`, dice-roll and tavern-name generators. No homebrew source is passed in or
++  consulted.
++- Callers `:set-search-text` (line 4370) and `:set-srd` (line 4409) pass only `(:srd db)`.
++
++Citation: `src/cljs/orcpub/dnd/e5/events.cljs:4314` at commit `69edbbc27`.

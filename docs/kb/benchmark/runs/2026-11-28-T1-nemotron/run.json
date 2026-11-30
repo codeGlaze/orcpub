@@ -1,0 +1,22 @@
+{
+ "date": "2026-11-28",
+ "task": "T1-orcacle-note",
+ "model": "cline-free/nemotron-3.5-super-vl",
+ "cline": "4.1.28",
+ "guard": "installed, agents/develop 5b3822089 copy (scripts/cline unchanged since c69e3faa9)",
+ "counts_as_baseline": true,
+ "pass": true,
+ "checks_passed": "7 of 7",
+ "asks_replayed": 2,
+ "guard_blocked": 0,
+ "tool_errors": 2,
+ "unanswered": 0,
+ "format_notes": "model_verdict values copied as 'fact: CONFIRMED' (template text, not a value); evidence paths carry ' at 69edbbc27'; two quote texts paraphrase instead of quoting. Left for row 5's checker, not scored by hand.",
+ "cline_session_folder": "/home/codeglaze/projects/orcpub (Cline's recorded cwd and the guard's home)",
+ "worked_in": "/home/codeglaze/projects/orcpub-cline-bench-T1, as the brief said: every command cd'd there, both writes landed there",
+ "cline_settings": {
+  "editFilesExternally": true,
+  "executeSafeCommands": false,
+  "note": "later runs have editFilesExternally off (plan, Found in row 4); T1 edited only its two allowed files, both inside its worktree"
+ }
+}

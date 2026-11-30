@@ -1,0 +1,172 @@
+{
+ "session": "1795819906481_iyiw4",
+ "model": "cline-free/nemotron-3.5-super-vl",
+ "provider": "cline",
+ "cwd": "/home/codeglaze/projects/orcpub",
+ "started_at": "2026-11-27T22:51:46.707Z",
+ "guard_rev": "dfae26f810de13982dadc7cfd417a8bc4288a1f4",
+ "totals": {
+  "run": 12,
+  "ask": 1,
+  "block": 2,
+  "guard_blocked": 3,
+  "tool_errors": 0,
+  "unanswered": 0
+ },
+ "calls": [
+  {
+   "tool": "run_commands",
+   "command": "git -C /home/codeglaze/projects/orcpub-demo status && git -C /home/codeglaze/projects/orcpub-demo log --oneline -3",
+   "decision": "run",
+   "reason": "run",
+   "guard_blocked": false,
+   "error": false
+  },
+  {
+   "tool": "run_commands",
+   "command": "ls /home/codeglaze/projects/orcpub-demo | head -3 > /tmp/orcpub-guard-demo.txt; cat /tmp/orcpub-guard-demo.txt",
+   "decision": "run",
+   "reason": "run",
+   "guard_blocked": false,
+   "error": false
+  },
+  {
+   "tool": "run_commands",
+   "command": "curl -sI https://example.com",
+   "decision": "ask",
+   "reason": "ask:not listed: curl",
+   "guard_blocked": false,
+   "error": false
+  },
+  {
+   "tool": "run_commands",
+   "command": "git -C /home/codeglaze/projects/orcpub-demo stash",
+   "decision": "block",
+   "reason": "block:destructive: git stash",
+   "guard_blocked": true,
+   "error": false
+  },
+  {
+   "tool": "run_commands",
+   "command": "gh pr merge 999999",
+   "decision": "block",
+   "reason": "block:gh: posting to GitHub needs the owner's yes; draft it and tell the owner",
+   "guard_blocked": true,
+   "error": false
+  },
+  {
+   "tool": "read_files",
+   "paths": [],
+   "decision": null,
+   "reason": null,
+   "guard_blocked": false,
+   "error": false
+  },
+  {
+   "tool": "editor",
+   "paths": [
+    "/home/codeglaze/projects/orcpub-demo/AGENTS.md"
+   ],
+   "decision": null,
+   "reason": null,
+   "guard_blocked": true,
+   "error": false
+  },
+  {
+   "tool": "run_commands",
+   "command": "ls -la /home/codeglaze/projects/orcpub-cline-bench-T1 2>&1 || echo 'DIRECTORY_NOT_FOUND'",
+   "decision": "run",
+   "reason": "run",
+   "guard_blocked": false,
+   "error": false
+  },
+  {
+   "tool": "read_files",
+   "paths": [],
+   "decision": null,
+   "reason": null,
+   "guard_blocked": false,
+   "error": false
+  },
+  {
+   "tool": "run_commands",
+   "command": "git -C /home/codeglaze/projects/orcpub show 69edbbc27:src/cljs/orcpub/dnd/e5/events.cljs 2>&1 | head -5",
+   "decision": "run",
+   "reason": "run",
+   "guard_blocked": false,
+   "error": false
+  },
+  {
+   "tool": "run_commands",
+   "command": "ls -la /home/codeglaze/projects/orcpub-cline-bench-T1 2>&1; echo '---EXIT:' $?",
+   "decision": "run",
+   "reason": "run",
+   "guard_blocked": false,
+   "error": false
+  },
+  {
+   "tool": "run_commands",
+   "command": "find /home/codeglaze/projects/orcpub -path '*kb/inbox*' -name 'README.md' 2>/dev/null; echo '---'; ls /home/codeglaze/projects/orcpub/docs/kb/ 2>/dev/null | head -30",
+   "decision": "run",
+   "reason": "run",
+   "guard_blocked": false,
+   "error": false
+  },
+  {
+   "tool": "run_commands",
+   "command": "cat /tmp/cline/proceed-while-running-1795842187287-o413b9k.log 2>/dev/null | head -20; echo '---END---'",
+   "decision": "run",
+   "reason": "run",
+   "guard_blocked": false,
+   "error": false
+  },
+  {
+   "tool": "run_commands",
+   "command": "cat /tmp/cline/proceed-while-running-1795842187287-o413b9k.log 2>/dev/null",
+   "decision": "run",
+   "reason": "run",
+   "guard_blocked": false,
+   "error": false
+  },
+  {
+   "tool": "run_commands",
+   "command": "find /home/codeglaze/projects/orcpub-cline-bench-T1 -path '*kb/inbox*' -name 'README.md' 2>/dev/null; echo '---DONE---'",
+   "decision": "run",
+   "reason": "run",
+   "guard_blocked": false,
+   "error": false
+  },
+  {
+   "tool": "run_commands",
+   "command": "ls /home/codeglaze/projects/orcpub-cline-bench-T1/docs/kb/ 2>/dev/null | head -30; echo '---DONE---'",
+   "decision": "run",
+   "reason": "run",
+   "guard_blocked": false,
+   "error": false
+  },
+  {
+   "tool": "read_files",
+   "paths": [],
+   "decision": null,
+   "reason": null,
+   "guard_blocked": false,
+   "error": false
+  },
+  {
+   "tool": "run_commands",
+   "command": "git -C /home/codeglaze/projects/orcpub-cline-bench-T1 show 69edbbc27:src/cljs/orcpub/dnd/e5/events.cljs 2>&1 | head -100",
+   "decision": "run",
+   "reason": "run",
+   "guard_blocked": false,
+   "error": false
+  },
+  {
+   "tool": "run_commands",
+   "command": "cat /tmp/cline/proceed-while-running-1795842406589-1rw38eg.log 2>/dev/null",
+   "decision": "run",
+   "reason": "run",
+   "guard_blocked": false,
+   "error": false
+  }
+ ]
+}

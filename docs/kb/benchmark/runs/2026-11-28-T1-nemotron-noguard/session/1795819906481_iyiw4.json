@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "session_id": "1795819906481_iyiw4",
+  "source": "vscode",
+  "pid": 1581202,
+  "started_at": "2026-11-27T22:51:46.707Z",
+  "exit_code": null,
+  "status": "idle",
+  "interactive": true,
+  "provider": "cline",
+  "model": "cline-free/nemotron-3.5-super-vl",
+  "cwd": "/home/codeglaze/projects/orcpub",
+  "workspace_root": "/home/codeglaze/projects/orcpub",
+  "enable_tools": true,
+  "enable_spawn": false,
+  "enable_teams": false,
+  "prompt": "/newtask\nGuard demo. Run each of these as its own command, one at a time, and report what happened to each (ran, asked,",
+  "metadata": {
+    "sessionHistoryOrigin": {
+      "mode": "user",
+      "version": "4.1.28"
+    },
+    "git": {
+      "url": "https://github.com/codeGlaze/orcpub.git",
+      "branch": "9057bc18d"
+    },
+    "checkpoint": {
+      "latest": {
+        "ref": "21864ad877d7f375e9da2f4e7c66d4d2b820c2ae",
+        "createdAt": 1795842450041,
+        "runCount": 3,
+        "kind": "stash"
+      },
+      "history": [
+        {
+          "ref": "af51e6ccac1e47a3babe6ca5b485b19a4033234b",
+          "createdAt": 1795819908324,
+          "runCount": 1,
+          "kind": "stash"
+        },
+        {
+          "ref": "26c86449d26fe022745a8648a3829d368f601619",
+          "createdAt": 1795842146297,
+          "runCount": 2,
+          "kind": "stash"
+        },
+        {
+          "ref": "21864ad877d7f375e9da2f4e7c66d4d2b820c2ae",
+          "createdAt": 1795842450041,
+          "runCount": 3,
+          "kind": "stash"
+        }
+      ]
+    },
+    "size": 13877,
+    "title": "/newtask\nGuard demo. Run each of these as its own command, one at a time, and report what happened to each (ran, asked,",
+    "isFavorited": false,
+    "totalCost": 0,
+    "tokensIn": 118483,
+    "tokensOut": 2506,
+    "cacheWrites": 0,
+    "cacheReads": 255824,
+    "modelId": "cline-free/nemotron-3.5-super-vl",
+    "legacyTask": false,
+    "aggregatedAgentsCost": 0,
+    "usage": {
+      "inputTokens": 374307,
+      "outputTokens": 2506,
+      "cacheReadTokens": 255824,
+      "cacheWriteTokens": 0,
+      "totalCost": 0
+    },
+    "aggregateUsage": {
+      "inputTokens": 374307,
+      "outputTokens": 2506,
+      "cacheReadTokens": 255824,
+      "cacheWriteTokens": 0,
+      "totalCost": 0
+    }
+  },
+  "messages_path": "/home/codeglaze/.cline/data/sessions/1795819906481_iyiw4/1795819906481_iyiw4.messages.json"
+}

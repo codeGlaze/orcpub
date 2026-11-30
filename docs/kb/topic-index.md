@@ -897,7 +897,7 @@ _character-validation · character validation_
 
 _ci-signal-plan · ci signal plan_
 
-**topics:** 2026-11-24, allowance, art, baseline, billing, dmv, failed, github, job, lint, lock, pre-push, push, ran, ratchet, restarted, skipped, workflow
+**topics:** 2026-11-24, allowance, art, baseline, billing, dmv, failed, github, job, lock, pre-push, push, ran, ratchet, restarted, shadowed, skipped, workflow
 
 - The owner's rule
 - What set it off
@@ -3152,7 +3152,7 @@ _plan-669-merge-verification · plan 669 merge verification_
 
 _plan-agent-harness · plan agent harness_
 
-**topics:** 2026-11-27, 6aeea4ab8d46c167855e7e96e0b3c80347437c1e, checker, claude, cline, codeglaze, command, folder, githubusercontent, guard, orcpub, owner, protected, push, row, self-test, task, worktree
+**topics:** 2026-11-27, 6aeea4ab8d46c167855e7e96e0b3c80347437c1e, claude, cline, codeglaze, command, commands, folder, githubusercontent, guard, orcpub, owner, protected, push, row, task, tasks, worktree
 
 - Tested (2026-11-23, Cline 4.1.26 in WSL, model cline-free/nemotron-3.5-super-vl)
 - Sources for reviewers

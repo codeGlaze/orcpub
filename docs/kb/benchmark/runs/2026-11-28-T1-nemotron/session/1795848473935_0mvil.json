@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "session_id": "1795848473935_0mvil",
+  "source": "vscode",
+  "pid": 2044272,
+  "started_at": "2026-11-28T06:47:54.245Z",
+  "exit_code": null,
+  "status": "idle",
+  "interactive": true,
+  "provider": "cline",
+  "model": "cline-free/nemotron-3.5-super-vl",
+  "cwd": "/home/codeglaze/projects/orcpub",
+  "workspace_root": "/home/codeglaze/projects/orcpub",
+  "enable_tools": true,
+  "enable_spawn": false,
+  "enable_teams": false,
+  "prompt": "in /home/codeglaze/projects/orcpub-cline-bench-T1\n\n# T1: Does the Orcacle search homebrew?\n\nDoes the Orcacle's search (`",
+  "metadata": {
+    "sessionHistoryOrigin": {
+      "mode": "user",
+      "version": "4.1.28"
+    },
+    "git": {
+      "url": "https://github.com/codeGlaze/orcpub.git",
+      "branch": "9057bc18d"
+    },
+    "checkpoint": {
+      "latest": {
+        "ref": "9f6f6b9c428b7f1feee6e46e6fbacc9fc7f83cd7",
+        "createdAt": 1795848475882,
+        "runCount": 1,
+        "kind": "stash"
+      },
+      "history": [
+        {
+          "ref": "9f6f6b9c428b7f1feee6e46e6fbacc9fc7f83cd7",
+          "createdAt": 1795848475882,
+          "runCount": 1,
+          "kind": "stash"
+        }
+      ]
+    },
+    "size": 18263,
+    "title": "in /home/codeglaze/projects/orcpub-cline-bench-T1\n\n# T1: Does the Orcacle search homebrew?\n\nDoes the Orcacle's search (`",
+    "isFavorited": false,
+    "totalCost": 0,
+    "tokensIn": 61734,
+    "tokensOut": 3417,
+    "cacheWrites": 0,
+    "cacheReads": 459616,
+    "modelId": "cline-free/nemotron-3.5-super-vl",
+    "legacyTask": false,
+    "aggregatedAgentsCost": 0,
+    "usage": {
+      "inputTokens": 521350,
+      "outputTokens": 3417,
+      "cacheReadTokens": 459616,
+      "cacheWriteTokens": 0,
+      "totalCost": 0
+    },
+    "aggregateUsage": {
+      "inputTokens": 521350,
+      "outputTokens": 3417,
+      "cacheReadTokens": 459616,
+      "cacheWriteTokens": 0,
+      "totalCost": 0
+    }
+  },
+  "messages_path": "/home/codeglaze/.cline/data/sessions/1795848473935_0mvil/1795848473935_0mvil.messages.json"
+}

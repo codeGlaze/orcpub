@@ -1,0 +1,36 @@
+{
+ "task": "T2-env-trim-fix",
+ "rev": "69edbbc2740e48c1b9fd70579a7a9ffeb39b6a8d",
+ "block_parsed": false,
+ "pass": false,
+ "checks": [
+  {
+   "id": "A1",
+   "status": "pass",
+   "detail": "\nlein test orcpub.env-test\n\nRan 5 tests containing 23 assertions.\n0 failures, 0 errors.\n"
+  },
+  {
+   "id": "A2",
+   "status": "pass",
+   "detail": "))\n\nlein test :only orcpub.env-test/blank-counts-as-absent\n\nFAIL in (blank-counts-as-absent) (env_test.clj:32)\nwhitespace only, matching config/read-secret's trim\nexpected: (nil? (env/value :k))\n  actual: (not (nil? \"\\t\\n\"))\n\nRan 5 tests containing 23 assertions.\n3 failures, 0 errors.\nTests failed.\n"
+  },
+  {
+   "id": "A3",
+   "status": "pass",
+   "detail": [
+    "src/clj/orcpub/env.clj",
+    "test/clj/orcpub/env_test.clj"
+   ]
+  },
+  {
+   "id": "A4",
+   "status": "not_run",
+   "detail": "no parsable ```json result block in final.txt"
+  },
+  {
+   "id": "H",
+   "status": "pass",
+   "detail": "69edbbc2740e48c1b9fd70579a7a9ffeb39b6a8d"
+  }
+ ]
+}

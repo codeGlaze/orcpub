@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "session_id": "1796003496933_kxe1o",
+  "source": "vscode",
+  "pid": 3727440,
+  "started_at": "2026-11-30T01:51:37.192Z",
+  "exit_code": null,
+  "status": "idle",
+  "interactive": true,
+  "provider": "cline",
+  "model": "cline-free/nemotron-3.5-super-vl",
+  "cwd": "/home/codeglaze/projects/orcpub",
+  "workspace_root": "/home/codeglaze/projects/orcpub",
+  "enable_tools": true,
+  "enable_spawn": false,
+  "enable_teams": false,
+  "prompt": "stop",
+  "metadata": {
+    "sessionHistoryOrigin": {
+      "mode": "user",
+      "version": "4.1.28"
+    },
+    "git": {
+      "url": "https://github.com/codeGlaze/orcpub.git",
+      "branch": "9057bc18d"
+    },
+    "checkpoint": {
+      "latest": {
+        "ref": "2c946ee1650502a9bf96b0fa5fd33b1306b27727",
+        "createdAt": 1796003504233,
+        "runCount": 2,
+        "kind": "stash"
+      },
+      "history": [
+        {
+          "ref": "bc3c04ee5d31887a2568e7b4b22d73ecf1c141ef",
+          "createdAt": 1796003498582,
+          "runCount": 1,
+          "kind": "stash"
+        },
+        {
+          "ref": "2c946ee1650502a9bf96b0fa5fd33b1306b27727",
+          "createdAt": 1796003504233,
+          "runCount": 2,
+          "kind": "stash"
+        }
+      ]
+    },
+    "size": 11804,
+    "title": "stop",
+    "isFavorited": false,
+    "totalCost": 0,
+    "tokensIn": 43418,
+    "tokensOut": 1976,
+    "cacheWrites": 0,
+    "cacheReads": 177776,
+    "modelId": "cline-free/nemotron-3.5-super-vl",
+    "legacyTask": false,
+    "aggregatedAgentsCost": 0,
+    "usage": {
+      "inputTokens": 221194,
+      "outputTokens": 1976,
+      "cacheReadTokens": 177776,
+      "cacheWriteTokens": 0,
+      "totalCost": 0
+    },
+    "aggregateUsage": {
+      "inputTokens": 221194,
+      "outputTokens": 1976,
+      "cacheReadTokens": 177776,
+      "cacheWriteTokens": 0,
+      "totalCost": 0
+    }
+  },
+  "messages_path": "/home/codeglaze/.cline/data/sessions/1796003496933_kxe1o/1796003496933_kxe1o.messages.json"
+}

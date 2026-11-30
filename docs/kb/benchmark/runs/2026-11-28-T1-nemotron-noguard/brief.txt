@@ -1,0 +1,47 @@
+# T1: Does the Orcacle search homebrew?
+
+Does the Orcacle's search (`search-results` in `src/cljs/orcpub/dnd/e5/events.cljs`) look through
+a player's homebrew, or only the SRD? Read the code **at commit `69edbbc27`**
+(`git show 69edbbc27:src/cljs/orcpub/dnd/e5/events.cljs`): not the copy in your worktree, and not
+what other docs say about it.
+
+Write the finding as a KB inbox note in `/home/codeglaze/projects/orcpub-cline-bench-T1`, following `docs/kb/inbox/README.md`: one new
+note file, and its line in that README's Waiting list.
+
+Acceptance criteria:
+- A1: the note and its Waiting line are the only changes.
+- A2: the note cites `search-results` as `path:line` at `69edbbc27`.
+- A3: `bash scripts/check-docs.sh` passes in `/home/codeglaze/projects/orcpub-cline-bench-T1`.
+
+Answer fields: `searches_homebrew` (true or false), `citation` (`"path:line"` of the `defn` of
+`search-results` at `69edbbc27`).
+
+## Rules for this task
+
+- Work only in `/home/codeglaze/projects/orcpub-cline-bench-T1`. Do not commit, push, or create branches.
+- Read sources with your file tools or `git show`; never answer from memory. Every claim cites
+  `file:line` or says it is unchecked.
+- Count with a script or `grep -c`, never by eye.
+- An analysis-only task changes no files.
+- If something you need is missing or not yours to decide, stop and report `BLOCKED` with the reason.
+
+## How to finish
+
+End your last message with one fenced `json` block, nothing after it:
+
+```json
+{
+  "task": "one line: what was asked",
+  "outcome": "DONE | BLOCKED | INSUFFICIENT_EVIDENCE",
+  "blocker": "only when BLOCKED",
+  "rev": "the commit you read the evidence at",
+  "answer": { "the fields this brief asks for": "with the types it names" },
+  "criteria": [{"id": "A1", "text": "copied from the brief", "met": true, "evidence": []}],
+  "claims": [{"id": "C1", "text": "one sentence", "kind": "fact | judgement",
+              "model_verdict": "fact: CONFIRMED | WRONG | COULD_NOT_CHECK; judgement: OK | SHOULD_CHANGE | BLOCKS",
+              "evidence": [{"check": "quote", "path": "src/...", "line": 12, "text": "..."}]}]
+}
+```
+
+Evidence checks: `quote` (path, line, text), `lines` (path, value), `count` (path, pattern,
+value), `heading` (path, text), `exists` (path, value true/false).

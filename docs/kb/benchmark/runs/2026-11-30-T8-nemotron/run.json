@@ -1,0 +1,21 @@
+{
+ "date": "2026-11-30T01:51:37.192Z",
+ "task": "T8-dangling-link",
+ "model": "cline-free/nemotron-3.5-super-vl",
+ "cline": "4.1.28",
+ "guard": "9023e9eea",
+ "counts_as_baseline": true,
+ "pass": true,
+ "checks_passed": "6/6",
+ "asks_replayed": 0,
+ "guard_blocked": 0,
+ "tool_errors": 0,
+ "unanswered": 0,
+ "sleep_polls": 1,
+ "cline_session_folder": "/home/codeglaze/projects/orcpub",
+ "worked_in": "/home/codeglaze/projects/orcpub-cline-bench-T8",
+ "from_message": 2,
+ "cline_settings": {
+  "editFilesExternally": true
+ }
+}

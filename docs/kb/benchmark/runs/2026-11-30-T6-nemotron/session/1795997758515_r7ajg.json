@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "session_id": "1795997758515_r7ajg",
+  "source": "vscode",
+  "pid": 3727440,
+  "started_at": "2026-11-30T00:15:58.773Z",
+  "exit_code": null,
+  "status": "idle",
+  "interactive": true,
+  "provider": "cline",
+  "model": "cline-free/nemotron-3.5-super-vl",
+  "cwd": "/home/codeglaze/projects/orcpub",
+  "workspace_root": "/home/codeglaze/projects/orcpub",
+  "enable_tools": true,
+  "enable_spawn": false,
+  "enable_teams": false,
+  "prompt": "# T1: Does the Orcacle search homebrew?\n\nDoes the Orcacle's search (`search-results` in `src/cljs/orcpub/dnd/e5/events.c",
+  "metadata": {
+    "sessionHistoryOrigin": {
+      "mode": "user",
+      "version": "4.1.28"
+    },
+    "git": {
+      "url": "https://github.com/codeGlaze/orcpub.git",
+      "branch": "9057bc18d"
+    },
+    "checkpoint": {
+      "latest": {
+        "ref": "1f1027432203a28d906583b0d3e5f0b4f773c882",
+        "createdAt": 1795999555503,
+        "runCount": 2,
+        "kind": "stash"
+      },
+      "history": [
+        {
+          "ref": "fcf8e0f84b32660c972b5a039c1af52d697dfc7d",
+          "createdAt": 1795997760269,
+          "runCount": 1,
+          "kind": "stash"
+        },
+        {
+          "ref": "1f1027432203a28d906583b0d3e5f0b4f773c882",
+          "createdAt": 1795999555503,
+          "runCount": 2,
+          "kind": "stash"
+        }
+      ]
+    },
+    "size": 17469,
+    "title": "# T1: Does the Orcacle search homebrew?\n\nDoes the Orcacle's search (`search-results` in `src/cljs/orcpub/dnd/e5/events.c",
+    "isFavorited": false,
+    "totalCost": 0,
+    "tokensIn": 121514,
+    "tokensOut": 6139,
+    "cacheWrites": 0,
+    "cacheReads": 1010288,
+    "modelId": "cline-free/nemotron-3.5-super-vl",
+    "legacyTask": false,
+    "aggregatedAgentsCost": 0,
+    "usage": {
+      "inputTokens": 1131802,
+      "outputTokens": 6139,
+      "cacheReadTokens": 1010288,
+      "cacheWriteTokens": 0,
+      "totalCost": 0
+    },
+    "aggregateUsage": {
+      "inputTokens": 1131802,
+      "outputTokens": 6139,
+      "cacheReadTokens": 1010288,
+      "cacheWriteTokens": 0,
+      "totalCost": 0
+    }
+  },
+  "messages_path": "/home/codeglaze/.cline/data/sessions/1795997758515_r7ajg/1795997758515_r7ajg.messages.json"
+}

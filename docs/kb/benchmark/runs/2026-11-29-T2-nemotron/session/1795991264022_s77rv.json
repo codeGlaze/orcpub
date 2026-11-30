@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "session_id": "1795991264022_s77rv",
+  "source": "vscode",
+  "pid": 3411545,
+  "started_at": "2026-11-29T22:27:44.293Z",
+  "exit_code": null,
+  "status": "running",
+  "interactive": true,
+  "provider": "cline",
+  "model": "cline-free/nemotron-3.5-super-vl",
+  "cwd": "/home/codeglaze/projects/orcpub",
+  "workspace_root": "/home/codeglaze/projects/orcpub",
+  "enable_tools": true,
+  "enable_spawn": false,
+  "enable_teams": false,
+  "prompt": "# T2: A value of only spaces is not treated as absent\n\n`orcpub.env/value` (`src/clj/orcpub/env.clj`) returns `\" \"` for a",
+  "metadata": {
+    "sessionHistoryOrigin": {
+      "mode": "user",
+      "version": "4.1.28"
+    },
+    "git": {
+      "url": "https://github.com/codeGlaze/orcpub.git",
+      "branch": "9057bc18d"
+    },
+    "checkpoint": {
+      "latest": {
+        "ref": "f8b876f7b4f3baab8fd793ac4242243f6c50a958",
+        "createdAt": 1795991265725,
+        "runCount": 1,
+        "kind": "stash"
+      },
+      "history": [
+        {
+          "ref": "f8b876f7b4f3baab8fd793ac4242243f6c50a958",
+          "createdAt": 1795991265725,
+          "runCount": 1,
+          "kind": "stash"
+        }
+      ]
+    },
+    "size": 16776,
+    "title": "# T2: A value of only spaces is not treated as absent\n\n`orcpub.env/value` (`src/clj/orcpub/env.clj`) returns `\" \"` for a",
+    "isFavorited": false,
+    "totalCost": 0,
+    "tokensIn": 172893,
+    "tokensOut": 5507,
+    "cacheWrites": 0,
+    "cacheReads": 2766368,
+    "modelId": "cline-free/nemotron-3.5-super-vl",
+    "legacyTask": false
+  },
+  "messages_path": "/home/codeglaze/.cline/data/sessions/1795991264022_s77rv/1795991264022_s77rv.messages.json"
+}

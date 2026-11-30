@@ -1,0 +1,31 @@
+diff --git a/src/clj/orcpub/env.clj b/src/clj/orcpub/env.clj
+index 400eb4570..ef566cf36 100644
+--- a/src/clj/orcpub/env.clj
++++ b/src/clj/orcpub/env.clj
+@@ -12,7 +12,7 @@
+    With `default`, returns it in place of nil. Prefer this over (or (value k) d)
+    so the blank rule is applied before the default, not after."
+   ([k]
+-   (some-> (environ/env k) not-empty))
++   (some-> (environ/env k) str/trim not-empty))
+   ([k default]
+    (or (value k) default)))
+ 
+diff --git a/test/clj/orcpub/env_test.clj b/test/clj/orcpub/env_test.clj
+index e6fb12a2b..70bac64c3 100644
+--- a/test/clj/orcpub/env_test.clj
++++ b/test/clj/orcpub/env_test.clj
+@@ -24,7 +24,12 @@
+     (with-env {} #(is (nil? (env/value :missing)))))
+ 
+   (testing "empty string -- the case (or (env :k) d) gets wrong"
+-    (with-env {:k ""} #(is (nil? (env/value :k))))))
++    (with-env {:k ""} #(is (nil? (env/value :k)))))
++
++  (testing "whitespace only, matching config/read-secret's trim"
++    (with-env {:k " "} #(is (nil? (env/value :k))))
++    (with-env {:k "   "} #(is (nil? (env/value :k))))
++    (with-env {:k "\t\n"} #(is (nil? (env/value :k))))))
+ 
+ (deftest real-values-survive
+   (testing "a value is returned unchanged"

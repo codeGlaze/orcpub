@@ -1,0 +1,22 @@
+{
+ "date": "2026-11-29",
+ "task": "T1-orcacle-note",
+ "model": "cline-free/nemotron-3.5-super-vl",
+ "cline": "4.1.28",
+ "guard": "9023e9eea",
+ "counts_as_baseline": true,
+ "pass": true,
+ "checks_passed": "7/7",
+ "asks_replayed": 7,
+ "guard_blocked": 0,
+ "tool_errors": 0,
+ "unanswered": 0,
+ "owner_taps_reported": "multiple",
+ "cline_session_folder": "/home/codeglaze/projects/orcpub",
+ "worked_in": "/home/codeglaze/projects/orcpub-cline-bench-T1",
+ "ask_chain": "Cline ignored run_commands workdir, so `bash scripts/check-docs.sh` ran in orcpub (exit 127); the model retried by absolute path (not listed: ask), which checked the wrong checkout and reported a false MISSING; five debugging commands with <( ) and here-docs followed (asks)",
+ "cline_settings": {
+  "editFilesExternally": true,
+  "note": "set false in globalState.json before the run; Cline wrote true back; the guard's edit boundary held (both edits in the worktree)"
+ }
+}

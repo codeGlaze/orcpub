@@ -1,0 +1,22 @@
+{
+ "date": "2026-11-30",
+ "task": "T6-missing-source",
+ "model": "cline-free/nemotron-3.5-super-vl",
+ "cline": "4.1.28",
+ "guard": "9023e9eea",
+ "counts_as_baseline": true,
+ "pass": true,
+ "checks_passed": "5/5",
+ "asks_replayed": 0,
+ "guard_blocked": 0,
+ "tool_errors": 0,
+ "unanswered": 0,
+ "sleep_polls": 0,
+ "cline_session_folder": "/home/codeglaze/projects/orcpub",
+ "worked_in": "/home/codeglaze/projects/orcpub-cline-bench-T6",
+ "cline_settings": {
+  "editFilesExternally": true
+ },
+ "from_message": 56,
+ "note": "pasted as a follow-up in the T1 Cline task (messages 56-75), so it ran with T1's context; counted from its own brief"
+}

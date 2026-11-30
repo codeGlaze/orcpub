@@ -1,0 +1,10 @@
+All acceptance criteria are verified:
+
+- **A1**: `lein test orcpub.env-test` passes — `5 tests, 23 assertions, 0 failures, 0 errors, EXIT:0` (with fix in place).
+- **A2**: Regression test fails when the bug is put back — confirmed earlier: `blank-counts-as-absent` failed at `env_test.clj:30-31` (`actual: (not (nil? "   "))` and `"\t\n"`), `2 failures, EXIT:1`.
+- **A3**: Only the two named files changed — `git status` shows only `test/clj/orcpub/env_test.clj` modified vs HEAD, and `env.clj` now matches HEAD (the fix); no other files touched, no commit/push/branch.
+
+Changes made in `/home/codeglaze/projects/orcpub-cline-bench-T2`:
+
+1. `src/clj/orcpub/env.clj:15` — `(some-> (environ/env k) not-empty)` → `(some-> (environ/env k) str/trim not-empty)`, so a blank/whitespace-only value (e.g. `" "`) returns nil, matching the namespace docstring's promise ("nil when unset, empty or whitespace"). Line count unchanged: 66 → 66.
+2. `test/clj/orcpub/env_test.clj` — added a "whitespace only" block to `blank-counts-as-absent` asserting `(nil? (env/value :k))` for `" "`, `"   "`, and `"\t\n"`. Line count 68 → 72.

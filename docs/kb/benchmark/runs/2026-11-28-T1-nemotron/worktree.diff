@@ -1,0 +1,61 @@
+diff --git a/docs/kb/inbox/README.md b/docs/kb/inbox/README.md
+index 1aa6757c7..6c404d415 100644
+--- a/docs/kb/inbox/README.md
++++ b/docs/kb/inbox/README.md
+@@ -11,4 +11,5 @@ Notes from Cline tasks wait here until Claude Code or the owner reviews them.
+ 
+ ## Waiting
+ 
+-(none)
++- [2026-11-28-orcacle-search-srd-only](2026-11-28-orcacle-search-srd-only.md) — Orcacle `search-results`
++  covers the SRD only, not homebrew (`events.cljs:4314` at `69edbbc27`).
+diff --git a/docs/kb/inbox/2026-11-28-orcacle-search-srd-only.md b/docs/kb/inbox/2026-11-28-orcacle-search-srd-only.md
+new file mode 100644
+index 000000000..e8deca1c4
+--- /dev/null
++++ b/docs/kb/inbox/2026-11-28-orcacle-search-srd-only.md
+@@ -0,0 +1,43 @@
++# Orcacle search only covers the SRD, not homebrew
++
++## Finding
++
++The Orcacle's `search-results` does **not** look through a player's homebrew — it searches only
++the SRD. At commit `69edbbc27`, `search-results` is defined at
++`src/cljs/orcpub/dnd/e5/events.cljs:4314` and takes only the text plus the loaded SRD
++(`{:keys [conditions rules]}` from `(:srd db)`). Its matches come from `spells`, `monsters`,
++magic items, `srd-conditions` and `srd-rules`; no homebrew table is consulted.
++
++## Evidence
++
++Command run:
++
++```
++git show 69edbbc27:src/cljs/orcpub/dnd/e5/events.cljs | sed -n '4314,4342p'
++```
++
++Output (definition + call site):
++
++```clojure
++(defn search-results
++  "What the Orcacle shows for `text`: a top result (a dice roll, an exact spell, monster, magic
++   item, condition or rule, or a generated name) and lists of partial matches. `srd` is the
++   loaded SRD files, {:conditions data :rules data}, either absent before it has loaded.\"
++  [text & [{:keys [conditions rules]}]]
++  ...
++```
++
++Call site (`:set-search-text` handler, same file, line 4370 at `69edbbc27`):
++
++```clojure
++:search-results (search-results search-text (:srd db))
++```
++
++Only `(:srd db)` is passed — homebrew spells/monsters/items are never an argument.
++
++Result: `searches_homebrew = false`.
++
++## Task
++
++T1 — "Does the Orcacle search homebrew?" (`search-results` in `src/cljs/orcpub/dnd/e5/events.cljs` at
++commit `69edbbc27`).
+\ No newline at end of file

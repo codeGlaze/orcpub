@@ -1,6 +1,8 @@
 // Reads one Cline session and writes <run-dir>/commands.json: every tool call, what the guard
 // decided for it, and the totals the benchmark records (asks, blocks, tool errors).
-// Usage: node docs/kb/benchmark/tally.js <session-dir> <run-dir>
+// Usage: node docs/kb/benchmark/tally.js <session-dir> <run-dir> [--from <text>]
+// --from: count only from the first user message containing <text> (a task pasted as a follow-up
+// in an earlier task's session; finish.sh passes the worktree path, which only that brief names).
 // Blocks come from the guard's own messages in the session (`orcpub guard: block:`). Asks are not
 // in the session, so each command is replayed through the guard's `decide` with the session's cwd;
 // the replay uses the guard version in this checkout, recorded as guard_rev.
@@ -35,9 +37,18 @@ function toolCalls(messages) {
 /** Text of a tool result's content. Args: result part or null. Returns a string. */
 function resultText(r) { return r ? (typeof r.content === "string" ? r.content : JSON.stringify(r.content)) : "" }
 
-/** Builds the tally for a session folder. Args: dir. Returns the commands.json object. */
-function tally(dir) {
-  const { meta, messages } = readSession(dir)
+/** Text of a message's content parts. Args: message. Returns a string. */
+function messageText(m) { return typeof m.content === "string" ? m.content : (Array.isArray(m.content) ? m.content : []).map((p) => p.text || "").join(" ") }
+
+/**
+ * Builds the tally for a session folder. Args: dir, from (optional text: start at the first user
+ * message containing it; throws when none does). Returns the commands.json object.
+ */
+function tally(dir, from) {
+  const { meta, messages: all } = readSession(dir)
+  let start = 0
+  if (from) { start = all.findIndex((m) => m.role === "user" && messageText(m).includes(from)); if (start < 0) throw new Error(`no user message mentions ${from}`) }
+  const messages = all.slice(start)
   const env = guard.makeEnv(meta.cwd || meta.workspace_root)
   const out = []; const n = { run: 0, ask: 0, block: 0, guard_blocked: 0, tool_errors: 0, unanswered: 0 }
   for (const c of toolCalls(messages)) {
@@ -61,13 +72,14 @@ function tally(dir) {
   }
   let guardRev = ""
   try { guardRev = cp.execFileSync("git", ["-C", here, "rev-parse", "HEAD"], { encoding: "utf8" }).trim() } catch (e) {}
-  return { session: meta.session_id, model: meta.model, provider: meta.provider, cwd: meta.cwd, started_at: meta.started_at, guard_rev: guardRev, totals: n, calls: out }
+  return { session: meta.session_id, from_message: start, model: meta.model, provider: meta.provider, cwd: meta.cwd, started_at: meta.started_at, guard_rev: guardRev, totals: n, calls: out }
 }
 
 if (require.main === module) {
   const [dir, runDir] = process.argv.slice(2)
-  if (!dir || !runDir) { console.error("usage: node tally.js <session-dir> <run-dir>"); process.exit(2) }
-  const t = tally(dir)
+  const i = process.argv.indexOf("--from"); const from = i > 0 ? process.argv[i + 1] : null
+  if (!dir || !runDir) { console.error("usage: node tally.js <session-dir> <run-dir> [--from <text>]"); process.exit(2) }
+  const t = tally(dir, from)
   fs.writeFileSync(path.join(runDir, "commands.json"), JSON.stringify(t, null, 1) + "\n")
   console.log(JSON.stringify({ model: t.model, totals: t.totals }))
 }
