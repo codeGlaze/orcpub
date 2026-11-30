@@ -1,16 +1,10 @@
 (ns orcpub.fork.integrations
-  "Client-side integration hooks with minimal defaults.
-   Fork overrides: replace with full implementations.
-
-   Lifecycle hooks (track-page-view!, on-app-mount!, etc.) are no-ops.
-   UI hooks provide basic defaults (e.g. supporter-link shows a Patreon
-   button when configured, share-links provides a single email link).
-
-   Companion to integrations.clj (server-side head tags).
-   Server-side loads third-party scripts in <head>;
-   this namespace provides the in-app component hooks."
-  (:require [orcpub.fork.branding :as branding]
-            [orcpub.route-map :as routes]))
+  "Client-side integration hooks with minimal defaults; forks replace them with full
+   implementations. Lifecycle hooks (track-page-view!, on-app-mount!, etc.) are no-ops; UI
+   hooks have basic defaults (supporter-link shows a Patreon button when configured,
+   share-url returns a shared character link unchanged). Companion to integrations.clj, which loads
+   third-party scripts in <head>; this namespace provides the in-app component hooks."
+  (:require [orcpub.fork.branding :as branding]))
 
 ;; ─── Page View Tracking ─────────────────────────────────────────
 ;; Called from the :route event handler (events.cljs), NOT from render
@@ -55,15 +49,16 @@
 ;; Fork overrides: add tier badges, enhanced button styles, etc.
 
 (defn supporter-link
-  "Header supporter link. Shows Patreon/supporter button when URL is configured.
+  "Header supporter link: Patreon's own button (its logomark when `mobile?`), served from this
+   site's /image/, when a Patreon URL is configured; else nil.
    icon-fn: (fn [icon-name size css] hiccup) — render function, unused in default."
   [_user-tier mobile? _icon-fn]
   (when-let [url (not-empty (:patreon branding/social-links))]
     [:a {:href url :target :_blank}
      [:img.h-32.m-l-10.m-b-5.pointer.opacity-7.hover-opacity-full
       {:src (if mobile?
-              "https://c5.patreon.com/external/logo/downloads_logomark_color_on_navy.png"
-              "https://c5.patreon.com/external/logo/become_a_patron_button.png")}]]))
+              "/image/patreon-logomark.png"
+              "/image/patreon-button.png")}]]))
 
 ;; ─── Support Banner ──────────────────────────────────────────
 ;; Dismissable banner for site announcements or support messages.
@@ -82,7 +77,9 @@
 
 (defn sheet-styles
   "Available character sheet styles. Returns the default sheet only.
-   Fork overrides: return additional styles gated by user tier."
+   Fork overrides: give extra styles only to a tier you positively recognise (\"is this a
+   paying tier\", not \"is this not :free\" -- nil or a string tier must fail closed), and
+   gate `pdf-options-slot` on the same predicate."
   [_user-tier]
   [{:title "Original 5e Character sheet" :value 1}])
 
@@ -91,37 +88,19 @@
 ;; Fork overrides: return hiccup for premium feature promos, etc.
 
 (defn pdf-options-slot
-  "Additional content below PDF options. Returns nil by default."
+  "Additional content below PDF options. Returns nil by default.
+
+   Fork overrides: key this on the same predicate that gates `sheet-styles`, so
+   the pitch appears exactly when the extra styles are locked."
   [_user-tier]
   nil)
 
-;; ─── Share Links ─────────────────────────────────────────────
-;; Character sharing links. Default provides a single email share.
-;; Fork overrides: add direct links, frame support, etc.
+;; ─── Share Link ─────────────────────────────────────────────────
+;; Every link the share controls show or copy passes through this hook.
 
-(defn share-links
-  "Returns a seq of share-link hiccup elements for a character.
-   Default: single email share with dynamic protocol."
-  [id character-name]
-  [[:a.m-r-5.f-s-14
-    {:href (str "mailto:?subject=My%20" (js/encodeURIComponent branding/app-name) "%20Character%20"
-                character-name
-                "&body=" js/window.location.protocol "//"
-                js/window.location.hostname
-                (when-let [p js/window.location.port] (when (seq p) (str ":" p)))
-                (routes/path-for routes/dnd-e5-char-page-route :id id))}
-    [:i.fa.fa-envelope.m-r-5]
-    "share"]])
-
-(defn share-link-www
-  "Direct www share link. Default: same as email share.
-   Fork overrides: add frame support, direct URL, etc."
-  [id]
-  [:a.m-r-5.f-s-14
-   {:href (str js/window.location.protocol "//"
-               js/window.location.hostname
-               (when-let [p js/window.location.port] (when (seq p) (str ":" p)))
-               (routes/path-for routes/dnd-e5-char-page-route :id id))
-    :target "_blank"}
-   [:i.fa.fa-link.m-r-5]
-   "www"])
+(defn share-url
+  "The link to share for a character, given its address `url`. The public default returns it
+   unchanged; a fork may add query parameters (DMV adds frame=true). Returns a string; a fragment
+   (#...) is dropped, since the share token or payload goes there."
+  [url]
+  url)

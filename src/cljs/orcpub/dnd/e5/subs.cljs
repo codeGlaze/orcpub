@@ -1,5 +1,6 @@
 (ns orcpub.dnd.e5.subs
-  (:require [re-frame.core :refer [reg-sub reg-sub-raw subscribe dispatch]]
+  (:require [re-frame.core :refer [reg-sub reg-sub-raw subscribe dispatch reg-event-db]]
+            [orcpub.dnd.e5.picks :as picks]
             [orcpub.entity :as entity]
             [orcpub.entity.strict :as se]
             [orcpub.template :as t]
@@ -9,14 +10,16 @@
             [orcpub.dnd.e5.template :as t5e]
             [orcpub.dnd.e5.common :as common5e]
             [orcpub.dnd.e5.db :refer [tab-path]]
-            [orcpub.dnd.e5.event-utils :as event-utils :refer [url-for-route auth-headers
-                                                                    show-generic-error mod-cfg
+            [orcpub.dnd.e5.event-utils :as event-utils :refer [url-for-route
+                                                                    mod-cfg
                                                                     default-mod-set
                                                                     handle-api-response]]
             [orcpub.dnd.e5.character :as char5e]
+            [orcpub.dnd.e5.portrait-assets :as portrait-assets5e]
             [orcpub.dnd.e5.char-decision-tree :as char-dec5e]
             [orcpub.dnd.e5.char-filter :as char-filter]
             [orcpub.dnd.e5.character.equipment :as char-equip5e]
+            [orcpub.dnd.e5.inventory :as inventory]
             [orcpub.dnd.e5.party :as party5e]
             [orcpub.dnd.e5.folder :as folder5e]
             [orcpub.dnd.e5.monsters :as monsters5e]
@@ -24,12 +27,16 @@
             [orcpub.dnd.e5.armor :as armor5e]
             [orcpub.dnd.e5.weapons :as weapon5e]
             [orcpub.dnd.e5.magic-items :as mi5e]
+            [orcpub.dnd.e5.compute :as compute]
+            [orcpub.dnd.e5.api-subs :refer [reg-api-sub]]
             [orcpub.dnd.e5.content-reconciliation :as content-recon]
+            [orcpub.dnd.e5.library :as library]
             [orcpub.route-map :as routes]
+            [orcpub.user-agent :as user-agent]
             [clojure.string :as s]
             [reagent.ratom :as ra]
             [cljs.core.async :refer [<!]]
-            [cljs-http.client :as http]
+            [orcpub.dnd.e5.http-safe :as http]
             [orcpub.dnd.e5.spell-subs])
   (:require-macros [cljs.core.async.macros :refer [go]]))
 
@@ -41,6 +48,15 @@
  :db
  (fn [db _]
    db))
+
+;; Whether this viewer has edited character `id` on screen while it is someone else's; those edits
+;; are not saved. Signed in as its owner, it is not someone else's, and the next edit saves.
+(reg-sub
+ ::char5e/viewer-edited?
+ (fn [db [_ id]]
+   (let [int-id (js/parseInt id)]
+     (and (contains? (get db :orcpub.dnd.e5.events/viewer-edited) int-id)
+          (event-utils/others-character? db (get-in db [::char5e/character-map int-id]))))))
 
 (reg-sub
  :registration-form
@@ -58,27 +74,111 @@
    (get db :username-taken?)))
 
 (reg-sub
- :email-taken?
- (fn [db [_]]
-   (get db :email-taken?)))
-
-(reg-sub
  :srd-message-closed?
  (fn [db [_]]
    (get db :srd-message-closed? false)))
 
 (reg-sub
+ :registration-server-errors
+ (fn [db [_]]
+   (get db :registration-server-errors)))
+
+(reg-sub
+ :password-reset-server-errors
+ (fn [db [_]]
+   (get db :password-reset-server-errors)))
+
+(reg-sub
  :registration-validation
  :<- [:registration-form]
- :<- [:email-taken?]
  :<- [:username-taken?]
- (fn [args [_]]
-   (apply registration/validate-registration args)))
+ :<- [:registration-server-errors]
+ (fn [[form username-taken? server] [_]]
+   ;; Merged per field, so a server objection sits alongside anything the form
+   ;; found rather than replacing it.
+   (merge-with (comp vec distinct concat)
+               (registration/validate-registration form username-taken?)
+               ;; :general is excluded: the submit button disables while this map has
+               ;; anything in it, and a rate limit here would leave it stuck forever.
+               ;; :password-common is excluded too -- it's the meter's verdict already,
+               ;; not a field fault. See account-flows.md.
+               (dissoc (or server {}) :general :password-common))))
+
+(reg-sub
+ :registration-attempted?
+ (fn [db [_]]
+   (get db :registration-attempted? false)))
+
+(reg-sub
+ :registration-notice
+ :<- [:registration-server-errors]
+ (fn [server [_]]
+   (:general server)))
+
+;; The corpus verdict, for the meter. Only the server can reach the corpus, so
+;; this is the one thing the meter cannot work out for itself.
+(reg-sub
+ :registration-password-common
+ :<- [:registration-server-errors]
+ (fn [server [_]]
+   (first (:password-common server))))
 
 (reg-sub
  :temp-email
  (fn [db [_]]
    (get db :temp-email)))
+
+;; ---- portrait compositor drawer state (top-level app-db) ----
+(reg-sub
+ :portrait/drawer-open?
+ (fn [db _] (boolean (get db :portrait/drawer-open?))))
+
+(reg-sub
+ :portrait/draft
+ (fn [db _] (get db :portrait/draft {})))
+
+(reg-sub-raw
+ ::char5e/unsaved-drafts
+ ;; Reads the drafts list from this browser when a view that shows it appears.
+ (fn [app-db _]
+   (dispatch [::char5e/load-drafts])
+   (ra/make-reaction #(get @app-db :draft/list))))
+
+(reg-sub ::char5e/draft-held (fn [db _] (:draft/held db)))
+(reg-sub ::char5e/draft-offer (fn [db _] (:draft/offer db)))
+(reg-sub ::char5e/draft-restored (fn [db _] (:draft/restored db)))
+(reg-sub ::char5e/draft-conflict (fn [db _] (:draft/conflict db)))
+
+(reg-sub-raw
+ :portrait/artist-overrides
+ ;; Fetches the artist credits the first time a view that shows one subscribes, so a page with no
+ ;; portrait never asks; until they arrive the views show the registry's defaults.
+ (fn [app-db _]
+   (dispatch [:portrait/load-artists])
+   (ra/make-reaction #(get @app-db :portrait/artist-overrides))))
+
+(reg-sub
+ :portrait/draft-seed
+ (fn [db _] (get db :portrait/draft-seed)))
+
+(reg-sub
+ :portrait/open-slot
+ (fn [db _] (get db :portrait/open-slot)))
+
+(reg-sub
+ :portrait/open-layer
+ (fn [db _] (get db :portrait/open-layer)))
+
+(reg-sub
+ :portrait/dirty?
+ ;; Compared as data, not as strings: pr-str of an equal map is not guaranteed
+ ;; to be byte-identical, and nil-vs-empty-portrait must not read as an edit.
+ (fn [db _]
+   (let [draft (get db :portrait/draft)
+         saved (char5e/parse-portrait
+                (get-in db [:character ::entity/values ::char5e/portrait]))]
+     (boolean (and draft
+                   (not= draft (or saved portrait-assets5e/empty-portrait)))))))
 
 (reg-sub
  :locked
@@ -112,6 +212,22 @@
    (get db :loading)))
 
 (reg-sub
+ :character-binding-report
+ ;; {:unbound-classes [...] :subclass-mismatches [...]}, or nil when the character's
+ ;; classes all bind cleanly. Unlike :character-healed this is not a prompt to
+ ;; save -- nothing was repaired, and nothing can be without a person choosing.
+ (fn [db _]
+   (get db :character-binding-report)))
+
+(reg-sub
+ :character-healed
+ ;; Set by :set-character when a reconciler repaired a stored key, cleared when it
+ ;; did not. The repair is in memory only, so this is what tells the save button
+ ;; the character is carrying a fix that will be lost if the page is left.
+ (fn [db _]
+   (get db :character-healed)))
+
+(reg-sub
  :active-tabs
  (fn [db _]
    (get-in db tab-path)))
@@ -120,6 +236,44 @@
  :character
  (fn [db _]
    (:character db)))
+
+;; The last kit action's Undo line for character `id` (nil: the builder's), {:message}, while that
+;; character is still what the action left (a saved one: in what the action changed, save ids aside,
+;; so its autosave keeps it); nil after another edit there.
+(reg-sub
+ ::inventory/undo
+ (fn [db [_ id]]
+   (let [{:keys [after] :as undo} (::inventory/undo db)
+         current (if id (get-in db [::char5e/character-map (js/parseInt id)]) (:character db))]
+     (when (and undo (= id (:id undo))
+                (if id (inventory/undo-applies? current undo) (= current after)))
+       (select-keys undo [:message])))))
+
+;; What a Kits block shows for character `id` (nil: the builder's): {:kits [{:pack :name :chest? :tracked
+;; :could-use-spare :holds :pack-count :bought}] :questions :fillable :shares {item-key shares}
+;; :contents #{item-key every kit holds when full} :backpack-worn?} (inventory.cljc).
+(reg-sub
+ ::inventory/panel
+ (fn [[_ id]] [(subscribe [::char5e/character id]) (subscribe [:built-template])])
+ (fn [[character template] _]
+   (let [active (inventory/active-kits character)]
+     {:kits (mapv (fn [kit]
+                    (let [pk (::entity/key kit)]
+                      {:pack pk
+                       :name (:name (inventory/pack pk))
+                       :chest? (contains? (:items (inventory/pack pk)) :chest)
+                       :tracked (inventory/tracked kit)
+                       :could-use-spare (inventory/restock-could-use-spare character pk)
+                       :holds (inventory/held-items character pk)
+                       :pack-count (inventory/kit-count kit)
+                       :bought (inventory/total character pk)}))
+                  active)
+      :questions (inventory/questions character (inventory/offered-packs template character))
+      :fillable (inventory/fillable character)
+      :backpack-worn? (inventory/backpack-worn? character)
+      :contents (into #{} (mapcat #(map first (inventory/targets %))) active)
+      :shares (into {} (for [k (distinct (mapcat #(map :key (inventory/tracked %)) active))]
+                         [k (inventory/shares character k)]))})))
 
 (reg-sub
  :entity-values
@@ -270,6 +424,26 @@
    (-> db :user-data :user-data :pending-email)))
 
 (reg-sub
+ :preferred-name
+ (fn [db _]
+   (-> db :user-data :user-data :preferred-name)))
+
+(reg-sub
+ :preferred-name-enabled?
+ (fn [db _]
+   (boolean (-> db :user-data :user-data :preferred-name-enabled?))))
+
+(reg-sub
+ :artist-credit
+ (fn [db _]
+   (-> db :user-data :user-data :artist-credit)))
+
+(reg-sub
+ :account-save-status
+ (fn [db [_ k]]
+   (get db k)))
+
+(reg-sub
  :send-updates?
  (fn [db _]
    (boolean (-> db :user-data :user-data :send-updates?))))
@@ -278,6 +452,11 @@
  :email-change-sent?
  (fn [db _]
    (:email-change-sent? db)))
+
+(reg-sub
+ :sessions-withdraw-error
+ (fn [db [_]]
+   (:sessions-withdraw-error db)))
 
 (reg-sub
  :email-change-error
@@ -317,33 +496,137 @@
    immediately; rapid changes batch until quiet for this many ms."
   500)
 
-(defn- debounced-build-sub
+(defn debounced-build-sub
   "reg-sub-raw handler: wraps entity/build with leading+trailing edge
-   debounce. Dropdown changes compute instantly; rapid keystrokes batch."
+   debounce. Dropdown changes compute instantly; rapid keystrokes batch.
+
+   Public for built-character-debounce-test."
   [char-sub tmpl-sub]
   (let [timeout-id (atom nil)
         last-run   (atom 0)
-        result     (ra/atom (built-character @char-sub @tmpl-sub))
+        c0         @char-sub
+        t0         @tmpl-sub
+        ;; What `result` reflects, so a notification carrying no change is a
+        ;; no-op rather than a trailing rebuild of what was just built.
+        built-from (atom [c0 t0])
+        result     (ra/atom (built-character c0 t0))
         wk         (gensym "build-")
         do-build   (fn []
                      (reset! last-run (.now js/Date))
-                     (reset! result (built-character @char-sub @tmpl-sub)))
+                     (let [c @char-sub
+                           t @tmpl-sub]
+                       (reset! built-from [c t])
+                       (reset! result (built-character c t))))
+        ;; Both inputs derive from app-db, so one interaction dirties both and this watch fires
+        ;; twice, one input at a time. Building on the first notice would pair the new character
+        ;; with the old template; coalescing to a microtask builds once, from values that agree,
+        ;; still within the same frame.
+        pending    (atom false)
+        disposed?  (atom false)
+        settled    (fn []
+                     (reset! pending false)
+                     (when-not @disposed?
+                     (let [[bc bt] @built-from]
+                       ;; identical?, not =: reactions only notify on a real
+                       ;; change, and deep-comparing a template costs more than
+                       ;; the rebuild it would save.
+                       (when-not (and (identical? bc @char-sub)
+                                      (identical? bt @tmpl-sub))
+                         (when-let [tid @timeout-id] (js/clearTimeout tid))
+                         (if (>= (- (.now js/Date) @last-run) build-debounce-ms)
+                           (do-build)
+                           (reset! timeout-id
+                                   (js/setTimeout do-build build-debounce-ms)))))))
         on-change  (fn [_ _ _ _]
-                     (when-let [tid @timeout-id] (js/clearTimeout tid))
-                     (if (>= (- (.now js/Date) @last-run) build-debounce-ms)
-                       (do-build)
-                       (reset! timeout-id
-                               (js/setTimeout do-build build-debounce-ms))))]
+                     (when-not @pending
+                       (reset! pending true)
+                       (js/queueMicrotask settled)))]
     (add-watch char-sub wk on-change)
     (add-watch tmpl-sub wk on-change)
     (ra/make-reaction
      (fn [] @result)
      :on-dispose (fn []
+                   ;; A microtask queued just before disposal would otherwise
+                   ;; run against torn-down inputs.
+                   (reset! disposed? true)
                    (remove-watch char-sub wk)
                    (remove-watch tmpl-sub wk)
                    (when-let [tid @timeout-id]
                      (js/clearTimeout tid))))))
 
+;; Held picks (the planned hold) as the builder shows them: each one's name and what brings it
+;; back (picks/describe-held), from the builder's own debounced build.
+(reg-sub :orcpub.dnd.e5/planned-picks (fn [db _] (get db :orcpub.dnd.e5/planned-picks [])))
+(reg-sub :orcpub.dnd.e5/restore-notice (fn [db _] (get db :orcpub.dnd.e5/restore-notice)))
+
+;; The on-open notice's choices, described (name, what brings each back); hit-point rolls left out.
+(reg-sub
+ :orcpub.dnd.e5/open-notice-held
+ :<- [:orcpub.dnd.e5/held-picks]
+ :<- [:orcpub.dnd.e5/open-notice]
+ (fn [[held {notice :held}] _]
+   (let [shown (set (map :address notice))]
+     (filterv (fn [{{:keys [address]} :record}]
+                (and (shown address) (not (some #{:hit-points} address))))
+              held))))
+(reg-sub :orcpub.dnd.e5/open-notice (fn [db _] (get db :orcpub.dnd.e5/open-notice)))
+
+(reg-sub
+ :orcpub.dnd.e5/held-picks
+ :<- [:built-template]
+ :<- [:character]
+ :<- [:orcpub.dnd.e5/planned-picks]
+ :<- [:built-character]
+ (fn [[template character planned built] _]
+   (when (and (seq planned) (seq template))
+     (try (picks/describe-held template character planned built)
+          (catch :default e
+            (js/console.error "Planned picks could not be described." e)
+            nil)))))
+
+;; Every pick the character stores, for the Choices list (picks/choices).
+(reg-sub
+ :orcpub.dnd.e5/choices
+ :<- [:built-template]
+ :<- [:character]
+ (fn [[template character] _]
+   (when (seq template)
+     (try (picks/choices template character)
+          (catch :default e
+            (js/console.error "The Choices list could not be built." e)
+            [])))))
+
+;; Held picks whose own section is not on screen: they show under their class instead. Hit-point
+;; rolls still come back but are not listed; five "Average" lines say nothing.
+(reg-sub
+ :orcpub.dnd.e5/held-off-screen
+ :<- [:orcpub.dnd.e5/held-picks]
+ :<- [:available-selections]
+ (fn [[held available] _]
+   (let [open (set (map (comp vec entity/actual-path) available))]
+     (remove (fn [{{:keys [address]} :record}]
+               (or (open (pop address)) (some #{:hit-points} address)))
+             held))))
+
+(reg-sub
+ :orcpub.dnd.e5/held-for-class
+ :<- [:orcpub.dnd.e5/held-off-screen]
+ (fn [held [_ cls]]
+   (vec (filter #(= [:class cls] (take 2 (get-in % [:record :address]))) held))))
+
+(reg-sub
+ :orcpub.dnd.e5/held-by-section
+ :<- [:orcpub.dnd.e5/held-picks]
+ (fn [held _] (group-by (comp pop :address :record) held)))
+
+(reg-sub
+ :orcpub.dnd.e5/held-at
+ :<- [:orcpub.dnd.e5/held-by-section]
+ (fn [by-section [_ path]] (get by-section (vec path))))
+
+;; The BUILDER's in-progress character. Ignores query args, so [:built-character]
+;; and [:built-character nil] are two cache keys for the same thing -- and that
+;; means two debounced builds per change. Always subscribe with no argument.
 (reg-sub-raw
  :built-character
  (fn [_ _]
@@ -386,52 +669,35 @@
  (fn [db [_ name]]
    (get-in db [:expanded-items name])))
 
-;; API-backed subscriptions — use handle-api-response for consistent
-;; status handling with sensible 401/500 defaults and catch-all logging.
-(reg-sub-raw
-  ::char5e/characters
-  (fn [app-db [_ login-optional?]]
-    (when (:token (:user-data @app-db))
-      (go (dispatch [:set-loading true])
-          (let [response (<! (http/get (url-for-route routes/dnd-e5-char-summary-list-route)
-                                       {:headers (auth-headers @app-db)}))]
-            (dispatch [:set-loading false])
-            (handle-api-response response
-              #(dispatch [::char5e/set-characters (:body response)])
-              :on-401 #(when-not login-optional? (dispatch [:route-to-login]))
-              :context "fetch characters"))))
-    (ra/make-reaction
-     (fn [] (get @app-db ::char5e/characters [])))))
+;; Subscriptions that load from the server; see orcpub.dnd.e5.api-subs.
 
-(reg-sub-raw
-  ::party5e/parties
-  (fn [app-db [_ login-optional?]]
-    (when (:token (:user-data @app-db))
-      (go (dispatch [:set-loading true])
-          (let [response (<! (http/get (url-for-route routes/dnd-e5-char-parties-route)
-                                       {:headers (auth-headers @app-db)}))]
-            (dispatch [:set-loading false])
-            (handle-api-response response
-              #(dispatch [::party5e/set-parties (:body response)])
-              :on-401 #(when-not login-optional? (dispatch [:route-to-login]))
-              :context "fetch parties"))))
-    (ra/make-reaction
-     (fn [] (get @app-db ::char5e/parties [])))))
+(reg-api-sub
+ {:sub-key    ::char5e/characters
+  :route      routes/dnd-e5-char-summary-list-route
+  :db-key     ::char5e/characters
+  :set-event  ::char5e/set-characters
+  :on-401     (fn [[_ login-optional?]]
+                (when-not login-optional? (dispatch [:route-to-login])))
+  :context    "fetch characters"})
 
-(reg-sub-raw
-  :user
-  (fn [app-db [_ required?]]
-    (when (:token (:user-data @app-db)) ;; guard: skip HTTP when not logged in
-     (go (let [hdrs (auth-headers @app-db)
-              response (<! (http/get (url-for-route routes/user-route) {:headers hdrs}))]
-          (handle-api-response response
-            (fn [])
-            :on-401 #(do (dispatch [:set-user-data (dissoc (:user-data @app-db) :user-data :token)])
-                         (when required? (dispatch [:route-to-login])))
-            :on-500 #(when required? (dispatch (show-generic-error)))
-            :context "fetch user"))))
-    (ra/make-reaction
-     (fn [] (get @app-db :user [])))))
+(reg-api-sub
+ {:sub-key    ::party5e/parties
+  :route      routes/dnd-e5-char-parties-route
+  ;; The list lives under ::char5e/parties, where ::party5e/set-parties writes it; rename both
+  ;; together.
+  :db-key     ::char5e/parties
+  :set-event  ::party5e/set-parties
+  :on-401     (fn [[_ login-optional?]]
+                (when-not login-optional? (dispatch [:route-to-login])))
+  :context    "fetch parties"})
+
+
+;; The account as GET /user last answered (:verify-user-session at start, :login-success), with
+;; :follow-user and :unfollow-user updating its :following. Read only: subscribing fetches nothing.
+(reg-sub
+ :user
+ (fn [db _]
+   (:user db)))
 
 (reg-sub
  :following-users
@@ -451,19 +717,12 @@
  (fn [parties _]
    (common/map-by-id parties)))
 
-(reg-sub-raw
-  ::folder5e/folders
-  (fn [app-db _]
-    (when (:token (:user-data @app-db))
-      (go (dispatch [:set-loading true])
-          (let [response (<! (http/get (url-for-route routes/dnd-e5-char-folders-route)
-                                       {:headers (auth-headers @app-db)}))]
-            (dispatch [:set-loading false])
-            (handle-api-response response
-              #(dispatch [::folder5e/set-folders (:body response)])
-              :context "fetch folders"))))
-    (ra/make-reaction
-     (fn [] (get @app-db ::folder5e/folders [])))))
+(reg-api-sub
+ {:sub-key    ::folder5e/folders
+  :route      routes/dnd-e5-char-folders-route
+  :db-key     ::folder5e/folders
+  :set-event  ::folder5e/set-folders
+  :context    "fetch folders"})
 
 (reg-sub
  ::folder5e/folder-map
@@ -509,26 +768,100 @@
    (get character-map id)))
 
 
+(reg-sub
+ ::content-recon/former-key-indexes
+ :<- [:orcpub.dnd.e5/plugins]
+ :<- [::content-recon/offered-keys]
+ :<- [::content-recon/offered-by-type]
+ (fn [[plugins offered offered-by-type] _]
+   (content-recon/former-key-indexes plugins offered offered-by-type)))
+
+(defn page-settler
+  "A fn of [template character] returning `character` without the picks that no longer apply
+   (`picks/update-planned`, empty hold), for pages. It settles again only when the character (by
+   value) or the template (identical?) changed; a failure is logged and `character` returned."
+  []
+  (let [memo (atom nil)]
+    (fn [template character]
+      (let [[t c out] @memo]
+        (if (and (identical? t template) (= c character))
+          out
+          (let [out (try (:character (picks/update-planned template character []))
+                         (catch :default e
+                           (js/console.error "Picks were not settled for this page." e)
+                           character))]
+            (reset! memo [template character out])
+            out))))))
+
+(defn shown-character
+  "What a saved character's page shows of the healed character `healed`: with `template` (else as
+   is) the picks that no longer apply left out by `settle` (a `page-settler`), then packs chosen
+   before kits existed made kits (inventory.cljc), so a held pack makes none. Returns the character."
+  [settle template healed]
+  (:character (inventory/repair (if (seq template) (settle template healed) healed))))
+
+;; A saved character with its picks healed (heal-sites, content_reconciliation.cljs). Never stored.
 (reg-sub-raw
   ::char5e/character
   (fn [app-db [_ id :as args]]
-    (let [int-id (when id (js/parseInt id))]
+    (let [int-id (when id (js/parseInt id))
+          settle (page-settler)]
       (when (some? int-id)
-        (go (dispatch [:set-loading true])
-            (let [response (<! (http/get (url-for-route
-                                           routes/dnd-e5-char-route
-                                           :id int-id)))]
-              (dispatch [:set-loading false])
-              (handle-api-response response
-                #(dispatch [::char5e/set-character
-                            int-id
-                            (char5e/from-strict (:body response))])
-                :context (str "fetch character " int-id)))))
+        (let [gen (event-utils/loading-gen @app-db)]
+          (go (dispatch [:set-loading true gen])
+              (let [response (<! (http/get (url-for-route
+                                             routes/dnd-e5-char-route
+                                             :id int-id)))]
+                (dispatch [:set-loading false gen])
+                (handle-api-response response
+                  #(let [body (:body response)]
+                     (if (http/decode-failed? body)
+                       ;; Unreadable even after self-heal: flag the load as failed so the page shows
+                       ;; a recovery panel (delete / go to list). Feeding the marker to from-strict
+                       ;; would silently build a blank default character.
+                       (dispatch [::char5e/set-character-load-error int-id body])
+                       (do (dispatch [::char5e/set-character-load-error int-id nil])
+                           ;; Before the character, so its first build already has them.
+                           (dispatch [::mi5e/set-character-custom-items int-id
+                                      (::char5e/custom-items body) (::se/owner body)])
+                           (dispatch [::char5e/set-character int-id (char5e/from-strict body)]))))
+                  :context (str "fetch character " int-id))))))
       (ra/make-reaction
        (fn []
          (if int-id
-           (get-in @app-db [::char5e/character-map int-id] {})
+           (shown-character settle
+                            (get @app-db :orcpub.dnd.e5.autosave-fx/cached-template)
+                            (:character (content-recon/reconcile-former-keys
+                                         (get-in @app-db [::char5e/character-map int-id] {})
+                                         @(subscribe [::content-recon/former-key-indexes]))))
            (get @app-db :character)))))))
+
+;; Records that a character's server response could not be decoded even after self-heal; the
+;; character page shows an in-place recovery panel with a copyable report instead of a blank
+;; sheet. `marker` is the http-safe decode-error map (raw body + reader error); nil clears it.
+(reg-event-db
+ ::char5e/set-character-load-error
+ (fn [db [_ id marker]]
+   (if marker
+     (assoc-in db [::char5e/character-load-errors id]
+               {:error (get marker http/error-key)
+                :raw   (get marker http/raw-key)})
+     (update db ::char5e/character-load-errors dissoc id))))
+
+(reg-sub
+ ::char5e/character-load-error?
+ (fn [db [_ id]]
+   (contains? (::char5e/character-load-errors db) (when id (js/parseInt id)))))
+
+(reg-sub
+ ::char5e/character-load-error-info
+ (fn [db [_ id]]
+   (get-in db [::char5e/character-load-errors (when id (js/parseInt id))])))
+
+(reg-sub
+ ::char5e/character-report-status
+ (fn [db [_ id]]
+   (get-in db [:character-report-status (when id (js/parseInt id))])))
 
 (reg-sub
  ::char5e/character-changed?
@@ -572,6 +905,8 @@
  (fn [[selected-plugin-options template] _]
    (built-template template selected-plugin-options)))
 
+;; A SAVED character, by id. Not interchangeable with :built-character: its
+;; ::char5e/character input fetches over HTTP for a non-nil id.
 (reg-sub-raw
  ::char5e/built-character
  (fn [_ [_ id]]
@@ -588,6 +923,16 @@
  :login-message-shown?
  (fn [db _]
    (:login-message-shown? db)))
+
+(reg-sub
+ :turnstile-blocked?
+ (fn [db _]
+   (boolean (:turnstile-blocked? db))))
+
+(reg-sub
+ :login-challenge?
+ (fn [db _]
+   (boolean (:login-challenge? db))))
 
 (reg-sub
  :message
@@ -614,10 +959,25 @@
  (fn [db _]
    (:message-type db)))
 
+;; What the device says it is. For what the device can do (a keyboard for
+;; ctrl+click), not for layout.
 (reg-sub
- :device-type
+ :ua-device-type
  (fn [db _]
    (:device-type db)))
+
+;; The layout to draw, which follows the window width. Every view keys off this.
+(reg-sub
+ :narrow-screen?
+ (fn [db _]
+   (:narrow-screen? db)))
+
+(reg-sub
+ :device-type
+ :<- [:ua-device-type]
+ :<- [:narrow-screen?]
+ (fn [[device narrow?] _]
+   (user-agent/layout-type device narrow?)))
 
 (reg-sub
  :mobile?
@@ -707,6 +1067,7 @@
    ::char5e/actions char5e/actions
    ::char5e/image-url char5e/image-url
    ::char5e/image-url-failed char5e/image-url-failed
+   ::char5e/portrait char5e/portrait
    ::char5e/faction-image-url char5e/faction-image-url
    ::char5e/faction-image-url-failed char5e/faction-image-url-failed
    ::char5e/personality-trait-1 char5e/personality-trait-1
@@ -718,6 +1079,7 @@
    ::char5e/description char5e/description
    ::char5e/notes char5e/notes
    ::char5e/critical-hit-values char5e/critical-hit-values
+   ::char5e/weapon-masteries char5e/weapon-masteries
    ::char5e/crit-values-str char5e/crit-values-str
    ::char5e/number-of-attacks char5e/number-of-attacks
    ::char5e/has-weapon-prof char5e/has-weapon-prof
@@ -725,6 +1087,8 @@
    ::char5e/weapon-damage-modifier-fn char5e/weapon-damage-modifier-fn
    ::char5e/best-weapon-attack-modifier-fn char5e/best-weapon-attack-modifier-fn
    ::char5e/best-weapon-damage-modifier-fn char5e/best-weapon-damage-modifier-fn
+   ::char5e/best-weapon-ability-modifier-fn char5e/best-weapon-ability-modifier-fn
+   ::char5e/weapon-save-dc-fn char5e/weapon-save-dc-fn
    ::char5e/total-levels char5e/total-levels
    ::char5e/class-level-fn char5e/class-level-fn
    ::char5e/dual-wield-weapon-fn char5e/dual-wield-weapon-fn
@@ -739,6 +1103,19 @@
    ::char5e/worn-armor char5e/worn-armor
    ::char5e/wielded-shield char5e/wielded-shield
    ::char5e/attuned-magic-items char5e/attuned-magic-items})
+
+(reg-sub
+ :weapon-roll/chain
+ (fn [db _] (:weapon-roll/chain db)))
+
+(reg-sub
+ :weapon-roll/mode
+ (fn [db _] (:weapon-roll/mode db :normal)))
+
+(reg-sub
+ :orcpub.dnd.e5.weapons/mastery-definitions
+ ;; Empty here: the 2024 definitions come from the 5.5 line (edition-machinery-split.md).
+ (fn [_ _] {}))
 
 (doseq [[sub-key char-fn] character-subs]
   (reg-sub
@@ -882,6 +1259,21 @@
    (:search-text db)))
 
 (reg-sub
+ :srd
+ (fn [db [_ kind]]
+   (get-in db [:srd kind])))
+
+(reg-sub
+ :srd-failed?
+ (fn [db [_ kind]]
+   (get-in db [:srd-failed kind])))
+
+(reg-sub
+ :srd-scroll-target
+ (fn [db _]
+   (:srd-scroll-target db)))
+
+(reg-sub
  :search-results
  (fn [db _]
    (:search-results db)))
@@ -950,21 +1342,32 @@
  (fn [spells _]
    (common/aloof-sort-by :name spells)))
 
-(reg-sub
- ::char5e/filtered-spells
- :<- [:db]
- :<- [::char5e/sorted-spells]
- (fn [[db sorted-spells] _]
-   (or (::char5e/filtered-spells db)
-       sorted-spells)))
+(defn reg-filtered-sub
+  "Registers `sub-key` composing `sorted-sub-vec` and `text-filter-sub-vec`: the sorted input
+   unchanged when the filter text is absent or shorter than `min-length`, else
+   `(filter-fn filter-text sorted)`. Recomputes whenever either input changes; per keystroke only
+   the filter step re-runs, since the sorted sub is cached."
+  [sub-key sorted-sub-vec text-filter-sub-vec filter-fn min-length]
+  (reg-sub sub-key
+    (fn [_ _]
+      [(subscribe sorted-sub-vec)
+       (subscribe text-filter-sub-vec)])
+    (fn [[sorted filter-text] _]
+      (if (and filter-text (>= (count filter-text) min-length))
+        (filter-fn filter-text sorted)
+        sorted))))
 
-(reg-sub
- ::char5e/filtered-items
- :<- [:db]
- :<- [::char5e/sorted-items]
- (fn [[db sorted-items] _]
-   (or (::char5e/filtered-items db)
-       sorted-items)))
+(reg-filtered-sub ::char5e/filtered-spells
+                  [::char5e/sorted-spells]
+                  [::char5e/spell-text-filter]
+                  compute/filter-spells
+                  3)
+
+(reg-filtered-sub ::char5e/filtered-items
+                  [::char5e/sorted-items]
+                  [::char5e/item-text-filter]
+                  compute/filter-items
+                  3)
 
 (reg-sub
   ::char5e/monster-sort-criteria
@@ -1061,6 +1464,10 @@
             ::char5e/prepared-spells-by-class])))
 
 (reg-sub
+ ::char5e/rest-result
+ (fn [db _] (::char5e/rest-result db)))
+
+(reg-sub
  ::char5e/feature-used?
  (fn [[_ id units nm]]
    (subscribe [::char5e/features-used id]))
@@ -1080,6 +1487,42 @@
  :theme
  (fn [db _]
    (get-in db [:user-data :theme])))
+
+;; Which picture the character shows: :portrait, :image or nil (char5e/shown-picture).
+(reg-sub
+ :portrait/shown
+ (fn [db _]
+   (char5e/shown-picture (get-in db [:character :orcpub.entity/values]))))
+
+;; The picture link being drafted in the portrait editor, applied only by "Use this picture".
+(reg-sub
+ :portrait/link-draft
+ (fn [db _]
+   (:portrait/link-draft db)))
+
+;; Whether the portrait editor shows the compositor (:compose) or the picture link (:link).
+(reg-sub
+ :portrait/mode
+ (fn [db _]
+   (or (:portrait/mode db) :compose)))
+
+;; Whether the portrait editor's Randomize keeps the current colours.
+(reg-sub
+ :portrait/keep-colours?
+ (fn [db _]
+   (boolean (:portrait/keep-colours? db))))
+
+(reg-sub
+ :dark-button-text?
+ (fn [db _]
+   (boolean (get-in db [:user-data :dark-button-text?]))))
+
+;; The player's PDF file name choices as saved (this browser, and the account when signed in);
+;; pdf-spec/file-name-defaults fills what is missing.
+(reg-sub
+ ::char5e/file-name-format
+ (fn [db _]
+   (get-in db [:user-data :pdf-file-name] {})))
 
 (reg-sub
  ::show-class-source-suffix
@@ -1323,9 +1766,42 @@
    (-> db ::char5e/exclude-spell-cards-print? not)))
 
 (reg-sub
+ ::char5e/print-magic-item-cards?
+ (fn [db _]
+   (boolean (::char5e/include-magic-item-cards? db))))
+
+(reg-sub
  ::char5e/print-spell-card-dc-mod?
  (fn [db _]
    (-> db ::char5e/exclude-spell-cards-by-dc-mod? not)))
+
+(reg-sub
+ ::char5e/print-card-back-logo?
+ (fn [db _]
+   ;; Positive flag, default off — card backs stay text-only unless opted in.
+   (boolean (::char5e/print-card-back-logo? db))))
+
+(reg-sub
+ ::char5e/card-back-logo-faded?
+ (fn [db _]
+   ;; Card-back logo treatment: default (false) = solid black; true = faded
+   ;; brand-orange watermark (color printers). Only meaningful when the logo is
+   ;; on and printer-friendly B&W mode is off.
+   (boolean (::char5e/card-back-logo-faded? db))))
+
+(reg-sub
+ ::char5e/print-bw?
+ (fn [db _]
+   ;; Printer-friendly monochrome: solid-black spell-card icons + forced
+   ;; solid-black card-back logo (no color anywhere). Default off.
+   (boolean (::char5e/print-bw? db))))
+
+(reg-sub
+ ::char5e/bw-faded?
+ (fn [db _]
+   ;; B&W icon style: default (false) = solid black with white-halo labels;
+   ;; true = faded grayscale icons. Only meaningful when print-bw? is on.
+   (boolean (::char5e/bw-faded? db))))
 
 
 (reg-sub
@@ -1347,6 +1823,19 @@
  ::char5e/print-character-sheet-style?
  (fn [db [_ id]]
    (get db ::char5e/print-character-sheet-style?)))
+
+(reg-sub
+ ::char5e/spellbook-options
+ ;; The spellbook export options; pdf-spec fills in their defaults. :print-spellbook? is
+ ;; false until ticked.
+ (fn [db _]
+   (assoc (get db ::char5e/spellbook-options)
+          :print-spellbook? (boolean (::char5e/print-spellbook? db)))))
+
+(reg-sub
+ ::char5e/spell-layout
+ (fn [db _]
+   (get db ::char5e/spell-layout)))
 
 (reg-sub
  ::char5e/delete-confirmation-shown?
@@ -1411,6 +1900,11 @@
    (:conflict-resolution db)))
 
 (reg-sub
+ :source-name-choice
+ (fn [db _]
+   (:source-name-choice db)))
+
+(reg-sub
  :conflict-resolution-active?
  (fn [db _]
    (get-in db [:conflict-resolution :active?])))
@@ -1469,13 +1963,71 @@
     :feats feats}))
 
 (reg-sub
+ :orcpub.dnd.e5/repairs-dismissed
+ (fn [db _] (or (:orcpub.dnd.e5/repairs-dismissed db) #{})))
+
+(reg-sub
+ :orcpub.dnd.e5/suggested-repairs
+ :<- [:orcpub.dnd.e5/plugins]
+ :<- [::content-recon/offered-by-type]
+ :<- [:orcpub.dnd.e5/repairs-dismissed]
+ (fn [[plugins offered dismissed] _]
+   (vec (remove #(contains? dismissed ((juxt :source :type :key :link :target) %))
+                (library/suggested-repairs plugins offered)))))
+
+(reg-sub
+ :orcpub.dnd.e5/pre-fix-at
+ (fn [db _] (:orcpub.dnd.e5/pre-fix-at db)))
+
+(reg-sub
+ :orcpub.dnd.e5/dangling-links
+ :<- [:orcpub.dnd.e5/plugins]
+ :<- [::content-recon/offered-by-type]
+ (fn [[plugins offered] _]
+   (library/dangling plugins offered)))
+
+;; The same for a share link's content, which My Content does not show: the share banner names
+;; these, as they are not offered.
+(reg-sub
+ :orcpub.dnd.e5/shared-dangling
+ :<- [:orcpub.dnd.e5/shared-plugins]
+ :<- [::content-recon/offered-by-type]
+ (fn [[shared offered] _]
+   (library/dangling shared offered)))
+
+(reg-sub
+ ::content-recon/offered-keys
+ (fn [db _]
+   (::content-recon/offered-keys db)))
+
+(reg-sub
+ ::content-recon/offered-by-type
+ (fn [db _]
+   (::content-recon/offered-by-type db)))
+
+(reg-sub
+ :orcpub.dnd.e5/relink-question
+ (fn [db _]
+   (let [q (:orcpub.dnd.e5/relink-question db)]
+     (when (and q (= (:character-id q) (get-in db [:character :db/id]))) q))))
+
+(reg-sub
+ ::content-recon/choice-tags
+ (fn [db _]
+   (::content-recon/choice-tags db)))
+
+(reg-sub
  ::char5e/missing-content-report
  (fn [_]
    [(subscribe [:character])
-    (subscribe [::char5e/available-content])])
- (fn [[character available-content]]
+    (subscribe [::char5e/available-content])
+    (subscribe [::content-recon/offered-keys])
+    (subscribe [::content-recon/choice-tags])
+    (subscribe [::content-recon/offered-by-type])])
+ (fn [[character available-content offered choice-tags offered-by-type]]
    (when character
-     (content-recon/generate-missing-content-report character available-content))))
+     (content-recon/generate-missing-content-report character available-content offered choice-tags
+                                                    offered-by-type))))
 
 (reg-sub
  ::char5e/has-missing-content?
@@ -1544,3 +2096,17 @@
  :<- [::char5e/char-has-faction-pic?]
  (fn [[characters name-filter level-filters class-filters has-portrait? has-faction-pic?] _]
    (char-filter/filter-characters characters name-filter level-filters class-filters has-portrait? has-faction-pic?)))
+
+(reg-sub
+ ::char5e/image-bytes
+ (fn [db _]
+   ;; URL -> {:mime :data}, or :pending / :unavailable. See the capture events for
+   ;; why these are held here and not on the character.
+   (:image-bytes db)))
+
+(reg-sub
+ ::char5e/image-server-reach
+ (fn [db _]
+   ;; URL -> :asking / :yes / :no, for pictures the browser could not read. Only
+   ;; :no means nobody can fetch it, and only then does the builder speak up.
+   (:image-server-reach db)))

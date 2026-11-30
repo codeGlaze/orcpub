@@ -1,13 +1,8 @@
 # Pedestal 0.5.1 → 0.7.0
 
-## Version Pin
+## Version
 
-Pedestal is pinned to **0.7.0** in `project.clj`. This is intentional:
-
-- **0.7.0** uses Jetty 11, which is compatible with figwheel-main's Ring adapter
-- **0.7.1+** and **0.8.x** use Jetty 12, which removes `ScopedHandler` — causing `NoClassDefFoundError` at startup when figwheel-main is running
-
-This pin stays until figwheel-main supports Jetty 12.
+This page describes the 0.5.1 to 0.7.0 move. Pedestal 0.8.3 on Jetty 12.1.15 is current; see [pedestal-0.8.md](pedestal-0.8.md).
 
 ## Breaking Changes
 
@@ -51,7 +46,7 @@ In CSP Level 3 browsers (all modern browsers), `strict-dynamic` causes the brows
 1. `nonce-interceptor` (in `pedestal.clj`) generates a 128-bit nonce per request
 2. The nonce is stored in `[:request :csp-nonce]` for templates to read
 3. On `:leave`, the interceptor sets the `Content-Security-Policy` header with the nonce
-4. **Dev mode**: The nonce interceptor is a no-op — no nonce is generated, no CSP header is added. Pedestal 0.7's built-in `secure-headers` still applies its own defaults, but the custom nonce header is skipped entirely. This avoids flooding the browser console with Report-Only violations from Figwheel's inline scripts.
+4. **Dev mode**: The nonce interceptor is a no-op — no nonce is generated, no CSP header is added. Pedestal 0.7's built-in `secure-headers` still applies its own defaults, but the custom nonce header is skipped entirely. This is what lets Figwheel's inline scripts and its `ws://localhost:3449` connection through: the policy is not softened, it is simply not sent. (Earlier revisions of this file called that a "Report-Only" mode. No such mode exists here — nothing has ever emitted `Content-Security-Policy-Report-Only`.)
 5. **Prod mode**: Enforcing `Content-Security-Policy` with per-request nonces
 
 **Configuration** via `CSP_POLICY` env var (see `.env.example`):

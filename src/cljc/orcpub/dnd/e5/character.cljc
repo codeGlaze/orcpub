@@ -4,6 +4,8 @@
             #?(:clj [clojure.spec.test.alpha :as stest])
             #?(:cljs [cljs.spec.test.alpha :as stest])
             [clojure.string :as s]
+            #?(:clj [clojure.edn :as edn])
+            #?(:cljs [cljs.reader :as reader])
             [orcpub.entity-spec :as es]
             [orcpub.dice :as dice]
             [orcpub.common :as common]
@@ -516,6 +518,33 @@
 (defn flat-spells [spells-known]
   (->> spells-known vals (map vals) flatten))
 
+(defn slot-castable?
+  "Whether a known spell can be cast from spell slots. Takes a ?spells-known entry; its
+   `:casting` map is in plan-spell-uses-by-source.md. True without one (a class spell) and for a
+   slot limit; false for `:slots :none`."
+  [{:keys [casting]}]
+  (not= :none (get casting :slots :any)))
+
+(defn- times-per
+  "A uses map {:amount n :units u} as text: \"once/long rest\", \"3 times/day\"."
+  [{:keys [amount units] :or {amount 1}}]
+  (str (case amount 1 "once" 2 "twice" (str amount " times"))
+       "/" (s/replace (name units) #"-" " ")))
+
+(defn casting-note
+  "How a known spell is cast besides ordinary slots, as short sheet text, or nil for a plain slot
+   spell. Takes a ?spells-known entry: \"2nd level, once/long rest\", \"at will\", \"once/long
+   rest, or a slot\" (free casts and slots), \"once/long rest, using a slot\" (a slot limit)."
+  [{{:keys [free slots] :or {slots :any}} :casting}]
+  (let [parts (cond-> []
+                (:level free) (conj (str (common/ordinal (:level free)) " level"))
+                (:at-will free) (conj "at will")
+                (:units free) (conj (times-per free))
+                (and (:units free) (= :any slots)) (conj "or a slot")
+                (map? slots) (conj (str (times-per slots) ", using a slot")))]
+    (when (seq parts)
+      (s/join ", " parts))))
+
 (defn spells-known-modes [built-char]
   (get-prop built-char :spells-known-modes))
 
@@ -524,6 +553,21 @@
 
 (defn pact-magic? [built-char]
   (get-prop built-char :pact-magic?))
+
+(defn shared-spell-slots
+  "The slot table every non-pact caster draws on.
+
+   5e gives a multiclass ONE table from combined caster levels, so this is shared
+   rather than per class. spell-slots is this plus pact-spell-slots, added -- and
+   the addition is lossy, since a Warlock beside another caster has two pools and
+   one number."
+  [built-char]
+  (get-prop built-char :shared-spell-slots))
+
+(defn pact-spell-slots
+  "A Warlock's Pact Magic slots, which are a separate pool at their own level."
+  [built-char]
+  (get-prop built-char :pact-spell-slots))
 
 (defn spell-slot-factors [built-char]
   (get-prop built-char :spell-slot-factors))
@@ -588,6 +632,12 @@
 (defn critical-hit-values [built-char]
   (get-prop built-char :critical))
 
+(defn weapon-masteries
+  "The weapon kinds whose Weapon Mastery the character can use: a set of base weapon keys
+  (2024 rules), or nil when nothing grants any. Takes the built character."
+  [built-char]
+  (get-prop built-char :weapon-masteries))
+
 (defn crit-values-str [built-char]
   (let [critical-hit-values (critical-hit-values built-char)]
     (if (> (count critical-hit-values) 1)
@@ -617,6 +667,19 @@
 
 (defn best-weapon-damage-modifier-fn [built-char]
   (get-prop built-char :best-weapon-damage-modifier))
+
+(defn weapon-save-dc-fn
+  "A fn of a weapon giving its own save DC (Topple's): 8 + proficiency + the modifier of the
+  ability its attack uses (save-dc-sources.md). No item spell DC bonus is in it."
+  [built-char]
+  (get-prop built-char :weapon-save-dc))
+
+(defn best-weapon-ability-modifier-fn
+  "A fn of a weapon giving the ability modifier an attack with it uses: Str or Dex by the weapon,
+  the better of the two for a finesse weapon. No magic or other damage bonus is in it."
+  [built-char]
+  (let [f (get-prop built-char :weapon-ability-modifier)]
+    (fn [weapon] (max (f weapon false) (f weapon true)))))
 
 (defn option-sources [built-char]
   (get-prop built-char :option-sources))
@@ -678,8 +741,124 @@
 (defn hair [built-char]
   (get-prop built-char ::hair))
 
-(defn image-url [built-char]
-  (get-prop built-char ::image-url))
+(declare shown-values)
+
+(defn- picture-values
+  "The picture fields of `built-char` as an entity-values map, for shown-picture. Returns a map."
+  [built-char]
+  {::portrait (get-prop built-char ::portrait)
+   ::image-url (get-prop built-char ::image-url)
+   ::picture-shown (get-prop built-char ::picture-shown)})
+
+(defn image-url
+  "The image address of `built-char`, or nil when it shows no image (shown-values): with the built
+   portrait shown it is the fallback for a portrait this site cannot draw, which readers draw only
+   after a drawable portrait. Returns a string or nil."
+  [built-char]
+  (::image-url (shown-values (picture-values built-char))))
+
+(defn- sane-tweak
+  "Portrait tweak `t` with only the values the compositor can use: an :override that is a #rrggbb
+   colour, a :shade and :depth that are numbers. nil when `t` is not a map."
+  [t]
+  (when (map? t)
+    (cond-> t
+      (not (and (string? (:override t)) (re-matches #"#[0-9a-fA-F]{6}" (:override t)))) (dissoc :override)
+      (not (number? (:shade t))) (dissoc :shade)
+      (not (number? (:depth t))) (dissoc :depth))))
+
+(defn- sane-colours
+  "Colour slots map `cs` with only the values that can tint: a #rrggbb colour, or \"none\" (no
+   whites) for :whites."
+  [cs]
+  (into {} (filter (fn [[k v]] (and (string? v)
+                                    (or (re-matches #"#[0-9a-fA-F]{6}" v)
+                                        (and (= k :whites) (= v "none"))))))
+        cs))
+
+(defn- sane-portrait
+  "Portrait map `m` without values the compositor cannot read: :layers, :colors and :tweaks that
+   are not maps, colours sane-colours drops, tweaks that are not maps, and tweak values sane-tweak
+   drops. nil when `m` is not a map. A crafted stored portrait must not break the page that shows it
+   (fail-soft-rendering.md)."
+  [m]
+  (when (map? m)
+    (cond-> m
+      (not (map? (:layers m))) (dissoc :layers)
+      (not (map? (:colors m))) (dissoc :colors)
+      (map? (:colors m)) (update :colors sane-colours)
+      (not (map? (:tweaks m))) (dissoc :tweaks)
+      (map? (:tweaks m)) (update :tweaks #(into {} (keep (fn [[k t]] (some->> (sane-tweak t) (vector k)))) %)))))
+
+(def max-portrait-chars
+  "The longest stored portrait read. A full one is about 1.5 KB; anything far past that is not a
+   portrait, and refusing it unread keeps a crafted value from costing the reader."
+  8000)
+
+(defn with-image-url
+  "Entity `values` with image address `url`, which becomes the picture shown when it is not blank
+   (::picture-shown \"image\"). A built portrait is kept. Returns the values."
+  [values url]
+  (cond-> (assoc values ::image-url url)
+    (not (s/blank? url)) (assoc ::picture-shown "image")))
+
+(defn with-saved-portrait
+  "Entity `values` with portrait `draft` saved (as an EDN string, parse-portrait's form); one with
+   any layer becomes the picture shown. An image address is kept. Returns the values."
+  [values draft]
+  (cond-> (assoc values ::portrait (pr-str draft))
+    (seq (:layers draft)) (assoc ::picture-shown "portrait")))
+
+(declare parse-portrait)
+
+(defn shown-picture
+  "Which picture a character shows, from entity `values`: :portrait, :image, or nil for neither.
+   The one ::picture-shown names when it exists; with no choice (characters saved before there was
+   one) or an empty choice, a portrait with layers, else an image address. Returns a keyword or nil."
+  [values]
+  (let [portrait? (boolean (seq (:layers (parse-portrait (::portrait values)))))
+        image? (not (s/blank? (::image-url values)))
+        chosen (::picture-shown values)]
+    (cond
+      (and (= chosen "image") image?) :image
+      (and (= chosen "portrait") portrait?) :portrait
+      portrait? :portrait
+      image? :image)))
+
+(defn shown-values
+  "Entity `values` as readers should see them: showing the image removes the portrait; showing the
+   portrait keeps the image as the fallback for a portrait this site cannot draw, since every reader
+   draws a drawable portrait first. Returns the values."
+  [values]
+  (case (shown-picture values)
+    :image (dissoc values ::portrait)
+    values))
+
+(defn parse-portrait
+  "A stored portrait, an EDN string or an in-memory map, as {:layers {…} :colors {…}
+   :tweaks {…}} through sane-portrait; nil for blank or malformed input, never a throw.
+   Stored as a string because ::se/values cannot hold a nested map (db/schema.clj)."
+  [v]
+  (cond
+    (map? v) (sane-portrait v)
+    (string? v)
+    (when (and (not (s/blank? v)) (<= (count v) max-portrait-chars))
+      (let [parsed (try
+                     #?(:clj (edn/read-string v)
+                        :cljs (reader/read-string v))
+                     ;; Throwable on the JVM: deep nesting overflows the reader's stack with an Error
+                     (catch #?(:clj Throwable :cljs :default) _ nil))]
+        ;; sane-portrait on THIS branch too. It is the one that matters: a
+        ;; stored string is what a client actually persisted, while the map
+        ;; branch only sees in-memory drafts.
+        (sane-portrait parsed)))
+    :else nil))
+
+(defn portrait
+  "The built portrait `built-char` shows, parsed, or nil when it shows an image address instead
+   (shown-picture). Returns a portrait map or nil."
+  [built-char]
+  (parse-portrait (::portrait (shown-values (picture-values built-char)))))
 
 (defn faction-image-url [built-char]
   (get-prop built-char ::faction-image-url))
@@ -825,17 +1004,22 @@
              custom-equipment))))
          (meta equipment))))))
 
+(defn use-class-starting-equipment
+  "`character` with its class starting equipment replaced by `class-option`'s: what the first class
+   brings. Its other stored picks are untouched."
+  [character class-option]
+  (-> character
+      (remove-starting-equipment ::equip/class-starting-equipment?)
+      (add-associated-options (::t/associated-options class-option))))
+
 (defn set-class [character class-key class-index new-class-option]
-  (let [associated-options (::t/associated-options new-class-option)
-        with-new-class (assoc-in
+  (let [with-new-class (assoc-in
                         character
                         [::entity/options :class class-index]
                         {::entity/key class-key
-                         ::entity/options {:levels [{::entity/key :level-1}]}})
-        without-starting-equipment (remove-starting-equipment with-new-class ::equip/class-starting-equipment?)
-        with-new-starting-equipment (add-associated-options without-starting-equipment associated-options)]
+                         ::entity/options {:levels [{::entity/key :level-1}]}})]
     (if (zero? class-index)
-      with-new-starting-equipment
+      (use-class-starting-equipment with-new-class new-class-option)
       with-new-class)))
 
 (defn skill-prof-bonuses [prof-bonus skill-profs skill-expertise default-skill-bonus-fns]

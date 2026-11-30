@@ -6,9 +6,9 @@ name: CI
 
 on:
   push:
-    branches: [develop, main]
+    branches: [integration, develop, main]
   pull_request:
-    branches: [develop, main]
+    branches: [integration, develop, main]
   workflow_dispatch:
 
 permissions:
@@ -19,6 +19,7 @@ jobs:
   detect-stack:
     name: Detect Stack
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     outputs:
       java-version: ${{ steps.detect.outputs.java-version }}
       java-distribution: ${{ steps.detect.outputs.java-distribution }}
@@ -56,65 +57,20 @@ jobs:
   test:
     name: Test & Lint (${{ needs.detect-stack.outputs.stack-label }})
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     needs: detect-stack
 
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Set up JDK ${{ needs.detect-stack.outputs.java-version }}
-        uses: actions/setup-java@v4
+      - name: Set up Leiningen and dependencies
+        uses: ./.github/actions/setup-lein
         with:
-          distribution: ${{ needs.detect-stack.outputs.java-distribution }}
           java-version: ${{ needs.detect-stack.outputs.java-version }}
-
-      - name: Set up Leiningen
-        uses: DeLaGuardo/setup-clojure@12.5
-        with:
-          lein: ${{ needs.detect-stack.outputs.lein-version }}
-
-      - name: Cache Maven dependencies
-        uses: actions/cache@v4
-        with:
-          path: ~/.m2/repository
-          key: ${{ runner.os }}-maven-j${{ needs.detect-stack.outputs.java-version }}-${{ hashFiles('project.clj') }}
-          restore-keys: |
-            ${{ runner.os }}-maven-j${{ needs.detect-stack.outputs.java-version }}-
-
-      - name: Load local libs (pdfbox)
-        run: |
-          mkdir -p ~/.m2/repository/org/
-          cp -rv ./lib/org/* ~/.m2/repository/org/
-
-      # Datomic Pro jars are not committed to git. Download and maven-install
-      # them the same way .devcontainer/post-create.sh does.
-      - name: Install Datomic Pro
-        if: needs.detect-stack.outputs.needs-datomic-pro == 'true'
-        run: |
-          DATOMIC_VERSION=1.0.7482
-          TARGET_DIR="lib/com/datomic/datomic-pro/${DATOMIC_VERSION}"
-          ZIP_PATH="/tmp/datomic-pro-${DATOMIC_VERSION}.zip"
-          DOWNLOAD_URL="https://datomic-pro-downloads.s3.amazonaws.com/${DATOMIC_VERSION}/datomic-pro-${DATOMIC_VERSION}.zip"
-
-          echo "Downloading Datomic Pro ${DATOMIC_VERSION}..."
-          curl --fail --location --silent --show-error -o "$ZIP_PATH" "$DOWNLOAD_URL"
-
-          mkdir -p "${TARGET_DIR}"
-          unzip -q "$ZIP_PATH" -d "${TARGET_DIR}"
-
-          # Flatten nested directory if present (zip contains datomic-pro-VERSION/ subdir)
-          TOP_SUBDIR=$(find "${TARGET_DIR}" -mindepth 1 -maxdepth 1 -type d -print -quit || true)
-          if [ -n "${TOP_SUBDIR}" ] && [ -z "$(find "${TARGET_DIR}" -maxdepth 1 -type f -print -quit)" ]; then
-            mv "${TOP_SUBDIR}"/* "${TARGET_DIR}/"
-            rmdir "${TOP_SUBDIR}"
-          fi
-
-          # Populate ~/.m2 with Datomic Pro artifacts
-          (cd "${TARGET_DIR}" && bash bin/maven-install)
-          echo "Datomic Pro ${DATOMIC_VERSION} installed to local Maven repo"
-
-      - name: Install dependencies
-        run: lein deps
+          java-distribution: ${{ needs.detect-stack.outputs.java-distribution }}
+          lein-version: ${{ needs.detect-stack.outputs.lein-version }}
+          needs-datomic-pro: ${{ needs.detect-stack.outputs.needs-datomic-pro }}
 
       - name: Run linter
         id: lint
@@ -129,6 +85,15 @@ jobs:
             echo '```' >> $GITHUB_STEP_SUMMARY
             exit 1
           fi
+
+      # Warnings may only go down: a new one fails here, by name (docs/kb/ci-signal-plan.md).
+      - name: Lint warnings ratchet
+        run: |
+          set +e
+          python3 scripts/lint-ratchet.py lint-output.txt test/lint-baseline.txt | tee ratchet.txt
+          rc=${PIPESTATUS[0]}
+          tail -1 ratchet.txt >> $GITHUB_STEP_SUMMARY
+          exit $rc
 
       - name: Run tests
         id: test
@@ -171,3 +136,114 @@ jobs:
             test-output.txt
             cljs-output.txt
           retention-days: 7
+
+  # Fails a PR, push or manual run whose shipped libraries carry a critical or high flaw, so a
+  # vulnerable library is caught on its branch, not weeks later on develop's Dependabot alerts.
+  # Accepted alerts, each with a reason and an expiry: osv-scanner.toml.
+  security-scan:
+    name: Library security scan
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    needs: detect-stack
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Leiningen and dependencies
+        uses: ./.github/actions/setup-lein
+        with:
+          java-version: ${{ needs.detect-stack.outputs.java-version }}
+          java-distribution: ${{ needs.detect-stack.outputs.java-distribution }}
+          lein-version: ${{ needs.detect-stack.outputs.lein-version }}
+          needs-datomic-pro: ${{ needs.detect-stack.outputs.needs-datomic-pro }}
+
+      - name: Scan the app's libraries (OSV)
+        run: scripts/security-scan.sh
+
+  # Real IP addresses, email addresses, keys, tokens and password hashes in the commits this run
+  # brings, plus commit author emails (scripts/personal-data-scan.py, .personal-data-allow), then
+  # gitleaks over the same commits for the key formats it knows.
+  personal-data:
+    name: Personal data scan
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Commits to scan
+        id: range
+        env:
+          BASE_REF: ${{ github.base_ref }}
+          BEFORE: ${{ github.event.before }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          if [ -n "$BASE_REF" ]; then RANGE="origin/$BASE_REF..HEAD"
+          elif [ -n "$BEFORE" ] && [ "$BEFORE" != 0000000000000000000000000000000000000000 ]; then RANGE="$BEFORE..HEAD"
+          elif [ -n "$BEFORE" ]; then RANGE="origin/$DEFAULT_BRANCH..HEAD"  # a push that created the branch
+          else RANGE="HEAD~1..HEAD"; fi
+          echo "range=$RANGE" >> "$GITHUB_OUTPUT"; echo "Scanning $RANGE"
+
+      - name: The scan's own table test
+        run: python3 -I scripts/test/personal_data_scan_test.py
+
+      - name: Our rules
+        env:
+          RANGE: ${{ steps.range.outputs.range }}
+        run: python3 -I scripts/personal-data-scan.py --range "$RANGE"
+
+      - name: gitleaks
+        env:
+          RANGE: ${{ steps.range.outputs.range }}
+          GITLEAKS_VERSION: 8.24.3
+          # From the release's gitleaks_8.24.3_checksums.txt; change both together.
+          GITLEAKS_SHA256: 9991e0b2903da4c8f6122b5c3186448b927a5da4deef1fe45271c3793f4ee29c
+        run: |
+          tarball="$RUNNER_TEMP/gitleaks.tar.gz"
+          curl -sSfL -o "$tarball" "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          echo "${GITLEAKS_SHA256}  $tarball" | sha256sum -c -
+          tar -xzf "$tarball" -C "$RUNNER_TEMP" gitleaks
+          "$RUNNER_TEMP/gitleaks" git . --log-opts="$RANGE" --redact --no-banner
+
+  # Dependabot cannot read project.clj, so it never saw the server's libraries. lein pom writes them
+  # as a Maven pom and the action uploads the resolved graph; GitHub then re-checks it against new
+  # advisories by itself. Its own job, so contents: write never reaches a job that runs pull-request
+  # code; push and manual runs only, since alerts read the default branch.
+  dependency-graph:
+    name: Submit Clojure dependencies
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    needs: detect-stack
+    # Not integration: alerts read the default branch, and this job ran only for develop and main.
+    if: github.event_name != 'pull_request' && github.ref_name != 'integration'
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Leiningen and dependencies
+        uses: ./.github/actions/setup-lein
+        with:
+          java-version: ${{ needs.detect-stack.outputs.java-version }}
+          java-distribution: ${{ needs.detect-stack.outputs.java-distribution }}
+          lein-version: ${{ needs.detect-stack.outputs.lein-version }}
+          needs-datomic-pro: ${{ needs.detect-stack.outputs.needs-datomic-pro }}
+
+      # The pom keeps project.clj's declared http Apache URL, which Maven 3.8+ refuses; lein itself
+      # uses the https mirror.
+      - name: Write pom.xml
+        run: |
+          lein pom
+          sed -i 's#http://repository.apache.org#https://repository.apache.org#' pom.xml
+
+      # Pinned to a commit: this third-party action holds write access.
+      - name: Submit the dependency graph
+        uses: advanced-security/maven-dependency-submission-action@fe8d4d650a4b66508612d0683ce4726d51dfe6ac # v4
+        with:
+          directory: .
