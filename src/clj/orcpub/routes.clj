@@ -1426,17 +1426,21 @@
 
 (defn save-item
   "Saves the custom magic item in `transit-params` for the signed-in user, keeping its keys stable
-   (`orcpub.routes.items`). Returns 200 with the saved item, or 400 with the spec failure."
+   (`orcpub.routes.items`). Returns 200 with the saved item, 400 with the spec failure, or 400
+   `{:error :item-name-too-long :limit n}` for a new name over the `:text` field limit."
   [{:keys [transit-params conn identity]}]
-  (if-let [data (spec/explain-data ::mi5e/magic-item transit-params)]
-    {:status 400 :body data}
-    (let [username (:user identity)
-          result (items/with-owner-lock
-                   username
-                   #(let [{:keys [item tx]} (items/identity-for-save (d/db conn) username transit-params)]
-                      (save-entity conn username item ::mi5e/owner tx)))]
-      {:status 200
-       :body result})))
+  (let [limit (:text branding/field-limits)]
+    (if-let [data (spec/explain-data ::mi5e/magic-item transit-params)]
+      {:status 400 :body data}
+      (if (items/name-refused? (d/db conn) transit-params limit)
+        {:status 400 :body {:error :item-name-too-long :limit limit}}
+        (let [username (:user identity)
+              result (items/with-owner-lock
+                       username
+                       #(let [{:keys [item tx]} (items/identity-for-save (d/db conn) username transit-params)]
+                          (save-entity conn username item ::mi5e/owner tx)))]
+          {:status 200
+           :body result})))))
 
 (defn get-item
   "A custom item, for its owner only. Anyone else gets the 404 a missing item gets, so an id

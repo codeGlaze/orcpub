@@ -25,6 +25,17 @@
   (map first (d/q '[:find (pull ?e [*]) :in $ ?username :where [?e ::mi5e/owner ?username]]
                   db username)))
 
+(defn name-refused?
+  "True when saving `item` in `db` must be refused because its display name is longer than `limit`
+   characters. A stored item's unchanged name is never refused, so an item saved before the limit
+   applied stays saveable; any new name over the limit is refused."
+  [db item limit]
+  (let [nm (::mi5e/name item)
+        id (:db/id item)]
+    (boolean (and (string? nm)
+                  (> (count nm) limit)
+                  (not (and id (= nm (::mi5e/name (d/pull db [::mi5e/name] id)))))))))
+
 (def max-mint-candidates
   "How many names `mint-identity-name` tries before giving up."
   1000)

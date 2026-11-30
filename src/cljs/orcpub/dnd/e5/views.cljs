@@ -8421,7 +8421,7 @@
           "Item Name" ;:name
           name
           #(dispatch [::mi/set-item-name %])
-          {:class "input h-40"}]
+          {:class "input h-40" :maxLength (:text branding/field-limits)}]
        (when (seq name) 
          (valid-wel name))
        #_(when-let [messages (validate-name name)]
