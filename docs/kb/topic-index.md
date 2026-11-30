@@ -532,7 +532,7 @@ _branch-inventory · branch inventory_
 - Left alone locally
 - Triage of unmerged non-claude branches (2026-11-29)
 - Deleted
-- 2026-11-29 (3 branches)
+- 2026-11-29 (4 branches)
 - 2026-11-19 (3 branches)
 - 2026-11-09, fourth batch (1 claude branch)
 - 2026-11-09, third batch (3 claude branches)

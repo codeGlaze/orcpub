@@ -167,7 +167,7 @@ report, summarised here. This section supersedes older rows above for these bran
 | `perf/srd-spells-static` | a changelog stub only; its 5-step plan (branch handoff) is untouched | later: its own session |
 | `feature/srd-pipeline` | its spell-roll data landed; one commit left (weapons and armor read from generated `equipment.edn`), unreviewed | later: merge `integration` in, review the data differences, then PR |
 | `fix/item-stable-identity` | docs only: `docs/issues/item-stable-identity.md` (a rename orphans the item). **Unclear:** nobody has checked whether the bug still happens on `integration` | owner's call: reproduce first |
-| `perf/memoize-audit` | mostly findings; its code (stop memoizing `spell-option`, retire three dead memoized helpers) did not land; port by hand, `spell-option` has since gained an argument | bundle: small, neutral |
+| `perf/memoize-audit` | its code ported by hand in #102 | landed; deleted, below |
 | `refactor/garden-inline-styles` | 48 of its 54 classes landed through `refactor/garden-harvest`; its inline-style conversions in `views.cljs` mostly did not (82 inline styles on the branch's targets vs 14 left on `integration`). **Unclear:** how many conversions still apply after the views.cljs churn | later: medium, re-measure first |
 | `fix/custom-item-classification` | paused for the security work, not abandoned (its own last commit says so); 36 commits, bulk review unbuilt | later: large (BRANCH.md active sequence, step 3) |
 | `perf/entity-build` | refactor-tree work (content extensibility, same base as `refactor/main`), not neutral; its one neutral fix (linear Kahn sort) already landed | later: refactor line, parked |
@@ -182,15 +182,17 @@ which now goes one small extraction at a time (AGENTS.md, "Shrinking the big fil
 
 Restore any of these with `git push origin <tip>:refs/heads/<branch>` (or `git branch <branch> <tip>` for a local-only one), as long as the commit still exists in a clone.
 
-### 2026-11-29 (3 branches)
+### 2026-11-29 (4 branches)
 
-Approved by the owner ("if the work is done, delete") after the triage above.
+Approved by the owner ("if the work is done, delete") after the triage above; `perf/memoize-audit`
+separately ("yes, push it and delete the branch"), after #102 landed its code.
 
 | branch | where | tip | last commit | why it could go |
 |---|---|---|---|---|
 | `fix/windows-port-detection` | remote | `8fbf98f51` | 2026-09-18 | all 5 commits are on `integration` as the same patches |
 | `feature/cross-platform-scripts` | remote | `7378745a5` | 2026-02-24 | its Windows scripts are on `integration` (`scripts/windows/*.ps1`, `menu.ps1`); the rest is the dead `views-extraction` split it merged in |
 | `upgrade/datomic-pro` | remote | `4ac0d1378` | 2026-01-23 | `integration` runs the Datomic Pro peer (1.0.7745) with a Pro-ready datomock; its four docs are in the KB (`DATOMIC_JAVA21_TEST_RESULTS.md`, `DEPENDENCY_VALIDATION.md`, `UPGRADE_DEPENDENCIES.md`, `UPGRADE_PLAN.md`) |
+| `perf/memoize-audit` | remote | `4f5025b20` | 2026-09-06 | its code landed in #102 (`fix/pre-release-cleanup`); both probes have newer copies on `integration`; its render-weight census moved to `memoize-antipattern-scan.md`, its picker notes are in `equipment-option-picker.md` |
 
 ### 2026-11-19 (3 branches)
 
