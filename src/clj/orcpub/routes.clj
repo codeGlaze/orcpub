@@ -1172,14 +1172,18 @@
 (defn get-new-id [temp-id result]
   (-> result :tempids (get temp-id)))
 
-(defn create-entity [conn username entity owner-prop]
+(defn create-entity
+  "Creates `entity` for `username`, owned through `owner-prop`, with `extra-tx` (optional tx data)
+   in the same transaction. Returns the new entity pulled afresh. Throws ex-info
+   `:entity-creation-failed` on a database error."
+  [conn username entity owner-prop & [extra-tx]]
   (try
     (as-> entity $
       (entity/remove-ids $)
       (assoc $
              :db/id "tempid"
              owner-prop username)
-      @(d/transact conn [$])
+      @(d/transact conn (cons $ extra-tx))
       (get-new-id "tempid" $)
       (d/pull (d/db conn) '[*] $))
     (catch Exception e
@@ -1236,13 +1240,13 @@
 
 (defn save-entity
   "Saves entity `e` for `username`, owned through `owner-prop`, dropping empty fields: an update
-   when it has a `:db/id` (with optional `extra-tx` in the same transaction), else a create.
+   when it has a `:db/id`, else a create; either way with optional `extra-tx` in the same transaction.
    Returns the saved entity pulled afresh."
   [conn username e owner-prop & [extra-tx]]
   (let [without-empty-fields (entity/remove-empty-fields e)]
     (if (:db/id without-empty-fields)
       (update-entity conn username without-empty-fields owner-prop extra-tx)
-      (create-entity conn username without-empty-fields owner-prop))))
+      (create-entity conn username without-empty-fields owner-prop extra-tx))))
 
 (defn owns-entity? [db username entity-id]
   (let [user (auth/find-user-by-username db username)
@@ -1424,26 +1428,38 @@
   (let [item (d/pull db '[::mi5e/owner] item-id)]
     (= username (::mi5e/owner item))))
 
+(defn- save-item-once
+  "One try at saving `item` for `username` from a fresh read of `conn`: 400 for a new name over
+   `limit` characters, else the save with its identity freeze or mint and the owner's save-counter
+   compare-and-set in one transaction. Returns the response map; a lost race throws (`cas-failed?`)."
+  [conn username item limit]
+  (let [db (d/db conn)]
+    (if (items/name-refused? db item limit)
+      {:status 400 :body {:error :item-name-too-long :limit limit}}
+      (let [{saved :item tx :tx} (items/identity-for-save db username item)]
+        {:status 200
+         :body (save-entity conn username saved ::mi5e/owner (conj (vec tx) (items/counter-cas db username)))}))))
+
 (defn save-item
   "Saves the custom magic item in `transit-params` for the signed-in user, keeping its keys stable
-   (`orcpub.routes.items`). Returns 200 with the saved item, 400 with the spec failure, or 400
-   `{:error :item-name-too-long :limit n}` for a new name over the `:text` field limit."
+   (`orcpub.routes.items`); a save that loses a race with another for the same owner, on any
+   server, retries from a fresh read. Returns 200 with the saved item, 400 with the spec failure or
+   `{:error :item-name-too-long :limit n}`, or 409 `{:error :item-save-conflict}` after
+   `items/max-save-attempts` lost races."
   [{:keys [transit-params conn identity]}]
-  (let [limit (:text branding/field-limits)]
-    (if-let [data (spec/explain-data ::mi5e/magic-item transit-params)]
-      {:status 400 :body data}
-      (let [username (:user identity)
-            ;; the name check reads the stored name, so it runs under the lock with the save
-            result (items/with-owner-lock
-                     username
-                     #(let [db (d/db conn)]
-                        (if (items/name-refused? db transit-params limit)
-                          ::name-too-long
-                          (let [{:keys [item tx]} (items/identity-for-save db username transit-params)]
-                            (save-entity conn username item ::mi5e/owner tx)))))]
-        (if (= ::name-too-long result)
-          {:status 400 :body {:error :item-name-too-long :limit limit}}
-          {:status 200 :body result})))))
+  (if-let [data (spec/explain-data ::mi5e/magic-item transit-params)]
+    {:status 400 :body data}
+    (let [username (:user identity)
+          limit (:text branding/field-limits)]
+      (items/ensure-save-counter! conn username)
+      (loop [attempt 1]
+        (let [outcome (try (save-item-once conn username transit-params limit)
+                           (catch Exception e
+                             (if (cas-failed? e) ::lost-race (throw e))))]
+          (cond
+            (not= ::lost-race outcome) outcome
+            (< attempt items/max-save-attempts) (recur (inc attempt))
+            :else {:status 409 :body {:error :item-save-conflict}}))))))
 
 (defn get-item
   "A custom item, for its owner only. Anyone else gets the 404 a missing item gets, so an id

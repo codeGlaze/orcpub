@@ -5,8 +5,7 @@
   (:require [datomic.api :as d]
             [orcpub.dnd.e5.armor :as armor5e]
             [orcpub.dnd.e5.magic-items :as mi5e]
-            [orcpub.dnd.e5.weapons :as weapons5e])
-  (:import [java.util.concurrent ConcurrentHashMap]))
+            [orcpub.dnd.e5.weapons :as weapons5e]))
 
 (def built-in-keys
   "Set of keys the built-in magic items, weapons, ammunition and armour use."
@@ -69,14 +68,21 @@
           {:item item}
           {:item item :tx [[:db/cas id ::mi5e/identity-name nil stored-name]]})))))
 
-(defonce ^:private ^ConcurrentHashMap owner-locks (ConcurrentHashMap.))
+(def max-save-attempts
+  "How many times a custom item save is tried before it is refused as a conflict."
+  5)
 
-(defn with-owner-lock
-  "Calls `f` with no args while holding `username`'s lock, so one owner's item saves run one at a
-   time; returns what `f` returns.
-   GOTCHA: the lock is per process; a second server instance would need a database-side guard."
-  [username f]
-  (let [fresh (Object.)
-        lock (or (.putIfAbsent owner-locks username fresh) fresh)]
-    (locking lock
-      (f))))
+(defn ensure-save-counter!
+  "Makes sure `username` has a save counter in `conn`'s database (an idempotent upsert), so
+   `counter-cas` always has an entity to compare against. Returns nil."
+  [conn username]
+  (when-not (d/entity (d/db conn) [:orcpub.item-saves/owner username])
+    @(d/transact conn [{:orcpub.item-saves/owner username}]))
+  nil)
+
+(defn counter-cas
+  "The tx datum that bumps `username`'s save counter from the value read in `db`. The save it joins
+   fails as a whole when another save for the same owner committed since that read."
+  [db username]
+  (let [n (:orcpub.item-saves/count (d/entity db [:orcpub.item-saves/owner username]))]
+    [:db/cas [:orcpub.item-saves/owner username] :orcpub.item-saves/count n (inc (or n 0))]))
