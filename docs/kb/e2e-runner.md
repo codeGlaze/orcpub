@@ -169,6 +169,13 @@ tested the other worktree's server (fixed on `fix/pdf-export`). Write new suites
   find module playwright": run it with `NODE_PATH=$PWD/scripts/e2e/node_modules`. This is the
   environment, not a test failure; `run.sh` has the same trap.
 - **My Content** is `/dnd/5e/my-content` (no `/pages/`), and its sections start collapsed.
+- **Two playwright copies, one patched** (found 2026-11-30 on the DMV pre-merge). Suites load
+  playwright either by path (`scripts/e2e/node_modules/playwright`) or with a bare `require`. A
+  worktree whose root `node_modules` is a symlink to another checkout's gives the bare `require` a
+  second copy, and the overlay preload patched only one, so What's New stayed open and blocked
+  clicks (`inventory_kits_sheet`, `builder_card_export`). The preload now patches every copy it
+  finds (`f990b24af`, on its way to `integration` with `fix/item-stable-identity`). A What's New
+  backdrop in a failure's call log means suppression missed: check which copy the suite loaded.
 
 ## Known failures
 

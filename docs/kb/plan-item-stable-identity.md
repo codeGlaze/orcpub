@@ -1,6 +1,9 @@
 # Plan: stable identity for account-saved custom items (v2.0.0, 2026-11-29; major.minor.revision)
 
-**Status: the owner said yes to this lean direction (2026-11-29); not built.** Build on
+**Status: the owner said yes to this lean direction (2026-11-29). Steps 0-3 built on
+`fix/item-stable-identity` (2026-11-30, not pushed yet); step 4, the browser check, next.** Minting
+tries at most 1000 names, then refuses the save: with keys that ignore the identity name every
+candidate clashes, and an unbounded loop hung the server thread in a fail-first break. Build on
 `fix/item-stable-identity` after the release PR #98 merges, merging the latest `integration` in
 first. v2 replaces v1's heavy design (UUID keys, alias tuples, a backfill job) with the project's
 usual pattern: non-destructive, the item carries its own record, the app heals lazily. Reviewed
