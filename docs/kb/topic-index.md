@@ -2591,7 +2591,7 @@ _memoize-antipattern-scan · memoize antipattern scan_
 
 _merging-across-a-refactor · merging across a refactor_
 
-**topics:** 669, bare, branch, call, cleanly, conflict, cut, fetch, filtered-list-staleness, handler, handoff-669-final-pass, merge, merging, newer, plan-669-merge-verification, refactor, side, undeclared
+**topics:** 669, bare, call, cleanly, conflict, cut, fetch, filtered-list-staleness, handler, handoff-669-final-pass, inlines, merge, merging, newer, plan-669-merge-verification, refactor, side, undeclared
 
 - Case 1: the clean merge that was already broken
 - Case 2: the conflict whose obvious resolution restores a bug
@@ -3341,7 +3341,7 @@ _plan-inventory-kits · plan inventory kits_
 
 _plan-item-stable-identity · plan item stable identity_
 
-**topics:** account, bastard, blade, built-in, character-heals, expanded, frozen, identity, item, keys, multi-variant, name, per-owner, rename, second-opinion-briefs, simultaneous, single-variant, sword
+**topics:** 2026-11-30, bastard, blade, built-in, character-heals, expanded, frozen, identity, item, item-stable-identity, keys, multi-variant, name, per-owner, second-opinion-briefs, simultaneous, single-variant, sword
 
 - The bug
 - Design
