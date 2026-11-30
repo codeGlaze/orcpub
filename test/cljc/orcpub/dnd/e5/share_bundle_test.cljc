@@ -197,5 +197,12 @@
       (is (= (item "Flame Blade") (kept "Flame Blade"))))
     (testing "a malformed one is dropped and the item kept"
       (is (= (item nil) (kept 42)))
-      (is (= (item nil) (kept "-junk")))
-      (is (= (item nil) (kept (apply str "A" (repeat 300 "a"))))))))
+      (is (= (item nil) (kept "-junk"))))
+    (testing "a long one rides along up to the fixed cap, whatever the field limit"
+      (is (= (item (apply str "A" (repeat 299 "a"))) (kept (apply str "A" (repeat 299 "a")))))
+      (is (= (item (apply str "A" (repeat 1023 "a"))) (kept (apply str "A" (repeat 1023 "a"))))))
+    (testing "an item whose identity name is over the cap is left out whole, and named"
+      (let [over (item (apply str "A" (repeat 1024 "a")))
+            result (sb/whitelist-shared {:custom-items [over (item "Flame Blade")]})]
+        (is (= [(item "Flame Blade")] (:custom-items result)))
+        (is (= ["Ember Edge"] (:left-out-items result)))))))
