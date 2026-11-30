@@ -78,6 +78,36 @@ Use `JOBS=1` for a clean single-probe timing. More than 3 buys nothing: wall tim
 equals the longest probe, `character_image_capture` at ~420s, which is nine PDF renders and
 is the floor until that changes.
 
+## The toolbox (test/browser/lib/toolbox.js, test/browser/places/)
+
+`lib/toolbox.js` holds what every suite needs: `BASE` (from `E2E_BASE`), `APP_BUNDLE` (matches the
+bundle URL with or without its `?v=` cache stamp), one `checker()` (`check(name, pass, detail)`
+printing the PASS/FAIL lines and `finish()` printing the `n/m checks passed` line), `phoneContext`
+(390x844 with the iPhone user agent) and `quietOverlays` (stamps the cookie bar and the current
+What's New release as seen, read from `src/cljc/orcpub/whats_new.cljc`). `node
+test/browser/lib/toolbox_test.js` tests it without a browser.
+
+`places/` has one module per screen (`builder.js`, `sheet.js`, `settings.js`, `weapons.js`,
+`item_builder.js`, `feat_builder.js`, `reference.js`): plain
+functions that take a `page` and return Playwright locators, by role and accessible name first.
+**Use a place by name instead of typing a selector in a suite**, and add one when a suite needs a
+control that has none. When a screen changes, change its place; every suite that uses it follows.
+A class selector with no role or name lives only in a places file (`weapons.parts` holds the ones
+measured inside `page.evaluate`, passed in as its argument). A place that cannot find its control
+usually means the control lost its role or name: fix that in the app, not with a data attribute.
+Wrap a click on a place in a check so a missing control fails loudly (`weapons_table_e2e.js`
+shows how).
+
+**The census** (`place_census_e2e.js`) checks the map. A places module can export `census`: named
+descriptors `{route, locator, preconditions: {viewport, open}, expectedCount}`, whose `locator`
+calls the module's own place function. The census loads each route once per state and prints one
+line per place, failing with its kind: setup failed, missing, wrong count, hidden, or covered (the
+centre hit test lands on something else, which it names). It runs first in `run-all.sh` and in the
+PR browser workflow. `node test/browser/place_census_e2e.js --map` prints every place and how it
+is found, without a browser. When you add a place a suite relies on, add its descriptor. Only
+signed-out pages without fixtures are covered so far; the plan and the later steps (recipes,
+fixtures, more places) are in `docs/kb/plan-browser-toolbox.md` on the `agents/develop` branch.
+
 ## Overlays are suppressed by default, not per probe
 
 The cookie notice and the What's New panel open over the page and their backdrops swallow
@@ -247,6 +277,11 @@ re-frame events. Routing via the app's own router is fine for navigation.
 
 ## Tests here
 
+- `image_link_requests_e2e.js` — text typed or pasted into a picture link never requests our server, a
+  valid address still previews, and prose saved as a picture draws nothing on the sheet.
+  Trap: the builder's text fields drop keys when `pressSequentially` types faster than about a
+  player (5 ms per key turned `https://img.test/...` into `htps/i.tt/...`); use about 60 ms. Paste
+  addresses with `fill`: typed key by key, each prefix is a valid outside address the browser tries.
 - `starting_equipment_ledger_e2e.js` — the base+delta round-trip and the "Based on <class>" callout.
 - `notification_flows_e2e.js` — message toasts render red/orange/green via `views.notifications`.
 - `notifications_acceptance_e2e.js` — toasts, confirmation dialog, callout, shared-content-banner.

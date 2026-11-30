@@ -36,14 +36,14 @@ window.__spy = {};
       obj[name] = function(){ var s=performance.now(); var r=f.apply(this,arguments);
         var b=window.__spy[label]; b.n++; b.ms+=performance.now()-s; return r; };
     };
-    // NOMEMO=1: replace the memoized wrapper with a passthrough, to test whether
-    // the memoize is what retains the heap across class browsing.
+    // NOMEMO=1: replace memoized_spell_option with a passthrough. It no longer caches, so this
+    // now changes nothing; kept so runs compared against older builds take the same flag.
     if (window.__noMemo && typeof opt.spell_option === 'function') {
       opt.memoized_spell_option = function(){ return opt.spell_option.apply(this, arguments); };
     }
     wrap(opt,'class_option','class-option');
-    // The memoized wrapper, not spell_option: spell_option is captured at
-    // definition time by the memoize, so wrapping it intercepts nothing.
+    // The alias, not spell_option: callers reach spell_option through
+    // memoized_spell_option, so wrapping spell_option intercepts nothing.
     wrap(opt,'memoized_spell_option','memoized-spell-option');
     wrap(opt,'spell_selection','spell-selection');
     wrap(ss,'make_levels','make-levels');

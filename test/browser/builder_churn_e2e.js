@@ -74,8 +74,7 @@ const pct=(a,p)=>a.length?a.slice().sort((x,y)=>x-y)[Math.min(a.length-1,Math.fl
   await page.evaluate(()=>{ window.__lt=[]; window.__paint=[]; window.__n={build:0,help:0}; });
 
   // MODE isolates what the churn touches, to attribute heap growth: "races" never opens the
-  // class picker, "classes" never changes race. memoized-spell-option is a memoize with no
-  // eviction, so if browsing classes is what accumulates, only the class mode should grow.
+  // class picker, "classes" never changes race.
   const MODE = process.argv[3] || 'both';
   const races=['Dwarf','Elf','Human','Half-Orc','Halfling','Gnome','Tiefling','Dragonborn','Half-Elf'];
   const classes=['Wizard','Fighter','Cleric','Rogue','Barbarian','Druid','Bard','Monk'];

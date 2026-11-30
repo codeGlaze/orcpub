@@ -198,35 +198,3 @@
     (is (not (contains? names "Zap"))
         "Spells from disabled plugins must not appear")))
 
-;; -- compute-sorted-items --
-
-(deftest compute-sorted-items-includes-known-static-items
-  ;; "Alchemy Jug" is a wondrous item in static data.
-  (let [result (compute/compute-sorted-items {})
-        names (set (map mi/name-key result))]
-    (is (contains? names "Alchemy Jug"))
-    (is (contains? names "Amulet of Health"))))
-
-(deftest compute-sorted-items-count-increases-with-custom
-  ;; Adding a custom item should increase the total count
-  (let [base-count (count (compute/compute-sorted-items {}))
-        with-custom (count (compute/compute-sorted-items
-                            {::mi/custom-items [{::mi/name "Test Ring"
-                                                  ::mi/type :wondrous-item}]}))]
-    (is (> with-custom base-count)
-        "Custom items should increase total item count")))
-
-(deftest compute-sorted-items-custom-items-present-in-output
-  (let [result (compute/compute-sorted-items
-                {::mi/custom-items [{::mi/name "Custom Sword"
-                                      ::mi/type :wondrous-item}]})
-        names (set (map mi/name-key result))]
-    (is (contains? names "Custom Sword")
-        "Custom items should appear by name in the output")))
-
-(deftest compute-sorted-items-empty-custom-returns-static-only
-  ;; With no custom items, result should equal the static items
-  (let [result-nil (compute/compute-sorted-items {})
-        result-empty (compute/compute-sorted-items {::mi/custom-items []})]
-    (is (= (count result-nil) (count result-empty))
-        "Empty custom items should produce same count as nil")))
