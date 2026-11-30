@@ -47,7 +47,10 @@ characters that have it. **Base:** `integration` (merged in at `f90868657`, thro
   full lint 0 errors / 48 known warnings, both browser suites green; fail and pass outputs in the
   test commits.
 - `::mi5e/name` has no history (`schema.clj`), so old names were never recoverable.
-- Next: the owner reviews, then the PR (owner's go), then an independent code review.
+- Second outside review: the name check ran before the per-owner lock, so a stale tab could restore
+  a long name another tab had shortened. Fixed at `e5b702e26` (check under the lock), test
+  `27b5fa298`; full `lein test` 1728/0.
+- Next: the owner reviews, then the PR (owner's go), then one CodeRabbit review.
 
 ## Gotchas for the next agent
 
