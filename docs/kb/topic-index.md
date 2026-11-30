@@ -594,7 +594,7 @@ _browser-probe-registration · browser probe registration_
 
 _builder-and-sheet-copies · builder and sheet copies_
 
-**topics:** 2026-10-15, 409, 410, autosave, builder, copy, draft, edit, edits, multi-tab-character-contamination, recorded, reply, save, sends, server, sheet, unsaved, version
+**topics:** 2026-10-15, 409, 410, autosave, builder, character, copy, draft, edit, edits, multi-tab-character-contamination, recorded, reply, save, sends, sheet, unsaved, version
 
 - What was lost, proven on a real server
 - The fix
@@ -675,7 +675,7 @@ _builder-disposition-audit · builder disposition audit_
 
 _builder-form-schemas · builder form schemas_
 
-**topics:** ---, 2026-06-15, bespoke, builders, compiler, creatures, feat, form, fragment, framework, june, node, schema, tier, titled, traits, type, widgets
+**topics:** ---, bespoke, builders, compiler, creatures, feat, field, form, fragment, framework, june, node, schema, tier, titled, traits, type, widgets
 
 - 0. Three tiers of content type
 - 1–2a. The model and the field node
@@ -735,7 +735,7 @@ _built-character-representation · built character representation_
 
 _character-heals · character heals_
 
-**topics:** binding, character, characters, class, former, former-key, heal, healed, heals, indexes, key, misfiled, pick, renamed, report, saved, spell-selection, toast
+**topics:** binding, character, characters, former, former-key, heal, healed, heals, indexes, key, misfiled, pick, plan-item-stable-identity, renamed, report, saved, spell-selection, toast
 
 - The three things that happen when a character loads
 - Where heals run
@@ -803,7 +803,7 @@ _character-rescue-console · character rescue console_
 
 _character-rescue · character rescue_
 
-**topics:** 100, 2026-10-16, address, browser-only, character, draft, invalid, opened, owner, pick, r10, remove, repair, rescue, save, saves, scores, stored
+**topics:** 100, 2026-10-16, address, browser-only, character, draft, invalid, opened, owner, pick, r10, remove, repair, rescue, save, scores, selection, stored
 
 - The ledger: the Character data page (decided 2026-10-06; commits 1 and 2 built)
 - Save replaces an invalid character (fixed 2026-10-08: same id)
@@ -1266,7 +1266,7 @@ _decision-gate-hidden-picks · decision gate hidden picks_
 
 _decision-vocabulary · decision vocabulary_
 
-**topics:** asi, caster, choice, choices, cross-silo, custom, feat-only, grant, innate, non-caster, prereqs, spell, spell-choice, spellcasting, subclass, sustainability, vocab, vocabulary
+**topics:** asi, caster, choice, choices, cross-silo, feat-only, grant, innate, non-caster, prereqs, prof, spell, spell-choice, spellcasting, subclass, sustainability, vocab, vocabulary
 
 - Compile paths (load-time: decision data → content), verified
 - :props has TWO sides
@@ -1313,7 +1313,7 @@ _declarative-grant-vocabulary · declarative grant vocabulary_
 
 _demo-content-tier · demo content tier_
 
-**topics:** base, content, content-lookup, copy, copy-on-edit, demo, diff, emitter, floor, frozen, golden, graduation, pack, per-device, recipe, tier, variant, viable
+**topics:** content, content-lookup, copy, copy-on-edit, demo, diff, emitter, example, floor, frozen, golden, graduation, pack, per-device, recipe, tier, variant, viable
 
 - Goal
 - Builds on the current content model
@@ -1465,7 +1465,7 @@ _docker-swarm-compat · docker swarm compat_
 
 _docker-testing-guide · docker testing guide_
 
-**topics:** admin, backup, codespaces, compose, daemon, docker, env, healthy, json, password, pipe, piped, prompt, script, secrets, smoke, swarm, wipe
+**topics:** admin, backup, codespaces, compose, daemon, docker, env, healthy, output, password, pipe, piped, prompt, script, secrets, smoke, swarm, wipe
 
 - Automated Tests (No Docker Daemon)
 - Fixtures (test/docker/fixtures/)
@@ -1546,7 +1546,7 @@ _dropdown-value-coercion · dropdown value coercion_
 
 _duplicate-key-durability-roadmap · duplicate key durability roadmap_
 
-**topics:** abbreviation, bulk, characters, dash, derivation, item, key, orphans, rebind, relink, rename, renames, rung, save, shim, trailing, trim, trimming
+**topics:** abbreviation, bulk, characters, dash, derivation, item, key, orphans, rebind, relink, rename, repair, rung, save, shim, trailing, trim, trimming
 
 - The problem, stated properly
 - The invariant to establish
@@ -1740,7 +1740,7 @@ _equipment-option-picker · equipment option picker_
 
 _equipment-parity · equipment parity_
 
-**topics:** ammunition, armor, damage, dash, die, equipment, gear, generator, leather, longbow, net, open5e, rations, spiked, srd, studded, weapons, weights
+**topics:** ammunition, app, armor, damage, dash, die, equipment, gear, generator, leather, longbow, net, open5e, rations, spiked, srd, studded, weapons
 
 - How a difference is classified
 - Findings (2026-10-15, against integration b8035afe4)
@@ -1882,7 +1882,7 @@ _feat-builder-audit · feat builder audit_
 
 _fighting-style-authoring · fighting style authoring_
 
-**topics:** authors, backfill-ledger, built-in, d29, d30, divvying, eligible, fighter, fighting-style, grant, mariner, paladin, per-class, pool, ranger, style, watch-list, whitelist
+**topics:** authors, backfill-ledger, built-in, d29, d30, divvying, eligible, feat, fighter, fighting-style, grant, mariner, paladin, per-class, pool, ranger, style, watch-list
 
 - Status — 2026-09-05: BUILT
 - The divvying rule (decided) — which classes can take a homebrew style
@@ -2027,7 +2027,7 @@ _garden-declaration-order · garden declaration order_
 
 _garden-inline-styles-harvest · garden inline styles harvest_
 
-**topics:** 648, branch, compiled, conversion, css, excluded, exit, flyout, focus-within, harvested, harvesting, hunk, inline, integration, media-scoped, no-visual-change, seeded, shapes
+**topics:** 648, branch, compiled, conversion, css, excluded, exit, flyout, focus-within, harvested, harvesting, hunk, inline, integration, media-scoped, mobile, no-visual-change, seeded
 
 - Why the branch stalled
 - The branch is healthy
@@ -2281,7 +2281,7 @@ _homebrew-key-map · homebrew key map_
 
 _homebrew-keys-design · homebrew keys design_
 
-**topics:** 2026-09-27, 2026-09-28, built-in, characters, gate, grant-rows, holder, item, key, library, link, links, rename, renames, revision, step, tab, write
+**topics:** 2026-09-27, 2026-09-28, built-in, characters, gate, grant-rows, holder, item, key, languages, library, link, links, rename, revision, step, tab, write
 
 - 1. What does not change (compatibility promises)
 - 2. One list of every kind of link
@@ -2426,7 +2426,7 @@ _input-field-debounce · input field debounce_
 
 _key-collision-behavior · key collision behavior_
 
-**topics:** address, author, coexist, consent, item, key, library, minted, move, origin, pak, refusal, rename, replace, round, save, source, stamps
+**topics:** address, author, coexist, consent, item, key, library, minted, move, origin, override, pak, refusal, rename, replace, round, save, source
 
 - TL;DR
 - The map (VERIFIED)
@@ -3336,6 +3336,19 @@ _plan-inventory-kits · plan inventory kits_
 - The picks (owner, 2026-11-17, from the workbench's Result box)
 - Packs chips and the Add a kit tile (owner, 2026-11-15/16)
 
+## plan-item-stable-identity.md
+
+_plan-item-stable-identity · plan item stable identity_
+
+**topics:** armour, backfill, built-in, cardinality, custom, heal, indexes, item, items, keys, legacy, mints, precedence, rollback, same-named, second-opinion-briefs, tuple, variant
+
+- Design
+- Migration
+- Rollback
+- Build order
+- Acceptance
+- Not in scope
+
 ## plan-lookup-indexes.md
 
 _plan-lookup-indexes · plan lookup indexes_
@@ -3368,7 +3381,7 @@ _plan-next · plan next_
 
 _plan-npc-statblock-customizer · plan npc statblock customizer_
 
-**topics:** adjust, attack, averaged, dcs, derivation, dex, extras, initiative, npc, recompute, reskin, saves, score, scores, skills, statblock, str, wis
+**topics:** adjust, attack, averaged, botched, dcs, dex, extras, initiative, npc, recompute, reskin, saves, score, scores, skills, statblock, str, wis
 
 - The cascade
 - What the app has
@@ -3988,7 +4001,7 @@ _srd-2024-integration · srd 2024 integration_
 
 _srd-2024-roadmap · srd 2024 roadmap_
 
-**topics:** 2014, 2024, 2024-only, 2026-10-07, 5etools, diff, edition, editions, monsters, open5e, owner, pdf, served, spells, srd, srd-2024-coverage, text, trunk
+**topics:** 2014, 2024, 2024-only, 2026-10-07, 5etools, content, edition, editions, monsters, open5e, owner, pdf, served, spells, srd, srd-2024-coverage, text, trunk
 
 - Long-term goal: a pure SPA
 - How SRD data is loaded
@@ -4110,7 +4123,7 @@ _starting-equipment · starting equipment_
 
 _style-and-branding-audit-prompt · style and branding audit prompt_
 
-**topics:** 2026-11-16, audit, audit-only, audits, branding, cleanup, despite, inventory, layer, messy, near-duplicate, paste, piled, plans, prompt, rails, stylesheets, update
+**topics:** 2026-11-16, audit, audit-only, audits, branding, cleanup, despite, inventory, layer, messy, near-duplicate, paste, piled, plans, prompt, rails, stylesheets, went
 
 - The job
 - Scope

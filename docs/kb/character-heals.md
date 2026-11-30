@@ -92,7 +92,8 @@ an account (`::mi/save-item`, stored in Datomic) never reach `:former-keys`: `ad
 it from every character that picked it, and no heal can map it back. Library homebrew is not
 affected (its key is fixed at creation, `events.cljs` ~1522). The write-up is
 `docs/issues/item-stable-identity.md` on `fix/item-stable-identity`; the smaller fix is to give
-these items a key fixed at first save and record renames in `:former-keys`, as library homebrew does.
+these items a key fixed at first save and record renames in `:former-keys`, as library homebrew does. The direction now planned is a permanent random key instead:
+[plan-item-stable-identity.md](plan-item-stable-identity.md).
 
 ## Tracing a heal
 
