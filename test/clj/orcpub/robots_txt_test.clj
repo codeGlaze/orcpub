@@ -16,7 +16,7 @@
 
 (deftest only-link-previews-may-crawl
   (let [gs (groups (slurp (io/resource "public/robots.txt")))
-        rules-for (fn [agent] (some (fn [[agents rules]] (when (agents agent) rules)) gs))]
+        rules-for (fn [bot-name] (some (fn [[agents rules]] (when (agents bot-name) rules)) gs))]
     (is (= [["disallow" "/"]] (rules-for "*")))
     (doseq [bot ["Discordbot" "Twitterbot" "Slackbot-LinkExpanding" "TelegramBot" "Mastodon"]]
       (is (= [["allow" "/"]] (rules-for bot)) bot))

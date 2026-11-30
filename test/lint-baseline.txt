@@ -1,12 +1,5 @@
 # Lint warnings that already exist; scripts/lint-ratchet.py fails on any other.
 # Fix one, then delete its line. Never add a line to hide a new warning.
-dev/orcpub/portrait_gallery.clj: Shadowed var: clojure.core/chunk
-dev/orcpub/portrait_gallery.clj: Shadowed var: clojure.core/chunk
-dev/orcpub/portrait_gallery.clj: Shadowed var: orcpub.portrait-gallery/px
-dev/style4_one_spell_page.clj: Shadowed var: clojure.core/keep
-dev/user.clj: Shadowed var: user/conn
-dev/user.clj: Shadowed var: user/conn
-dev/user.clj: Shadowed var: user/conn
 src/cljc/orcpub/dnd/e5/inventory.cljc: Shadowed var: cljs.core/short
 src/cljc/orcpub/dnd/e5/inventory.cljc: Shadowed var: clojure.core/short
 src/cljc/orcpub/dnd/e5/modifiers.cljc: Shadowed var: cljs.core/new
@@ -26,12 +19,6 @@ src/cljs/orcpub/dnd/e5/portrait.cljs: Shadowed var: cljs.core/resolve
 src/cljs/orcpub/dnd/e5/portrait.cljs: Shadowed var: orcpub.dnd.e5.portrait/ombre
 src/cljs/orcpub/dnd/e5/views.cljs: Shadowed var: cljs.core/drop
 src/cljs/orcpub/dnd/e5/views/inventory.cljs: Shadowed var: orcpub.dnd.e5.views.inventory/contents
-test/clj/orcpub/crypto_test.clj: Shadowed var: clojure.core/new
-test/clj/orcpub/pedestal_test.clj: Shadowed var: orcpub.pedestal-test/leave
-test/clj/orcpub/portrait_pack_test.clj: Shadowed var: clojure.core/new
-test/clj/orcpub/portrait_scalp_coverage_test.clj: Shadowed var: orcpub.portrait-scalp-coverage-test/px
-test/clj/orcpub/robots_txt_test.clj: Shadowed var: clojure.core/agent
-test/clj/orcpub/styles/variables_test.clj: Shadowed var: clojure.core/read
 test/cljc/orcpub/artist_links_test.cljc: Shadowed var: cljs.core/partial
 test/cljc/orcpub/artist_links_test.cljc: Shadowed var: clojure.core/partial
 test/cljc/orcpub/dnd/e5/equipment_totals_test.clj: Shadowed var: orcpub.dnd.e5.equipment-totals-test/fighter

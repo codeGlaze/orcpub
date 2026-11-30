@@ -420,9 +420,9 @@
    oval stares straight out of the page, which on a wide eye reads as startled
    rather than as a character looking at something."
   [e]
-  (let [px (or (:px e) 0.0), py (or (:py e) 0.0)]
+  (let [pupil-offset-x (or (:px e) 0.0), py (or (:py e) 0.0)]
     (assoc e
-           :cx (+ (:cx e) (* px (:rx e)))
+           :cx (+ (:cx e) (* pupil-offset-x (:rx e)))
            :cy (+ (:cy e) (* py (:ry e))))))
 
 (defn- iris-region
@@ -1367,12 +1367,12 @@
   (if-let [pack (pack-dir)]
     (if-let [manifest (read-manifest pack)]
       (binding [*iris-floor* 0.55]
-        (write! (column (mapv (fn [chunk] (row (mapv #(compose-seeded pack manifest %) chunk)))
+        (write! (column (mapv (fn [seed-chunk] (row (mapv #(compose-seeded pack manifest %) seed-chunk)))
                               (partition 6 gallery-seeds)))
                 "gallery")
-        (write! (column (mapv (fn [chunk]
+        (write! (column (mapv (fn [seed-chunk]
                                 (row (mapv #(shrunk (compose-seeded pack manifest %) 0.32)
-                                           chunk)))
+                                           seed-chunk)))
                               (partition 8 gallery-seeds)))
                 "gallery-thumbnails")
 

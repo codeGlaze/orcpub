@@ -162,8 +162,9 @@
                            set)]
       (println (format "\n  %d skull combinations; %d leave an island of scalp"
                        (count results) (count bad)))
-      (doseq [{:keys [combo px]} (take 10 bad)]
-        (println (format "    %5d px  %s" px (s/join " + " combo))))
+      (doseq [{:keys [combo] :as row} (take 10 bad)]
+        (let [exposed-px (:px row)]
+          (println (format "    %5d px  %s" exposed-px (s/join " + " combo)))))
       (println (format "    worst %d px, median %d px\n"
                        (:px (first (sort-by (comp - :px) results)))
                        (nth (sort (map :px results)) (quot (count results) 2))))

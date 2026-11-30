@@ -39,10 +39,10 @@
 
 (deftest keys-can-rotate
   (let [old (crypto/encrypt k1 "p" "Fuss")
-        new (crypto/encrypt k2-then-k1 "p" "Fuss")]
-    (is (str/starts-with? new "v1:k2:") "new values use the first key")
+        encrypted (crypto/encrypt k2-then-k1 "p" "Fuss")]
+    (is (str/starts-with? encrypted "v1:k2:") "new values use the first key")
     (is (= "Fuss" (crypto/decrypt k2-then-k1 "p" old)) "old values still read after rotation")
-    (is (= "Fuss" (crypto/decrypt k2-then-k1 "p" new)))))
+    (is (= "Fuss" (crypto/decrypt k2-then-k1 "p" encrypted)))))
 
 (deftest non-ascii-names-survive
   (is (= "Zoë 🌙 Ōkami" (crypto/decrypt k1 "p" (crypto/encrypt k1 "p" "Zoë 🌙 Ōkami")))))

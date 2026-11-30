@@ -109,13 +109,13 @@
   (some-> (ns-resolve 'orcpub.pedestal 'referrer-policy-interceptor) deref :leave))
 
 (deftest every-page-sends-only-its-origin-to-other-sites
-  (let [leave (or (referrer-leave) identity)]
+  (let [leave-fn (or (referrer-leave) identity)]
     (testing "a page that says nothing gets strict-origin-when-cross-origin: other sites see the domain"
       (is (= "strict-origin-when-cross-origin"
-             (get-in (leave {:response {:status 200 :headers {}}}) [:response :headers "Referrer-Policy"]))))
+             (get-in (leave-fn {:response {:status 200 :headers {}}}) [:response :headers "Referrer-Policy"]))))
     (testing "a page that set its own keeps it (the password-reset page sends nothing at all)"
       (is (= "no-referrer"
-             (get-in (leave {:response {:status 200 :headers {"Referrer-Policy" "no-referrer"}}})
+             (get-in (leave-fn {:response {:status 200 :headers {"Referrer-Policy" "no-referrer"}}})
                      [:response :headers "Referrer-Policy"]))))))
 
 (def ^:private stream-closed?

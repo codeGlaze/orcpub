@@ -101,11 +101,11 @@
     ;; 1. The dropped page's fields, or the page stays reachable through /Fields.
     (let [doomed (set (map #(System/identityHashCode (.getCOSObject %))
                            (fields-on-page doc plain)))
-          keep (vec (remove #(contains? doomed (System/identityHashCode (.getCOSObject %)))
-                            (.getFields form)))]
+          kept-fields (vec (remove #(contains? doomed (System/identityHashCode (.getCOSObject %)))
+                                   (.getFields form)))]
       (printf "  dropping %d field(s) that live on the plain page%n"
-              (- (count (.getFields form)) (count keep)))
-      (.setFields form keep))
+              (- (count (.getFields form)) (count kept-fields)))
+      (.setFields form kept-fields))
 
     ;; 2. The structure tree, which reaches the page through /Pg.
     (drop-struct-tree! doc)

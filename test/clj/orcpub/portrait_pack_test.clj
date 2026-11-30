@@ -63,9 +63,9 @@
 
 (deftest import-says-what-changed
   (let [old {:eyes {"a.png" {:pupil 0.4} "b.png" {:pupil 0.4}}}
-        new {:eyes {"a.png" {:pupil 0.4} "b.png" {:pupil 0.5} "c.png" {:pupil 0.4}}}]
+        updated {:eyes {"a.png" {:pupil 0.4} "b.png" {:pupil 0.5} "c.png" {:pupil 0.4}}}]
     (is (= {:added [[:eyes "c.png"]] :removed [] :changed [[:eyes "b.png"]]}
-           (update-vals (imp/changes old new) vec)))))
+           (update-vals (imp/changes old updated) vec)))))
 
 (deftest the-server-says-which-hair-pieces-lack-strand-fields
   (require 'orcpub.portrait-pack.strands)

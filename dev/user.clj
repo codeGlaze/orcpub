@@ -209,8 +209,8 @@
 
   Usage from CLI:
     lein with-profile init-db run -m user create-user bob bob@example.com pass verify"
-  [conn {:keys [username email password verify? send-updates?] :or {verify? false send-updates? false}}]
-  (let [db (datomic/db conn)
+  [db-conn {:keys [username email password verify? send-updates?] :or {verify? false send-updates? false}}]
+  (let [db (datomic/db db-conn)
         email (user-email/email-key email)
         username (when username (str/trim username))]
     (cond
@@ -230,26 +230,26 @@
                 :orcpub.user/created now
                 :orcpub.user/send-updates? (boolean send-updates?)
                 :orcpub.user/verified? (boolean verify?)}]
-        @(datomic/transact conn [tx])))))
+        @(datomic/transact db-conn [tx])))))
 
 (defn verify-user!
   "Mark an existing user as verified by username or email.
    Does not require a running server."
-  [conn username-or-email]
-  (let [db (datomic/db conn)
+  [db-conn username-or-email]
+  (let [db (datomic/db db-conn)
         user (auth/find-user-by-username-or-email db username-or-email)]
     (if-not user
       (throw (ex-info "User not found" {:username-or-email username-or-email}))
-      @(datomic/transact conn [[:db/add (:db/id user) :orcpub.user/verified? true]]))))
+      @(datomic/transact db-conn [[:db/add (:db/id user) :orcpub.user/verified? true]]))))
 
 (defn delete-user!
   "Remove a user entity by username or email. Dev only."
-  [conn username-or-email]
-  (let [db (datomic/db conn)
+  [db-conn username-or-email]
+  (let [db (datomic/db db-conn)
         user (auth/find-user-by-username-or-email db username-or-email)]
     (if-not user
       (throw (ex-info "User not found" {:username-or-email username-or-email}))
-      @(datomic/transact conn [[:db/retractEntity (:db/id user)]]))))
+      @(datomic/transact db-conn [[:db/retractEntity (:db/id user)]]))))
 
 ;; ---------------------------------------------------------------------------
 ;; CLI entrypoint — used by scripts/start.sh, scripts/create_dummy_user.sh
