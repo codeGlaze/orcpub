@@ -78,6 +78,7 @@ else here carries live state.*
     merge `69edbbc27`). Not on the dev site until a release PR takes `integration` into `develop`.
   - Merged 2026-11-28: #100 `test/browser-toolbox` (place map, census, shared controls; merge `502683084`; steps 7-9 go to a follow-on branch, [plan-browser-toolbox.md](docs/kb/plan-browser-toolbox.md)). Not on the dev site until a release PR.
   - Merged 2026-11-28: #101 `hotfix/image-link-requests` (typed picture links never request our server; merge `7673e2f0d`; upstream issue Orcpub/orcpub #737). Not on the dev site until a release PR takes `integration` into `develop`.
+  - Merged 2026-11-29: #102 `fix/pre-release-cleanup` (spell options stop caching, dead memoized helpers and `compute-sorted-items` removed; merge `b8ff3456a`). Not on the dev site until #98 merges.
   - Active, no PR yet:
     `feature/inventory-kits` (the `inventory` namespace and the Kits panel,
     [`plan-inventory-kits.md`](docs/kb/plan-inventory-kits.md)), `feature/srd-pipeline`.
