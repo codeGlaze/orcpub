@@ -36,7 +36,8 @@ Small finished work from two orphaned branches, landed before the release PR (#9
 covers it. From `perf/memoize-audit`: `memoized-spell-option` no longer caches (its cache key held
 the whole spell library, and a lookup measured ten times the cost of a rebuild:
 `docs/kb/memoize-antipattern-scan.md` on agents/develop), and four unreferenced memoized helpers
-are deleted. The name stays because the browser profiling probes hook it.
+are deleted. The name stays because the browser profiling probes hook it. Also deleted:
+`compute-sorted-items` in `compute.cljc`, which nothing called, with its four tests.
 
 ## Added
 

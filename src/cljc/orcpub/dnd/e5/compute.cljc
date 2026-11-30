@@ -60,18 +60,6 @@
                      spells/spells))]
     (common/aloof-sort-by :name all-spells)))
 
-(def ^:private sorted-static-items
-  "Pre-sorted static magic items. Mirrors equipment_subs/sorted-items delay."
-  (delay (sort-by mi/name-key mi/magic-items)))
-
-(defn compute-sorted-items
-  "Computes sorted items from db. Replicates the chain:
-   ::mi5e/custom-items -> ::mi5e/expanded-custom-items -> ::char5e/sorted-items."
-  [db]
-  (let [custom-items (get db ::mi/custom-items [])
-        expanded (mi/expand-magic-items custom-items)]
-    (concat expanded @sorted-static-items)))
-
 (defn filter-by-name-xform
   "Returns a transducer that filters items by name matching filter-text."
   [filter-text name-key]
