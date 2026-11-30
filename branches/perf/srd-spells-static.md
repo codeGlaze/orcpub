@@ -25,9 +25,11 @@ needs it, with no content change; plus two cleanups riding along as separate com
      PDF) reads the same file from resources.
   4. Browser check: the builder's start-up makes no request for the file, and a page that shows
      spell text makes one. The page-load test's allowance gets the new file.
-  5. Separate commits, no behaviour change: rename `[charred.api :as cheshire]` to
-     `[charred.api :as json]` in all five namespaces; fix the 48 shadowed-name warnings, deleting
-     each line from `test/lint-baseline.txt` as it goes.
+  5. Separate commits, no behaviour change, done by Cline with a Claude review
+     (`plan-agent-harness.md`, "Real-work evaluation"), taken ahead of steps 1-4 (owner, 2026-11-30):
+     - the alias rename: done, `a3daad12c` (five namespaces plus `artist_credit_test.clj`);
+     - the shadowed-name warnings: 5 of 48 fixed (`artist_accounts.clj`, `c9b3cf3e3`), 43 left;
+       delete each line from `test/lint-baseline.txt` as it goes.
 
 ## Owner decisions
 
