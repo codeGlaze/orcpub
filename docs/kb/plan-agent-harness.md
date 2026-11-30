@@ -657,6 +657,20 @@ wait on the rerun, and no final report. Two of its tests failed on a `SIGNATURE`
 VS Code terminal, which it would have reported as failures. Next harness fix (reviewer): one way
 to start a test, wait for its exit and read its result once.
 
+**Task 2 (2026-11-30): five shadowed-name warnings in `artist_accounts.clj`** (`c9b3cf3e3`). Right
+after one self-caught test failure: Cline copied its file away, tested the original and fixed its
+own mistake. A Sonnet review found no defects and two nits; Cline fixed both in one pass, with
+the test output read in one go and its report written. Asks came from `cp` (now run, guard
+v4.21.0) and off-brief probes (a version check, a here-doc script). Cline's loop detector stopped
+one run after five identical log reads.
+
+**Verification scales with risk** (owner, 2026-11-30): mechanical renames and local lint fixes get
+the full suite, lint and a targeted diff check (kept keys, scope and meaning, exact baseline
+lines, nothing extra); behaviour fixes, features, security and persistence get a fresh review.
+The efficiency measure is Claude tokens per change ready to merge: tasks 1 and 2 were not cheaper
+than Claude doing them (a ~76k-token review each, plus a long orchestrating chat). Orchestrate
+from a short fresh chat and batch work.
+
 ### Row 5: claim checker
 
 `scripts/check-claims.py` on agents/develop: Python standard library only, read-only, run with

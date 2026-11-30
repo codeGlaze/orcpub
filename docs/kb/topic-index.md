@@ -1610,7 +1610,7 @@ _dropdown-value-coercion · dropdown value coercion_
 
 _duplicate-key-durability-roadmap · duplicate key durability roadmap_
 
-**topics:** abbreviation, bulk, characters, dash, derivation, item, key, orphans, rebind, relink, rename, renames, rung, save, shim, trailing, trim, trimming
+**topics:** abbreviation, bulk, characters, dash, derivation, item, key, orphans, rebind, relink, rename, repair, rung, save, shim, trailing, trim, trimming
 
 - The problem, stated properly
 - The invariant to establish
@@ -2328,7 +2328,7 @@ _homebrew-guard · homebrew guard_
 
 _homebrew-key-map · homebrew key map_
 
-**topics:** auto-name, dedup, int, key, kinds, library, link, minting, move, overwrite, p34, probes, read-stamp, readers, rename, restore, salvage, save-anyway
+**topics:** auto-name, dedup, int, item, key, kinds, library, link, minting, move, overwrite, p34, read-stamp, readers, rename, restore, salvage, save-anyway
 
 - 0. The model in one paragraph
 - 1. Branch baseline — what differs
@@ -2345,7 +2345,7 @@ _homebrew-key-map · homebrew key map_
 
 _homebrew-keys-design · homebrew keys design_
 
-**topics:** 2026-09-27, 2026-09-28, built-in, characters, gate, grant-rows, holder, item, key, library, link, links, rename, renames, revision, step, tab, write
+**topics:** 2026-09-27, 2026-09-28, built-in, characters, gate, grant-rows, holder, item, key, languages, library, link, links, rename, revision, step, tab, write
 
 - 1. What does not change (compatibility promises)
 - 2. One list of every kind of link
