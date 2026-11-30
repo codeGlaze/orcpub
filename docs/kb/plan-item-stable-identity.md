@@ -1,7 +1,8 @@
 # Plan: stable identity for account-saved custom items (v2.0.0, 2026-11-29; major.minor.revision)
 
-**Status: the owner said yes to this lean direction (2026-11-29). Steps 0-3 built on
-`fix/item-stable-identity` (2026-11-30, not pushed yet); step 4, the browser check, next.** Minting
+**Status: the owner said yes to this lean direction (2026-11-29). Steps 0-4 built and pushed on
+`fix/item-stable-identity` (2026-11-30, step 4 at `d945fd84a`:
+`test/browser/item_rename_keeps_equipped_e2e.js`); the PR waits for the owner's review.** Minting
 tries at most 1000 names, then refuses the save: with keys that ignore the identity name every
 candidate clashes, and an unbounded loop hung the server thread in a fail-first break. Build on
 `fix/item-stable-identity` after the release PR #98 merges, merging the latest `integration` in

@@ -15,7 +15,11 @@ characters that have it. **Base:** `integration` (merged in at `f90868657`, thro
   - Also carries four browser-test fixes from the DMV pre-merge (`21c147f09`).
 - Verified at `d25ac63a0`: `lein test` 1725 tests, 0 failures; cljs 1062 passed; lint 48 known,
   0 new.
-- Next: plan step 4, a browser test (below), then the PR. No PR until step 4 passes.
+- Done, pushed at `d945fd84a`: plan step 4, `test/browser/item_rename_keeps_equipped_e2e.js`
+  (run: `./scripts/e2e/run.sh test/browser/item_rename_keeps_equipped_e2e.js`, dev bundle, ~60 s).
+  5/5 green; with `magic_items.cljc` and `routes.clj` at `f90868657` only "still equipped" fails
+  (both outputs in the commit message). Full `lein test` at `d25ac63a0`: 1725 tests, 0 failures.
+- Next: the owner reviews step 4, then the PR (owner's go), then an independent code review.
 
 ## Owner decisions
 
@@ -31,6 +35,10 @@ characters that have it. **Base:** `integration` (merged in at `f90868657`, thro
   restored to `f90868657` (one break), the test fails on the "still equipped" check.
 
 ## Gotchas for the next agent
+
+- The step 4 test seeds its character through `from-strict` + `open-character` + `:save-character`
+  and finds the item's key by expanding the saved builder item, so a rerun on the same server
+  (which mints "Stormvein Edge 2") still passes.
 
 - A fresh worktree has no playwright: `cd scripts/e2e && PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install`.
   The cljs harness then needs `NODE_PATH=$PWD/scripts/e2e/node_modules`.
