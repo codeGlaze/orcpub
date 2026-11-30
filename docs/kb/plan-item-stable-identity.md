@@ -13,6 +13,8 @@ checked at `7673e2f0d`.
 
 ## The bug
 
+The first write-up (2026-08-26, moved off the code branch 2026-11-30): [item-stable-identity.md](../issues/item-stable-identity.md).
+
 A custom magic item saved to an account (Datomic, one entity per item, `::mi5e/owner`) has no stored
 key: `add-key`, `expand-weapon` and `expand-armor` (`magic_items.cljc`) work it out from the current
 name on every load. A character stores that key when it picks the item, so a rename drops the item

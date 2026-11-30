@@ -3405,7 +3405,7 @@ _plan-inventory-kits · plan inventory kits_
 
 _plan-item-stable-identity · plan item stable identity_
 
-**topics:** account, bastard, blade, built-in, character-heals, expanded, frozen, identity, item, keys, multi-variant, name, per-owner, rename, second-opinion-briefs, simultaneous, single-variant, sword
+**topics:** bastard, blade, built-in, character-heals, expanded, frozen, identity, item, item-stable-identity, keys, multi-variant, name, per-owner, rename, second-opinion-briefs, simultaneous, single-variant, sword
 
 - The bug
 - Design
