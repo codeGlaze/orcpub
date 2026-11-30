@@ -41,6 +41,7 @@ agents/develop.
 
 ## Changed
 
+- **Site:** the footer's Help, Support and Legal links sit side by side on mid-size screens instead of one group per line.
 - **Magic items:** a custom magic item's name is limited to the site's text field length (255 characters unless the site changes it); an item saved earlier with a longer name keeps it until renamed.
 
 ## Fixed
