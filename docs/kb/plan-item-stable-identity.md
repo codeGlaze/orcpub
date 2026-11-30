@@ -42,11 +42,13 @@ never renamed and are out of scope. Library homebrew already keeps its key
    built-in item keys. A player who renamed "Bastard Sword" to "Bastard Blade" and makes a new
    "Bastard Sword" gets identity name "Bastard Sword 2", key `:bastard-sword-2`. The player still
    sees "Bastard Sword".
-5. **Two tabs creating at once:** minting reads the account's keys and then transacts, so two
-   simultaneous creates could pick the same key. The server runs as one process (no replica count
-   in any compose file), so the smallest guard is a per-owner lock around read-mint-transact in
-   `save-item` (`locking` on a per-owner object from a concurrent map). If the app ever runs more
-   than one server instance, this needs a database-side guard instead; noted in the code.
+5. **Concurrent saves, on any server:** every item save transacts a compare-and-set that bumps a
+   per-owner counter (`:orcpub.item-saves/count` on an entity keyed by the unique
+   `:orcpub.item-saves/owner`). A save that read before another save for the same owner committed
+   fails as a whole and retries from a fresh read (name check and mint run again), up to
+   `items/max-save-attempts`, then answers 409. **Reversal (2026-11-30):** v2 said the server runs
+   as one process and used an in-process per-owner lock; `docs/DOCKER.md` says orcpub can run as
+   several replicas on one transactor, and CodeRabbit's review of #103 caught it. The lock is gone.
 6. **Server-controlled:** `save-item` drops any identity name a client sends; the item builder
    never shows or sends it. The save response already replaces the cached item
    (`:item-save-success`), so the client picks up the frozen name with no extra code.

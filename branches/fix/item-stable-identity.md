@@ -56,7 +56,14 @@ characters that have it. **Base:** `integration` (merged in at `f90868657`, thro
   minting and the name check are not atomic across replicas. Options: a unique owner+identity-name
   tuple with a retry, plus a CAS on the stored name; or document a single replica. Legacy same-named
   items would collide under a unique tuple when they freeze, so that path needs a rule.
-- Next: the owner's call on replicas, then one CodeRabbit review covering the footer and that fix.
+- Owner: add the database guard. Done at `33796d9f8` (per-owner counter CAS, retry, 409), tests
+  `6bf29f5c5`; the file input's button styled as `.form-button` in every theme (`02a9976e2`).
+  Verified: `lein test` 1729/0, full lint 0 errors, both renamed-item suites green.
+- CodeRabbit review 2 requested on `02a9976e2`.
+- Unstyled-control audit (2026-11-30), not yet fixed, waiting on the owner: portrait editor colour,
+  range and select inputs and the Keep colours checkbox; bare buttons in the homebrew ASI and save
+  editors (`views.cljs` ~7116, ~7160) and the inventory stepper; no themed scrollbars outside two
+  panels; number-input spinner rules are `#_`-discarded.
 
 ## Gotchas for the next agent
 
