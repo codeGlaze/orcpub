@@ -7,11 +7,6 @@ dev/style4_one_spell_page.clj: Shadowed var: clojure.core/keep
 dev/user.clj: Shadowed var: user/conn
 dev/user.clj: Shadowed var: user/conn
 dev/user.clj: Shadowed var: user/conn
-src/clj/orcpub/artist_accounts.clj: Shadowed var: orcpub.artist-accounts/notify
-src/clj/orcpub/artist_accounts.clj: Shadowed var: orcpub.artist-accounts/notify
-src/clj/orcpub/artist_accounts.clj: Shadowed var: orcpub.artist-accounts/notify
-src/clj/orcpub/artist_accounts.clj: Shadowed var: orcpub.artist-accounts/preferred-name
-src/clj/orcpub/artist_accounts.clj: Shadowed var: orcpub.artist-accounts/preferred-name
 src/clj/orcpub/portrait_pack/import.clj: Shadowed var: clojure.core/new
 src/clj/orcpub/security.clj: Shadowed var: clojure.core/distinct
 src/clj/orcpub/security.clj: Shadowed var: orcpub.security/caps

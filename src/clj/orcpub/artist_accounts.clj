@@ -179,12 +179,13 @@
 (defn create!
   "Create a linked account for `artist-id` with a week-long set-password link.
    Returns :created or :raced."
-  [conn artist-id {:keys [account username preferred-name] :as spec} notify]
+  [conn artist-id {:keys [account username] preferred-name-value :preferred-name :as spec} notify]
   (let [db (d/db conn)
         artist-name (:artist/name (pa/artist-info artist-id))
         uname (free-username db (or username artist-name account))
         link (new-welcome-link "artist-user")
-        name-enc (when preferred-name (crypto/encrypt preferred-name-purpose preferred-name))
+        name-enc (when preferred-name-value
+                   (crypto/encrypt preferred-name-purpose preferred-name-value))
         user (cond-> (merge (:tx link)
                             (user-email/email-attrs account)
                             {:orcpub.user/username uname
@@ -207,7 +208,7 @@
   "Take over an unconfirmed account holding the artist's address: lock it with a new password,
    cancel its confirmation link, link it, and send the welcome. Returns :claimed, :other-artist
    or :raced."
-  [conn artist-id {:keys [:db/id :orcpub.user/artist] :as user} {:keys [preferred-name] :as spec} notify]
+  [conn artist-id {:keys [:db/id :orcpub.user/artist] :as user} {preferred-name-value :preferred-name :as spec} notify]
   (if (some? artist)
     (do (println "artist-accounts:" (:orcpub.user/username user) "already speaks for" artist
                  "- not claimed for" artist-id)
@@ -223,9 +224,9 @@
                (conj [:db/retract id :orcpub.user/verification-key (:orcpub.user/verification-key user)])
                (:orcpub.user/verification-sent user)
                (conj [:db/retract id :orcpub.user/verification-sent (:orcpub.user/verification-sent user)])
-               preferred-name
-               (conj [:db/add id :orcpub.user/preferred-name (crypto/encrypt preferred-name-purpose preferred-name)])
-               (and (not preferred-name) (:orcpub.user/preferred-name user))
+               preferred-name-value
+               (conj [:db/add id :orcpub.user/preferred-name (crypto/encrypt preferred-name-purpose preferred-name-value)])
+               (and (not preferred-name-value) (:orcpub.user/preferred-name user))
                (conj [:db/retract id :orcpub.user/preferred-name (:orcpub.user/preferred-name user)]))]
       (if (try-transact conn tx)
         (do (unlink-others! conn artist-id id notify)
@@ -298,10 +299,10 @@
   "Bring accounts in line with `config`. Returns {artist-id outcome}. Safe to
    run repeatedly and from several containers at once."
   ([conn] (reconcile! conn (configured) log-only-notify))
-  ([conn config notify]
+  ([conn config notify-fn]
    (into {}
          (for [[artist-id spec] config]
-           [artist-id (try (reconcile-one! conn artist-id spec notify)
+           [artist-id (try (reconcile-one! conn artist-id spec notify-fn)
                            (catch Exception e
                              (println "artist-accounts: failed for" artist-id "-" (.getMessage e))
                              :error))]))))
@@ -310,7 +311,7 @@
   "Called when a confirmed account confirms a change to its email address: if the new
    address is an artist's configured account, link it now."
   ([conn user-id] (on-email-confirmed! conn user-id (configured) log-only-notify))
-  ([conn user-id config notify]
+  ([conn user-id config notify-fn]
    (let [user (d/pull (d/db conn) [:db/id :orcpub.user/username :orcpub.user/email
                                   :orcpub.user/verified? :orcpub.user/artist
                                   :orcpub.user/preferred-name] user-id)
@@ -318,7 +319,7 @@
      (when (and email (:orcpub.user/verified? user))
        (some (fn [[artist-id spec]]
                (when (and (= email (:account spec)) (pa/artist-info artist-id))
-                 (link-existing! conn artist-id user spec notify)))
+                 (link-existing! conn artist-id user spec notify-fn)))
              config)))))
 
 ;; ---------------------------------------------------------------------------
@@ -341,5 +342,9 @@
   (stop [this] this))
 
 (defn new-artist-accounts
+  "Build an `ArtistAccounts` component. With no args the component uses this
+   namespace's own `notify` when it starts; `notify-fn` replaces it. `notify-fn`
+   is the change notifier (a map of :created/:upgraded/:unlinked fns) used on
+   reconcile. Returns the component record."
   ([] (map->ArtistAccounts {}))
-  ([notify] (map->ArtistAccounts {:notify notify})))
+  ([notify-fn] (map->ArtistAccounts {:notify notify-fn})))
