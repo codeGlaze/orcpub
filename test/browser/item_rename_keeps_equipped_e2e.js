@@ -66,6 +66,12 @@ async function saveAs(page, name) {
 async function editItem(page, id) {
   await page.goto(`${BASE}/pages/dnd/5e/magic-item-builder`, { waitUntil: 'domcontentloaded' });
   await appReady(page);
+  // the account's list arrives after the page starts; wait for this item to be in it
+  await page.waitForFunction(([mi, id]) => {
+    const c = cljs.core, rd = cljs.reader.read_string;
+    const items = c.get(c.deref(re_frame.db.app_db), rd(`:${mi}/custom-items`));
+    return !!c.first(c.filter(i => c.get(i, rd(':db/id')) === id, items));
+  }, [MI, id], { timeout: 30000 }).catch(() => {});
   const name = await page.evaluate(([mi, id]) => {
     const c = cljs.core, rd = cljs.reader.read_string;
     const items = c.get(c.deref(re_frame.db.app_db), rd(`:${mi}/custom-items`));

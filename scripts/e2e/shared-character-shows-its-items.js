@@ -52,6 +52,12 @@ async function rename(browser, from, to) {
     await page.goto(`${BASE}/pages/dnd/5e/magic-item-builder`, { waitUntil: 'domcontentloaded' });
     await page.waitForFunction(() => { try { return !!re_frame.core.dispatch_sync; } catch (e) { return false; } },
                                null, { timeout: 60000 });
+    // her item list arrives after the page starts; wait for the item to be in it
+    await page.waitForFunction(from => {
+      const c = cljs.core, rd = cljs.reader.read_string, mi = 'orcpub.dnd.e5.magic-items';
+      const items = c.get(c.deref(re_frame.db.app_db), rd(`:${mi}/custom-items`));
+      return !!c.first(c.filter(i => c.get(i, rd(`:${mi}/name`)) === from, items));
+    }, from, { timeout: 30000 }).catch(() => {});
     const found = await page.evaluate(from => {
       const c = cljs.core, rd = cljs.reader.read_string, mi = 'orcpub.dnd.e5.magic-items';
       const items = c.get(c.deref(re_frame.db.app_db), rd(`:${mi}/custom-items`));
