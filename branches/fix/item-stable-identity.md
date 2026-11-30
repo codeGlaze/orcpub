@@ -34,6 +34,22 @@ characters that have it. **Base:** `integration` (merged in at `f90868657`, thro
 - Fail-first: with `src/cljc/orcpub/dnd/e5/magic_items.cljc` and `src/clj/orcpub/routes.clj`
   restored to `f90868657` (one break), the test fails on the "still equipped" check.
 
+## Outside review of d945fd84a (2026-11-30), waiting on the owner's go
+
+- Held: the share check's 256 cap (`share_bundle.cljc`) can drop a valid identity name. Item
+  names were never length-capped (no `maxLength` on Item Name, no server check), so legacy
+  names of any length exist and get frozen as they are.
+- Proposed fix 1: the `:text` field limit on display names in the builder and `save-item` (an
+  existing long name may be saved unchanged or shortened); minted identity names within limit
+  plus suffix; frozen names kept exactly; the share check gets a fixed cap independent of `.env`,
+  and an over-cap item is dropped whole with a viewer notice (the `:dropped` count reaches no UI
+  today).
+- Proposed fix 2: the step 4 test edits by `:db/id` and checks the stored pick. Fix 4: realise
+  `item-keys` inside its `try` (works today; defensive). Plus a renamed item in
+  `scripts/e2e/shared-character-shows-its-items.js`.
+- Dropped: a 400 for `:item-name-exhausted`; reaching 1000 candidates means a bug.
+- `::mi5e/name` has no history (`schema.clj`), so old names were never recoverable.
+
 ## Gotchas for the next agent
 
 - The step 4 test seeds its character through `from-strict` + `open-character` + `:save-character`
