@@ -391,6 +391,11 @@ Needs you: what it is, where it would go, and why.
   restore a whole directory, and never commit a break. Put the failing output in the test commit's
   message and in the PR beside the pass. A break that does not fail the test means the test is weak:
   strengthen the test, never weaken the break. The commands: `docs/TESTING.md`, "Seeing a test fail".
+- **Say which kind of break it was.** A break back to the real code before the fix is the strong
+  kind: it is a mistake that shipped. Code with no such past (a guard, a fallback, defensive
+  hardening) is broken with a mistake someone could plausibly make there, not by deleting the line
+  the test names. The commit says which kind it used and, for the second, that the test is
+  defensive and which mistake it stands in for: it proves the guard holds, not that a bug existed.
 - **Large schema changes** need migration scripts and tests.
 - **Deployment changes:** a PR touching any path in the `paths:` list of
   `.github/workflows/docker-heavy.yml` (Docker, compose, deploy, `run`, the swarm, release, env and
