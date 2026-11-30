@@ -585,6 +585,8 @@
    [".pl-root.light-theme .pl-link .input" {:border "1px solid #8a8f98" :background "#fff" :color "#363636"}]
    [".pl-keep-colours" {:display "inline-flex" :align-items "center" :gap "4px" :font-size "13px"
                         :cursor "pointer"}]
+   [".pl-keep-colours input" {:accent-color "#f0a100"}]
+   [".pl-root.light-theme .pl-keep-colours input" {:accent-color "#33658A"}]
    [".pl-drawer-foot" {:padding "12px 18px 16px"
                        :border-top "1px solid rgba(255,255,255,0.06)"
                        :background "#0e131a"

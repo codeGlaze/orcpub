@@ -2167,6 +2167,10 @@
     [:a :a:visited
      {:color orange}]
 
+    ;; Native widgets the app does not draw itself (scrollbars, spinners, checkboxes) follow the theme.
+    [:html {:color-scheme :dark}]
+    ["html:has(.app.light-theme)" {:color-scheme :light}]
+
     ;; Opt-in dark text on the amber buttons: white on this amber is 2.1:1, dark
     ;; is 7.8:1. Dark theme only; the light theme's slate buttons pass in white.
     [".app.dark-button-text:not(.light-theme)"
@@ -2451,6 +2455,8 @@
      {:font-size (px 18)
       :font-weight :normal}]
 
+    ;; .w-auto beside it keeps a dropdown at its natural width (comps/selection)
+    [:.builder-option-dropdown.w-auto {:width :auto}]
     [:.builder-option-dropdown
      (merge
       {:background-color :transparent

@@ -7058,7 +7058,7 @@
   [e on-remove]
   [:div.flex.flex-wrap.align-items-c.m-b-5
    [:span.f-s-12.i.red (str "This entry can't be read: " (pr-str e))]
-   [:button.m-l-5 {:on-click on-remove} "Remove"]])
+   [:button.link-button.m-l-5 {:on-click on-remove} "Remove"]])
 
 (defn- grant-rows
   "Stored grant value `v` as the rows its editor lists: a vector when it is a list, else empty."
@@ -7111,9 +7111,9 @@
               [:span.m-l-5 [comps/labeled-checkbox "+ save prof"
                             save? false
                             #(edit-at! i opt/toggle-increment-save)]]
-              [:button.m-l-5 {:on-click #(remove-at! i)} "Remove"]])))
+              [:button.link-button.m-l-5 {:on-click #(remove-at! i)} "Remove"]])))
        ais))
-     [:button {:on-click #(edit! (fn [rows] (conj rows [1 :any])))} "Add increase"]]))
+     [:button.form-button.p-5 {:on-click #(edit! (fn [rows] (conj rows [1 :any])))} "Add increase"]]))
 
 (defn save-proficiency-choices
   "Authoring UI for :save-proficiencies — a list of [count pool] entries, saving-throw proficiencies
@@ -7155,9 +7155,9 @@
               [labeled-dropdown "From" {:items (with-current-pool target-items pool)
                                         :value (or pool :any) :typed? true
                                         :on-change (fn [p] (edit-at! i (fn [[c _]] [(min c (size p)) p])))}]
-              [:button.m-l-5 {:on-click #(remove-at! i)} "Remove"]])))
+              [:button.link-button.m-l-5 {:on-click #(remove-at! i)} "Remove"]])))
        sps))
-     [:button {:on-click #(edit! (fn [rows] (conj rows [1 :any])))} "Add save"]]))
+     [:button.form-button.p-5 {:on-click #(edit! (fn [rows] (conj rows [1 :any])))} "Add save"]]))
 
 (defn builder-notes
   "Render `problems`, a seq of human-readable strings, as a builder form's item-level notes.

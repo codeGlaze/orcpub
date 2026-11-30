@@ -164,8 +164,11 @@
            [selection-item key name false])
          values))])))
 
-(defn selection [values on-change selected-value]
-  [:select
+(defn selection
+  "A dropdown of `values` (maps of :key and :name) showing `selected-value`, drawn as the app's
+   builder dropdown at its natural width; `on-change` gets the change event."
+  [values on-change selected-value]
+  [:select.builder-option-dropdown.w-auto
    {:value selected-value
     :on-change on-change}
    (for [{:keys [key name]} values]
