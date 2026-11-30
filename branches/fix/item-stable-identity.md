@@ -13,8 +13,8 @@ characters that have it. **Base:** `integration` (merged in at `f90868657`, thro
   - Minting stops after 1000 names, then refuses the save.
   - JVM tests, with fail-first breaks recorded in the tests commit's message.
   - Also carries four browser-test fixes from the DMV pre-merge (`21c147f09`).
-- Verified at `d25ac63a0`: cljs 1062 passed; lint 48 known, 0 new. The full `lein test` on that
-  commit is in the handoff prompt's first step.
+- Verified at `d25ac63a0`: `lein test` 1725 tests, 0 failures; cljs 1062 passed; lint 48 known,
+  0 new.
 - Next: plan step 4, a browser test (below), then the PR. No PR until step 4 passes.
 
 ## Owner decisions
