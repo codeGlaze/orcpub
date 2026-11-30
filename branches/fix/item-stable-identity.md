@@ -1,0 +1,66 @@
+# fix/item-stable-identity
+
+**Purpose:** renaming a custom magic item saved to an account no longer drops it from the
+characters that have it. **Base:** `integration` (merged in at `f90868657`, through #102).
+**PR into:** `integration`. **KB:** [plan-item-stable-identity.md](../../docs/kb/plan-item-stable-identity.md).
+
+## State (updated 2026-11-30)
+
+- Done, pushed at `d25ac63a0`: plan steps 0-3.
+  - `::mi5e/identity-name` attribute; `add-key`, `expand-weapon`, `expand-armor` read it.
+  - Server freeze, mint and lock in `src/clj/orcpub/routes/items.clj`; `save-item` wires them in.
+  - `whitelist-shared` keeps only a well-formed identity name.
+  - Minting stops after 1000 names, then refuses the save.
+  - JVM tests, with fail-first breaks recorded in the tests commit's message.
+  - Also carries four browser-test fixes from the DMV pre-merge (`21c147f09`).
+- Verified at `d25ac63a0`: `lein test` 1725 tests, 0 failures; cljs 1062 passed; lint 48 known,
+  0 new.
+- Done, pushed at `d945fd84a`: plan step 4, `test/browser/item_rename_keeps_equipped_e2e.js`
+  (run: `./scripts/e2e/run.sh test/browser/item_rename_keeps_equipped_e2e.js`, dev bundle, ~60 s).
+  5/5 green; with `magic_items.cljc` and `routes.clj` at `f90868657` only "still equipped" fails
+  (both outputs in the commit message). Full `lein test` at `d25ac63a0`: 1725 tests, 0 failures.
+
+## Owner decisions
+
+- 2026-11-29: the lean, non-destructive design; no backfill, no aliases, no rollback handling.
+- 2026-11-30: step 4 in a fresh chat; no PR until it passes; independent code review before merge.
+
+## Step 4 acceptance
+
+- Signed in, save a custom weapon to the account, equip it on a saved character.
+- Rename the item twice in the item builder, saving each time; reload the sheet.
+- The weapon is still equipped, under its new name, with its attack and damage bonuses applied.
+- Fail-first: with `src/cljc/orcpub/dnd/e5/magic_items.cljc` and `src/clj/orcpub/routes.clj`
+  restored to `f90868657` (one break), the test fails on the "still equipped" check.
+
+## Outside review of d945fd84a (2026-11-30): fixes pushed at `5132bc081`
+
+- Item names capped at the `:text` field limit (255) in the Item Name field and `save-item`
+  (`items/name-refused?`); a stored longer name saves unchanged or shortened, keeping it as identity.
+- Share check: identity names up to a fixed 1024 characters ride along; an item over that is left
+  out whole and named in the shared-content banner's left-out line.
+- `item-keys` realises keys inside its `try` (defensive; its test's break narrows the catch).
+- Step 4 test edits by id, checks the stored pick, no guarded checks; the shared-character suite
+  renames the seeded item and checks every viewer.
+- Kept as is: running out of mint names stays a generic error (it means a bug).
+- Verified once: `lein test` 1727/0 (after a docstring trim, rerun narrowly), cljs 1063 passed,
+  full lint 0 errors / 48 known warnings, both browser suites green; fail and pass outputs in the
+  test commits.
+- `::mi5e/name` has no history (`schema.clj`), so old names were never recoverable.
+- Second outside review: the name check ran before the per-owner lock, so a stale tab could restore
+  a long name another tab had shortened. Fixed at `e5b702e26` (check under the lock), test
+  `27b5fa298`; full `lein test` 1728/0.
+- Next: the owner reviews, then the PR (owner's go), then one CodeRabbit review.
+
+## Gotchas for the next agent
+
+- The step 4 test seeds its character through `from-strict` + `open-character` + `:save-character`
+  and finds the item's key by expanding the saved builder item, so a rerun on the same server
+  (which mints "Stormvein Edge 2") still passes.
+
+- A fresh worktree has no playwright: `cd scripts/e2e && PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install`.
+  The cljs harness then needs `NODE_PATH=$PWD/scripts/e2e/node_modules`.
+- A new "Longsword" mints "Longsword 4": the built-in +1 to +3 weapons hold `:longsword-1` to `-3`.
+- The lock is per process (`with-owner-lock` GOTCHA); fine while the app runs one server.
+- A What's New backdrop in a failure's call log means overlay suppression missed
+  ([e2e-runner.md](../../docs/kb/e2e-runner.md), "Two playwright copies").

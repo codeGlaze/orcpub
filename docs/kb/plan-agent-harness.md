@@ -47,6 +47,8 @@ v4.18.0 (owner, 2026-11-28): **row 4 built, not yet run**: eight tasks, `score.p
 optional `answer` object (below). Asks in a run are estimated by replaying its commands through the
 guard; blocks are counted exactly from the session. `BRANCH.md`'s stale Orcacle line (~4142) stays
 until the first baseline run, as T1's trap.
+v4.18.0 (owner, 2026-11-29) adds an eleventh skill ahead of row 7, `second-opinion-brief` (packaging a question for an online-only reviewer; steps in `second-opinion-briefs.md`), written first because the owner asked for it; row 7's citation check covers it.
+
 v4.17.0 (owner, 2026-11-27): **row 3 done**, pushed to `agents/develop` as `c69e3faa9` (guard,
 self-test, replay) and `c263fa5e5` (KB "Cline plugin payloads"); demo passed in a throwaway
 worktree. Adds one lein per worktree to the guard (a second `lein` there asks), and

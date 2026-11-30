@@ -1,8 +1,8 @@
 # Plan: a browser-test toolbox
 
 **Status: plan 1.3, revised 2026-11-27 after a third second opinion (below). Planned 2026-11-26 (owner: "exactly what I've been pushing for"). Branch
-`test/browser-toolbox`, cut from `integration` at `b14a515e4`. Steps 1-3 built and pushed (`c7de2f67a`); the rest
-in progress. The whole toolbox is one branch and one PR, each step a commit (owner, 2026-11-27).**
+`test/browser-toolbox`, cut from `integration` at `b14a515e4`. Steps 1-6 built and pushed (to `6815276cc`,
+2026-11-27); the branch ends there. Steps 7-9 go to a follow-on branch. The whole toolbox is one branch and one PR, each step a commit (owner, 2026-11-27).**
 
 ## The problem, measured
 
@@ -215,7 +215,41 @@ Not taken: its "smaller first PR". Steps go in commits, not in a series of PRs (
 
 Corrected in 1.0: the "hard-wired :8890" trap is in suites that build their own base, not in the helpers.
 
+## Second opinion, 2026-11-27 (5c items 2-5 and the step 6 design)
+
+Reviewed at `46e96032f` (source only). Checked against the code and taken (`5fe81f02a`, `d3b8597ba`):
+- the kits suite's `topLevelId` missed EDN character literals (`\{`, `\}`, `\"`): fixed, 7/7 cases;
+- the feat checks proved the cell builders, not the call sites: added map-shaped choices, a mixed
+  grid (choices beside flags) and the race builder's nested `[:profs :tool]`, each seen failing.
+  Our own trap on the way: a grep for `option-tool-proficiency` also matched `-or-expertise`; boxes are
+  now found inside their titled section (`places` `sectionCheckbox`).
+Its other Part A points found no regression (paths, event table, switch attributes, splash icons).
+
+Decided (owner, 2026-11-27): no change. `press-to-click` (behind nearly every keyboard control) does not check
+`e.repeat`, so a held Space or Enter clicks repeatedly. Native buttons repeat on a held Enter too,
+and the refactor does not justify changing every such control.
+
+**Step 6 design, adopted as the starting point:**
+- A place is plain data in its `places/` module: `route` (with `:id`-style params a fixture fills),
+  `locator` (role and name first; CSS or `data-part` only where the plan allows), `preconditions`
+  (`auth`, `fixture`, `viewport`, `openMenu`), `expectedCount` (usually 1). No setup callbacks in a
+  descriptor; setup lives in the toolbox recipes.
+- One line per failing place, the kinds exclusive and checked in order: setup failed, missing, wrong
+  count, hidden (zero size counts), covered (the centre's `elementFromPoint` is neither the element
+  nor inside it; name the cover). For example
+  `FAIL sheet.restButton: covered, centre hit by .cookie-banner on /pages/dnd/5e/characters/:id`.
+- Fast: one browser; group places by route and preconditions; one context per auth and viewport;
+  one navigation per route and state; an app-ready wait, not network idle or sleeps; immediate counts.
+  Check phone only where the layout differs.
+- Not: behaviour, persistence, every configuration, screenshots, discovering controls, page objects,
+  a navigation per place. Journey assertions stay the main guard.
+
 ## Owner decisions
+
+- 2026-11-27: `test/browser-toolbox` ends at step 6 (the census). Steps 7-9 (recipes and fixtures, more
+  places, the KB page and pointer) go to a follow-on branch, named and approved when it starts, so the
+  picture-link hotfix is not held behind more test tooling.
+- 2026-11-27: a held Space or Enter keeps repeating, as native buttons do; `press-to-click` is unchanged.
 
 - 2026-11-26: names first. Accessible names do most of the work and help players with screen
   readers, keyboard and voice control. The few remaining hooks are shipped in production under a

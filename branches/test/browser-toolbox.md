@@ -1,12 +1,14 @@
 # test/browser-toolbox
 
+**Merged 2026-11-28 as #100 (`502683084`). Done; steps 7-9 go to a follow-on branch (plan).**
+
 **Purpose:** one place map of the app for browser tests, plus a census check, recipes, fixtures and one helper library, so a UI change costs one map edit instead of trial runs per suite. Also, since 2026-11-27, the shared-controls merge (step 5c), because the map locates those controls. **Base:** `integration` at `b14a515e4` (2026-11-26), `integration` merged in at `519d1f23f` (#99).
 **PR into:** `integration`, when the owner says. **Worktree:** `/home/codeglaze/projects/orcpub-toolbox`.
 **KB:** [plan-browser-toolbox.md](../../docs/kb/plan-browser-toolbox.md) (the steps); the controls audit is in [monolith-decomposition-plan.md](../../docs/kb/monolith-decomposition-plan.md), "Shared controls and duplicates".
 
 ## State (updated 2026-11-27, later)
 
-One branch, one PR; each plan step is commits here (owner, 2026-11-27). Steps are numbered as in the plan. All below is pushed unless it says otherwise.
+One branch, one PR; each plan step is commits here (owner, 2026-11-27). Steps are numbered as in the plan. The branch ends at step 6 (owner, 2026-11-27). All below is pushed unless it says otherwise.
 
 - Steps 1-3 (`c7de2f67a`): `toolbox.js` and its table test; `test/browser/places/` (builder, sheet, settings, weapons); `weapons_table_e2e.js` moved onto them.
 - Step 4 (`b937cb159`) and 4b (`e2da3723f`): `escapeRegExp`; `checker()` gives `check`, `attempt`, `must`, `watch`, `finish`; `must` throws `SetupFailed` and the suite's top-level catch ends through `finish()`; `attempt`/`must` take a function (`() => locator.click()`); `watch(page)` makes console errors, page errors and same-origin failed requests failed checks; `run.sh` builds `ledger.js` for suites with `// Needs: ledger`.
@@ -44,8 +46,18 @@ One branch, one PR; each plan step is commits here (owner, 2026-11-27). Steps ar
 - **Measuring:** a probe recording boxes of `MEASURE_SEL` on 16 pages at 1920 and phone, through `run.sh`
   (`NODE_PATH=$PWD/scripts/e2e/node_modules MEASURE_SEL=... MEASURE_OUT=...`). For a "before" after editing, a
   detached temp worktree at HEAD on `E2E_PORT=8894` works. The probe is not kept; save it to `scripts/` here if reused.
-- **Next:** 5c item 6 (one dropdown, shared modal: look first), then 6 (place
-  descriptors and the census), 7-9.
+- Also pushed: `5fe81f02a`, `d3b8597ba` (second-opinion fixes, plan's "Second opinion, 2026-11-27"); `46e96032f` branch changelog (keyboard checkboxes, tab keys, the shared-controls merge).
+- **Wrapping (owner, 2026-11-27):** the branch is not behind `integration` (checked 2026-11-27). Left, in order:
+  1. Done: step 6 (`6815276cc`). `place_census_e2e.js`, 21 places with `census` descriptors in `places/`;
+     runs first in `run-all.sh` and the PR browser workflow; `--map` prints the map. Covers signed-out
+     pages without fixtures only (sign-in, fixtures and the header menu wait for steps 7-8). Trap: an
+     opener must wait for its state to land (aria-selected, then two frames) before counting.
+  2. Steps 7-9 are NOT on this branch (owner, 2026-11-27): a follow-on branch, named when it starts.
+  3. PR #100 opened 2026-11-27 (all prep checks green; `@coderabbitai full review` requested). Was: PR prep: full `lein lint`, `lein test`, cljs suite, the browser suites this branch touched
+     (`weapons_table_e2e.js`, `tabs_keyboard_e2e.js`, `builder_checkboxes_e2e.js`, `spell_layout_pdf_e2e.js`,
+     `inventory_kits_sheet_e2e.js`, `whats_new_e2e.js`), then the PR into `integration` when the owner says,
+     then one `@coderabbitai full review`.
+- **Then:** the picture-link hotfix, `BRANCH.md` "Next after `test/browser-toolbox`".
 
 ## Owner decisions
 

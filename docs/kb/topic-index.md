@@ -55,7 +55,7 @@ _DATOMIC_JAVA21_TEST_RESULTS · DATOMIC_JAVA21_TEST_RESULTS_
 
 _DEPENDENCY_VALIDATION · DEPENDENCY_VALIDATION_
 
-**topics:** 2-jre, automated, backward, com, compatibility, cves, dependencies, dependency, fasterxml, github, guava, jackson, maintain, maintains, outdated, pedestal, pre-upgrade, vulnerabilities
+**topics:** 2-jre, automated, backward, com, compatibility, cves, dependencies, dependency, fasterxml, guava, jackson, libraries, maintain, maintains, outdated, pedestal, pre-upgrade, vulnerabilities
 
 - Summary
 - Changes Made
@@ -248,7 +248,7 @@ _ability-increase-spreads · ability increase spreads_
 
 _ac-tests-and-modifier-order · ac tests and modifier order_
 
-**topics:** 2026-10-06, archmagi, bonus, bracers, calculation, competing, function, higher, ignoring, lizardfolk, modifiers, order, ring, robe, shield, sorts, tortle, worn
+**topics:** 2026-10-06, archmagi, bonus, bracers, calculation, codeglaze, competing, higher, ignoring, lizardfolk, modifiers, order, ring, robe, shield, sorts, tortle, worn
 
 - What it looked like
 - Why it is not a bug
@@ -581,7 +581,7 @@ _branch-context-history · branch context history_
 
 _branch-inventory · branch inventory_
 
-**topics:** ---, 2026-02-02, 2026-11-09, attached, claude, contained, copied, develop, elsewhere, integration, landed, local-only, remote, rescued, src, superseded, tip, worktree
+**topics:** ---, 2026-02-02, attached, branches, claude, contained, copied, develop, elsewhere, integration, landed, local-only, remote, rescued, src, superseded, tip, worktree
 
 - Trunk (9)
 - Release (1)
@@ -594,7 +594,9 @@ _branch-inventory · branch inventory_
 - Unmerged, not triaged (27)
 - claude/ content check (2026-11-09)
 - Left alone locally
+- Triage of unmerged non-claude branches (2026-11-29)
 - Deleted
+- 2026-11-29 (4 branches)
 - 2026-11-19 (3 branches)
 - 2026-11-09, fourth batch (1 claude branch)
 - 2026-11-09, third batch (3 claude branches)
@@ -797,13 +799,14 @@ _built-character-representation · built character representation_
 
 _character-heals · character heals_
 
-**topics:** binding, character, characters, class, former, former-key, heal, healed, heals, indexes, key, misfiled, pick, renamed, report, saved, spell-selection, toast
+**topics:** binding, character, characters, class, former, former-key, heal, healed, heals, indexes, key, misfiled, pick, plan-item-stable-identity, renamed, report, saved, spell-selection
 
 - The three things that happen when a character loads
 - Where heals run
 - What a heal will and will not do
 - The spell-selection heal
 - The class binding report
+- Not covered: account-saved custom magic items
 - Tracing a heal
 - Tests
 - History
@@ -827,7 +830,7 @@ _character-image-routes · character image routes_
 
 _character-naming · character naming_
 
-**topics:** ------, aasimar, blank, descriptive, dwarf, elf, generator, halfling, helper, human, label, manual, name, party, races, random, sex, views
+**topics:** ------, aasimar, blank, calishite, descriptive, dwarf, elf, generator, halfling, helper, human, label, manual, name, party, races, random, sex
 
 - Problem
 - Solution (implemented 2026-02-22)
@@ -864,7 +867,7 @@ _character-rescue-console · character rescue console_
 
 _character-rescue · character rescue_
 
-**topics:** 100, 2026-10-16, address, browser-only, character, draft, invalid, opened, owner, pick, r10, remove, repair, rescue, save, scores, selection, stored
+**topics:** 100, 2026-10-16, address, browser-only, character, draft, invalid, opened, page, pick, r10, remove, repair, rescue, save, scores, selection, stored
 
 - The ledger: the Character data page (decided 2026-10-06; commits 1 and 2 built)
 - Save replaces an invalid character (fixed 2026-10-08: same id)
@@ -897,7 +900,7 @@ _character-validation · character validation_
 
 _ci-signal-plan · ci signal plan_
 
-**topics:** 2026-11-24, allowance, art, baseline, billing, dmv, failed, github, job, lock, pre-push, push, ran, ratchet, restarted, shadowed, skipped, workflow
+**topics:** 2026-11-24, allowance, art, baseline, billing, dmv, failed, github, hook, job, lock, pre-push, push, ran, ratchet, restarted, skipped, workflow
 
 - The owner's rule
 - What set it off
@@ -1526,7 +1529,7 @@ _docker-swarm-compat · docker swarm compat_
 
 _docker-testing-guide · docker testing guide_
 
-**topics:** admin, backup, codespaces, compose, daemon, docker, env, healthy, json, password, pipe, piped, prompt, script, secrets, smoke, swarm, wipe
+**topics:** admin, backup, codespaces, compose, daemon, docker, env, healthy, output, password, pipe, piped, prompt, script, secrets, smoke, swarm, wipe
 
 - Automated Tests (No Docker Daemon)
 - Fixtures (test/docker/fixtures/)
@@ -1583,7 +1586,7 @@ _documentation-discipline · documentation discipline_
 
 _documentation-tenets · documentation tenets_
 
-**topics:** agentic, chose, commit, conclusion, dense, discovering, docs-only, dotfiles, instrument, investigation, narrate, per-change, readme, reminder, tenets, tradeoff, unioning, verification-discipline
+**topics:** agentic, chose, commit, conclusion, dense, docs-only, dotfiles, instrument, investigation, narrate, per-change, readme, rediscovering, reminder, tenets, tradeoff, unioning, verification-discipline
 
 - The tenets
 - What belongs here
@@ -1943,7 +1946,7 @@ _feat-builder-audit · feat builder audit_
 
 _fighting-style-authoring · fighting style authoring_
 
-**topics:** authors, backfill-ledger, built-in, d29, d30, divvying, eligible, feat, fighter, fighting-style, grant, mariner, paladin, per-class, pool, ranger, style, watch-list
+**topics:** authors, backfill-ledger, built-in, d29, d30, divvying, eligible, fighter, fighting-style, grant, mariner, paladin, per-class, pool, ranger, style, watch-list, whitelist
 
 - Status — 2026-09-05: BUILT
 - The divvying rule (decided) — which classes can take a homebrew style
@@ -2195,7 +2198,7 @@ _handoff-rest-controls · handoff rest controls_
 
 _handoff-weapons-table · handoff weapons table_
 
-**topics:** 2026-10-17, 2d6, about, blade, bullets, crit, damage, desktop, graze, mastery, owner, pdf, phone, shield, sun, weapon, weapons, weapons-extra-damage-design
+**topics:** 2026-10-17, 2d6, about, bullets, crit, damage, desktop, graze, mastery, no-roll, owner, pdf, phone, shield, sun, weapon, weapons, weapons-extra-damage-design
 
 - Where things are
 - Decisions the v5 handoff does not carry
@@ -2284,7 +2287,7 @@ _homebrew-content-merge · homebrew content merge_
 
 _homebrew-fixes-persist · homebrew fixes persist_
 
-**topics:** 2026-11-10, app-db, aside, copy, damaged, dialog, entry, error-handling-import-validation, fast-browser-probes, homebrew-safety-net, import, library, load, needs-attention, probe, reload, stored, untracked
+**topics:** 2026-11-10, app-db, aside, copy, damaged, dialog, entry, error-handling-import-validation, fast-browser-probes, homebrew-safety-net, import, library, load, needs-attention, reload, stored, untracked, writes
 
 - The rule
 - Where the writes happen
@@ -2371,7 +2374,7 @@ _homebrew-keys-design · homebrew keys design_
 
 _homebrew-override · homebrew override_
 
-**topics:** armor, armor-wearing, constraints, enforcement, expressed, mug, overridable, override, per-item, per-selection, per-thing, restriction, select, selection, switch, systematically, tortle, waives
+**topics:** armor-wearing, attaches, constraints, enforcement, expressed, mug, overridable, override, per-item, per-selection, per-thing, restriction, select, selection, switch, systematically, tortle, waives
 
 - Where it is
 - It is already per-thing
@@ -2447,7 +2450,7 @@ _http-fx-patterns · http fx patterns_
 
 _icon-font-failure · icon font failure_
 
-**topics:** arrows, awesome, cause, delivery, diagnosed, discriminate, fa5, font, fonts, glyph, icon, locale-safety, separates, server, stylesheet, svg, webjar, width
+**topics:** arrows, awesome, cause, delivery, diagnosed, discriminate, fa5, font, fonts, glyph, icon, locale-safety, methods, separates, stylesheet, svg, webjar, width
 
 - 1. The failure mode
 - 2. Diagnosing it
@@ -2472,7 +2475,7 @@ _icon-workbench · icon workbench_
 
 _input-field-debounce · input field debounce_
 
-**topics:** 50-200ms, 500ms, cljs, debounce, debounced, edge, flicker, input-field, keystroke, keystrokes, lag, leading, rapid, settimeout, subscription, trailing, triggers, views
+**topics:** 50-200ms, 500-2000ms, 500ms, cljs, debounce, debounced, edge, flicker, input-field, keystroke, keystrokes, lag, leading, rapid, settimeout, subscription, trailing, triggers
 
 - Current Design (post-refactor)
 - Data flow
@@ -2595,7 +2598,7 @@ _library-management-and-conflicts · library management and conflicts_
 
 _lifting-mechanics-from-prose · lifting mechanics from prose_
 
-**topics:** became, bound, conjure, creature, decision-cr-representation, dodged, exclusion, mechanic, objects, prose, query, reincarnate, second-class, sentence, speed, stayed, table-like, unaligned
+**topics:** became, bound, conjure, creature, decision-cr-representation, describe, dodged, exclusion, mechanic, objects, prose, reincarnate, second-class, sentence, speed, stayed, table-like, unaligned
 
 - The pattern
 - Instances found so far
@@ -2638,7 +2641,7 @@ _lookup-indexes · lookup indexes_
 
 _memoize-antipattern-scan · memoize antipattern scan_
 
-**topics:** arguments, cache, closure, dead, delete, factory, heap, large, measurably, memoize, perf-homebrew-builder-loop, re-render, react, reagent-architecture-tenets, retained, scan, sites, suites
+**topics:** 354, arguments, cache, closure, dead, delete, equipment-option-picker, factory, heap, measurably, memoize, perf-homebrew-builder-loop, react, reagent-architecture-tenets, render, scan, sites, virtualisation
 
 - The defect
 - Scan
@@ -2646,6 +2649,7 @@ _memoize-antipattern-scan · memoize antipattern scan_
 - Plan (for a separate branch)
 - Analysis: what could break
 - Related
+- Builder render weight (measured, not acted on)
 
 ## merging-across-a-refactor.md
 
@@ -2833,7 +2837,7 @@ _open5e-upstream-notes · open5e upstream notes_
 
 _orcbrew-format-versioning · orcbrew format versioning_
 
-**topics:** boot-load, brew, builds, community, compat, compatibility, demo, distinct, envelope, extension, implemented, in-file, incompatible, pickers, poll, tag, versioning, won
+**topics:** boot-load, brew, builds, community, compat, compatibility, demo, demo-pack, envelope, extension, implemented, in-file, incompatible, pickers, poll, tag, versioning, won
 
 - Why this exists
 - The mechanism (three parts)
@@ -3192,7 +3196,7 @@ _plan-agent-harness · plan agent harness_
 
 _plan-browser-toolbox · plan browser toolbox_
 
-**topics:** 2026-11-26, 2026-11-27, accessible, census, codex, controls, failed, journey, keyboard, players, preconditions, recipes, selector, suite, suites, tabs, toolbox, viewport
+**topics:** 2026-11-26, 2026-11-27, accessible, census, control, controls, enter, journey, keyboard, preconditions, recipes, role, setup, suite, suites, tabs, toolbox, viewport
 
 - The problem, measured
 - What it is
@@ -3204,6 +3208,7 @@ _plan-browser-toolbox · plan browser toolbox_
 - Order of work
 - What it is not
 - Second opinion, 2026-11-26
+- Second opinion, 2026-11-27 (5c items 2-5 and the step 6 design)
 - Owner decisions
 
 ## plan-character-drafts.md
@@ -3333,7 +3338,7 @@ _plan-email-and-alerts · plan email and alerts_
 
 _plan-hidden-pick-fix-and-grant-fields · plan hidden pick fix and grant fields_
 
-**topics:** already-held-grants, arms, characterizing, completing, concept, decision-already-held-resolution, decision-gate-hidden-picks, fields, grant, hidden-pick, hidden-selection-picks, lossy, ornaments, per-pool, per-silo, pool, skill, wrapper
+**topics:** already-held-grants, arms, characterizing, completing, concept, decision-already-held-resolution, decision-gate-hidden-picks, grant, hidden-pick, hidden-selection-picks, lossy, ornaments, per-pool, per-silo, pool, skill, verbs, wrapper
 
 - Position, stated once
 - Part A — the bug fix
@@ -3373,7 +3378,7 @@ _plan-homebrew-markdown-export · plan homebrew markdown export_
 
 _plan-inventory-kits · plan inventory kits_
 
-**topics:** 2026-10-22, 2026-10-23, backpack, equipment, gear, inventory, items, kit, kits, owner, pack, packs, quantity, refill, restock, sheet, torches, undo
+**topics:** 2026-10-22, 2026-10-23, backpack, bag, equipment, gear, inventory, items, kit, kits, owner, pack, packs, quantity, refill, restock, torches, undo
 
 - The problems today
 - The model
@@ -3396,6 +3401,18 @@ _plan-inventory-kits · plan inventory kits_
 - The picks (owner, 2026-11-17, from the workbench's Result box)
 - Packs chips and the Add a kit tile (owner, 2026-11-15/16)
 
+## plan-item-stable-identity.md
+
+_plan-item-stable-identity · plan item stable identity_
+
+**topics:** account, bastard, blade, built-in, character-heals, expanded, frozen, identity, item, keys, multi-variant, name, per-owner, rename, second-opinion-briefs, simultaneous, single-variant, sword
+
+- The bug
+- Design
+- Known and left alone (each is today's behaviour, not made worse)
+- Build order
+- Acceptance
+
 ## plan-lookup-indexes.md
 
 _plan-lookup-indexes · plan lookup indexes_
@@ -3412,7 +3429,7 @@ _plan-lookup-indexes · plan lookup indexes_
 
 _plan-next · plan next_
 
-**topics:** advanced, agent-dev-loop, armour, capabilities, contributor, creator, damage, macro, natural-armor, number, picked, requirements, row, support-session-ledger, templates, tier, understood, warforged
+**topics:** advanced, agent-dev-loop, armour, capabilities, contributor, control, creator, damage, macro, natural-armor, picked, requirements, row, support-session-ledger, templates, tier, understood, warforged
 
 - 0. Standing, do these first
 - 0b. September support sessions — tracked separately
@@ -3551,7 +3568,7 @@ _re-frame-subscribe-refactor · re frame subscribe refactor_
 
 _reagent-architecture-tenets · reagent architecture tenets_
 
-**topics:** 200, cache, caching, callback, dom, freeze, hand-rolled, hiccup, keyed, memoize, paint, react, rebuilds, spell, subscription, task, tenets, virtualise
+**topics:** 200, cache, caching, callback, freeze, hand-rolled, hiccup, keyed, lifetime, memoize, paint, react, rebuilds, spell, subscription, task, tenets, virtualise
 
 - 1. Build view markup in the view, never in the data layer
 - 2. Derive lazily; do not materialise the world and filter afterwards
@@ -3786,7 +3803,7 @@ _rule-preview-cards · rule preview cards_
 
 _rules-override-layer · rules override layer_
 
-**topics:** armor, campaign, computation, everyone, expressed, expressible, feat, granted, layer, ledger, party, permission, permissions, prop, table-wide, tortle, wear, writs
+**topics:** armor, campaign, computation, everyone, expressed, expressible, feat, granted, layer, ledger, permission, permissions, prop, rules, table-wide, tortle, wear, writs
 
 - What it is
 - Why it can't just be "make a feat for it"
@@ -3814,6 +3831,17 @@ _save-dc-sources · save dc sources_
 **topics:** attack, fist, intimidating, presence, proficiency, raised, robe, rod, sanctuary, save, spell, strike, stunning, tranquility, turn, undead, unholy, wis
 
 
+
+## second-opinion-briefs.md
+
+_second-opinion-briefs · second opinion briefs_
+
+**topics:** accurately, brief, character-heals, chat, chatgpt, designs, fenced, github, l460, link, linked, owner, pasted, public, reply, reviewer, reviewers, unpushed
+
+- When to write one
+- Before writing
+- What the brief contains, in order
+- When the answer comes back
 
 ## secrets-in-boot-output.md
 
@@ -3847,7 +3875,7 @@ _settings-registry-and-boot-report · settings registry and boot report_
 
 _share-bundle-dependency-extraction · share bundle dependency extraction_
 
-**topics:** cljc, cljs, closure, def, direct, entity, extractor, languages, plugins, recipient, reverse, selections, spell, spell-list, spells, subrace, subs, sweep
+**topics:** cljc, cljs, closure, def, direct, extractor, index, languages, plugins, recipient, reverse, selections, spell, spell-list, spells, subrace, subs, sweep
 
 - Why this is not trivial
 - The content types (master list)
@@ -3980,7 +4008,7 @@ _spellbook-print · spellbook print_
 
 _srd-2024-coverage · srd 2024 coverage_
 
-**topics:** 2014, 2024, 313, 317, 319, 322, 5etools, armor, conditions, counterpart, editions, magic, monsters, open5e, species, srd, text, weapons
+**topics:** 2014, 2024, 285, 313, 317, 319, 322, 5etools, armor, conditions, counterpart, editions, monsters, open5e, species, srd, text, weapons
 
 - Content
 - SRD membership per 5etools (verified 2026-10-06)
@@ -4316,7 +4344,7 @@ _typed-keys · typed keys_
 
 _unsaved-knowledge-on-prunable-branches · unsaved knowledge on prunable branches_
 
-**topics:** 2026-07-04, 2026-09-12, absent, auth-state-in-app-db, branches, conclusions, knowledge, multi-tab, nine, non-, patches, phrase, prunable, ranked, stringification, tip, triage, unique
+**topics:** 2026-07-04, 2026-09-12, absent, auth-state-in-app-db, branches, conclusions, knowledge, multi-tab, nine, non-, phrase, prunable, ranked, searching, stringification, tip, triage, unique
 
 - The headline: agents/develop holds 70 of the repo's 128 KB docs
 - Why the guard did not catch this
@@ -4413,7 +4441,7 @@ _views-builders-split · views builders split_
 
 _weapon-damage-model · weapon damage model_
 
-**topics:** 2026-10-17, attack, blade, champion, charges, crit, damage, extra, handoff-weapons-table, mastery, period, periods, sun, sword, vorpal, weapon, weapon-data-model, weapon-mastery-plan
+**topics:** 2026-10-17, attack, blade, champion, charges, crit, damage, extra, handoff-weapons-table, mastery, period, periods, sometimes, sun, vorpal, weapon, weapon-data-model, weapon-mastery-plan
 
 - Where it lives (feature/weapons-table)
 - The fields

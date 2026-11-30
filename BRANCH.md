@@ -28,6 +28,10 @@ else here carries live state.*
 - **Before #91:** on 2026-11-18, 197 commits not on `develop` (#82
   to #88, plus #89 once merged), all by codeGlaze with no agent trailers. Our `develop` is 3 behind
   upstream, all from #674's own merge. Upstream `hotfix/locale-safety` #695 is still open.
+- **Release order (owner, 2026-11-29):** finish updating `integration` first; then #98 (`integration`
+  into `develop`) merges; that merge is the trigger for the Gitea DMV pre-merge, which first takes in
+  every admin commit on `gitea/dmv` (checked 2026-11-29: the admin's CI and workflow commits up to
+  `51ea1ee3f`, 2026-11-24, are already in `premerge/integration-to-dmv`; check again at that time).
 - **Release steps, each when the owner says so:** a new release PR takes `integration` into our
   `develop` (owner, 2026-11-18: yes on our repo, after #89); the bundle-size browser test runs on
   `integration` first. **Nothing goes upstream without the owner's separate yes**; an upstream PR
@@ -72,7 +76,10 @@ else here carries live state.*
     evidence, the startup report and email; brings the heavy Docker checks to `integration`).
   - Merged 2026-11-27: #99 `feature/character-rescue` (Data View, the server's version check, #295;
     merge `69edbbc27`). Not on the dev site until a release PR takes `integration` into `develop`.
-  - Active, no PR yet: `test/browser-toolbox` ([plan-browser-toolbox.md](docs/kb/plan-browser-toolbox.md)),
+  - Merged 2026-11-28: #100 `test/browser-toolbox` (place map, census, shared controls; merge `502683084`; steps 7-9 go to a follow-on branch, [plan-browser-toolbox.md](docs/kb/plan-browser-toolbox.md)). Not on the dev site until a release PR.
+  - Merged 2026-11-28: #101 `hotfix/image-link-requests` (typed picture links never request our server; merge `7673e2f0d`; upstream issue Orcpub/orcpub #737). Not on the dev site until a release PR takes `integration` into `develop`.
+  - Merged 2026-11-29: #102 `fix/pre-release-cleanup` (spell options stop caching, dead memoized helpers and `compute-sorted-items` removed; merge `b8ff3456a`). Not on the dev site until #98 merges.
+  - Active, no PR yet:
     `feature/inventory-kits` (the `inventory` namespace and the Kits panel,
     [`plan-inventory-kits.md`](docs/kb/plan-inventory-kits.md)), `feature/srd-pipeline`.
     (`feature/guarded-homebrew` is fully in `integration`; its remote branch was deleted 2026-11-09.)
@@ -104,9 +111,9 @@ Releases are tags, not branches, so no branch name says which release it serves.
 **After that tag, everything is Fall Update: the refactor tree.**
 
 `refactor/main` is not a release family — it predates the Summer Patch. Don't rename it after a
-release; the next one inherits the branches. `refactor/views-extraction` is dead (it raced a
-churning mainline); `refactor/data-extraction` is a reference for splitting the monoliths, not
-revived (owner, 2026-10-19). Splitting the monoliths now goes one small extraction at a time
+release; the next one inherits the branches. `refactor/views-extraction` (dead: it raced a
+churning mainline) and `refactor/data-extraction` are both kept for analysis as references for
+splitting the monoliths, neither revived (owner, 2026-10-19 and 2026-11-29). Splitting the monoliths now goes one small extraction at a time
 (AGENTS.md, "Shrinking the big files").
 
 ### Fall Update leaves
@@ -145,6 +152,35 @@ and its Remove, Undo and Save) is in flight and carries #67's `picks.cljc`.
 
 **Open for the owner:** do the hold and the rescue share one mechanism or two? The rescue agent's
 view is two: the hold decides what the built character applies; Data View edits what is stored.
+
+### Done: the picture-link hotfix (merged as #101, `7673e2f0d`, 2026-11-28)
+
+**Owner, 2026-11-27: teed up for right after the toolbox wraps; do not let it slip.** A player was
+banned by CrowdSec on the DMV site: they pasted prose into a picture-link field, the app used the
+text as an `<img src>` on every keystroke, it resolved to `/pages/dnd/5e/<text>`, and each edit was a
+GET answered 404. Still on `integration` `69edbbc27`. Branch: `hotfix/image-link-requests` from
+`integration`, **approved by the owner 2026-11-28**: cut it once #100's CodeRabbit review is addressed and
+the PR is running its last checks before merging. **Cut 2026-11-28 at `502683084` (#100 merged); worktree
+`/home/codeglaze/projects/orcpub-hotfix`; no commits yet.** The browser test can use the toolbox and add
+the fields to the place census.
+- **Where:** five `<img src>` sites: `character_builder.cljs` picture link (~2163) and faction image
+  (~2174); `portrait.cljs` ~1544, ~1597, ~1694.
+- **Spec (owner and reviewer, 2026-11-27):**
+  - one shared rule in `orcpub.image-url`, used by all five sites;
+  - the platform's own parser (browser `URL`, Java `URI`): http or https and a non-empty host; no
+    hand-written hostname pattern;
+  - invalid text never becomes an image source, and editing a valid link into invalid text clears
+    or suppresses the old preview (no stale picture);
+  - valid http(s) links keep previewing as they do now;
+  - out of scope: a preview delay or debounce, CrowdSec or server changes.
+- **Tests (browser):** ordinary prose; partial text before the host (`htt`, `https:/`); malformed
+  http(s); valid http(s), still previewing; a valid link edited to prose (assert the old picture is
+  no longer shown, not only that no request went out); a saved character whose
+  stored link is prose, opened on its sheet. For invalid input, assert **zero requests to our own
+  origin** (not only `/pages/`), not just that an error note shows. `https://i.im` while typing is a
+  valid address and may request that outside host; that is accepted.
+- **Changelog:** a Fixed line, plus an upstream issue if it reached a dev-site build
+  ([upstream-issues.md](docs/kb/upstream-issues.md)).
 
 ### Someday — when there is a session to spare
 

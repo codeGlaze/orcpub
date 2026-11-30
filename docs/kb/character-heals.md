@@ -84,6 +84,17 @@ purpose. `:rewrote` was once returned alongside the character and every caller d
 way. A subclass whose owner is unknown is never called misfiled, or every missing plugin would
 produce a second, wrong complaint.
 
+## Not covered: account-saved custom magic items
+
+Checked 2026-11-29 on `integration` `7673e2f0d`. Items made in the custom item builder and saved to
+an account (`::mi/save-item`, stored in Datomic) never reach `:former-keys`: `add-key`
+(`magic_items.cljc` ~3324) rebuilds their `:key` from the name on every load, so renaming one drops
+it from every character that picked it, and no heal can map it back. Library homebrew is not
+affected (its key is fixed at creation, `events.cljs` ~1522). The write-up is
+`docs/issues/item-stable-identity.md` on `fix/item-stable-identity`; the smaller fix is to give
+these items a key fixed at first save and record renames in `:former-keys`, as library homebrew does. The direction now planned is a permanent random key instead:
+[plan-item-stable-identity.md](plan-item-stable-identity.md).
+
 ## Tracing a heal
 
 | symptom | look at |

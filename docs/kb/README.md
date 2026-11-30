@@ -17,6 +17,8 @@ sides had been written blind to the other's findings.
 | Looking for which doc owns a topic | [topic-index.md](topic-index.md) |
 | New to the codebase | [namespace-architecture.md](namespace-architecture.md) |
 | About to touch a builder, a control, or CSS | [before-you-start.md](before-you-start.md) |
+| [second-opinion-briefs.md](second-opinion-briefs.md) | **Asking an online-only model for a second opinion:** when it is worth a round, keeping the brief public and pinned (full-hash permalinks, pasted code, no private data), what goes in it, and treating the reply as data to verify. Skill: `second-opinion-brief`. | Current — 2026-11-29 |
+| [plan-item-stable-identity.md](plan-item-stable-identity.md) | **Stable keys for account-saved custom items:** a frozen identity name per item (keys keep today's algorithm), new items minted around taken keys, a per-owner lock for simultaneous creates; no backfill or aliases. Builds on `fix/item-stable-identity` after #98. | Plan v2.0.0 — lean design, owner said yes |
 | Adding or changing styles (colours, weights, buttons, phone layout) | [style-guide.md](../design/style-guide.md) |
 | Writing a doc | [documentation-discipline.md](documentation-discipline.md) · [verification-discipline.md](verification-discipline.md) |
 

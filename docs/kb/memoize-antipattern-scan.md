@@ -111,3 +111,37 @@ built-character still derives       keys=120
 - [perf-homebrew-builder-loop.md](perf-homebrew-builder-loop.md) -- the freeze and its fix
 - [reagent-architecture-tenets.md](reagent-architecture-tenets.md) -- what to use instead
 - [verification-discipline.md](verification-discipline.md) -- how to measure a claim like this
+
+## Builder render weight (measured, not acted on)
+
+From `perf/memoize-audit` (deleted 2026-11-29, tip `4f5025b20`); the Equipment picker that
+followed is [equipment-option-picker.md](equipment-option-picker.md).
+
+DOM census per builder tab, mega-64 homebrew, 1280x720 (`dev-scratch` probe; see the KB):
+
+```
+tab              DOMnodes  cards  offscreen  selects  selOptions
+Race                 2049     68         68        0          0
+Class / Level        1515      0          0        2        162
+Background           2067     72         72        0          0
+Proficiencies        1384      6          4        0          0
+Equipment            2558      6          6        7       1037
+Spells               1276      0          0        0          0
+```
+
+(Spells and Class/Level understate: the census ran without a caster configured.)
+
+Longest task at 4x CPU throttle: Equipment 354 ms, Race 160-197 ms. Profiled, it is one
+reagent render with no app function above ~10 ms of self time — **render volume, nothing to
+cache**. Three separate problems, in the order worth doing:
+
+1. **Per-card DOM cost.** ~2500 nodes should not cost 354 ms. Each option card is a nested
+   tree (checkbox, icon, name, edit link, info button). Trimming it helps every tab at once
+   and is far smaller than a virtual scroller. Do this before reaching for virtualisation.
+2. **1037 `<option>` elements across 7 native selects on Equipment.** Native selects cannot
+   be virtualised — the browser owns that list. The fix is a searchable picker; see the
+   entry below.
+3. **~70 off-screen option cards on Race and Background** (100% below the fold at 720px).
+   This is also what first paint pays for, Race being the landing tab. Virtualisation is the
+   lever, and it is the invasive one: needs a scroll container, measured row heights, and it
+   breaks in-page find. Only if 1 leaves it slow.
