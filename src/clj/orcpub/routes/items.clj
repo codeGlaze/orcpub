@@ -16,8 +16,8 @@
   "Set of keys `item` expands to on a character, from its identity name when it has one. An item
    whose subtypes match no base weapon or armour counts with its bare name's key."
   [item]
-  (set (map :key (try (mi5e/expand-magic-items [item])
-                      (catch IllegalArgumentException _ [(mi5e/add-key item)])))))
+  (try (set (map :key (mi5e/expand-magic-items [item])))
+       (catch IllegalArgumentException _ #{(:key (mi5e/add-key item))})))
 
 (defn owner-items
   "Seq of every custom magic item `username` owns in `db`, pulled whole."
