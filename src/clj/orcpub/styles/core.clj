@@ -502,6 +502,8 @@
 
    [:.w-auto
     {:width :auto}]
+   [:.gap-10
+    {:gap "10px"}]
    [:.w-10-p
     {:width "10%"}]
    [:.w-20-p

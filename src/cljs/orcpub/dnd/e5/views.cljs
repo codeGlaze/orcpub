@@ -7098,7 +7098,7 @@
            (let [[amount pool save-flag] e
                  save? (= :save save-flag)]
              ^{:key i}
-             [:div.flex.flex-wrap.align-items-c.m-b-5
+             [:div.flex.flex-wrap.align-items-c.gap-10.m-b-5
               [labeled-dropdown "Amount" {:items (with-current-number amount-items amount
                                                                       common/bonus-str)
                                           :value (or amount 1) :typed? true
@@ -7147,7 +7147,7 @@
                  size #(count (opt/resolve-pool %))
                  shown (min cnt (size pool))]
              ^{:key i}
-             [:div.flex.flex-wrap.align-items-c.m-b-5
+             [:div.flex.flex-wrap.align-items-c.gap-10.m-b-5
               [labeled-dropdown "How many" {:items (with-current-number
                                                     (take (size pool) count-items) shown str)
                                             :value shown :typed? true
