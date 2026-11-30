@@ -21,6 +21,28 @@ when these numbers show it.
 Every brief ends with [brief-footer.txt](brief-footer.txt): the rules and the result block (row 5's
 format plus its optional `answer` object).
 
+## Writing a brief (benchmark or real work)
+
+1. **Name every command the task needs** in the brief, in the form Cline will run it
+   (`cd <worktree> && ...`). The footer's command rule covers anything else.
+2. **Preflight them against the installed guard** before the owner gets the brief, with Cline's
+   real window folder as the session folder and the real task-roots file:
+
+   ```bash
+   node -e '
+   const t = require(process.env.HOME + "/.cline/plugins/orcpub-guard.js")._test
+   const env = Object.assign(t.makeEnv(process.argv[1], {taskRootsFile: process.env.HOME + "/.cline/orcpub-guard/task-roots"}), {leinRunning: () => false})
+   for (const c of process.argv.slice(2)) { const r = t.decide(c, env); console.log(r.decision, r.reason || "", "|", c) }' \
+     <cline-window-folder> "cd <worktree> && lein test orcpub.x-test" "cd <worktree> && ..."
+   ```
+
+   Every line must say `run`. Rewrite an `ask` into a form that runs without weakening the
+   check (the lint example: `lein trampoline with-profile lint run -m clj-kondo.main ...`, not
+   `lein with-profile lint ...`); one that cannot be rewritten is named to the owner up front.
+   The guard is not changed to fit a brief.
+3. Register the worktree as a task root first (`setup.sh` does it for benchmark tasks; for real
+   work, add its canonical path to `~/.cline/orcpub-guard/task-roots`).
+
 ## Running one task
 
 1. `bash docs/kb/benchmark/setup.sh docs/kb/benchmark/tasks/<task> ../orcpub-cline-bench-<task> <run-dir>`
