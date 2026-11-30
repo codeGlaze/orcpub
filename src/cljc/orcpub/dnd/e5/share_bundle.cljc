@@ -371,13 +371,11 @@
           raw-items)))
 
 (defn whitelist-shared
-  "Fail-closed structural gate for an UNTRUSTED shared payload. Accepts either the
-   container {:plugins {...} :custom-items [...]} or (legacy) a bare plugins map.
-   Returns {:plugins <whitelisted> :custom-items <vec of well-formed raw items>
-   :left-out-items <names of items left out for an over-long identity name> :dropped n}. A
-   custom item is kept only if it's a map with a letter-leading name and an identity name within
-   the cap, and loses a malformed identity name; the builder reads its other fields defensively
-   (safe-read already forbids code; decode caps size)."
+  "Fail-closed structural gate for an UNTRUSTED shared payload: the container {:plugins {...}
+   :custom-items [...]} or (legacy) a bare plugins map. Returns {:plugins m :custom-items
+   <well-formed raw items> :left-out-items <names of items whose identity name is over the cap>
+   :dropped n}. A kept item has a letter-leading name and loses a malformed identity name; the
+   builder reads its other fields defensively (safe-read forbids code; decode caps size)."
   [data]
   (let [container? (and (map? data)
                         (or (contains? data :plugins) (contains? data :custom-items)))
