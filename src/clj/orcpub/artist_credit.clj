@@ -20,7 +20,7 @@
    way out, so a value written by some older or buggier version still cannot
    put a javascript: link or an arbitrary colour on the page."
   (:require [clojure.edn :as edn]
-            [charred.api :as cheshire]
+            [charred.api :as json]
             [clojure.string :as s]
             [datomic.api :as d]
             [orcpub.env :as env]
@@ -93,7 +93,7 @@
   (or (when-let [raw (not-empty (env/value :portrait-artists))]
         (try
           (into {}
-                (for [[id fields] (cheshire/read-json raw :key-fn keyword)]
+                (for [[id fields] (json/read-json raw :key-fn keyword)]
                   [(keyword (name id)) (artist-override fields)]))
           (catch Exception e
             (println "branding: PORTRAIT_ARTISTS ignored --" (.getMessage e))
@@ -290,7 +290,7 @@
 (defn- parse-json
   "`text` read as JSON with keyword keys, or nil when it is not JSON."
   [text]
-  (try (cheshire/read-json (str text) :key-fn keyword) (catch Exception _ nil)))
+  (try (json/read-json (str text) :key-fn keyword) (catch Exception _ nil)))
 
 (defn- fetch-token!
   "Asks Twitch for an app access token (client-credentials flow) and caches it until shortly before
@@ -399,4 +399,4 @@
   {:status 200
    :headers {"Content-Type" "application/json; charset=utf-8"
              "Cache-Control" "public, max-age=60"}
-   :body (cheshire/write-json-str {:live (twitch-live? (:login query-params))})})
+   :body (json/write-json-str {:live (twitch-live? (:login query-params))})})

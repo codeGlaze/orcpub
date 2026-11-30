@@ -2,7 +2,7 @@
   (:require [clojure.edn :as edn]
             [clojure.test :refer [deftest is testing use-fixtures]]
             [datomic.api :as d]
-            [charred.api :as cheshire]
+            [charred.api :as json]
             [orcpub.config :as config]
             [orcpub.artist-credit :as ac]
             [orcpub.dnd.e5.portrait-assets :as pa]
@@ -30,15 +30,15 @@
     (fn [method url _opts]
       (swap! calls conj [method url])
       (if (= :post method)
-        {:status 200 :body (cheshire/write-json-str {:access_token "tok" :expires_in 3600})}
+        {:status 200 :body (json/write-json-str {:access_token "tok" :expires_in 3600})}
         (streams (swap! n inc))))))
 
 (defn- live-body
   "A streams response with one live stream."
-  [] {:status 200 :body (cheshire/write-json-str {:data [{:type "live"}]})})
+  [] {:status 200 :body (json/write-json-str {:data [{:type "live"}]})})
 (defn- offline-body
   "A streams response with no streams."
-  [] {:status 200 :body (cheshire/write-json-str {:data []})})
+  [] {:status 200 :body (json/write-json-str {:data []})})
 
 (defn- twitch-fixture
   "Clears the module's caches and the call log around each test, with the keys set."
@@ -495,9 +495,9 @@
 (deftest the-route-answers-json
   (binding [ac/*twitch-http* (stub (fn [_] (live-body)))]
     (is (= {:live true}
-           (cheshire/read-json (:body (ac/twitch-live-route {:query-params {:login "fusspot"}})) :key-fn keyword)))
+           (json/read-json (:body (ac/twitch-live-route {:query-params {:login "fusspot"}})) :key-fn keyword)))
     (is (= {:live false}
-           (cheshire/read-json (:body (ac/twitch-live-route {:query-params {:login "nobody"}})) :key-fn keyword)))))
+           (json/read-json (:body (ac/twitch-live-route {:query-params {:login "nobody"}})) :key-fn keyword)))))
 
 (deftest concurrent-requests-for-one-login-share-one-lookup
   (binding [ac/*twitch-http* (let [inner (stub (fn [_] (live-body)))]
