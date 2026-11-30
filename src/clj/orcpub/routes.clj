@@ -62,6 +62,7 @@
             [orcpub.routes.auth :as auth]
             [orcpub.routes.party :as party]
             [orcpub.routes.folder :as folder]
+            [orcpub.routes.items :as items]
             [orcpub.routes.share :as share]
             [orcpub.ledger-page :as ledger-page]
             [orcpub.dnd.e5.ledger :as ledger]
@@ -1197,7 +1198,12 @@
        db
        username))
 
-(defn update-entity [conn username entity owner-prop]
+(defn update-entity
+  "Saves `entity` over the stored one with its `:db/id`, if `username` (or their email) owns it:
+   nested entities the save left out are retracted, and `extra-tx` (optional tx data) joins the
+   same transaction. Returns the entity pulled afresh. Throws ex-info `:not-user-entity` when
+   not owned, `:entity-update-failed` on a database error."
+  [conn username entity owner-prop & [extra-tx]]
   (try
     (let [id (:db/id entity)
           current (d/pull (d/db conn) '[*] id)
@@ -1214,7 +1220,7 @@
               remove-ids (sets/difference new-ids current-ids)
               with-ids-removed (entity/remove-specific-ids entity remove-ids)
               new-entity (assoc with-ids-removed owner-prop username)
-              result @(d/transact conn (concat retractions [new-entity]))]
+              result @(d/transact conn (concat retractions [new-entity] extra-tx))]
           (d/pull (d/db conn) '[*] id))
         (throw (ex-info "Not user entity"
                         {:error :not-user-entity}))))
@@ -1228,10 +1234,14 @@
                        :entity-id (:db/id entity)}
                       e)))))
 
-(defn save-entity [conn username e owner-prop]
+(defn save-entity
+  "Saves entity `e` for `username`, owned through `owner-prop`, dropping empty fields: an update
+   when it has a `:db/id` (with optional `extra-tx` in the same transaction), else a create.
+   Returns the saved entity pulled afresh."
+  [conn username e owner-prop & [extra-tx]]
   (let [without-empty-fields (entity/remove-empty-fields e)]
     (if (:db/id without-empty-fields)
-      (update-entity conn username without-empty-fields owner-prop)
+      (update-entity conn username without-empty-fields owner-prop extra-tx)
       (create-entity conn username without-empty-fields owner-prop))))
 
 (defn owns-entity? [db username entity-id]
@@ -1414,11 +1424,17 @@
   (let [item (d/pull db '[::mi5e/owner] item-id)]
     (= username (::mi5e/owner item))))
 
-(defn save-item [{:keys [db transit-params body conn identity] :as request}]
+(defn save-item
+  "Saves the custom magic item in `transit-params` for the signed-in user, keeping its keys stable
+   (`orcpub.routes.items`). Returns 200 with the saved item, or 400 with the spec failure."
+  [{:keys [transit-params conn identity]}]
   (if-let [data (spec/explain-data ::mi5e/magic-item transit-params)]
     {:status 400 :body data}
     (let [username (:user identity)
-          result (save-entity conn username transit-params ::mi5e/owner)]
+          result (items/with-owner-lock
+                   username
+                   #(let [{:keys [item tx]} (items/identity-for-save (d/db conn) username transit-params)]
+                      (save-entity conn username item ::mi5e/owner tx)))]
       {:status 200
        :body result})))
 
