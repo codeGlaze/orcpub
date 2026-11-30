@@ -49,8 +49,12 @@ never renamed and are out of scope. Library homebrew already keeps its key
    never shows or sends it. The save response already replaces the cached item
    (`:item-save-success`), so the client picks up the frozen name with no extra code.
 7. **Sharing:** shared items expand through the same functions, so they carry their frozen keys.
-   `whitelist-shared` (`share_bundle.cljc`) accepts `::mi5e/identity-name` only as a bounded
-   string.
+   `whitelist-shared` (`share_bundle.cljc`) accepts `::mi5e/identity-name` as a letter-leading
+   string of up to a fixed 1024 characters, not the configurable field limit: a frozen name is
+   whatever the item was called at its first save, which nothing bounded, and must stay valid if
+   the limit is lowered. An item over the cap is left out whole and named in the banner.
+8. **Name limit:** new and changed item names are capped at the `:text` field limit in the builder
+   and in `save-item`; a stored longer name may be saved unchanged.
 
 No backfill, no aliases, no `:former-keys` for account items, no character changes, no change to
 the heal.

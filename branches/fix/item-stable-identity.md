@@ -19,7 +19,6 @@ characters that have it. **Base:** `integration` (merged in at `f90868657`, thro
   (run: `./scripts/e2e/run.sh test/browser/item_rename_keeps_equipped_e2e.js`, dev bundle, ~60 s).
   5/5 green; with `magic_items.cljc` and `routes.clj` at `f90868657` only "still equipped" fails
   (both outputs in the commit message). Full `lein test` at `d25ac63a0`: 1725 tests, 0 failures.
-- Next: the owner reviews step 4, then the PR (owner's go), then an independent code review.
 
 ## Owner decisions
 
@@ -34,21 +33,21 @@ characters that have it. **Base:** `integration` (merged in at `f90868657`, thro
 - Fail-first: with `src/cljc/orcpub/dnd/e5/magic_items.cljc` and `src/clj/orcpub/routes.clj`
   restored to `f90868657` (one break), the test fails on the "still equipped" check.
 
-## Outside review of d945fd84a (2026-11-30), waiting on the owner's go
+## Outside review of d945fd84a (2026-11-30): fixes pushed at `5132bc081`
 
-- Held: the share check's 256 cap (`share_bundle.cljc`) can drop a valid identity name. Item
-  names were never length-capped (no `maxLength` on Item Name, no server check), so legacy
-  names of any length exist and get frozen as they are.
-- Proposed fix 1: the `:text` field limit on display names in the builder and `save-item` (an
-  existing long name may be saved unchanged or shortened); minted identity names within limit
-  plus suffix; frozen names kept exactly; the share check gets a fixed cap independent of `.env`,
-  and an over-cap item is dropped whole with a viewer notice (the `:dropped` count reaches no UI
-  today).
-- Proposed fix 2: the step 4 test edits by `:db/id` and checks the stored pick. Fix 4: realise
-  `item-keys` inside its `try` (works today; defensive). Plus a renamed item in
-  `scripts/e2e/shared-character-shows-its-items.js`.
-- Dropped: a 400 for `:item-name-exhausted`; reaching 1000 candidates means a bug.
+- Item names capped at the `:text` field limit (255) in the Item Name field and `save-item`
+  (`items/name-refused?`); a stored longer name saves unchanged or shortened, keeping it as identity.
+- Share check: identity names up to a fixed 1024 characters ride along; an item over that is left
+  out whole and named in the shared-content banner's left-out line.
+- `item-keys` realises keys inside its `try` (defensive; its test's break narrows the catch).
+- Step 4 test edits by id, checks the stored pick, no guarded checks; the shared-character suite
+  renames the seeded item and checks every viewer.
+- Kept as is: running out of mint names stays a generic error (it means a bug).
+- Verified once: `lein test` 1727/0 (after a docstring trim, rerun narrowly), cljs 1063 passed,
+  full lint 0 errors / 48 known warnings, both browser suites green; fail and pass outputs in the
+  test commits.
 - `::mi5e/name` has no history (`schema.clj`), so old names were never recoverable.
+- Next: the owner reviews, then the PR (owner's go), then an independent code review.
 
 ## Gotchas for the next agent
 
