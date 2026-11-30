@@ -641,6 +641,15 @@ results call for one. The staged tasks stay as a regression suite; the guard sta
 a real defect shows. First task: the alias rename, step 5 of `perf/srd-spells-static`'s handoff,
 in its own worktree (owner, 2026-11-30).
 
+**Task 1 result (2026-11-30, nemotron, guard unchanged):** the alias rename was right first time
+(5 files, 16 lines); a fresh Sonnet review found no defects; 130 tests pass in a clean shell. Cline
+caught the brief's wrong file count and recovered from two failed edits. Against it: one ask
+(the brief gave `lein with-profile lint ...`; the guard runs the `lein trampoline with-profile lint
+run -m clj-kondo.main ...` form), a test run whose output never came back, six reads of a log to
+wait on the rerun, and no final report. Two of its tests failed on a `SIGNATURE` left in a reused
+VS Code terminal, which it would have reported as failures. Next harness fix (reviewer): one way
+to start a test, wait for its exit and read its result once.
+
 ### Row 5: claim checker
 
 `scripts/check-claims.py` on agents/develop: Python standard library only, read-only, run with
