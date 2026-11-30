@@ -57,25 +57,52 @@ async function saveAs(page, name) {
 }
 
 /**
- * Opens the account's custom item named `name` in the item builder, as My Items' edit does.
- * Throws when the account holds no item by that name.
+ * Opens the account's custom item with database id `id` in the item builder, as My Items' edit
+ * does, and returns its display name. Throws when the account's list has no item with that id.
  * @param {import('playwright').Page} page
- * @param {string} name
- * @returns {Promise<void>}
+ * @param {number} id
+ * @returns {Promise<string>}
  */
-async function editItem(page, name) {
+async function editItem(page, id) {
   await page.goto(`${BASE}/pages/dnd/5e/magic-item-builder`, { waitUntil: 'domcontentloaded' });
   await appReady(page);
-  const found = await page.evaluate(([mi, name]) => {
+  const name = await page.evaluate(([mi, id]) => {
     const c = cljs.core, rd = cljs.reader.read_string;
     const items = c.get(c.deref(re_frame.db.app_db), rd(`:${mi}/custom-items`));
-    const item = c.first(c.filter(i => c.get(i, rd(`:${mi}/name`)) === name, items));
+    const item = c.first(c.filter(i => c.get(i, rd(':db/id')) === id, items));
     if (item) re_frame.core.dispatch_sync(c.vector(rd(`:${mi}/edit-custom-item`), item));
-    return !!item;
-  }, [MI, name]);
-  if (!found) throw new Error(`no custom item named "${name}" in the account's list`);
+    return item ? c.get(item, rd(`:${mi}/name`)) : null;
+  }, [MI, id]);
+  if (name === null) throw new Error(`no custom item with id ${id} in the account's list`);
   await itemBuilder.itemName(page).waitFor({ timeout: 20000 });
+  return name;
 }
+
+/**
+ * The :db/id of the item the open item builder holds, or null when it has none (never saved).
+ * @param {import('playwright').Page} page
+ * @returns {Promise<number|null>}
+ */
+const builderItemId = page => page.evaluate(mi => {
+  const c = cljs.core, rd = cljs.reader.read_string;
+  return c.get(c.get(c.deref(re_frame.db.app_db), rd(`:${mi}/builder-item`)), rd(':db/id')) || null;
+}, MI);
+
+/**
+ * The magic weapon picks stored on loaded character `id`, as {key, quantity, equipped} rows.
+ * @param {import('playwright').Page} page
+ * @param {string} id
+ * @returns {Promise<Array<{key: string, quantity: number, equipped: boolean}>>}
+ */
+const storedWeaponPicks = (page, id) => page.evaluate(id => {
+  const c = cljs.core, rd = cljs.reader.read_string;
+  const picks = c.get_in(c.deref(re_frame.db.app_db),
+    c.vector(rd(':orcpub.dnd.e5.character/character-map'), parseInt(id, 10), rd(':orcpub.entity/options'), rd(':magic-weapons')));
+  const value = p => c.get(p, rd(':orcpub.entity/value'));
+  return c.clj__GT_js(c.vec(c.map(p => c.js_obj('key', c.name(c.get(p, rd(':orcpub.entity/key'))),
+    'quantity', c.get(value(p), rd(':orcpub.dnd.e5.character.equipment/quantity')),
+    'equipped', c.get(value(p), rd(':orcpub.dnd.e5.character.equipment/equipped?'))), picks || c.PersistentVector.EMPTY)));
+}, id);
 
 /**
  * The first signed number in the to-hit tile of the Weapons table row named `name`, and the
@@ -119,7 +146,7 @@ async function openCombat(page, id) {
     await must('sign in as kaylee', () => login(page, 'kaylee', 'serenity99'));
 
     // 1. the custom weapon, saved to the account from the item builder
-    let key;
+    let key, itemId;
     await must('save the custom weapon from the item builder', async () => {
       await page.goto(`${BASE}/pages/dnd/5e/magic-item-builder`, { waitUntil: 'domcontentloaded' });
       await appReady(page);
@@ -135,6 +162,7 @@ async function openCombat(page, id) {
         return c.count(expanded) === 1 ? c.name(c.get(c.first(expanded), rd(':key'))) : null;
       }, MI);
       if (!key) throw new Error('the saved item has no id, or expands to more than one weapon');
+      itemId = await builderItemId(page);
     });
 
     // 2. a saved character carrying it equipped, beside a plain Longsword to measure against
@@ -174,9 +202,12 @@ async function openCombat(page, id) {
     // 3. two renames in the item builder, each saved
     for (const [from, to] of [[NAMES[0], NAMES[1]], [NAMES[1], NAMES[2]]]) {
       await must(`rename "${from}" to "${to}" in the item builder and save`, async () => {
-        await editItem(page, from);
+        const opened = await editItem(page, itemId);
+        if (opened !== from) throw new Error(`item ${itemId} is named "${opened}", not "${from}"`);
         await saveAs(page, to);
       });
+      const savedId = await builderItemId(page);
+      check(`renaming to "${to}" saved the same item, not a new one`, savedId === itemId, `${savedId} vs ${itemId}`);
     }
 
     // 4. reload the sheet
@@ -193,14 +224,16 @@ async function openCombat(page, id) {
           equipped ? '' : `rows: ${(await page.locator(weapons.parts.name).allInnerTexts()).join(', ')}`);
     check('no row carries either old name',
           await weapons.row(page, NAMES[0]).count() === 0 && await weapons.row(page, NAMES[1]).count() === 0);
-    if (equipped) {
-      const after = await bonuses(page, NAMES[2]);
-      const plain = await bonuses(page, 'Longsword');
-      check('its attack bonus still applies: +2 to hit over a plain Longsword', after.hit - plain.hit === 2,
-            `${after.text} vs ${plain.text}`);
-      check('its damage bonus still applies: +1 damage over a plain Longsword', after.damage - plain.damage === 1,
-            `${after.text} vs ${plain.text}`);
-    }
+    const after = await bonuses(page, NAMES[2]).catch(() => null);
+    const plain = await bonuses(page, 'Longsword');
+    check('its attack bonus still applies: +2 to hit over a plain Longsword', !!after && after.hit - plain.hit === 2,
+          `${after ? after.text : 'no row'} vs ${plain.text}`);
+    check('its damage bonus still applies: +1 damage over a plain Longsword', !!after && after.damage - plain.damage === 1,
+          `${after ? after.text : 'no row'} vs ${plain.text}`);
+    const picks = await storedWeaponPicks(page, id);
+    check('the character still stores its original pick, one, equipped',
+          picks.length === 1 && picks[0].key === key && picks[0].quantity === 1 && picks[0].equipped === true,
+          JSON.stringify(picks));
   } catch (e) {
     if (!(e instanceof SetupFailed)) await attempt('finish the journey', () => Promise.reject(e));
   }
