@@ -468,7 +468,9 @@
      ::mi5e/charges-regain
      ::mi5e/text
      ::mi5e/toggle-name])
-   [(assoc (string-prop-no-history ::mi5e/owner) :db/index true)]
+   [(assoc (string-prop-no-history ::mi5e/owner) :db/index true)
+    ;; The name an item's keys come from, frozen by the server (plan-item-stable-identity.md).
+    (string-prop ::mi5e/identity-name)]
    (map
     many-ref-no-history
     [::mod/args
