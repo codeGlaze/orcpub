@@ -3732,19 +3732,20 @@
      [:i {:position :absolute :left 0 :top 0 :bottom 0 :width "40px" :display :flex
           :align-items :center :justify-content :center :background-color orange :color button-ink}]
      [:&:hover {:box-shadow "0 0 14px 2px rgba(240,161,0,0.7)"}]]
-    ;; Site footer (views/footer.cljs): labelled groups of links side by side as they fit, one line edge to
-    ;; edge when all fit; stacked rows with lined-up labels on phones; then a muted band.
+    ;; Site footer (views/footer.cljs): columns spread across, each label over its links, which run across
+    ;; and wrap only when the column runs out of room; stacked rows with lined-up labels on phones; then a
+    ;; muted band. No width switch tied to how long the links are.
     [:.site-footer {:padding "10px"}]
-    [:.site-footer-groups {:display :flex :flex-direction :row :flex-wrap :wrap :column-gap "40px"
-                           :row-gap "4px" :justify-content :space-between}]
+    [:.site-footer-groups {:display :flex :flex-direction :row :column-gap "40px" :row-gap "4px"
+                           :justify-content :space-between}]
     [:.site-footer-group
-     {:display :flex :flex-wrap :wrap :align-items :center :column-gap "14px" :row-gap "2px"}
+     {:display :flex :flex "0 1 auto" :flex-wrap :wrap :align-items :center :column-gap "14px" :row-gap "2px"}
      [:a {:font-size "13px" :padding "4px 0" :margin 0 :text-decoration :underline}]
      [:.support-pill {:font-size "13px" :padding "4px 0"}]
      ;; The support links wrap one by one beside their label, not as one block under it.
      [:.support-pills {:display :contents}]]
     [:.site-footer-label
-     {:flex :none :font-size "11px" :font-weight 600 :text-transform :uppercase
+     {:flex-basis "100%" :font-size "11px" :font-weight 600 :text-transform :uppercase
       :letter-spacing "0.06em" :opacity 0.6}]
     [:.site-footer
      [:.legal-footer
@@ -3753,7 +3754,7 @@
       [:p {:margin "0 0 6px"}]]]
     (at-media {:max-width "600px"}
      [:.site-footer-groups {:flex-direction :column}]
-     [:.site-footer-label {:width "72px"}])
+     [:.site-footer-label {:flex "none" :width "72px"}])
     ;; Compact pills (the site footer): plain icon-and-word links, one text line tall.
     [:.support-pills.support-pills-compact
      {:justify-content :flex-start :gap "12px" :margin "0"}
