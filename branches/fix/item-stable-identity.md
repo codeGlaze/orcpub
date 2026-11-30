@@ -50,7 +50,13 @@ characters that have it. **Base:** `integration` (merged in at `f90868657`, thro
 - Second outside review: the name check ran before the per-owner lock, so a stale tab could restore
   a long name another tab had shortened. Fixed at `e5b702e26` (check under the lock), test
   `27b5fa298`; full `lein test` 1728/0.
-- Next: the owner reviews, then the PR (owner's go), then one CodeRabbit review.
+- PR #103 open (2026-11-30). Footer columns ride on it (owner: minor work stays on the open branch).
+- CodeRabbit review 1 (at `27a1088ae`): the test-list race fixed in `1076e9a23`. Open for the owner:
+  `docs/DOCKER.md` says orcpub can run several replicas, and `with-owner-lock` is per process, so
+  minting and the name check are not atomic across replicas. Options: a unique owner+identity-name
+  tuple with a retry, plus a CAS on the stored name; or document a single replica. Legacy same-named
+  items would collide under a unique tuple when they freeze, so that path needs a rule.
+- Next: the owner's call on replicas, then one CodeRabbit review covering the footer and that fix.
 
 ## Gotchas for the next agent
 
