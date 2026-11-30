@@ -1,7 +1,8 @@
 // Needs: production bundle.
-// Is the site footer laid out for every width? Below 1100px the Help, Support and Legal rows stack,
-// labels lined up; from 1100px they sit on one line spread edge to edge, matching the legal band
-// under them. No width scrolls the page sideways.
+// Is the site footer laid out for every width? Up to 600px the Help, Support and Legal rows stack,
+// labels lined up; wider, the groups sit side by side as they fit, never one per line, and once all
+// fit they make one line spread edge to edge, matching the legal band under them. No width scrolls
+// the page sideways.
 const { chromium } = require('playwright');
 const { findChrome } = require('./lib/find-chrome');
 const { suppressOverlays } = require('./lib/orcbrew-import');
@@ -34,7 +35,7 @@ const measure = page => page.evaluate(() => {
 
 (async () => {
   const browser = await chromium.launch({ executablePath: findChrome() });
-  for (const w of [320, 412, 1000, 1280, 1920]) {
+  for (const w of [320, 412, 760, 920, 1000, 1280, 1920]) {
     const ctx = await browser.newContext({ viewport: { width: w, height: 900 } });
     await suppressOverlays(ctx);
     const page = await ctx.newPage();
@@ -42,6 +43,8 @@ const measure = page => page.evaluate(() => {
     await page.waitForSelector('.site-footer-group', { timeout: 120000 });
     await page.waitForTimeout(500);
     const m = await measure(page);
+    // SHOT_DIR=<dir> saves footer-<width>.png, the footer at each width.
+    if (process.env.SHOT_DIR) await page.locator('.site-footer').first().screenshot({ path: `${process.env.SHOT_DIR}/footer-${w}.png` });
     check(`${w}px: no sideways scroll`, m.overflow <= 0, `${m.overflow}px over`);
     check(`${w}px: each label sits beside its links`, m.beside.every(Boolean), m.beside.join());
     if (w === 412) {
@@ -53,13 +56,18 @@ const measure = page => page.evaluate(() => {
       const want = support ? 'Help,Support,Legal' : 'Help,Legal';
       check(`the rows are labelled ${want.replace(/,/g, ', ')}`, m.labels.join() === want, m.labels.join());
     }
-    if (w < 1100) {
+    const oneLine = m.groups.every(g => Math.abs(g.t - m.groups[0].t) <= 3);
+    if (w > 600 && !oneLine) {
+      const shared = m.groups.some((g, i) => i > 0 && Math.abs(g.t - m.groups[i - 1].t) <= 3);
+      check(`${w}px: groups share a line instead of stacking one per line`, shared,
+            JSON.stringify(m.groups.map(g => Math.round(g.t))));
+    } else if (w <= 600) {
       const stacked = m.groups.every((g, i) => i === 0 || g.t >= m.groups[i - 1].b - 1);
       check(`${w}px: the rows stack`, stacked, JSON.stringify(m.groups.map(g => Math.round(g.t))));
       check(`${w}px: the labels share one width`, new Set(m.labelW.map(Math.round)).size === 1, m.labelW.join());
-    } else {
-      const level = m.groups.every(g => Math.abs(g.t - m.groups[0].t) <= 3);
-      check(`${w}px: the groups sit on one line`, level, JSON.stringify(m.groups.map(g => Math.round(g.t))));
+    }
+    if (w >= 1280) check(`${w}px: the groups sit on one line`, oneLine, JSON.stringify(m.groups.map(g => Math.round(g.t))));
+    if (w > 600 && oneLine) {
       const first = m.groups[0], last = m.groups[m.groups.length - 1];
       check(`${w}px: the line spans the band, edge to edge`,
             first.r < last.l && Math.abs(first.l - m.band.l) <= 2 && Math.abs(last.r - m.band.r) <= 2,
