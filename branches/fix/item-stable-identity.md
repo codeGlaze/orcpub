@@ -59,14 +59,13 @@ characters that have it. **Base:** `integration` (merged in at `f90868657`, thro
 - Owner: add the database guard. Done at `33796d9f8` (per-owner counter CAS, retry, 409), tests
   `6bf29f5c5`; the file input's button styled as `.form-button` in every theme (`02a9976e2`).
   Verified: `lein test` 1729/0, full lint 0 errors, both renamed-item suites green.
-- CodeRabbit review 2 requested on `02a9976e2`.
-- Unstyled-control audit (2026-11-30), not yet fixed, waiting on the owner: portrait editor colour,
-  range and select inputs and the Keep colours checkbox; bare buttons in the homebrew ASI and save
-  editors (`views.cljs` ~7116, ~7160) and the inventory stepper; no themed scrollbars outside two
-  panels; number-input spinner rules are `#_`-discarded.
-
-## Gotchas for the next agent
-
+- CodeRabbit review 2 on `02a9976e2`: no actionable comments (2026-11-30 20:31).
+- Unstyled controls fixed at `9ac79fba9` (owner: on this branch): homebrew editors' bare buttons
+  take `.form-button.p-5` / `.link-button`, their rows `.gap-10`; `comps/selection` is a
+  `.builder-option-dropdown.w-auto`; the portrait's Keep colours checkbox is themed; `html` declares
+  `color-scheme` per theme. The audit was wrong about the inventory stepper and the portrait's
+  pickers, sliders and dropdown (already styled). Review 3 requested on `9ac79fba9`.
+- Open for the owner: restore the `#_`-discarded rule hiding number spinners, or keep them?
 - The step 4 test seeds its character through `from-strict` + `open-character` + `:save-character`
   and finds the item's key by expanding the saved builder item, so a rerun on the same server
   (which mints "Stormvein Edge 2") still passes.
