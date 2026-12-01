@@ -98,6 +98,9 @@ characters that have it. **Base:** `integration` (merged in at `f90868657`, thro
     109px at 1857, column spread 538 to 285. Below 1500 unchanged.
   - Open for the owner: four columns, background, card 4. Still unanswered from v2: the tile picker
     and the phone comparison view (not mocked).
+  - Owner on v3 (2026-12-01): the grain is distracting (out: the background is flat or gradient).
+    Card previews: the thumbnails stick out of the card like toast from a toaster (tops always
+    showing above the style strip), and a click or tap shows a slightly larger zoom. Not mocked yet.
   - v3 inputs (sheet thumbs, page builder `build-review3.py`, summary) live in a session scratchpad:
     render thumbs again with `pdf-options/render-sheet-thumbs.clj` if it is gone.
 - The step 4 test seeds its character through `from-strict` + `open-character` + `:save-character`
