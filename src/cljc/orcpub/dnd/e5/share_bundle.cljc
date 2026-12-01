@@ -337,8 +337,8 @@
   "`raw` with its identity name (the name its keys come from) dropped unless it is a string
    starting with a letter. Length is checked by `over-cap-identity?`."
   [raw]
-  (let [n (get raw raw-item-identity-key ::absent)]
-    (if (or (= n ::absent)
+  (let [n (get raw raw-item-identity-key)]
+    (if (or (not (contains? raw raw-item-identity-key))
             (and (string? n) (common/starts-with-letter? (str/trim n))))
       raw
       (dissoc raw raw-item-identity-key))))
