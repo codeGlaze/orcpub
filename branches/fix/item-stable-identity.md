@@ -102,6 +102,15 @@ characters that have it. **Base:** `integration` (merged in at `f90868657`, thro
     The preview pattern below is "peek and pop" (owner's name for it).
     Card previews: the thumbnails stick out of the card like toast from a toaster (tops always
     showing above the style strip), and a click or tap shows a slightly larger zoom. Not mocked yet.
+  - Owner (2026-12-01): four columns on wide desktops, "as many as logical if there's space":
+    decided at 1500px+. Background undecided: flat or gradient, asked for a grey watermark like card
+    2's dragon.
+  - Mockup v4.0.0 (same artifact): card 5, peek and pop (sheet tops peek above the strip, click or
+    tap pops a 230px sheet, a second click closes), checks pass at 1857 to 344. The watermark (a
+    grey FA5 d20, `MARK` in the script) did not render: `"\f6cf"` in a JS template is a form feed.
+    Escaped since, NOT re-run; its gradient check needed a higher bar (the gradient alone spans 5).
+    Next: re-run for the watermark shots, then the owner picks background and card.
+  - v4 page builder: `build-review4.py` + `summary4.html` in the session scratchpad (shots in shots/).
   - v3 inputs (sheet thumbs, page builder `build-review3.py`, summary) live in a session scratchpad:
     render thumbs again with `pdf-options/render-sheet-thumbs.clj` if it is gone.
 - The step 4 test seeds its character through `from-strict` + `open-character` + `:save-character`

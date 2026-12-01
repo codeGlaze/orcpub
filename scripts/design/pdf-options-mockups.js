@@ -87,6 +87,20 @@ const CSS = `
 .mk-pc4 .mk-cell:last-child .mk-pop{left:auto;right:0;transform:none}
 .mk-pc4 .mk-pop img{display:block;width:100%;border-radius:3px}
 .mk-pc4 .mk-cell:hover .mk-pop,.mk-pc4 .mk-cell:focus .mk-pop{display:block}
+/* card 5, peek and pop: each sheet's top peeks above its cell like toast; a click or tap pops it larger */
+.mk-pc5{overflow:visible}
+.mk-pc5 .mk-items{margin-top:50px}
+.mk-pc5 .mk-cell{cursor:pointer}
+.mk-pc5 .mk-cell .mk-eye{display:none}
+.mk-pc5 .mk-peek{position:absolute;left:14%;right:14%;bottom:100%;height:40px;overflow:hidden;border-radius:4px 4px 0 0;box-shadow:0 -1px 4px rgba(0,0,0,.35);transition:height .15s}
+.mk-pc5 .mk-peek img{display:block;width:100%;background:#fff}
+.mk-pc5 .mk-cell:hover .mk-peek{height:50px}
+.mk-pc5 .mk-cell.mk-up .mk-peek{visibility:hidden}
+.mk-pc5 .mk-up .mk-pop{display:block;top:-44px;width:230px}
+.mk-pc5 .mk-cell:hover .mk-pop,.mk-pc5 .mk-cell:focus .mk-pop{display:none}
+.mk-pc5 .mk-cell.mk-up .mk-pop{display:block}
+.mk-pc5 .mk-cell:hover,.mk-pc5 .mk-cell:focus{background:none}
+.mk-pc5 .mk-cell.mk-up{background:rgba(240,161,0,.12)}
 `;
 // Neutral depth for the sheet: a vertical gradient, a fine grain (an inline SVG noise tile, no asset
 // file), or both. Painted on .pdf-sheet, so it stays put while the options scroll.
@@ -96,11 +110,15 @@ const noise = (rgb, a) => `url("data:image/svg+xml,${encodeURIComponent(`<svg xm
 const GRAD_D = 'linear-gradient(180deg,#374153,#2c3445)', GRAD_L = 'linear-gradient(180deg,#ffffff,#eef1f5)';
 const GRAIN_D = noise(1, 0.12), GRAIN_L = noise(0, 0.10);
 const bgRule = (d, l) => `.pdf-sheet{background-image:${d}} .app.light-theme .pdf-sheet{background-image:${l}}`;
+// a faint grey d20 watermark in the sheet's lower right, as card 2's dragon (Font Awesome 5's dice-d20)
+const MARK = `.pdf-sheet::after{content:"\\f6cf";font-family:"Font Awesome 5 Free";font-weight:900;position:absolute;right:-40px;bottom:-90px;font-size:460px;line-height:1;color:#8a93a6;opacity:.09;transform:rotate(-12deg);pointer-events:none;z-index:0} .app.light-theme .pdf-sheet::after{color:#5d6273;opacity:.07} .pdf-sheet>*{position:relative;z-index:1}`;
 const BG = {
   flat: '',
   grad: bgRule(GRAD_D, GRAD_L),
   grain: bgRule(GRAIN_D, GRAIN_L),
   both: bgRule(`${GRAIN_D},${GRAD_D}`, `${GRAIN_L},${GRAD_L}`),
+  mark: MARK,
+  gradmark: bgRule(GRAD_D, GRAD_L) + MARK,
 };
 const fs = require('fs');
 const THUMBS = [2, 3, 4].map(n => 'data:image/png;base64,' + fs.readFileSync(path.join(process.env.SHEET_THUMBS || path.join(__dirname, 'sheets'), `style${n}.png`)).toString('base64'));
@@ -119,6 +137,7 @@ const INSTALL = ({ CSS, BG, THUMBS }) => {
     c3: `<div class="mk-card mk-pc mk-pc3 main-text-color"><div class="mk-head"><i class="fas fa-dragon mk-drg"></i><div class="mk-pc-title">Your character. Your style.</div></div><div class="mk-pc-sub">Three more sheets come with a Patreon membership.</div><div class="mk-items">${NAMES.map((n, i) => `<figure><img alt="" src="${THUMBS[i]}"><figcaption>${W(n)}</figcaption></figure>`).join('')}</div>${CTA}</div>`,
     c4: `<div class="mk-card mk-pc mk-pc4 main-text-color"><div class="mk-head"><i class="fas fa-dragon mk-drg"></i><div class="mk-pc-title">3 more sheet styles</div></div><div class="mk-pc-sub">Unlocked with a Patreon membership.</div><div class="mk-items">${NAMES.map((n, i) => `<div class="mk-cell" tabindex="0">${W(n)}<i class="fa fa-eye mk-eye"></i><div class="mk-pop"><img alt="${n} sheet, page one" src="${THUMBS[i]}"></div></div>`).join('')}</div>${CTA}</div>`,
   };
+  window.mkCards.c5 = `<div class="mk-card mk-pc mk-pc4 mk-pc5 main-text-color"><div class="mk-head"><i class="fas fa-dragon mk-drg"></i><div class="mk-pc-title">3 more sheet styles</div></div><div class="mk-pc-sub">Unlocked with a Patreon membership.</div><div class="mk-items">${NAMES.map((n, i) => `<div class="mk-cell" tabindex="0" onclick="var u=this.classList.contains('mk-up');this.parentNode.querySelectorAll('.mk-up').forEach(function(e){e.classList.remove('mk-up')});if(!u)this.classList.add('mk-up')"><div class="mk-peek"><img alt="" src="${THUMBS[i]}"></div>${W(n)}<div class="mk-pop"><img alt="${n} sheet, page one" src="${THUMBS[i]}"></div></div>`).join('')}</div>${CTA}</div>`;
   // the open preview: on screen, image loaded, and where it sits against the viewport
   window.mkPopStats = () => {
     const p = [...document.querySelectorAll('.mk-pop')].find(e => getComputedStyle(e).display !== 'none'); if (!p) return { shown: false };
@@ -326,12 +345,36 @@ async function popCheck(page, sel, tag, name) {
   await page.mouse.move(0, 0); await page.evaluate(() => document.activeElement && document.activeElement.blur());
 }
 
+// the watermark as rendered: pixel spread in the sheet's lower right with the options hidden
+async function markStats(page) {
+  const r = await page.evaluate(() => { const b = document.querySelector('.pdf-sheet-body'); b.style.visibility = 'hidden'; const q = b.getBoundingClientRect(); return { x: q.right - 420, y: q.bottom - 320, w: 400, h: 300 }; });
+  const buf = await page.screenshot({ clip: { x: Math.max(0, Math.round(r.x)), y: Math.max(0, Math.round(r.y)), width: 400, height: 300 } });
+  await page.evaluate(() => { document.querySelector('.pdf-sheet-body').style.visibility = ''; });
+  return page.evaluate(async b64 => { const im = new Image(); im.src = 'data:image/png;base64,' + b64; await im.decode(); const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const x = c.getContext('2d'); x.drawImage(im, 0, 0); const d = x.getImageData(0, 0, c.width, c.height).data; let lo = 255, hi = 0; for (let i = 0; i < d.length; i += 4) { const v = .2126 * d[i] + .7152 * d[i + 1] + .0722 * d[i + 2]; lo = Math.min(lo, v); hi = Math.max(hi, v); } return { range: +(hi - lo).toFixed(1) }; }, buf.toString('base64'));
+}
+// the peeks: one per cell, above it, inside the card's column
+const peekStats = page => page.evaluate(() => { const c = document.querySelector('.mk-card').getBoundingClientRect(); return [...document.querySelectorAll('.mk-peek')].map(p => { const r = p.getBoundingClientRect(), cell = p.parentElement.getBoundingClientRect(); return { h: Math.round(r.height), above: r.bottom <= cell.top + 1, inside: r.top >= c.top && r.left >= c.left && r.right <= c.right, loaded: p.querySelector('img').naturalWidth > 0 }; }); });
+async function peekCheck(page, tag) {
+  const s = await peekStats(page); log(`  peeks ${tag}: ${JSON.stringify(s)}`);
+  log(`  ${s.length === 3 && s.every(p => p.above && p.inside && p.loaded && p.h >= 36) ? 'PASS' : 'FAIL'}  ${tag}: three sheet tops peek above their cells, inside the card`);
+}
+async function popShot(page, n, tag, name, how) {
+  if (how === 'tap') await page.tap(`.mk-cell:nth-child(${n})`); else await page.click(`.mk-cell:nth-child(${n})`);
+  await page.waitForTimeout(250);
+  const s = await page.evaluate(() => window.mkPopStats()); log(`  pop ${tag}: ${JSON.stringify(s)}`);
+  log(`  ${s.shown && s.loaded && s.l >= 0 && s.r <= s.vw && s.b <= s.vh ? 'PASS' : 'FAIL'}  ${tag}: popped sheet open, loaded, on screen`);
+  if (name) { const cl = await page.evaluate(() => { const a = document.querySelector('.mk-card').getBoundingClientRect(), p = document.querySelector('.mk-up .mk-pop').getBoundingClientRect(); const x = Math.max(0, Math.min(a.left, p.left) - 8), y = Math.max(0, Math.min(a.top, p.top) - 8); return { x, y, width: Math.min(innerWidth - x, Math.max(a.right, p.right) + 8 - x), height: Math.min(innerHeight - y, Math.max(a.bottom, p.bottom) + 8 - y) }; }); await page.screenshot({ path: path.join(OUT, name), clip: cl }); log('  shot', name); }
+  if (how === 'tap') await page.tap(`.mk-cell:nth-child(${n})`); else await page.click(`.mk-cell:nth-child(${n})`);
+  await page.waitForTimeout(150);
+  const closed = await page.evaluate(() => !document.querySelector('.mk-up'));
+  log(`  ${closed ? 'PASS' : 'FAIL'}  ${tag}: a second ${how || 'click'} closes it`);
+}
+
 (async () => {
   const browser = await chromium.launch({ executablePath: findChrome() });
   const mk = async (vp, dpr, mobile) => { const ctx = await browser.newContext({ viewport: vp, deviceScaleFactor: dpr, isMobile: !!mobile, hasTouch: !!mobile }); await quietOverlays(ctx); return ctx; };
   const W4 = { wide: true };
   try {
-    // ---- desktop
     const dctx = await mk({ width: 1857, height: 958 }, 1);
     const page = await dctx.newPage();
     page.on('pageerror', e => log('  pageerror', String(e).slice(0, 200)));
@@ -339,55 +382,37 @@ async function popCheck(page, sel, tag, name) {
     await loadBuilder(page); await setChar(page, casterEdn);
     await toggles(page, true);
     await openPanel(page);
-    await theme(page, 'dark-theme');
-    // layout: v2's three columns against v3's four, at 1857
-    await apply(page); const l2 = await layoutStats(page); log('  v2 layout @1857:', JSON.stringify(l2)); await shot(page, 'v2-desktop-dark.png');
-    await apply(page, W4); const l3 = await layoutStats(page); log('  v3 layout @1857:', JSON.stringify(l3)); await shot(page, 'a3-desktop-dark.png');
-    log(`  ${Math.max(l3.left, l3.right) <= 120 ? 'PASS' : 'FAIL'}  1857: empty side width ${l3.left}/${l3.right}px (v2 ${l2.left}/${l2.right})`);
-    log(`  ${l3.spread < l2.spread ? 'PASS' : 'FAIL'}  1857: columns more even (height spread ${l3.spread}, v2 ${l2.spread})`);
-    for (const w of [1857, 1440, 1024]) {
-      await page.setViewportSize({ width: w, height: w === 1857 ? 958 : 800 });
-      const res = [];
-      for (const magicOn of [false, true, false]) {
-        await restore(page);
-        if (magicOn) await ev(page, `[${C}toggle-magic-item-cards-print]`); else if (res.length) await ev(page, `[${C}toggle-magic-item-cards-print]`);
-        await page.waitForTimeout(300); await apply(page, W4); res.push(await rects(page));
-      }
-      const keep = r => JSON.stringify(Object.fromEntries(Object.entries(r).filter(([k]) => k !== 'Appearance'))); const same = res.every(r => keep(r) === keep(res[0]));
-      log(`  ${same ? 'PASS' : 'FAIL'}  group left/width unchanged by magic item cards on/off @${w}`); if (!same) log(JSON.stringify(res));
-      log(`  layout @${w}:`, JSON.stringify(await layoutStats(page)));
-      if (w !== 1857) await shot(page, `a3-${w}-dark.png`);
-    }
-    await page.setViewportSize({ width: 1857, height: 958 });
-    await apply(page, { ...W4, card: 'c4' }); await shot(page, 'a3-desktop-dark-card.png');
-    // backgrounds, measured on the bare sheet, full panel plus a 1:1 crop
     for (const th of ['dark', 'light']) {
       await theme(page, th + '-theme');
-      for (const v of ['flat', 'grad', 'grain', 'both']) { await apply(page, { ...W4, bg: v }); await bgCheck(page, v, th); await shot(page, `bg-${v}-desktop-${th}.png`); await crop(page, `bg-${v}-crop-${th}.png`); }
+      // backgrounds: flat or gradient, each with and without the watermark
+      for (const v of ['flat', 'grad', 'mark', 'gradmark']) {
+        await apply(page, { ...W4, bg: v, card: 'c5' });
+        if (/mark/.test(v)) { const m = await markStats(page); log(`  ${m.range >= (v === "gradmark" ? 12 : 4) ? 'PASS' : 'FAIL'}  watermark ${v} ${th} renders (lower-right luminance range ${m.range})`); }
+        await shot(page, `bg4-${v}-desktop-${th}.png`);
+      }
+      await apply(page, { ...W4, card: 'c5' });
+      await peekCheck(page, `1857 ${th}`); await cardCheck(page, 'c5', `1857 ${th}`);
+      await cardShot(page, 'c5', `card-c5-1857-${th}.png`);
+      await page.hover('.mk-cell:nth-child(2)'); await page.waitForTimeout(250); await cardShot(page, 'c5', `card-c5-hover-1857-${th}.png`); await page.mouse.move(0, 0);
+      await popShot(page, 2, `click 1857 ${th}`, `pop5-1857-${th}.png`);
     }
-    await apply(page, { ...W4, card: 'c4' }); await shot(page, 'a3-desktop-light-card.png');
-    await cardCheck(page, 'c4', '1857 light'); await cardShot(page, 'c4', 'card-c4-1857-light.png');
-    await popCheck(page, '.mk-cell:nth-child(2)', 'hover 1857 light', 'pop-1857-light.png');
     await theme(page, 'dark-theme');
-    for (const w of [1857, 1440, 1024]) {
-      await page.setViewportSize({ width: w, height: w === 1857 ? 958 : 800 });
-      for (const v of ['c0', 'c4']) { await apply(page, { ...W4, card: v }); await cardCheck(page, v, w); await noOverflow(page, `card ${v} @${w}`); await cardShot(page, v, `card-${v}-${w}-dark.png`); }
-      for (const n of [1, 2, 3]) await popCheck(page, `.mk-cell:nth-child(${n})`, `hover cell ${n} @${w}`, w === 1857 && n === 2 ? 'pop-1857-dark.png' : null);
+    for (const w of [1440, 1024]) {
+      await page.setViewportSize({ width: w, height: 800 });
+      await apply(page, { ...W4, card: 'c5' }); await peekCheck(page, `${w}`); await cardCheck(page, 'c5', w); await noOverflow(page, `c5 @${w}`);
+      for (const n of [1, 3]) await popShot(page, n, `click cell ${n} @${w}`, null);
     }
-    await restore(page);
-    await ev(page, `[${C}hide-options]`);
-
-    // ---- phone + fold
+    await restore(page); await ev(page, `[${C}hide-options]`);
     for (const [name, vp] of [['phone', { width: 390, height: 844 }], ['fold', { width: 344, height: 882 }]]) {
       const ctx = await mk(vp, 2, true); const p = await ctx.newPage();
       p.on('pageerror', e => log('  pageerror', String(e).slice(0, 200)));
       await loadBuilder(p); await setChar(p, casterEdn); await toggles(p); await openPanel(p);
       await theme(p, 'dark-theme');
       const pw = vp.width;
-      for (const v of ['c0', 'c4']) { await apply(p, { card: v }); await cardCheck(p, v, pw); await noOverflow(p, `card ${v} @${pw}`); await cardShot(p, v, `card-${v}-${pw}-dark.png`); }
-      for (const n of [1, 2, 3]) { await p.tap(`.mk-cell:nth-child(${n})`); await popCheck(p, null, `tap cell ${n} @${pw}`, n === 1 ? `pop-${pw}-dark.png` : null); }
-      await apply(p, { card: 'c4' }); await shot(p, `a3-${name}-dark-card.png`);
-      if (name === 'phone') { await apply(p, { bg: 'both' }); await crop(p, 'bg-both-crop-phone-dark.png'); }
+      await apply(p, { card: 'c5' }); await peekCheck(p, `${pw}`); await cardCheck(p, 'c5', pw); await noOverflow(p, `c5 @${pw}`);
+      await cardShot(p, 'c5', `card-c5-${pw}-dark.png`);
+      for (const n of [1, 2, 3]) await popShot(p, n, `tap cell ${n} @${pw}`, n === 1 ? `pop5-${pw}-dark.png` : null, 'tap');
+      if (name === 'phone') { await apply(p, { card: 'c5', bg: 'gradmark' }); const m = await markStats(p); log(`  ${m.range >= 4 ? 'PASS' : 'FAIL'}  watermark on a phone renders (range ${m.range})`); await shot(p, 'bg4-gradmark-phone-dark.png'); }
       await ctx.close();
     }
   } catch (e) { log('FATAL', e && e.stack || e); process.exitCode = 1; }
