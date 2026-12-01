@@ -42,6 +42,17 @@ format plus its optional `answer` object).
    The guard is not changed to fit a brief.
 3. Register the worktree as a task root first (`setup.sh` does it for benchmark tasks; for real
    work, add its canonical path to `~/.cline/orcpub-guard/task-roots`).
+4. **A bounded implementation task** (a rename batch, a fix whose checks the brief lists) carries
+   this rule word for word, in place of "say what and why, then wait":
+
+   > Run only the listed commands. Read-only investigation through file tools remains permitted.
+   > If additional command execution appears necessary, record the uncertainty in `unsure` and
+   > finish the task. Do not launch exploratory scripts, REPLs or additional test processes.
+
+   An investigation task keeps the footer's rule: it needs room to try things. Why: on the
+   2026-12-01 `.cljs` lint batch, 3 commands were briefed and Cline ran 38; its self-made checks
+   (`lein run` scratch tests, a `cljs.main` REPL left on port 9000) each asked, and the owner
+   approved them over several hours.
 
 ## Running one task
 
