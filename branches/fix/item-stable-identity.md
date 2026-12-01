@@ -89,6 +89,17 @@ characters that have it. **Base:** `integration` (merged in at `f90868657`, thro
   Review page is unfriendly for comparing on a phone: proposed a one-shot comparison view with a
   sticky variant/width switcher in the shared template. Card 1's pills lost their space (fixed in
   the script, shots predate it).
+- Mockup v3.0.0 (2026-12-01, same artifact; script `b8e87d947`+ on agents/develop, 135 checks):
+  - Owner, this round: card 2's style with card 3's icon, previews popping out on hover; the button
+    says "Join on Patreon" (decided; "Come see what's inside" rejected twice). Shown: card 4.
+  - Textures: v2's grain did render, but faintly (pixel spread ~2 of 255); full-width shots shrunk to
+    a phone hid it. Now ~10, and the page shows 1:1 crops. Gradient drop ~10 (dark), ~12 (light).
+  - Desktop: from 1500px, four columns (Spellbook and File name a column each): side gap 329 to
+    109px at 1857, column spread 538 to 285. Below 1500 unchanged.
+  - Open for the owner: four columns, background, card 4. Still unanswered from v2: the tile picker
+    and the phone comparison view (not mocked).
+  - v3 inputs (sheet thumbs, page builder `build-review3.py`, summary) live in a session scratchpad:
+    render thumbs again with `pdf-options/render-sheet-thumbs.clj` if it is gone.
 - The step 4 test seeds its character through `from-strict` + `open-character` + `:save-character`
   and finds the item's key by expanding the saved builder item, so a rerun on the same server
   (which mints "Stormvein Edge 2") still passes.

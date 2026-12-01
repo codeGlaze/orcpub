@@ -69,12 +69,32 @@ const CSS = `
 .mk-pc3 figcaption{font-size:12px;font-weight:600;line-height:16px;margin-top:6px}
 .app.light-theme .mk-pc{background:rgba(240,161,0,.07)}
 .app.light-theme .mk-pc3 img{box-shadow:0 1px 4px rgba(0,0,0,.18)}
+/* wide desktop: four columns, Spellbook and File name in a column each */
+@media (min-width:1500px){
+ .pdf-options-grid.mk-wide{max-width:1640px;grid-template-columns:minmax(0,1.2fr) repeat(3,minmax(0,1fr))}
+}
+/* card 4: card 2's strip and button, card 3's dragon beside the heading, a preview on hover or tap */
+.mk-pc4{overflow:visible}
+.mk-pc4 .mk-head{display:flex;align-items:center;gap:8px}
+.mk-pc4 .mk-drg{font-size:20px;color:#f0a100;flex:none}
+.mk-pc4 .mk-items{gap:0;border:1px solid rgba(240,161,0,.45);border-radius:6px}
+.mk-pc4 .mk-items>.mk-cell{position:relative;padding:8px 4px;font-size:13px;font-weight:600;line-height:17px;cursor:zoom-in;outline:none}
+.mk-pc4 .mk-items>.mk-cell+.mk-cell{border-left:1px solid rgba(240,161,0,.45)}
+.mk-pc4 .mk-cell .mk-eye{opacity:.6;font-size:11px;margin-left:4px}
+.mk-pc4 .mk-cell:hover,.mk-pc4 .mk-cell:focus{background:rgba(240,161,0,.12)}
+.mk-pc4 .mk-pop{display:none;position:absolute;top:calc(100% + 6px);left:50%;transform:translateX(-50%);width:200px;z-index:5;padding:4px;border-radius:6px;background:#fff;box-shadow:0 6px 20px rgba(0,0,0,.45)}
+.mk-pc4 .mk-cell:first-child .mk-pop{left:0;transform:none}
+.mk-pc4 .mk-cell:last-child .mk-pop{left:auto;right:0;transform:none}
+.mk-pc4 .mk-pop img{display:block;width:100%;border-radius:3px}
+.mk-pc4 .mk-cell:hover .mk-pop,.mk-pc4 .mk-cell:focus .mk-pop{display:block}
 `;
 // Neutral depth for the sheet: a vertical gradient, a fine grain (an inline SVG noise tile, no asset
 // file), or both. Painted on .pdf-sheet, so it stays put while the options scroll.
-const noise = (rgb, a) => `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 ${rgb} 0 0 0 0 ${rgb} 0 0 0 0 ${rgb} 0 0 0 ${a} 0'/></filter><rect width='100%' height='100%' filter='url(#n)'/></svg>`)}")`;
+// The noise's red channel drives alpha (stretched by 4 around its 0.5 mean). Scaling the
+// turbulence's own alpha instead measures a pixel spread of about 2 of 255, too faint to see.
+const noise = (rgb, a) => `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 ${rgb} 0 0 0 0 ${rgb} 0 0 0 0 ${rgb} ${4 * a} 0 0 0 ${-1.5 * a}'/></filter><rect width='100%' height='100%' filter='url(#n)'/></svg>`)}")`;
 const GRAD_D = 'linear-gradient(180deg,#374153,#2c3445)', GRAD_L = 'linear-gradient(180deg,#ffffff,#eef1f5)';
-const GRAIN_D = noise(1, 0.10), GRAIN_L = noise(0, 0.08);
+const GRAIN_D = noise(1, 0.12), GRAIN_L = noise(0, 0.10);
 const bgRule = (d, l) => `.pdf-sheet{background-image:${d}} .app.light-theme .pdf-sheet{background-image:${l}}`;
 const BG = {
   flat: '',
@@ -90,13 +110,20 @@ const THUMBS = [2, 3, 4].map(n => 'data:image/png;base64,' + fs.readFileSync(pat
 const INSTALL = ({ CSS, BG, THUMBS }) => {
   const W = s => s.split(' ').map(w => `<span class="mk-w">${w}</span>`).join(' ');
   const NAMES = ['Original variant', 'Icewind Dale', 'Cthulhu Mythos'];
-  const CTA = '<a class="form-button mk-cta" href="#" onclick="return false"><i class="fab fa-patreon"></i><span>Come see what’s inside</span></a>';
+  const CTA = '<a class="form-button mk-cta" href="#" onclick="return false"><i class="fab fa-patreon"></i><span>Join on Patreon</span></a>';
   window.mkCards = {
     // today: DMV's pdf-options-slot as on premerge/integration-to-dmv (notifications/callout)
     c0: `<div class="mk-card p-10 m-b-10 flex align-items-c bg-note callout-accent-brand flex-wrap" style="gap:8px"><i class="fa fa-dragon orange"></i><div class="f-s-14 flex-grow-1 callout-text"><div class="f-w-b mk-pc-title-0">3 more sheet styles come with a membership</div><div class="chip-row m-t-5 mk-items-0">${NAMES.map(n => `<span class="chip">${n}</span>`).join('')}</div></div><a class="form-button mk-cta-0" href="#" onclick="return false"><span><i class="m-r-5 fab fa-patreon"></i>Come take a look</span></a></div>`,
     c1: `<div class="mk-card mk-pc mk-pc1 main-text-color"><div class="mk-head"><i class="fas fa-dragon mk-drg"></i><div class="mk-pc-title">Your character. Your style.</div></div><div class="mk-pc-sub">Three more sheet styles come with a Patreon membership.</div><div class="mk-items">${NAMES.map(n => `<span class="chip">${W(n)}</span>`).join('')}</div>${CTA}</div>`,
     c2: `<div class="mk-card mk-pc mk-pc2 main-text-color"><i class="fas fa-dragon mk-wm"></i><div class="mk-title-row"><div class="mk-pc-title">3 more sheet styles</div></div><div class="mk-pc-sub" style="position:relative">Unlocked with a Patreon membership.</div><div class="mk-items">${NAMES.map(n => `<div>${W(n)}</div>`).join('')}</div>${CTA}</div>`,
     c3: `<div class="mk-card mk-pc mk-pc3 main-text-color"><div class="mk-head"><i class="fas fa-dragon mk-drg"></i><div class="mk-pc-title">Your character. Your style.</div></div><div class="mk-pc-sub">Three more sheets come with a Patreon membership.</div><div class="mk-items">${NAMES.map((n, i) => `<figure><img alt="" src="${THUMBS[i]}"><figcaption>${W(n)}</figcaption></figure>`).join('')}</div>${CTA}</div>`,
+    c4: `<div class="mk-card mk-pc mk-pc4 main-text-color"><div class="mk-head"><i class="fas fa-dragon mk-drg"></i><div class="mk-pc-title">3 more sheet styles</div></div><div class="mk-pc-sub">Unlocked with a Patreon membership.</div><div class="mk-items">${NAMES.map((n, i) => `<div class="mk-cell" tabindex="0">${W(n)}<i class="fa fa-eye mk-eye"></i><div class="mk-pop"><img alt="${n} sheet, page one" src="${THUMBS[i]}"></div></div>`).join('')}</div>${CTA}</div>`,
+  };
+  // the open preview: on screen, image loaded, and where it sits against the viewport
+  window.mkPopStats = () => {
+    const p = [...document.querySelectorAll('.mk-pop')].find(e => getComputedStyle(e).display !== 'none'); if (!p) return { shown: false };
+    const r = p.getBoundingClientRect(), img = p.querySelector('img');
+    return { shown: true, l: Math.round(r.left), r: Math.round(r.right), b: Math.round(r.bottom), vw: innerWidth, vh: innerHeight, loaded: img.complete && img.naturalWidth > 0 };
   };
   // card measurements: width, height, overflow, title lines, item rows and size spread, CTA fit
   window.mkCardStats = () => {
@@ -128,7 +155,7 @@ const INSTALL = ({ CSS, BG, THUMBS }) => {
     if (s.link && s.linkParent) s.linkParent.appendChild(s.link);
     if (s.opt0) s.opt0.textContent = s.opt0text;
     document.querySelectorAll('.mk-slot,.mk-card,#mk-css,#mk-bg').forEach(n => n.remove());
-    grid.classList.remove('mk-tight');
+    grid.classList.remove('mk-tight', 'mk-wide');
     document.querySelectorAll('.mk-fl').forEach(n => n.classList.remove('mk-fl'));
   };
   window.mkApply = (o) => {
@@ -143,11 +170,15 @@ const INSTALL = ({ CSS, BG, THUMBS }) => {
     st.titles = Object.keys(by);
     const col = (cls, kids) => { const d = document.createElement('div'); d.className = 'mk-col ' + (cls || ''); kids.filter(Boolean).forEach(k => d.appendChild(k)); return d; };
     const c1 = col('', [by['character sheet']]);
+    const wide = o.wide && window.innerWidth >= 1500;
     const c2 = col('', [by['spells'], by['cards'], by['appearance']]);
     const sb = col('mk-sb', [by['spellbook']]), fn = col('mk-fn', [by['file name']]);
     const c3 = document.createElement('div'); c3.className = 'mk-col mk-final';
-    if (by['spellbook']) c3.appendChild(sb); c3.appendChild(fn);
-    [c1, c2, c3].forEach(c => grid.appendChild(c));
+    // wide: Spellbook and File name take a column each instead of sharing the last one
+    const cF = wide && by['spellbook'] ? col('', [by['file name']]) : null;
+    if (by['spellbook']) c3.appendChild(sb); if (!cF) c3.appendChild(fn);
+    [c1, c2, c3, cF].filter(Boolean).forEach(c => grid.appendChild(c));
+    if (wide) grid.classList.add('mk-wide');
     // field labels: the bold label above each dropdown / group of checkboxes
     grid.querySelectorAll('.f-w-b').forEach(n => { if (!n.closest('label') && !n.querySelector('input') && n.textContent.trim().length < 40) n.classList.add('mk-fl'); });
     grid.querySelectorAll('label, .builder-option-label').forEach(n => { if (n.querySelector('select') || n.nextElementSibling && n.nextElementSibling.querySelector && n.nextElementSibling.querySelector('select')) n.classList.add('mk-fl'); });
@@ -261,9 +292,44 @@ async function toggles(page, on) { // spell cards, spellbook, card-back logo on/
   }
 }
 
+// layout: empty width each side of the grid, and each column's height (tallest minus shortest)
+const layoutStats = page => page.evaluate(() => { const g = document.querySelector('.pdf-options-grid').getBoundingClientRect(), b = document.querySelector('.pdf-sheet-body').getBoundingClientRect(); const cols = [...document.querySelectorAll('.pdf-options-grid>.mk-col')].map(c => Math.round(c.getBoundingClientRect().height)); return { left: Math.round(g.left - b.left), right: Math.round(b.right - g.right), cols, spread: Math.max(...cols) - Math.min(...cols) }; });
+// background as rendered: hide the options, screenshot a strip of the bare sheet, read its pixels back
+async function bgStats(page) {
+  const r = await page.evaluate(() => { const b = document.querySelector('.pdf-sheet-body'); b.style.visibility = 'hidden'; const q = b.getBoundingClientRect(); return { x: q.left, y: q.top, w: q.width, h: q.height }; });
+  const buf = await page.screenshot({ clip: { x: Math.round(r.x + r.w / 2 - 150), y: Math.round(r.y + 10), width: 300, height: Math.round(r.h - 20) } });
+  await page.evaluate(() => { document.querySelector('.pdf-sheet-body').style.visibility = ''; });
+  return page.evaluate(async b64 => {
+    const im = new Image(); im.src = 'data:image/png;base64,' + b64; await im.decode();
+    const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const x = c.getContext('2d'); x.drawImage(im, 0, 0);
+    const d = x.getImageData(0, 0, im.width, im.height).data, L = i => 0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2];
+    const rowMean = y => { let t = 0; for (let k = 0; k < im.width; k++) t += L((y * im.width + k) * 4); return t / im.width; };
+    const band = (a, z) => { let t = 0; for (let y = a; y < z; y++) t += rowMean(y); return t / (z - a); };
+    let n = 0, m = 0, q = 0; for (let y = 0; y < 100; y++) for (let k = 0; k < im.width; k++) { const v = L((y * im.width + k) * 4); n++; const dl = v - m; m += dl / n; q += dl * (v - m); }
+    return { grainSd: +Math.sqrt(q / n).toFixed(2), top: +band(0, 40).toFixed(1), bottom: +band(im.height - 40, im.height).toFixed(1), drop: +Math.abs(band(0, 40) - band(im.height - 40, im.height)).toFixed(1) };
+  }, buf.toString('base64'));
+}
+async function bgCheck(page, v, th) {
+  const s = await bgStats(page); log(`  bg ${v} ${th}: ${JSON.stringify(s)}`);
+  const grain = /grain|both/.test(v), grad = /grad|both/.test(v);
+  log(`  ${(grain ? s.grainSd >= 3 : s.grainSd < 1) ? 'PASS' : 'FAIL'}  bg ${v} ${th}: grain ${grain ? 'shows' : 'absent'} (pixel spread ${s.grainSd})`);
+  log(`  ${(grad ? s.drop >= 3 : s.drop < 1) ? 'PASS' : 'FAIL'}  bg ${v} ${th}: gradient ${grad ? 'shows' : 'absent'} (top ${s.top}, bottom ${s.bottom})`);
+}
+// the panel at 1:1, so the grain is seen at its real size
+const crop = async (page, name) => { await page.screenshot({ path: path.join(OUT, name), clip: { x: 0, y: 40, width: 560, height: 360 } }); log('  shot', name); };
+async function popCheck(page, sel, tag, name) {
+  if (sel) await page.hover(sel).catch(() => page.focus(sel));
+  await page.waitForTimeout(250);
+  const s = await page.evaluate(() => window.mkPopStats()); log(`  pop ${tag}: ${JSON.stringify(s)}`);
+  log(`  ${s.shown && s.loaded && s.l >= 0 && s.r <= s.vw && s.b <= s.vh ? 'PASS' : 'FAIL'}  ${tag}: preview opens, image loaded, inside the screen`);
+  if (name) { const cl = await page.evaluate(() => { const a = document.querySelector('.mk-card').getBoundingClientRect(), p = [...document.querySelectorAll('.mk-pop')].find(e => getComputedStyle(e).display !== 'none').getBoundingClientRect(); const x = Math.max(0, Math.min(a.left, p.left) - 8), y = Math.max(0, Math.min(a.top, p.top) - 8); return { x, y, width: Math.min(innerWidth - x, Math.max(a.right, p.right) + 8 - x), height: Math.min(innerHeight - y, Math.max(a.bottom, p.bottom) + 8 - y) }; }); await page.screenshot({ path: path.join(OUT, name), clip: cl }); log('  shot', name); }
+  await page.mouse.move(0, 0); await page.evaluate(() => document.activeElement && document.activeElement.blur());
+}
+
 (async () => {
   const browser = await chromium.launch({ executablePath: findChrome() });
   const mk = async (vp, dpr, mobile) => { const ctx = await browser.newContext({ viewport: vp, deviceScaleFactor: dpr, isMobile: !!mobile, hasTouch: !!mobile }); await quietOverlays(ctx); return ctx; };
+  const W4 = { wide: true };
   try {
     // ---- desktop
     const dctx = await mk({ width: 1857, height: 958 }, 1);
@@ -273,60 +339,41 @@ async function toggles(page, on) { // spell cards, spellbook, card-back logo on/
     await loadBuilder(page); await setChar(page, casterEdn);
     await toggles(page, true);
     await openPanel(page);
-    log('  titles:', await page.evaluate(() => [...document.querySelectorAll('.option-group-title')].map(t => t.textContent)));
     await theme(page, 'dark-theme');
-    await shot(page, 'today-desktop-dark.png');
-    await apply(page); log('  grouped titles', await page.evaluate(() => window.mkSt.titles));
-    await shot(page, 'a-desktop-dark-caster.png');
-    // measurements at 1857 and 1024
-    for (const w of [1857, 1024]) {
-      await page.setViewportSize({ width: w, height: w === 1857 ? 958 : 768 });
+    // layout: v2's three columns against v3's four, at 1857
+    await apply(page); const l2 = await layoutStats(page); log('  v2 layout @1857:', JSON.stringify(l2)); await shot(page, 'v2-desktop-dark.png');
+    await apply(page, W4); const l3 = await layoutStats(page); log('  v3 layout @1857:', JSON.stringify(l3)); await shot(page, 'a3-desktop-dark.png');
+    log(`  ${Math.max(l3.left, l3.right) <= 120 ? 'PASS' : 'FAIL'}  1857: empty side width ${l3.left}/${l3.right}px (v2 ${l2.left}/${l2.right})`);
+    log(`  ${l3.spread < l2.spread ? 'PASS' : 'FAIL'}  1857: columns more even (height spread ${l3.spread}, v2 ${l2.spread})`);
+    for (const w of [1857, 1440, 1024]) {
+      await page.setViewportSize({ width: w, height: w === 1857 ? 958 : 800 });
       const res = [];
       for (const magicOn of [false, true, false]) {
         await restore(page);
-        if (magicOn) await ev(page, `[${C}toggle-magic-item-cards-print]`);
-        else if (res.length) await ev(page, `[${C}toggle-magic-item-cards-print]`);
-        await page.waitForTimeout(300);
-        await apply(page); res.push(await rects(page));
+        if (magicOn) await ev(page, `[${C}toggle-magic-item-cards-print]`); else if (res.length) await ev(page, `[${C}toggle-magic-item-cards-print]`);
+        await page.waitForTimeout(300); await apply(page, W4); res.push(await rects(page));
       }
-      log(`  rects @${w}:`, JSON.stringify(res[0]));
       const keep = r => JSON.stringify(Object.fromEntries(Object.entries(r).filter(([k]) => k !== 'Appearance'))); const same = res.every(r => keep(r) === keep(res[0]));
       log(`  ${same ? 'PASS' : 'FAIL'}  group left/width unchanged by magic item cards on/off @${w}`); if (!same) log(JSON.stringify(res));
-      await noOverflow(page, `${w} measure`);
-      if (w === 1024) await shot(page, 'a-tablet-dark-caster.png');
+      log(`  layout @${w}:`, JSON.stringify(await layoutStats(page)));
+      if (w !== 1857) await shot(page, `a3-${w}-dark.png`);
     }
     await page.setViewportSize({ width: 1857, height: 958 });
-    await theme(page, 'light-theme'); await apply(page); await shot(page, 'a-desktop-light-caster.png');
-    for (const v of ['flat', 'grad', 'grain', 'both']) { await apply(page, { bg: v }); await shot(page, `bg-${v}-desktop-light.png`); }
-    for (const v of ['c1', 'c2', 'c3']) { await apply(page, { card: v }); await cardCheck(page, v, '1857 light'); await cardShot(page, v, `card-${v}-1857-light.png`); }
+    await apply(page, { ...W4, card: 'c4' }); await shot(page, 'a3-desktop-dark-card.png');
+    // backgrounds, measured on the bare sheet, full panel plus a 1:1 crop
+    for (const th of ['dark', 'light']) {
+      await theme(page, th + '-theme');
+      for (const v of ['flat', 'grad', 'grain', 'both']) { await apply(page, { ...W4, bg: v }); await bgCheck(page, v, th); await shot(page, `bg-${v}-desktop-${th}.png`); await crop(page, `bg-${v}-crop-${th}.png`); }
+    }
+    await apply(page, { ...W4, card: 'c4' }); await shot(page, 'a3-desktop-light-card.png');
+    await cardCheck(page, 'c4', '1857 light'); await cardShot(page, 'c4', 'card-c4-1857-light.png');
+    await popCheck(page, '.mk-cell:nth-child(2)', 'hover 1857 light', 'pop-1857-light.png');
     await theme(page, 'dark-theme');
-    for (const v of ['flat', 'grad', 'grain', 'both']) { await apply(page, { bg: v }); await shot(page, `bg-${v}-desktop-dark.png`); }
-    // membership card: today's and the three approaches, at each desktop column width
-    for (const w of [1857, 1280, 1024]) {
-      await page.setViewportSize({ width: w, height: w === 1024 ? 768 : w === 1280 ? 800 : 958 });
-      for (const v of ['c0', 'c1', 'c2', 'c3']) { await apply(page, { card: v }); await cardCheck(page, v, w); await noOverflow(page, `card ${v} @${w}`); await cardShot(page, v, `card-${v}-${w}-dark.png`); }
+    for (const w of [1857, 1440, 1024]) {
+      await page.setViewportSize({ width: w, height: w === 1857 ? 958 : 800 });
+      for (const v of ['c0', 'c4']) { await apply(page, { ...W4, card: v }); await cardCheck(page, v, w); await noOverflow(page, `card ${v} @${w}`); await cardShot(page, v, `card-${v}-${w}-dark.png`); }
+      for (const n of [1, 2, 3]) await popCheck(page, `.mk-cell:nth-child(${n})`, `hover cell ${n} @${w}`, w === 1857 && n === 2 ? 'pop-1857-dark.png' : null);
     }
-    await page.setViewportSize({ width: 1857, height: 958 });
-    await apply(page, { card: 'c3' }); await shot(page, 'a-desktop-dark-card-c3.png');
-    // desktop reference spacing between groups in one column
-    await apply(page); const dg = await gaps(page); log('  desktop gaps:', JSON.stringify(dg)); global.deskGap = Math.max(...Object.values(dg));
-    await apply(page, { slot: true }); await shot(page, 'a-desktop-dark-slot.png');
-    await page.evaluate(() => { const b = document.querySelector('.mk-slot .form-button'); const r = b.getBoundingClientRect(); const lh = parseFloat(getComputedStyle(b).lineHeight) || parseFloat(getComputedStyle(b).fontSize) * 1.2; window.__slot = [Math.round(r.height), r.height, lh]; });
-    const sl = await page.evaluate(() => window.__slot);
-    log(`  slot button height ${sl[0]}px, approx lines ${Math.round((sl[1] - 20) / sl[2]) || 1} (line-height ${sl[2]})`);
-    // style picked
-    await restore(page);
-    const sty = await page.evaluate(() => { const s = document.querySelector('.pdf-options-grid select'); const o = [...s.options].map(o => [o.value, o.textContent]); return o; });
-    log('  sheet style options:', JSON.stringify(sty));
-    const first = sty.find(o => o[0].trim() && o[1].trim() !== 'Select');
-    await ev(page, `[${C}set-print-character-sheet-style? ${first[0]}]`); await page.waitForTimeout(400);
-    await apply(page); await shot(page, 'a-desktop-dark-style-picked.png');
-    await restore(page); await ev(page, `[${C}set-print-character-sheet-style? NaN]`).catch(() => {});
-    // fighter
-    await ev(page, `[${C}hide-options]`);
-    await fighter(page); await page.waitForTimeout(600);
-    await openPanel(page);
-    await apply(page); await shot(page, 'a-desktop-dark-fighter.png');
     await restore(page);
     await ev(page, `[${C}hide-options]`);
 
@@ -336,25 +383,11 @@ async function toggles(page, on) { // spell cards, spellbook, card-back logo on/
       p.on('pageerror', e => log('  pageerror', String(e).slice(0, 200)));
       await loadBuilder(p); await setChar(p, casterEdn); await toggles(p); await openPanel(p);
       await theme(p, 'dark-theme');
-      await apply(p, { phoneOld: true }); const g0 = await gaps(p), f0 = await footH(p), t0 = await targets(p);
-      await apply(p); const g1 = await gaps(p), f1 = await footH(p), t1 = await targets(p);
-      log(`  ${name} gaps before ${JSON.stringify(g0)} after ${JSON.stringify(g1)}; footer ${f0} -> ${f1}px`);
-      const mx = Math.max(...Object.values(g1));
-      log(`  ${mx <= global.deskGap + 2 ? 'PASS' : 'FAIL'}  ${name}: groups as close as on desktop (max ${mx} <= ${global.deskGap})`);
-      log(`  ${f1 < f0 ? 'PASS' : 'FAIL'}  ${name}: footer shorter with Other PDFs in the body (${f0} -> ${f1})`);
-      log(`  ${t0 === t1 ? 'PASS' : 'FAIL'}  ${name}: control heights unchanged by the tighter spacing`);
-      const pw = name === 'phone' ? 390 : 344;
-      for (const v of ['c0', 'c1', 'c2', 'c3']) { await apply(p, { card: v }); await cardCheck(p, v, pw); await noOverflow(p, `card ${v} @${pw}`); await cardShot(p, v, `card-${v}-${pw}-dark.png`); }
-      await apply(p);
-      if (name === 'phone') {
-        await apply(p, { bg: 'both' }); await shot(p, 'bg-both-phone-dark.png'); await apply(p);
-        await shot(p, 'a-phone-dark-caster.png');
-        await p.evaluate(() => { const b = document.querySelector('.pdf-sheet-body'); b.scrollTop = b.scrollHeight; }); await p.waitForTimeout(300);
-        await shot(p, 'a-phone-dark-caster-2.png');
-        await restore(p); await ev(p, `[${C}hide-options]`);
-        await fighter(p); await openPanel(p); await theme(p, 'light-theme'); await apply(p);
-        await shot(p, 'a-phone-light-fighter.png');
-      } else await shot(p, 'a-fold-dark-caster.png');
+      const pw = vp.width;
+      for (const v of ['c0', 'c4']) { await apply(p, { card: v }); await cardCheck(p, v, pw); await noOverflow(p, `card ${v} @${pw}`); await cardShot(p, v, `card-${v}-${pw}-dark.png`); }
+      for (const n of [1, 2, 3]) { await p.tap(`.mk-cell:nth-child(${n})`); await popCheck(p, null, `tap cell ${n} @${pw}`, n === 1 ? `pop-${pw}-dark.png` : null); }
+      await apply(p, { card: 'c4' }); await shot(p, `a3-${name}-dark-card.png`);
+      if (name === 'phone') { await apply(p, { bg: 'both' }); await crop(p, 'bg-both-crop-phone-dark.png'); }
       await ctx.close();
     }
   } catch (e) { log('FATAL', e && e.stack || e); process.exitCode = 1; }
