@@ -1,4 +1,4 @@
-# Plan: shared agent core, thin harness layers (v4.21.0, 2026-11-30; versions are major.minor.revision, a revision only corrects or rewords)
+# Plan: shared agent core, thin harness layers (v4.22.0, 2026-11-30; versions are major.minor.revision, a revision only corrects or rewords)
 
 **Goal.** Claude Code and Cline (Copilot as an emergency hatch) work in codeGlaze/orcpub from one
 shared core: one rules file (`AGENTS.md`), one set of checks (`scripts/`, `.githooks/`, CI), one
@@ -26,6 +26,13 @@ blockers raised early). A row need not serve all three; it must not harm one wit
 after fact 10). Row 1 **done** (owner's go 2026-11-24; pushed as `492b5e800`..`0563c819f`,
 `agents/develop` now at `0563c819f`; `pedestal-0.8.md` had already been carried by `205948a06`;
 `topic-index.md` regenerated, not patched). Row 2 **done** (`ca54524a5`). No other row approved.
+v4.22.0 (owner, 2026-11-30): **two more skills, and fail-first follows AGENTS.md.** Row 7 gains
+`mockup-review` and `browser-check` (twelve skills; they make `scripts/design/` and the browser
+toolbox findable), row 8's index gains their rows, and row 11 step 6 their reminders. Each row 11
+reminder now fires once per Cline session per skill, on the first matching call. `fail-first-test`
+gains `9083dd530`'s rule: defensive code is broken with a plausible mistake, and the commit says
+which kind of break it used. Folded into the plan rather than built beside it (owner and reviewer).
+
 v4.21.0 (owner, 2026-11-30): **the guard runs `cp` and `mv` inside the edit boundary.** Every path
 they write (the destination, the file each source lands on there, and for `mv` each source) must
 pass the same check as an edit; other flags than `-rRpfvn` (cp) or `-fvn` (mv) ask. Found in the
@@ -282,7 +289,7 @@ sections it names to a file an earlier row wrote; none rewrites earlier text.
 | 4 | new | **Benchmark baseline**: the first run of "Making free models better" item 1, with Cline under row 3's guard (spec below) | row 3 | Claude Code drafts the tasks; Cline runs them | every task has a brief, acceptance criteria and a scoring script; raw outputs kept; model name and harness version recorded per run |
 | 5 | 3 | **Claim checker**: `scripts/check-claims.py`, the result format, the brief template, the log (spec below) | nothing | Claude Code | `check-claims.py --self-test` passes; one real Nemotron task's block parses and is checked |
 | 6 | 11 | **`BRANCH.md` rewrite** for brevity, losing nothing (spec below) | row 5, the benchmark baseline | Claude Code (absent: Cline drafts, the owner reviews with `check-claims.py`) | every item of the old file is in the new one or a named KB page (row 6's coverage list); startup loading unchanged; `check-docs.sh` passes |
-| 7 | 4 | **Skills**: ten `.claude/skills/<name>/SKILL.md` (texts below); new skill-citation check in `check-docs.sh` | rows 1, 2, 5 (they cite the inbox, the corrected heavy-Docker section and the checker) | Claude Code | Cline's Skills tab and Claude Code both list all ten; a Cline task naming `before-commit` loads it and picks the checks for a given file list; the citation check fails on a broken heading and passes on the ten |
+| 7 | 4 | **Skills**: twelve `.claude/skills/<name>/SKILL.md` (texts below); new skill-citation check in `check-docs.sh` | rows 1, 2, 5 (they cite the inbox, the corrected heavy-Docker section and the checker) | Claude Code | Cline's Skills tab and Claude Code both list all twelve; a Cline task naming `before-commit` loads it and picks the checks for a given file list; the citation check fails on a broken heading and passes on the twelve |
 | 8 | 5 | **`AGENTS.md`**: the tenets, the two rules, the branch/worktree line, one agent per worktree, the skills index (texts below); the three Claude-only passages move to `CLAUDE.md` (list below); four sections trimmed to their rules, the detail now in row 7's skills (texts below); `DOC-CONVENTIONS.md` import depth 5 → 4 | row 7 | Claude Code | `agent-setup.sh --check` on a code branch shows the new `CLAUDE.md`; `check-docs.sh` passes; every instruction in the removed lines is in the kept text or the named skill (the coverage list below) |
 | 9 | 6 | **`scripts/kb-audit.sh`**, the one KB check (spec below) | row 7 (its reminder names a skill) | Cline drafts; Claude reviews (absent: the owner, with `check-claims.py`) | `scripts/kb-audit.sh --self-test` passes all 7 cases |
 | 10 | 7 | **`.claude/hooks/kb-*.sh` become wrappers** around row 9 (spec below); delete `.claude/config.json` (added in `3cb53584` as a pointer to the deleted `agents.md`; nothing reads it) | row 9 | Claude Code | replay test passes (spec below) |
@@ -570,8 +577,12 @@ hand while building this row).
    `git show origin/agents/develop:scripts/kb-audit.sh | bash -s -- --push` run in the session
    folder, then "If this push touches deployment files: the heavy-docker skill."; `editor` on a
    big file (the move-big-file-code list) → "Use the move-big-file-code skill."; `editor` under
-   `scripts/srd/` or on SRD data → "Use the srd-data skill."; `grep`/`rg` over
-   `.clj`/`.cljc`/`.cljs` → "Use `scripts/clj-grep.py`: plain grep counts `#_`-discarded code as live."
+   `scripts/srd/` or on SRD data → "Use the srd-data skill."; a command running a script under
+   `scripts/design/`, or `editor` there → "Use the mockup-review skill."; `scripts/e2e/run.sh`,
+   `scripts/test/run-browser-probes.js`, or `editor` under `test/browser/` → "Use the
+   browser-check skill."; `grep`/`rg` over `.clj`/`.cljc`/`.cljs` → "Use `scripts/clj-grep.py`:
+   plain grep counts `#_`-discarded code as live." Each reminder fires once per Cline session,
+   on the first matching call (the start of that work); later matches add nothing.
 7. **Fail closed for git.** An error inside the plugin blocks a `git` or `gh` command with "orcpub
    guard error: <message>; tell the owner" and lets others through (a throwing hook is ignored by
    default, so the guard must not throw).
@@ -802,7 +813,7 @@ On `agents/develop`. Shorter and easier to follow, losing nothing (owner, 2026-1
 
 ### Row 7: skills
 
-Ten skills. Each file is `.claude/skills/<name>/SKILL.md`, written exactly as below. A body reads its doc
+Twelve skills. Each file is `.claude/skills/<name>/SKILL.md`, written exactly as below. A body reads its doc
 section with `git show origin/agents/develop:<path>` (code branches may hold older copies of docs).
 
 ```text
@@ -897,6 +908,10 @@ Commands: docs/TESTING.md, "Seeing a test fail". Rule: AGENTS.md, "Tests". Read 
 - Commit the code under test first, without the test.
 - For each claim, break only the files (or hunk) it depends on, back to the source before that
   commit; for code committed earlier, hand-edit that path.
+- Code with no buggy past (a guard, a fallback, defensive hardening): break it with a mistake
+  someone could plausibly make there, not by deleting the line the test names. The commit says
+  which kind of break it used; for this kind, that the test is defensive and which mistake it
+  stands in for.
 - Never break a file with uncommitted changes: the restore overwrites it for good.
 - See the expected checks fail, and only those. A break that fails nothing means the test is weak:
   strengthen the test, never weaken the break.
@@ -999,6 +1014,36 @@ Never count, add up or compare lists by reading. Run the check and use its answe
 - Two lists to compare: give each as its own claim with its own check; say which items differ.
 ```
 
+```text
+---
+name: mockup-review
+description: Use when showing a design, a mockup or screenshots to the owner for review.
+---
+Steps: docs/kb/mockup-review-pages.md, "Steps". Read it now and follow it.
+
+- Start from scripts/design/mockup-review-template.html and embed-shots.py, and copy the nearest
+  scripts/design/*-mockups.js; do not write a new harness.
+- Real-app shots at phone and desktop widths, in the app's own styles; one page per focus,
+  summary first.
+- A mockup is not a build: build only on the owner's explicit go.
+```
+
+```text
+---
+name: browser-check
+description: Use when adding or running a browser test or probe, or checking a change in the real app.
+---
+Commands: docs/TESTING.md, "Running the suites and probes". Patterns:
+docs/kb/writing-browser-tests.md, "Start from a working test". Read them now.
+
+- Reuse the browser toolbox (docs/kb/plan-browser-toolbox.md, "What it is") and
+  scripts/e2e/run.sh. Write a new probe only when the existing tools cannot cover the check,
+  and say why in the chat.
+- A regression test goes in the lowest layer that can reach the bug: docs/TESTING.md, "The layers".
+- Stop the e2e server before any other lein command in the same worktree.
+- A new check is seen to fail first: the fail-first-test skill.
+```
+
 **New code in `scripts/check-docs.sh`** (not protected; it scans only `docs/` today and reads no
 headings): a fourth section, "skill citations". For each `.claude/skills/*/SKILL.md`, every
 `docs/...` path it names must exist, and every heading quoted right after a path
@@ -1079,6 +1124,8 @@ know the steps: it carries the decision points.
 | Pushing changes to Docker, deploy, env or start scripts | `heavy-docker` |
 | Writing a KB page, doc fix or handoff | `write-agents-develop` |
 | Editing SRD data | `srd-data` |
+| Showing a design, mockup or screenshots to the owner | `mockup-review` |
+| Adding or running a browser test; checking a change in the real app | `browser-check` |
 | Adding a feature; changing code in one of the big files | `move-big-file-code` |
 | An answer with a number, a total, a line number or two lists compared | `count-and-compare` |
 ```
