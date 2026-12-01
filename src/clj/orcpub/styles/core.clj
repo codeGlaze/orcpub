@@ -2158,18 +2158,11 @@
     [:p
      {:margin "10px 0"}]
 
-    #_["input::-webkit-outer-spin-button"
-       "input::-webkit-inner-spin-button"
-       {:-webkit-appearance :none
-        :margin 0}]
-
-    #_["input[type=number]"
-       {:-moz-appearance :textfield}]
-
     [:a :a:visited
      {:color orange}]
 
     ;; Native widgets the app does not draw itself (scrollbars, spinners, checkboxes) follow the theme.
+    ;; Number inputs keep the browser's spinner arrows on purpose; this rule themes them.
     [:html {:color-scheme :dark}]
     ["html:has(.app.light-theme)" {:color-scheme :light}]
 
