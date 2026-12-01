@@ -1,4 +1,4 @@
-# Plan: shared agent core, thin harness layers (v4.22.0, 2026-11-30; versions are major.minor.revision, a revision only corrects or rewords)
+# Plan: shared agent core, thin harness layers (v4.23.0, 2026-11-30; versions are major.minor.revision, a revision only corrects or rewords)
 
 **Goal.** Claude Code and Cline (Copilot as an emergency hatch) work in codeGlaze/orcpub from one
 shared core: one rules file (`AGENTS.md`), one set of checks (`scripts/`, `.githooks/`, CI), one
@@ -26,6 +26,12 @@ blockers raised early). A row need not serve all three; it must not harm one wit
 after fact 10). Row 1 **done** (owner's go 2026-11-24; pushed as `492b5e800`..`0563c819f`,
 `agents/develop` now at `0563c819f`; `pedestal-0.8.md` had already been carried by `205948a06`;
 `topic-index.md` regenerated, not patched). Row 2 **done** (`ca54524a5`). No other row approved.
+v4.23.0 (owner, 2026-11-30): **row 12 provisions what a worktree needs to check its own work.**
+A fresh worktree had no Playwright, so the cljs suite ran only with another checkout's copy
+(`NODE_PATH`), and `test/e2e/` cannot resolve a `scripts/e2e/` install. Row 12 gains "Dependencies
+and tools": an inventory first, then shared, pinned installs linked into worktrees; libraries
+are not vendored into the repo (owner and two reviewers).
+
 v4.22.0 (owner, 2026-11-30): **two more skills, and fail-first follows AGENTS.md.** Row 7 gains
 `mockup-review` and `browser-check` (twelve skills; they make `scripts/design/` and the browser
 toolbox findable), row 8's index gains their rows, and row 11 step 6 their reminders. Each row 11
@@ -294,7 +300,7 @@ sections it names to a file an earlier row wrote; none rewrites earlier text.
 | 9 | 6 | **`scripts/kb-audit.sh`**, the one KB check (spec below) | row 7 (its reminder names a skill) | Cline drafts; Claude reviews (absent: the owner, with `check-claims.py`) | `scripts/kb-audit.sh --self-test` passes all 7 cases |
 | 10 | 7 | **`.claude/hooks/kb-*.sh` become wrappers** around row 9 (spec below); delete `.claude/config.json` (added in `3cb53584` as a pointer to the deleted `agents.md`; nothing reads it) | row 9 | Claude Code | replay test passes (spec below) |
 | 11 | 8b | **Cline guard guides and hard stop**: row 11 step 6 (skill reminders) and step 9 (`pre-push` hard stop, protected) | rows 7, 9, 3 | Claude Code | row 11 step 8 |
-| 12 | 9 | **`agent-setup.sh`**: the root `AGENTS.md` copy carries `BRANCH.md` + handoff; new `scripts/cline/global-rule.md`; `--cline` installs the guard and the global rule and checks the canary; `--check` reports Cline separately (spec below) | row 3 | Claude Code | on a fresh worktree: the copy has all three parts; each canary case prints its message |
+| 12 | 9 | **`agent-setup.sh`**: the root `AGENTS.md` copy carries `BRANCH.md` + handoff; new `scripts/cline/global-rule.md`; `--cline` installs the guard and the global rule and checks the canary; `--check` reports Cline separately; dependencies and tools provisioned (spec below) | row 3 | Claude Code | on a fresh worktree: the copy has all three parts; each canary case prints its message; `--check` reports every inventoried tool ready, and `node test/e2e/cljs-harness.js` and `scripts/e2e/run.sh` find Playwright and Chromium with no manual install |
 | 14 | new | **The generic layer moves to dotfiles** (`codeGlaze/dotfiles`), only after rows 1-13 are done (spec below) | rows 1-13 | Claude Code | a second repo, with only its own policy file, gets the guard, the claim checker, the generic skills and the global rules from one dotfiles install; orcpub works as before |
 | 13 | 10 | **Bootstrap.** `START-HERE.md` first paragraph; `agent-harnesses.md` gains "Starting a session" (texts below); the owner copies the global rule once per machine (row 12 keeps it current after) | row 12 | Claude Code drafts; owner installs | a new Cline task in an orcpub worktree, with only the global rule, runs `agent-setup.sh --cline` and reads `BRANCH.md` before other work (owner watches once) |
 
@@ -1288,6 +1294,21 @@ relied on removed detail. Row 8 changes it to: "When to remove the label: the `h
     date; run agent-setup.sh --cline.`, `Cline guard: installed, last ran <time>.` or `Cline guard:
     installed, never ran.`
   - Exit code 1 only when the Claude line is the second form; the Cline line never fails it.
+
+- **Dependencies and tools.** A worktree can run every check its work needs before an agent
+  starts. Step one is an inventory, written to the KB: what is already shared (the Maven cache in
+  `~/.m2`, Chromium), what agents install by hand (Playwright per worktree), and what setup does not
+  verify. Only the gaps it finds are filled:
+  - the branch's own files decide versions (`scripts/e2e/package.json` and its lockfile, if any;
+    `project.clj`); setup provisions them and never overrides them;
+  - one shared install per version, outside every worktree (under `~/.cache/orcpub-agent/`),
+    not writable from a task root, so branches that pin different versions each get their own;
+  - linked into each worktree so both `test/e2e/` and `scripts/e2e/` resolve it, never replacing
+    a `node_modules` the worktree already has;
+  - idempotent: a healthy install is reused, never reinstalled;
+  - `--check` reports each tool ready or missing; it never fails the Claude line.
+  Libraries are not vendored into the repo. Version-pinned library notes belong in the KB, with
+  links to the upstream docs, when a real gap shows up.
 
 The global Cline rule (`scripts/cline/global-rule.md`, installed as `~/Documents/Cline/Rules/orcpub.md`):
 
