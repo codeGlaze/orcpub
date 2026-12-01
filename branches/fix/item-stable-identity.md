@@ -99,6 +99,7 @@ characters that have it. **Base:** `integration` (merged in at `f90868657`, thro
   - Open for the owner: four columns, background, card 4. Still unanswered from v2: the tile picker
     and the phone comparison view (not mocked).
   - Owner on v3 (2026-12-01): the grain is distracting (out: the background is flat or gradient).
+    The preview pattern below is "peek and pop" (owner's name for it).
     Card previews: the thumbnails stick out of the card like toast from a toaster (tops always
     showing above the style strip), and a click or tap shows a slightly larger zoom. Not mocked yet.
   - v3 inputs (sheet thumbs, page builder `build-review3.py`, summary) live in a session scratchpad:
