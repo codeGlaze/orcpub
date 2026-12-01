@@ -197,7 +197,8 @@
       (is (= (item "Flame Blade") (kept "Flame Blade"))))
     (testing "a malformed one is dropped and the item kept"
       (is (= (item nil) (kept 42)))
-      (is (= (item nil) (kept "-junk"))))
+      (is (= (item nil) (kept "-junk")))
+      (is (= (item nil) (kept :orcpub.dnd.e5.share-bundle/absent)) "even the check's own absent marker"))
     (testing "a long one rides along up to the fixed cap, whatever the field limit"
       (is (= (item (apply str "A" (repeat 299 "a"))) (kept (apply str "A" (repeat 299 "a")))))
       (is (= (item (apply str "A" (repeat 1023 "a"))) (kept (apply str "A" (repeat 1023 "a"))))))
