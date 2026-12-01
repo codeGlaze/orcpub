@@ -45,14 +45,17 @@ format plus its optional `answer` object).
 4. **A bounded implementation task** (a rename batch, a fix whose checks the brief lists) carries
    this rule word for word, in place of "say what and why, then wait":
 
-   > Run only the listed commands. Read-only investigation through file tools remains permitted.
-   > If additional command execution appears necessary, record the uncertainty in `unsure` and
-   > finish the task. Do not launch exploratory scripts, REPLs or additional test processes.
+   > Settle your own doubts; do not hand them back. Run the listed commands, and to check a doubt
+   > use only these, which run without asking: clj-kondo lint (the listed lint command) on a
+   > scratch file under /tmp, or a scratch `deftest` under test/ run with `lein test <its ns>`,
+   > deleted before you finish. Never use `lein run`, a REPL, `sleep`, or a background process.
+   > Record in `unsure` only what those cannot settle.
 
-   An investigation task keeps the footer's rule: it needs room to try things. Why: on the
-   2026-12-01 `.cljs` lint batch, 3 commands were briefed and Cline ran 38; its self-made checks
-   (`lein run` scratch tests, a `cljs.main` REPL left on port 9000) each asked, and the owner
-   approved them over several hours.
+   The point is offloading: Cline finishes on its own, and Claude audits the result instead of
+   answering questions. An investigation task keeps the footer's rule. Why: on the 2026-12-01
+   `.cljs` lint batch, 3 commands were briefed and Cline ran 38; its doubt checks used `lein run`
+   and a `cljs.main` REPL (left on port 9000), which ask, and the owner approved them over
+   several hours. The same doubts could have been settled with the two shapes above.
 
 ## Running one task
 
