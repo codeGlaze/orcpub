@@ -70,7 +70,12 @@ characters that have it. **Base:** `integration` (merged in at `f90868657`, thro
     (`contains?`), test `8ebd76cda`; `lein test` 1729/0, cljs 1063 passed, lint 0.
   - allow shortening a long name to another over-limit name: kept as is (no new over-limit
     name is stored); PR text clarified to "shortened to within the limit"; answered on thread.
-- Open for the owner: restore the `#_`-discarded rule hiding number spinners, or keep them?
+- Spinners (owner, 2026-12-01): kept; the dead rule removed in `1d19368e0` (unpushed at writing).
+- PDF Options redesign (owner, 2026-12-01: in this PR). Reviewer's design A (fixed LTR columns,
+  footer reason line, radial wash) mocked up v1.0.0: artifact `HhtnuqZNm18YjzvitprTh1`, script
+  `scripts/design/pdf-options-mockups.js` (builds the caster at 1280px: export-character-pdf.js's
+  `openBuilderTab` skips tabs right of x=650). Open: background V1/V2, phone footer, phone gaps.
+  Not built; needs a CodeRabbit review once in.
 - The step 4 test seeds its character through `from-strict` + `open-character` + `:save-character`
   and finds the item's key by expanding the saved builder item, so a rerun on the same server
   (which mints "Stormvein Edge 2") still passes.
