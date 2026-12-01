@@ -65,6 +65,11 @@ characters that have it. **Base:** `integration` (merged in at `f90868657`, thro
   `.builder-option-dropdown.w-auto`; the portrait's Keep colours checkbox is themed; `html` declares
   `color-scheme` per theme. The audit was wrong about the inventory stepper and the portrait's
   pickers, sliders and dropdown (already styled). Review 3 requested on `9ac79fba9`.
+- CodeRabbit review 3 on `9ac79fba9` (2026-12-01), two actionable:
+  - share check kept an identity name equal to its own `::absent` marker: fixed `fb2e0d0ac`
+    (`contains?`), test `8ebd76cda`; `lein test` 1729/0, cljs 1063 passed, lint 0.
+  - allow shortening a long name to another over-limit name: kept as is (no new over-limit
+    name is stored); PR text clarified to "shortened to within the limit"; answered on thread.
 - Open for the owner: restore the `#_`-discarded rule hiding number spinners, or keep them?
 - The step 4 test seeds its character through `from-strict` + `open-character` + `:save-character`
   and finds the item's key by expanding the saved builder item, so a rerun on the same server
