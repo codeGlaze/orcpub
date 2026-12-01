@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Finishes one benchmark run after Cline's task ends: saves the session and the final message,
-# tallies and scores the run, writes run.json and worktree.diff, then retires the worktree and its
+# tallies and scores the run, checks its claims (claims.json), writes run.json and worktree.diff, then retires the worktree and its
 # task-roots line. Prints the score and the asks.
 #
 # Usage: bash docs/kb/benchmark/finish.sh <task-dir> <worktree> <run-dir> [session-dir]
@@ -27,6 +27,9 @@ for m in reversed(msgs):
 PY
 node "$here/tally.js" "$run_dir/session" "$run_dir" --from "$wt" >/dev/null
 python3 -I "$here/score.py" "$task_dir" "$wt" "$run_dir" > "$run_dir/score.json" || true
+# Claims cite the worktree, which is removed below: check them now (row 5, check-claims.py).
+python3 -I "$here/../../../scripts/check-claims.py" check "$run_dir/final.txt" --repo "$wt" --json \
+  > "$run_dir/claims.json" || true
 
 base=$(cat "$run_dir/base.txt")
 { git -C "$wt" diff "$base"

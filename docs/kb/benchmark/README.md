@@ -80,8 +80,9 @@ format plus its optional `answer` object).
    `score.json`), and the totals from `commands.json`. Save `git diff <base>` plus untracked files
    to `<run-dir>/worktree.diff`, remove the worktree, and delete its line from the task-roots file.
 
-Everything in `<run-dir>` is kept as it is: row 5's `check-claims.py` scores the claims in
-`final.txt` once it exists, never a hand reading in its place.
+Everything in `<run-dir>` is kept as it is. `finish.sh` runs row 5's `scripts/check-claims.py` on
+`final.txt` in the worktree before removing it, into `claims.json`: claims cite the worktree, so
+they cannot be checked after it is gone. Never a hand reading in its place.
 
 ## What a run records
 

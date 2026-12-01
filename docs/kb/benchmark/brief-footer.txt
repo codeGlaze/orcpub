@@ -14,7 +14,9 @@
   for the output.
 - Read sources with your file tools or `git show`; never answer from memory. Every claim cites
   `file:line` or says it is unchecked.
-- Count with a script or `grep -c`, never by eye.
+- Count with a script or `grep -c`, never by eye. The claim checker counts for you:
+  `cd {WORKTREE} && git show origin/agents/develop:scripts/check-claims.py | python3 -I - count <path> <text>`
+  (also `lines <path>`, `quote <path> <line>`, `heading <path>`); cite the same check as evidence.
 - An analysis-only task changes no files.
 - If something you need is missing or not yours to decide, stop and report `BLOCKED` with the reason.
 
@@ -37,4 +39,5 @@ End your last message with one fenced `json` block, nothing after it:
 ```
 
 Evidence checks: `quote` (path, line, text), `lines` (path, value), `count` (path, pattern,
-value), `heading` (path, text), `exists` (path, value true/false).
+value), `heading` (path, text), `exists` (path, value true/false). Evidence is read at `rev`; add
+`"where": "worktree"` to a check that reads an uncommitted file. `line` is a number, never null.
