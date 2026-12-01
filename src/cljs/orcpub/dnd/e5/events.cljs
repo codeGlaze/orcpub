@@ -4599,8 +4599,8 @@
 (reg-event-fx
  ::inventory/sheet-undo
  (fn [{:keys [db]} [_ id]]
-   (let [{:keys [before after] undo-id :id} (::inventory/undo db)
-         ks (inventory/changed-option-keys before after)]
+   (let [{:keys [before] after-undo :after undo-id :id} (::inventory/undo db)
+         ks (inventory/changed-option-keys before after-undo)]
      (when (and before (= id undo-id))
        ;; Only what the action changed goes back, so each copy keeps its other edits; without save
        ;; ids, since an autosave may have stored those entries afresh since.

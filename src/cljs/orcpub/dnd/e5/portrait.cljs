@@ -209,11 +209,11 @@
     (js/Promise.resolve url)
   (or (get @solid-pending url)
       (let [p (js/Promise.
-               (fn [resolve _]
+               (fn [resolve-promise _]
                  (if (or (nil? url) (re-find #"\.strands\.png$" url))
-                   (resolve url)
+                   (resolve-promise url)
                    (let [img (js/Image.)]
-                     (set! (.-onerror img) #(resolve url))
+                     (set! (.-onerror img) #(resolve-promise url))
                      (set! (.-onload img)
                            (fn []
                              (try
@@ -228,8 +228,8 @@
                                  ;; (blob: it does not)
                                  (let [u (.toDataURL c "image/png")]
                                    (swap! solid-urls assoc url u)
-                                   (resolve u)))
-                               (catch :default _ (resolve url)))))
+                                   (resolve-promise u)))
+                               (catch :default _ (resolve-promise url)))))
                      (set! (.-src img) url)))))]
         (swap! solid-pending assoc url p)
         p))))
@@ -683,16 +683,19 @@
 (def ^:private raster-width 600)
 (def ^:private raster-height 750)   ;; 4:5, matching the on-screen frame
 
-(defn- load-image [url]
+(defn- load-image
+  "Resolves to the `Image` loaded from `url` (or `nil` when it will not decode),
+   chained off `solid-promise`'s URL; undecodable layers are skipped, not fatal."
+  [url]
   (.then (solid-promise url)
          (fn [src]
            (js/Promise.
-             (fn [resolve _reject]
+             (fn [resolve-promise _reject]
                (let [img (js/Image.)]
-                 (set! (.-onload img) #(resolve img))
+                 (set! (.-onload img) #(resolve-promise img))
                  ;; A layer that will not decode is skipped, not fatal -- the rest of
                  ;; the portrait is still worth printing.
-                 (set! (.-onerror img) #(resolve nil))
+                 (set! (.-onerror img) #(resolve-promise nil))
                  (set! (.-src img) src)))))))
 
 (defn- draw-credit!
@@ -946,7 +949,7 @@
         asset (pa/selected-asset portrait layer-key)
         colorized? (and asset (colorizes? layer-key asset))
         eff   (pa/tint-for portrait layer-key)
-        any?  (boolean (or override (not (zero? shade)) (not (zero? depth))))
+        tweaked?  (boolean (or override (not (zero? shade)) (not (zero? depth))))
         label (pa/layer-labels layer-key)]
     [:div.pl-sub-row
      [:span.pl-sub-name label]
@@ -967,7 +970,7 @@
                                      {:shade (js/parseInt (target-value %) 10)}])}]
      [:span.pl-sub-shade-val (str (when (pos? shade) "+") shade "%")]
      [:button.pl-sub-clear
-      {:type "button" :disabled (not any?)
+      {:type "button" :disabled (not tweaked?)
        :title (str "Use base color for " label)
        :on-click #(dispatch [:portrait/clear-layer-tweak layer-key])}
       "×"]
@@ -1463,7 +1466,7 @@
   "Canvas on one side, layer pickers on the other. Shared verbatim by the
    drawer and the inline Portrait tab so the two cannot drift apart."
   [portrait seed open-slot open-layer]
-  (let [any? (boolean (seq (:layers portrait)))]
+  (let [has-layers? (boolean (seq (:layers portrait)))]
     [:div.pl-drawer-body
      [:div.pl-canvas-side
       [:div.pl-portrait-frame
@@ -1483,12 +1486,12 @@
                  :on-change #(dispatch [:portrait/toggle-keep-colours])}]
         " Keep colours"]
        [:button.pl-btn.pl-btn-ghost
-        {:type "button" :on-click #(dispatch [:portrait/reset]) :disabled (not any?)}
+        {:type "button" :on-click #(dispatch [:portrait/reset]) :disabled (not has-layers?)}
         "Reset"]
        (when seed
          [:div.pl-seed-row [:span "seed"] [:code seed]])]
       [color-strip portrait open-slot]
-      (when any? [light-controls portrait])]
+      (when has-layers? [light-controls portrait])]
      [:div.pl-pickers-side
       (for [layer-key pa/pickable-layers]
         ^{:key layer-key}
@@ -1588,17 +1591,17 @@
             image-url @(subscribe [:orcpub.dnd.e5.character/image-url])
             dirty?   @(subscribe [:portrait/dirty?])
             theme    @(subscribe [:theme])
-            any?     (boolean (seq (:layers portrait)))
+            has-layers?     (boolean (seq (:layers portrait)))
             link?    (= :image @(subscribe [:portrait/shown]))]
         [:div.pl-root.pl-inline.pl-preview {:class theme}
          [:div.pl-preview-body
           [:div.pl-portrait-frame
            (cond
              link? [:img.pl-link-picture {:src image-url :alt "The character's picture"}]
-             any? [composite portrait]
+             has-layers? [composite portrait]
              :else [:div.pl-empty-hint {:style {"--pl-logo" (str "url(" branding/logo-path ")")}}
                     "No portrait yet."])]
-          (when (and any? (not link?)) [attribution (:layers portrait)])
+          (when (and has-layers? (not link?)) [attribution (:layers portrait)])
           [:button.pl-mode-link {:type "button" :on-click #(dispatch [:portrait/open (if link? :compose :link)])}
            (if link? "Build a portrait instead" "Use an image from the web instead")]]
          [:div.pl-drawer-foot
@@ -1613,7 +1616,7 @@
               "Randomize"])
            [:button.pl-btn.pl-btn-primary
             {:type "button" :on-click #(dispatch [:portrait/open])}
-            (cond link? "Edit image" any? "Edit portrait" :else "Build a portrait")]]]]))}))
+            (cond link? "Edit image" has-layers? "Edit portrait" :else "Build a portrait")]]]]))}))
 
 (defn roll
   "A whole random portrait for `seed`: every layer, the colour of each slot, the eyes, the hair's
@@ -1643,7 +1646,7 @@
                 (assoc {} :mood (pick (sort (keys light/moods))) :style (pick light/styles)
                        :from (pick (sort (keys light/sides)))))
         tip (when (chance 0.4) (pick (remove #{hair} (:hair presets))))
-        ombre (cond-> {:depth (between 0.1 0.5) :clumps (between 0.2 0.7)
+        ombre-settings (cond-> {:depth (between 0.1 0.5) :clumps (between 0.2 0.7)
                        :shine (if (chance 0.5) 0.0 (between 0.2 0.6)) :split (chance 0.1)}
                 tip (assoc :tip tip :start (between 0.15 0.6) :falloff (between 0.3 0.9)))]
     (if keep-colours?
@@ -1652,10 +1655,10 @@
              :face (merge (dissoc face :second-eye :blush-colour)
                           (select-keys (:face current) [:second-eye :blush-colour]))
              :light light
-             :ombre (merge (dissoc ombre :tip) (select-keys (:ombre current) [:tip])))
+             :ombre (merge (dissoc ombre-settings :tip) (select-keys (:ombre current) [:tip])))
       (assoc current
              :layers (pa/compose-for-seed seed)
-             :colors colours :tweaks {} :face face :light light :ombre ombre))))
+             :colors colours :tweaks {} :face face :light light :ombre ombre-settings))))
 
 (defn edit-overlay
   "Pencil layered onto the character-summary thumbnail. stopPropagation

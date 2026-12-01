@@ -2,12 +2,4 @@
 # Fix one, then delete its line. Never add a line to hide a new warning.
 src/cljc/orcpub/dnd/e5/inventory.cljc: Shadowed var: cljs.core/short
 src/cljc/orcpub/dnd/e5/inventory.cljc: Shadowed var: clojure.core/short
-src/cljs/orcpub/dnd/e5/events.cljs: Shadowed var: re-frame.core/after
-src/cljs/orcpub/dnd/e5/portrait.cljs: Shadowed var: cljs.core/any?
-src/cljs/orcpub/dnd/e5/portrait.cljs: Shadowed var: cljs.core/any?
-src/cljs/orcpub/dnd/e5/portrait.cljs: Shadowed var: cljs.core/any?
-src/cljs/orcpub/dnd/e5/portrait.cljs: Shadowed var: cljs.core/resolve
-src/cljs/orcpub/dnd/e5/portrait.cljs: Shadowed var: cljs.core/resolve
-src/cljs/orcpub/dnd/e5/portrait.cljs: Shadowed var: orcpub.dnd.e5.portrait/ombre
-src/cljs/orcpub/dnd/e5/views.cljs: Shadowed var: cljs.core/drop
 src/cljs/orcpub/dnd/e5/views/inventory.cljs: Shadowed var: orcpub.dnd.e5.views.inventory/contents

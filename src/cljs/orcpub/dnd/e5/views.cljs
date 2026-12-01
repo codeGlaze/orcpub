@@ -3430,10 +3430,10 @@
        (when menu-open?
          [weapon-menu-sheet (str nm " \u00B7 damage") close-menu
           [weapon-menu id nm menu-items last? close-menu
-          (fn [{:keys [label entries id extra-attack drop]}]
+          (fn [{:keys [label entries id extra-attack] drop-amount :drop}]
             (if extra-attack
               (dispatch [:weapon-roll/add
-                         (assoc roll-ctx :name (str nm " \u00B7 extra attack") :mod (- modifier (or drop 0))
+                         (assoc roll-ctx :name (str nm " \u00B7 extra attack") :mod (- modifier (or drop-amount 0))
                                 :attack (weapon-rolls/roll-attack {:bonus attack-bonus :crit-min crit-min
                                                                    :mode (weapon-rolls/attack-mode nil sticky-mode)}
                                                                   rand-die))])
