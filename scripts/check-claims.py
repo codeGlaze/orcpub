@@ -42,21 +42,34 @@ class Source:
     def __init__(self, repo, rev):
         """`repo` is a directory inside a git work tree; `rev` a commit-ish or None."""
         self.repo, self.rev = repo, rev
+        top = git(repo, "rev-parse", "--show-toplevel")[1].strip()
+        self.top = os.path.realpath(top) if top else None
 
     def disk_path(self, path):
         """`path` made absolute against the repo. Returns a string."""
         return path if os.path.isabs(path) else os.path.join(self.repo, path)
 
     def on_disk(self, check):
-        """True when `check` reads the disk: marked where: worktree, or an absolute path."""
-        return check.get("where") == "worktree" or os.path.isabs(str(check.get("path", "")))
+        """True when `check` is marked where: worktree, so it reads the disk instead of the rev."""
+        return check.get("where") == "worktree"
+
+    def at_rev(self, path):
+        """`path` as git names it at the rev: an absolute path inside the repo made repo-relative.
+        Returns a string, or None for an absolute path outside the repo."""
+        if not os.path.isabs(path):
+            return path
+        real = os.path.realpath(path)
+        if self.top and (real == self.top or real.startswith(self.top + os.sep)):
+            return os.path.relpath(real, self.top)
+        return None
 
     def exists(self, check):
         """Whether the check's path exists at its place. Returns a bool."""
         path = str(check.get("path", ""))
         if self.on_disk(check):
             return os.path.exists(self.disk_path(path))
-        return git(self.repo, "cat-file", "-e", f"{self.rev}:{path}")[0] == 0
+        rel = self.at_rev(path)
+        return rel is not None and git(self.repo, "cat-file", "-e", f"{self.rev}:{rel}")[0] == 0
 
     def read(self, check):
         """The check's file as a list of lines, or None when absent or not a file."""
@@ -67,10 +80,13 @@ class Source:
                 return None
             with open(p, encoding="utf-8", errors="replace") as fh:
                 return fh.read().splitlines()
-        code, kind = git(self.repo, "cat-file", "-t", f"{self.rev}:{path}")
+        rel = self.at_rev(path)
+        if rel is None:
+            return None
+        code, kind = git(self.repo, "cat-file", "-t", f"{self.rev}:{rel}")
         if code or kind.strip() != "blob":
             return None
-        return git(self.repo, "show", f"{self.rev}:{path}")[1].splitlines()
+        return git(self.repo, "show", f"{self.rev}:{rel}")[1].splitlines()
 
 
 def run_check(src, c):
@@ -85,6 +101,8 @@ def run_check(src, c):
     missing = [f for f in ["path"] + need[kind] if c.get(f) is None]
     if missing:
         return "NEEDS_REVIEW", [], f"{kind}: missing {', '.join(missing)}"
+    if not src.on_disk(c) and src.at_rev(str(path)) is None:
+        return "NEEDS_REVIEW", [], f"{path} is outside the repo: mark it where: worktree"
     if kind == "exists":
         got = src.exists(c)
         return ("VERIFIED" if got == bool(c["value"]) else "MISMATCH"), [], f"exists={got}"
@@ -328,16 +346,20 @@ def self_test():
         want_pass &= r["verification"] == "REVIEW"
         print(f"{'ok  ' if want_pass else 'FAIL'} verification PASS / REVIEW (uncited CONFIRMED)")
         bad += not want_pass
-        # Dirty tree: the disk differs from HEAD; rev evidence reads the commit, worktree evidence the disk.
+        # Dirty tree: the disk differs from HEAD; rev evidence reads the commit (an absolute path inside the
+        # repo too), worktree evidence the disk; an absolute path outside the repo needs where: worktree.
         put("a.md", "# Title\n\nchanged on disk\n")
         put("new.md", "fresh\n")
         r = check_block({"rev": "HEAD", "claims": [
             fact([q(3, "alpha beta")]) | {"id": "C1"},
             fact([q(1, "fresh") | {"path": "new.md", "where": "worktree"}]) | {"id": "C2"},
-            fact([q(3, "changed on disk")]) | {"id": "C3"}]}, repo)
+            fact([q(3, "changed on disk")]) | {"id": "C3"},
+            fact([q(3, "alpha beta") | {"path": os.path.join(repo, "a.md")}]) | {"id": "C4"},
+            fact([q(3, "changed on disk") | {"path": os.path.join(repo, "a.md")}]) | {"id": "C5"},
+            fact([q(1, "x") | {"path": "/etc/hostname"}]) | {"id": "C6"}]}, repo)
         v = [c["checker_verdict"] for c in r["claims"]]
         ok = (r["dirty"] and set(r["uncommitted"]) == {"a.md", "new.md"} and r["claims"][1]["worktree"]
-              and v == ["VERIFIED", "VERIFIED", "NOT_FOUND"])
+              and v == ["VERIFIED", "VERIFIED", "NOT_FOUND", "VERIFIED", "NOT_FOUND", "NEEDS_REVIEW"])
         print(f"{'ok  ' if ok else 'FAIL'} dirty tree: {v} uncommitted={r['uncommitted']}")
         bad += not ok
     print("self-test:", "PASS" if not bad else f"{bad} FAILED")
