@@ -80,6 +80,15 @@ characters that have it. **Base:** `integration` (merged in at `f90868657`, thro
   (card is DMV's repo, kept apart from this PR). Open for the owner: background, card. The script's
   theme switch dispatched a bare keyword until v2, so v1's "light" shots were dark.
   Not built; needs a CodeRabbit review once in.
+- Owner on v2.0.0 (2026-12-01), more critiques still to come: the reviewer is weak on design; desktop
+  A does not use the space well (~300px empty each side at 1857, short Character Sheet column).
+  Proposed, unanswered: a sheet-style tile picker (real miniatures, from card 3) replacing the
+  dropdown, DMV's locked tiles carrying the Patreon CTA. Cards: likes parts of all three; card 2
+  pops in light; the preview tiles are strong. Backgrounds: textures "not working" = they don't
+  actually render while agents report them done; diagnose on the rendered page, don't drop the idea.
+  Review page is unfriendly for comparing on a phone: proposed a one-shot comparison view with a
+  sticky variant/width switcher in the shared template. Card 1's pills lost their space (fixed in
+  the script, shots predate it).
 - The step 4 test seeds its character through `from-strict` + `open-character` + `:save-character`
   and finds the item's key by expanding the saved builder item, so a rerun on the same server
   (which mints "Stormvein Edge 2") still passes.
