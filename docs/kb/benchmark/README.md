@@ -2,8 +2,8 @@
 
 Eight real orcpub tasks that measure what a free model gets done under Cline and the guard
 ([plan-agent-harness.md](../plan-agent-harness.md), row 4, and "Making free models better", item 1).
-Run the whole set before and after every harness change; a change counts as an improvement only
-when these numbers show it.
+The staged run stopped incomplete (plan v4.20.0) and real backlog work replaced it; the set stays
+as a regression suite: rerun the tasks a harness change touches.
 
 ## The tasks
 
@@ -45,17 +45,21 @@ format plus its optional `answer` object).
 4. **A bounded implementation task** (a rename batch, a fix whose checks the brief lists) carries
    this rule word for word, in place of "say what and why, then wait":
 
-   > Settle your own doubts; do not hand them back. Run the listed commands, and to check a doubt
-   > use only these, which run without asking: clj-kondo lint (the listed lint command) on a
-   > scratch file under /tmp, or a scratch `deftest` under test/ run with `lein test <its ns>`,
-   > deleted before you finish. Never use `lein run`, a REPL, `sleep`, or a background process.
-   > Record in `unsure` only what those cannot settle.
+   > Settle your own doubts; do not hand them back. First look for an existing example of the
+   > same code in the repo. To check a doubt, use only checks that run without asking: the listed
+   > lint command on a scratch file under /tmp, or a scratch `deftest` in a new file under test/
+   > run with `lein test <its ns>`. At most two checks per doubt. Never use `lein run`, a REPL, a
+   > background process or `sleep`. Before finishing, run `git status --short` and list any
+   > scratch file under test/ in your report's `scratch_files` (deleting it asks, so leave it).
+   > Record in `unsure` only what those checks cannot settle.
 
-   The point is offloading: Cline finishes on its own, and Claude audits the result instead of
+   The brief's own result block carries a `scratch_files` list. The point is offloading: Cline finishes on its own, and Claude audits the result instead of
    answering questions. An investigation task keeps the footer's rule. Why: on the 2026-12-01
    `.cljs` lint batch, 3 commands were briefed and Cline ran 38; its doubt checks used `lein run`
-   and a `cljs.main` REPL (left on port 9000), which ask, and the owner approved them over
-   several hours. The same doubts could have been settled with the two shapes above.
+   and a `cljs.main` REPL (left on port 9000, which made every later lein ask), and the owner
+   approved them over several hours. One check caught a real mistake: checking was right, the
+   shape was not. Lint alone cannot prove meaning; the audit's tests do. The audit deletes
+   listed scratch files and checks no task process is left.
 
 ## Running one task
 

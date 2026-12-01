@@ -1,4 +1,4 @@
-# Plan: shared agent core, thin harness layers (v4.23.0, 2026-11-30; versions are major.minor.revision, a revision only corrects or rewords)
+# Plan: shared agent core, thin harness layers (v4.24.0, 2026-12-01; versions are major.minor.revision, a revision only corrects or rewords)
 
 **Goal.** Claude Code and Cline (Copilot as an emergency hatch) work in codeGlaze/orcpub from one
 shared core: one rules file (`AGENTS.md`), one set of checks (`scripts/`, `.githooks/`, CI), one
@@ -26,6 +26,13 @@ blockers raised early). A row need not serve all three; it must not harm one wit
 after fact 10). Row 1 **done** (owner's go 2026-11-24; pushed as `492b5e800`..`0563c819f`,
 `agents/develop` now at `0563c819f`; `pedestal-0.8.md` had already been carried by `205948a06`;
 `topic-index.md` regenerated, not patched). Row 2 **done** (`ca54524a5`). No other row approved.
+v4.24.0 (owner, 2026-12-01): **`one-at-a-time`, the last amendment before building resumes.** Row 7
+gains a thirteenth skill for what runs once per worktree (lein, REPLs, builds, servers): it never
+stops a process it did not start, checks ports across worktrees, and is guidance, not a lock. Row
+11 reminds of it on the first such command and on every lein conflict. `second-opinion-brief`
+gains a fetch step for a shared reply link. The real-work evaluation is closed (45 of 48 lint
+warnings; findings in `benchmark/README.md`, "Writing a brief"); next is row 5.
+
 v4.23.0 (owner, 2026-11-30): **row 12 provisions what a worktree needs to check its own work.**
 A fresh worktree had no Playwright, so the cljs suite ran only with another checkout's copy
 (`NODE_PATH`), and `test/e2e/` cannot resolve a `scripts/e2e/` install. Row 12 gains "Dependencies
@@ -295,7 +302,7 @@ sections it names to a file an earlier row wrote; none rewrites earlier text.
 | 4 | new | **Benchmark baseline**: the first run of "Making free models better" item 1, with Cline under row 3's guard (spec below) | row 3 | Claude Code drafts the tasks; Cline runs them | every task has a brief, acceptance criteria and a scoring script; raw outputs kept; model name and harness version recorded per run |
 | 5 | 3 | **Claim checker**: `scripts/check-claims.py`, the result format, the brief template, the log (spec below) | nothing | Claude Code | `check-claims.py --self-test` passes; one real Nemotron task's block parses and is checked |
 | 6 | 11 | **`BRANCH.md` rewrite** for brevity, losing nothing (spec below) | row 5, the benchmark baseline | Claude Code (absent: Cline drafts, the owner reviews with `check-claims.py`) | every item of the old file is in the new one or a named KB page (row 6's coverage list); startup loading unchanged; `check-docs.sh` passes |
-| 7 | 4 | **Skills**: twelve `.claude/skills/<name>/SKILL.md` (texts below); new skill-citation check in `check-docs.sh` | rows 1, 2, 5 (they cite the inbox, the corrected heavy-Docker section and the checker) | Claude Code | Cline's Skills tab and Claude Code both list all twelve; a Cline task naming `before-commit` loads it and picks the checks for a given file list; the citation check fails on a broken heading and passes on the twelve |
+| 7 | 4 | **Skills**: thirteen `.claude/skills/<name>/SKILL.md` (texts below), and `second-opinion-brief`'s fetch step; new skill-citation check in `check-docs.sh` | rows 1, 2, 5 (they cite the inbox, the corrected heavy-Docker section and the checker) | Claude Code | Cline's Skills tab and Claude Code both list all thirteen; a Cline task naming `before-commit` loads it and picks the checks for a given file list; the citation check fails on a broken heading and passes on the thirteen |
 | 8 | 5 | **`AGENTS.md`**: the tenets, the two rules, the branch/worktree line, one agent per worktree, the skills index (texts below); the three Claude-only passages move to `CLAUDE.md` (list below); four sections trimmed to their rules, the detail now in row 7's skills (texts below); `DOC-CONVENTIONS.md` import depth 5 → 4 | row 7 | Claude Code | `agent-setup.sh --check` on a code branch shows the new `CLAUDE.md`; `check-docs.sh` passes; every instruction in the removed lines is in the kept text or the named skill (the coverage list below) |
 | 9 | 6 | **`scripts/kb-audit.sh`**, the one KB check (spec below) | row 7 (its reminder names a skill) | Cline drafts; Claude reviews (absent: the owner, with `check-claims.py`) | `scripts/kb-audit.sh --self-test` passes all 7 cases |
 | 10 | 7 | **`.claude/hooks/kb-*.sh` become wrappers** around row 9 (spec below); delete `.claude/config.json` (added in `3cb53584` as a pointer to the deleted `agents.md`; nothing reads it) | row 9 | Claude Code | replay test passes (spec below) |
@@ -587,8 +594,10 @@ hand while building this row).
    `scripts/design/`, or `editor` there → "Use the mockup-review skill."; `scripts/e2e/run.sh`,
    `scripts/test/run-browser-probes.js`, or `editor` under `test/browser/` → "Use the
    browser-check skill."; `grep`/`rg` over `.clj`/`.cljc`/`.cljs` → "Use `scripts/clj-grep.py`:
-   plain grep counts `#_`-discarded code as live." Each reminder fires once per Cline session,
-   on the first matching call (the start of that work); later matches add nothing.
+   plain grep counts `#_`-discarded code as live."; the first `lein`, REPL, `fig:*` or server
+   command → "Use the one-at-a-time skill." Each reminder fires once per Cline session, on the
+   first matching call (the start of that work); later matches add nothing, except that every ask
+   caused by a running lein repeats the one-at-a-time reminder.
 7. **Fail closed for git.** An error inside the plugin blocks a `git` or `gh` command with "orcpub
    guard error: <message>; tell the owner" and lets others through (a throwing hook is ignored by
    default, so the guard must not throw).
@@ -819,7 +828,7 @@ On `agents/develop`. Shorter and easier to follow, losing nothing (owner, 2026-1
 
 ### Row 7: skills
 
-Twelve skills. Each file is `.claude/skills/<name>/SKILL.md`, written exactly as below. A body reads its doc
+Thirteen skills. Each file is `.claude/skills/<name>/SKILL.md`, written exactly as below. A body reads its doc
 section with `git show origin/agents/develop:<path>` (code branches may hold older copies of docs).
 
 ```text
@@ -1050,6 +1059,30 @@ docs/kb/writing-browser-tests.md, "Start from a working test". Read them now.
 - A new check is seen to fail first: the fail-first-test skill.
 ```
 
+```text
+---
+name: one-at-a-time
+description: Use before starting lein (any task), a REPL, fig:build or fig:test, or a server, and before finishing a task that started one.
+---
+Rule: AGENTS.md, "Stop rules and budget": one lein process per worktree. This skill is guidance,
+not a lock.
+
+- Before starting: look for a lein or java process in this worktree
+  (`ps -eo pid,args | grep -F <worktree>`) and for the port you need (`ss -ltn`: 9000 for the cljs
+  REPL, the e2e port). Ports are shared by every worktree; the lein limit is per worktree.
+- Already running and not started by you: never stop it. Wait for it to exit, or report BLOCKED
+  with its pid and command.
+- Prefer commands that exit (`lein test`, `lein fig:test`, the lint command) to REPLs and
+  servers. Start a REPL or a server only when the task asks for one.
+- Before finishing: stop every process you started, by its pid, unless the task asked for a server
+  to stay up; then check again that none of yours is left.
+```
+
+`second-opinion-brief` (written ahead of row 7, v4.18.0) gains one step for the reply: a shared
+reply link (`chatgpt.com/s/...`) is fetched with headless Chromium by `scripts/fetch-share.js`
+(new, agent tooling on agents/develop), its text saved to the session's scratch folder and read
+from there; findings go into the KB pages they concern, the raw reply nowhere.
+
 **New code in `scripts/check-docs.sh`** (not protected; it scans only `docs/` today and reads no
 headings): a fourth section, "skill citations". For each `.claude/skills/*/SKILL.md`, every
 `docs/...` path it names must exist, and every heading quoted right after a path
@@ -1132,6 +1165,7 @@ know the steps: it carries the decision points.
 | Editing SRD data | `srd-data` |
 | Showing a design, mockup or screenshots to the owner | `mockup-review` |
 | Adding or running a browser test; checking a change in the real app | `browser-check` |
+| Starting lein, a REPL, a build or a server; finishing a task that started one | `one-at-a-time` |
 | Adding a feature; changing code in one of the big files | `move-big-file-code` |
 | An answer with a number, a total, a line number or two lists compared | `count-and-compare` |
 ```

@@ -7,7 +7,7 @@ needs it, with no content change; plus two cleanups riding along as separate com
 [`srd-data-consumers.md`](../../docs/kb/srd-data-consumers.md) (every reader, with file:line),
 [`page-load-budget.md`](../../docs/kb/page-load-budget.md).
 
-## State (updated 2026-11-25)
+## State (updated 2026-12-01)
 
 - Done: the branch, its worktree (`/home/codeglaze/projects/orcpub-srd-spells`), the branch changelog.
 - Next, in order:
@@ -28,8 +28,14 @@ needs it, with no content change; plus two cleanups riding along as separate com
   5. Separate commits, no behaviour change, done by Cline with a Claude review
      (`plan-agent-harness.md`, "Real-work evaluation"), taken ahead of steps 1-4 (owner, 2026-11-30):
      - the alias rename: done, `a3daad12c` (five namespaces plus `artist_credit_test.clj`);
-     - the shadowed-name warnings: 5 of 48 fixed (`artist_accounts.clj`, `c9b3cf3e3`), 43 left;
-       delete each line from `test/lint-baseline.txt` as it goes.
+     - the shadowed-name warnings: 45 of 48 fixed and pushed (`c9b3cf3e3`, `532eba9b8`,
+       `511acf435`, `2513cb68c`, `1bfdb96dd`); each verified by diff, lint, the full `lein test`
+       and, for cljs/cljc, the cljs suite. The 3 left are in `inventory.cljc` and
+       `views/inventory.cljs`: wait until `feature/inventory-kits` lands. The lint batches are
+       closed as an evaluation (plan v4.24.0); the rest of steps 1-4 is ordinary branch work.
+- Trap: this worktree has no Playwright; the cljs suite ran with
+  `NODE_PATH=<another checkout>/scripts/e2e/node_modules node test/e2e/cljs-harness.js`
+  (plan row 12 provisions it).
 
 ## Owner decisions
 
