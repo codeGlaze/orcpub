@@ -133,8 +133,8 @@
                     fill (if ink (smooth 0.3 0.7 (ag ink i)) 1.0)]
                 (case style
                   :edge
-                  (let [cast 0.25
-                        k-lit (* cast t) k-shade (* cast 0.6 (- 1.0 t))
+                  (let [cast-strength 0.25
+                        k-lit (* cast-strength t) k-shade (* cast-strength 0.6 (- 1.0 t))
                         rim (* (double (:k *edge*)) (if (:fill? *edge*) fill 1.0)
                                (/ (ag alpha i) 255.0) (clamp01 (- 1.0 (/ (ag edge-rim i) 255.0))))]
                     (as! mr i (* (factor cr k-lit) (factor (shade-colour 0) k-shade)))

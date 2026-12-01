@@ -138,11 +138,11 @@
 
    `with-arc?` attaches the crown-line frame as :arc to an angle or a split
    too, for the shine, which always follows the curve of the head."
-  ([alpha-at w h crown mode] (gradient-frame alpha-at w h crown mode false))
-  ([alpha-at w h crown mode with-arc?]
+  ([alpha-at w h crown-point mode] (gradient-frame alpha-at w h crown-point mode false))
+  ([alpha-at w h crown-point mode with-arc?]
    (if (nil? mode)
      (arc-frame alpha-at w h)
-     (let [[cx cy] (or crown [(/ w 2.0) (/ h 10.0)])
+     (let [[cx cy] (or crown-point [(/ w 2.0) (/ h 10.0)])
            arc (when with-arc? (arc-frame alpha-at w h))
            frame (if (= mode :split)
                    ;; narrow, so Starts moves the line and Blend softens it

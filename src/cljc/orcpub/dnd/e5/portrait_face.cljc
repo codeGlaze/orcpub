@@ -191,11 +191,11 @@
   "The per-pixel function for an eye piece: (x y [r g b] k) -> [r g b], for
    every opaque pixel of the eye art, where `k` (0..1) is how much the
    feathered iris region covers it. `shapes` are the placed eyes in the same
-   pixels (portrait-colorize/iris-shapes); `colour` and `second` are [r g b]
-   (second nil for both eyes alike)."
-  [shapes colour second gamma pupil]
+   pixels (portrait-colorize/iris-shapes); `colour` and `second-colour` are [r g b]
+   (second-colour nil for both eyes alike)."
+  [shapes colour second-colour gamma pupil]
   (let [eyes (ordered-eyes shapes)
-        colours [colour (or second colour)]
+        colours [colour (or second-colour colour)]
         lifted (mapv (fn [c] (mapv #(+ % (* 0.6 (- 255 %))) c)) colours)
         ;; the iris's own middle tone, for painting over the drawn pupil
         mids (mapv (fn [[er eg eb]] (colorize/colorize-rgb 110 110 110 er eg eb gamma 1.0)) colours)

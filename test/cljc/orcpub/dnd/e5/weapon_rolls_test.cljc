@@ -161,11 +161,11 @@
                          ::mi/effects [{::mi/effect-type :condition ::mi/text "Attack a second creature."
                                         ::mi/extra-attack :omit-ability-mod ::mi/recharge :orcpub.dnd.e5.units/turn}])
                   {:ability-mod 3 :save-dc 13})
-        use (some #(when (:extra-attack %) %) (disp/weapon-menu-items cleaving 3 false #{}))]
+        extra-attack-item (some #(when (:extra-attack %) %) (disp/weapon-menu-items cleaving 3 false #{}))]
     (is (spec/valid? ::mi/effects (::mi/effects cleaving)))
-    (is (= "Attack a second creature." (:label use)))
-    (is (= 3 (:drop use)) "its damage leaves out the +3")
-    (is (= :orcpub.dnd.e5.units/turn (:recharge use)) "spent once per turn")
+    (is (= "Attack a second creature." (:label extra-attack-item)))
+    (is (= 3 (:drop extra-attack-item)) "its damage leaves out the +3")
+    (is (= :orcpub.dnd.e5.units/turn (:recharge extra-attack-item)) "spent once per turn")
     (let [weak (mi/resolve-values (assoc-in cleaving [::mi/effects 0 ::mi/extra-attack] :omit-ability-mod)
                                   {:ability-mod -1})]
       (is (= 0 (::mi/extra-attack-drop (first (::mi/effects weak)))) "a negative modifier is not left out"))))
@@ -215,8 +215,8 @@
     (testing "Vex: the next attack has advantage"
       (is (= :adv (:next-mode (hit :vex)))))
     (testing "Cleave: a once-per-turn extra attack without the +3"
-      (let [use (some #(when (:extra-attack %) %) (disp/weapon-menu-items (with-mastery :cleave) 3 false #{}))]
-        (is (= [3 :orcpub.dnd.e5.units/turn] [(:drop use) (:recharge use)])))
+      (let [extra-attack-item (some #(when (:extra-attack %) %) (disp/weapon-menu-items (with-mastery :cleave) 3 false #{}))]
+        (is (= [3 :orcpub.dnd.e5.units/turn] [(:drop extra-attack-item) (:recharge extra-attack-item)])))
       (is (empty? (:after (hit :cleave))) "a limited use is not listed after an ordinary hit"))))
 
 (deftest a-crit-on-19-is-not-a-20

@@ -91,7 +91,7 @@
    file-name-defaults, which fill any missing). Parts are joined with \" - \", classes with \" + \";
    with classes hidden, the level shown is the total. Returns a string, blank when nothing is shown."
   [player-name character-name classes levels fmt]
-  (let [{:keys [player? character? class? subclass? level? level-first? level-style]}
+  (let [{:keys [player? character? subclass? level? level-first? level-style] include-class? :class?}
         (merge file-name-defaults fmt)
         one (fn [k]
               (let [{:keys [class-name class-level subclass-name]} (get levels k)
@@ -101,7 +101,7 @@
                 (s/join " " (remove s/blank? (if level-first? [lv nm] [nm lv])))))
         total (reduce + 0 (keep #(:class-level (get levels %)) classes))
         class-part (cond
-                     class? (s/join " + " (map one classes))
+                     include-class? (s/join " + " (map one classes))
                      (and level? (pos? total)) (level-text total level-style))]
     (s/join " - " (remove s/blank? [(when player? player-name)
                                     (when character? character-name)

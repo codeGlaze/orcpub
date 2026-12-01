@@ -27,8 +27,8 @@
             inside (fn [i] (let [x (mod i w) y (quot i w)] (and (< 60 x 240) (< 300 y 1200))))
             masks {:alpha (arr n #(if (inside %) 255 0)) :ink (arr n #(if (= 150 (mod % w)) 0.0 1.0))}
             rim (light/light-maps (light/light-settings {:light {:mood :moon :style :rim :from :left}}) masks w h)
-            cast (light/light-maps (light/light-settings {:light {:mood :moon :style :cast :from :left}}) masks w h)
-            extra (fn [x] (- (aget (first (:add rim)) (+ x (* 750 w))) (aget (first (:add cast)) (+ x (* 750 w)))))]
+            cast-maps (light/light-maps (light/light-settings {:light {:mood :moon :style :cast :from :left}}) masks w h)
+            extra (fn [x] (- (aget (first (:add rim)) (+ x (* 750 w))) (aget (first (:add cast-maps)) (+ x (* 750 w)))))]
         (is (> (extra 64) 20) "the outer edge facing the light")
         (is (< (Math/abs (double (extra 145))) 1) "not the inside of the picture, seam or no seam")
         (is (< (Math/abs (double (extra 236))) 1) "nor the edge facing away")))))

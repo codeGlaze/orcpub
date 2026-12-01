@@ -28,8 +28,8 @@
 
 (deftest while-typing
   (testing "nothing while the start of https:// is still being typed"
-    (doseq [partial ["" "h" "htt" "https" "https:/" "https://" "HTTPS:"]]
-      (is (nil? (al/typing-problem partial false)) partial)))
+    (doseq [partial-link ["" "h" "htt" "https" "https:/" "https://" "HTTPS:"]]
+      (is (nil? (al/typing-problem partial-link false)) partial-link)))
   (testing "a wrong scheme is flagged the moment it goes wrong, not at save"
     (is (= "Links must start with https://" (al/typing-problem "http://" false)))
     (is (= "Links must start with https://" (al/typing-problem "fusspot.rip" false)))

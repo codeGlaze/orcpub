@@ -106,10 +106,10 @@
   (is (= 1 (armor-qty (fighter-with {:starting-equipment-armor :chain-mail} {}) :chain-mail))))
 
 (deftest the-first-class-offers-its-packs
-  (let [fighter {::entity/options {:class [{::entity/key :fighter}]}}]
-    (is (= #{:explorers-pack :dungeoneers-pack} (inventory/offered-packs @the-template fighter)))
+  (let [fighter-char {::entity/options {:class [{::entity/key :fighter}]}}]
+    (is (= #{:explorers-pack :dungeoneers-pack} (inventory/offered-packs @the-template fighter-char)))
     (is (= #{} (inventory/offered-packs @the-template {})) "no class, no packs")
-    (is (= #{} (inventory/offered-packs nil fighter)) "no template, no packs")
+    (is (= #{} (inventory/offered-packs nil fighter-char)) "no template, no packs")
     (is (= #{:explorers-pack}
            (inventory/offered-packs @the-template {::entity/options {:class [{::entity/key :barbarian}]}}))
         "a pack fixed in the class's starting equipment counts too")))

@@ -230,11 +230,11 @@
   "One ?spells-known entry from two grants of the same spell by the same source, `old` (or nil)
    then `new`. Later keys win, except that when only one grant has a `:casting` map, slot casting
    stays open (`:slots :any`): the other grant is an ordinary slot-cast spell. Returns the entry."
-  [old new]
-  (let [merged (merge old new)]
+  [old new-cfg]
+  (let [merged (merge old new-cfg)]
     (if (and old
              (:casting merged)
-             (not (and (:casting old) (:casting new))))
+             (not (and (:casting old) (:casting new-cfg))))
       (assoc-in merged [:casting :slots] :any)
       merged)))
 

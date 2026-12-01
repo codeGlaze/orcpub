@@ -2,14 +2,6 @@
 # Fix one, then delete its line. Never add a line to hide a new warning.
 src/cljc/orcpub/dnd/e5/inventory.cljc: Shadowed var: cljs.core/short
 src/cljc/orcpub/dnd/e5/inventory.cljc: Shadowed var: clojure.core/short
-src/cljc/orcpub/dnd/e5/modifiers.cljc: Shadowed var: cljs.core/new
-src/cljc/orcpub/dnd/e5/modifiers.cljc: Shadowed var: clojure.core/new
-src/cljc/orcpub/dnd/e5/portrait_effects.cljc: Shadowed var: orcpub.dnd.e5.portrait-effects/crown
-src/cljc/orcpub/dnd/e5/portrait_effects.cljc: Shadowed var: orcpub.dnd.e5.portrait-effects/crown
-src/cljc/orcpub/dnd/e5/portrait_face.cljc: Shadowed var: cljs.core/second
-src/cljc/orcpub/dnd/e5/portrait_face.cljc: Shadowed var: clojure.core/second
-src/cljc/orcpub/dnd/e5/portrait_light.cljc: Shadowed var: clojure.core/cast
-src/cljc/orcpub/pdf_spec.cljc: Shadowed var: clojure.core/class?
 src/cljs/orcpub/dnd/e5/events.cljs: Shadowed var: re-frame.core/after
 src/cljs/orcpub/dnd/e5/portrait.cljs: Shadowed var: cljs.core/any?
 src/cljs/orcpub/dnd/e5/portrait.cljs: Shadowed var: cljs.core/any?
@@ -19,11 +11,3 @@ src/cljs/orcpub/dnd/e5/portrait.cljs: Shadowed var: cljs.core/resolve
 src/cljs/orcpub/dnd/e5/portrait.cljs: Shadowed var: orcpub.dnd.e5.portrait/ombre
 src/cljs/orcpub/dnd/e5/views.cljs: Shadowed var: cljs.core/drop
 src/cljs/orcpub/dnd/e5/views/inventory.cljs: Shadowed var: orcpub.dnd.e5.views.inventory/contents
-test/cljc/orcpub/artist_links_test.cljc: Shadowed var: cljs.core/partial
-test/cljc/orcpub/artist_links_test.cljc: Shadowed var: clojure.core/partial
-test/cljc/orcpub/dnd/e5/equipment_totals_test.clj: Shadowed var: orcpub.dnd.e5.equipment-totals-test/fighter
-test/cljc/orcpub/dnd/e5/portrait_light_test.cljc: Shadowed var: clojure.core/cast
-test/cljc/orcpub/dnd/e5/weapon_rolls_test.cljc: Shadowed var: cljs.core/use
-test/cljc/orcpub/dnd/e5/weapon_rolls_test.cljc: Shadowed var: cljs.core/use
-test/cljc/orcpub/dnd/e5/weapon_rolls_test.cljc: Shadowed var: clojure.core/use
-test/cljc/orcpub/dnd/e5/weapon_rolls_test.cljc: Shadowed var: clojure.core/use
