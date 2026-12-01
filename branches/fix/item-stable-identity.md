@@ -74,7 +74,11 @@ characters that have it. **Base:** `integration` (merged in at `f90868657`, thro
 - PDF Options redesign (owner, 2026-12-01: in this PR). Reviewer's design A (fixed LTR columns,
   footer reason line, radial wash) mocked up v1.0.0: artifact `HhtnuqZNm18YjzvitprTh1`, script
   `scripts/design/pdf-options-mockups.js` (builds the caster at 1280px: export-character-pdf.js's
-  `openBuilderTab` skips tabs right of x=650). Open: background V1/V2, phone footer, phone gaps.
+  `openBuilderTab` skips tabs right of x=650). v2.0.0 (reviewer round 2, 200 checks): layout
+  plus phone changes (Other PDFs ends the body on phones, groups 16px apart) reviewer-approved;
+  amber washes dropped for neutral flat/gradient/grain/both; three DMV membership-card approaches
+  (card is DMV's repo, kept apart from this PR). Open for the owner: background, card. The script's
+  theme switch dispatched a bare keyword until v2, so v1's "light" shots were dark.
   Not built; needs a CodeRabbit review once in.
 - The step 4 test seeds its character through `from-strict` + `open-character` + `:save-character`
   and finds the item's key by expanding the saved builder item, so a rerun on the same server
