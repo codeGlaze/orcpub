@@ -50,5 +50,44 @@ else
   echo "  (origin/develop not fetched — skipping superset check)"
 fi
 
-echo "== result: $([ $status -eq 0 ] && echo CLEAN || echo ISSUES) =="
+echo "== 4. skill citations =="
+# Each .claude/skills/*/SKILL.md: every docs/... path it names exists, and every heading quoted
+# right after a path (docs/X.md, "Heading" and "Other") equals a '#' heading line in that file.
+# Headings are read from origin/agents/develop when the skill says so, else the working tree.
+# Spec: docs/kb/plan-agent-harness.md, "Row 7: skills".
+python3 -I - <<'PY' | tee /tmp/_ck_sc; [ -s /tmp/_ck_sc ] && status=1; rm -f /tmp/_ck_sc
+import glob, os, re, subprocess
+
+def headings(path, from_origin):
+    """Returns the set of '#' heading texts in path (origin/agents/develop or the working tree), or None if absent."""
+    if from_origin:
+        r = subprocess.run(["git", "show", "origin/agents/develop:" + path], capture_output=True, text=True)
+        if r.returncode != 0:
+            return None
+        text = r.stdout
+    elif os.path.isfile(path):
+        text = open(path, encoding="utf-8").read()
+    else:
+        return None
+    return {m.group(1).strip() for m in re.finditer(r"^#+\s+(.+?)\s*#*\s*$", text, re.M)}
+
+PATH = re.compile(r"(docs/[A-Za-z0-9_./-]*[A-Za-z0-9_/-])")
+CITE = re.compile(r'(docs/[A-Za-z0-9_./-]+\.md)`?,\s*((?:"[^"]+"(?:,\s*|\s+and\s+)?)+)')
+for skill in sorted(glob.glob(".claude/skills/*/SKILL.md")):
+    name = skill.split("/")[2]
+    text = open(skill, encoding="utf-8").read()
+    flat = re.sub(r"\s*\n\s*", " ", text)
+    from_origin = "git show origin/agents/develop:" in text
+    for p in sorted(set(PATH.findall(text))):
+        if not os.path.exists(p):
+            print(f"  SKILL CITE  {name}: {p} (no such path)")
+    for m in CITE.finditer(flat):
+        path, quoted = m.group(1), m.group(2)
+        found = headings(path, from_origin)
+        for h in re.findall(r'"([^"]+)"', quoted):
+            if found is None or h not in found:
+                print(f'  SKILL CITE  {name}: {path}, "{h}"')
+PY
+
+echo "== result:$([ $status -eq 0 ] && echo CLEAN || echo ISSUES) =="
 exit $status
