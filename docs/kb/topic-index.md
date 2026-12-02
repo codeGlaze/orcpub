@@ -248,7 +248,7 @@ _ability-increase-spreads · ability increase spreads_
 
 _ac-tests-and-modifier-order · ac tests and modifier order_
 
-**topics:** 2026-10-06, archmagi, bonus, bracers, calculation, codeglaze, competing, higher, ignoring, lizardfolk, modifiers, order, ring, robe, shield, sorts, tortle, worn
+**topics:** 2026-10-06, archmagi, bonus, bracers, calculation, competing, function, higher, ignoring, lizardfolk, modifiers, order, ring, robe, shield, sorts, tortle, worn
 
 - What it looked like
 - Why it is not a bug
@@ -282,7 +282,7 @@ _account-flows · account flows_
 
 _agent-harnesses · agent harnesses_
 
-**topics:** auto-approve, bot, claude, cline, com, command, commands, configuration, copilot, customization, hook, hooks, https, plugins, sdk, skill, skills, task
+**topics:** auto-approve, bot, claude, cline, com, command, configuration, copilot, customization, harness, hook, hooks, https, plugins, sdk, skill, skills, task
 
 - Rules files
 - Skills
@@ -298,7 +298,7 @@ _agent-harnesses · agent harnesses_
 
 _agent-hooks · agent hooks_
 
-**topics:** agent, agents, armed, arming, clone, docstring, hook, hooks, orcpub-garden, push, reminder, session, sessionstart, setup, trailer, transcript, worktree, worktrees
+**topics:** agent, agents, armed, arming, docstring, hook, hooks, orcpub-garden, push, reminder, session, sessionstart, setup, stripper, trailer, transcript, worktree, worktrees
 
 - The rule
 - The entry point follows the same rule
@@ -611,7 +611,7 @@ _branch-inventory · branch inventory_
 
 _branch-md-2026-10-23 · branch md 2026 10 23_
 
-**topics:** 2026-10-06, 2026-10-08, branch, branch-inventory, branches, coderabbit, commits, hold, merge, merged, patch, prs, push, release, rescue, reviews, summer, vetting
+**topics:** 2026-10-06, 2026-10-08, branch, branches, coderabbit, commits, hold, hunks, merge, merged, patch, prs, push, release, rescue, reviews, summer, vetting
 
 - Current state
 - Summer Patch: where it stands (2026-10-08)
@@ -627,6 +627,21 @@ _branch-md-2026-10-23 · branch md 2026 10 23_
 - Agent tooling
 - Rules
 - Related
+
+## branch-md-2026-12-02.md
+
+_branch-md-2026-12-02 · branch md 2026 12 02_
+
+**topics:** 101, 102, 2026-10-24, 2026-11-09, 2026-11-19, 2026-11-25, 2026-11-28, branch, branch-md-2026-10-23, dmv, kept, merged, owner, picture-link, release, someday, someday-roadmap, upstream
+
+- Coverage list
+- Releases (old lines 22-30)
+- In flight, as listed (old lines 58-85)
+- Refactor branches that went to integration (old lines 102-107)
+- Done: the picture-link hotfix (old lines 156-183)
+- Done: the picture-link hotfix (merged as #101, 7673e2f0d, 2026-11-28)
+- Finished and settled items from "Someday" (old lines 187-194, 272-275)
+- Active sequence, steps 1 and 3 (old lines 332-333, 338-347)
 
 ## branding-setup.md
 
@@ -830,7 +845,7 @@ _character-image-routes · character image routes_
 
 _character-naming · character naming_
 
-**topics:** ------, aasimar, blank, calishite, descriptive, dwarf, elf, generator, halfling, helper, human, label, manual, name, party, races, random, sex
+**topics:** ------, aasimar, blank, calishite, descriptive, dwarf, elf, generates, halfling, helper, human, label, manual, name, party, races, random, sex
 
 - Problem
 - Solution (implemented 2026-02-22)
@@ -867,7 +882,7 @@ _character-rescue-console · character rescue console_
 
 _character-rescue · character rescue_
 
-**topics:** 100, 2026-10-16, address, browser-only, character, draft, invalid, opened, owner, pick, r10, remove, repair, rescue, save, scores, selection, stored
+**topics:** 100, 2026-10-16, address, browser-only, character, draft, invalid, opened, pick, r10, remove, repair, rescue, save, saves, scores, selection, stored
 
 - The ledger: the Character data page (decided 2026-10-06; commits 1 and 2 built)
 - Save replaces an invalid character (fixed 2026-10-08: same id)
@@ -888,7 +903,7 @@ _character-rescue · character rescue_
 
 _character-validation · character validation_
 
-**topics:** built-character-representation, character, charter, computed, entity-val-aware, falsifiable, guard, intent, malformed, modern, modernization, own-branch, realized, representation, retired, spec, test-suite-state, validation
+**topics:** built-character-representation, charter, computed, entity-val-aware, falsifiable, guard, installment, intent, malformed, modern, modernization, own-branch, realized, representation, retired, spec, test-suite-state, validation
 
 - The intent worth keeping (do not lose this)
 - History (verified)
@@ -941,7 +956,7 @@ _class-feature-catalogue · class feature catalogue_
 
 _class-features-and-mechanization · class features and mechanization_
 
-**topics:** attack, cfg, data-addressable, dice, feature, features, fighter, indomitable, nd6, pools, registry, rogue, roller, scaling, sneak, surge, user-reported, wind
+**topics:** attack, cfg, data-addressable, dice, feature, features, fighter, filterable, indomitable, pools, registry, rogue, roller, scaling, sneak, surge, user-reported, wind
 
 - How a class + its features are structured — VERIFIED (fighter, rogue read)
 - Two kinds of feature "mechanics" — VERIFIED
@@ -1210,7 +1225,7 @@ _content-to-character-pipeline · content to character pipeline_
 
 _copilot-agents · copilot agents_
 
-**topics:** 2026-10-27, agent, agents, chat, claude, commit-msg, copilot, custom-instructions-reference, finishing, folder, git, gpg, hooks, nested-project-instructions, prompt, task, visualstudio, worktree
+**topics:** agent, agents, chat, claude, commit-msg, copilot, custom-instructions-reference, finishing, folder, git, gpg, hook, hooks, nested-project-instructions, prompt, task, visualstudio, worktree
 
 - What carries over, and what does not
 - One-time setup in VS Code
@@ -1361,7 +1376,7 @@ _decision-vocabulary · decision vocabulary_
 
 _declarative-grant-vocabulary · declarative grant vocabulary_
 
-**topics:** and-list, cantrips, choice, compound, creator, dependent, descriptive, grant, idiomatic, layer-a, mis-attribution, progression, repeatable, select, spell, spells, two-level, vocabulary
+**topics:** and-list, cantrips, choice, compound, creator, dependent, descriptive, filters, grant, idiomatic, layer-a, mis-attribution, progression, repeatable, select, spell, two-level, vocabulary
 
 - Two layers, kept separate (agreed)
 - The vocabulary (DESIGN)
@@ -1693,7 +1708,7 @@ _edition-drift · edition drift_
 
 _email-preferences-implementation · email preferences implementation_
 
-**topics:** 4-arg, can-spam, datomic, echoing, email, emails, endpoint, function, jwt, marketing, preferences, re-read, response, token, transact, transaction, transactional, unsubscribe
+**topics:** 4-arg, can-spam, datomic, echoing, email, emails, endpoint, jwt, jwt-signed, marketing, preferences, re-read, response, token, transact, transaction, transactional, unsubscribe
 
 - Architecture
 - Datomic Schema
@@ -1712,7 +1727,7 @@ _email-preferences-implementation · email preferences implementation_
 
 _empty-keyword-corruption · empty keyword corruption_
 
-**topics:** 196-line, 2026-09-12, already-corrupt, apostrophes, character-rescue-console, cljs-http, defences, defends, detonation, edn, go-loop, keyword-trap-name-repair, non-word, rescued, root-caused, throw, token, unfindable
+**topics:** 196-line, 2026-09-12, already-corrupt, apostrophes, character-rescue-console, cljs-http, defences, defends, detonation, edn, go-loop, keyword-trap-name-repair, loader, non-word, rescued, root-caused, throw, token
 
 - The failure
 - The two defences, and where they are
@@ -1804,7 +1819,7 @@ _equipment-option-picker · equipment option picker_
 
 _equipment-parity · equipment parity_
 
-**topics:** ammunition, app, armor, damage, dash, die, equipment, gear, generator, leather, longbow, net, open5e, rations, spiked, srd, studded, weapons
+**topics:** ammunition, app, armor, damage, dash, die, equipment, gear, leather, longbow, net, open5e, rations, spiked, srd, studded, weapons, weights
 
 - How a difference is classified
 - Findings (2026-10-15, against integration b8035afe4)
@@ -1846,7 +1861,7 @@ _error-email-improvements · error email improvements_
 
 _error-handling-import-validation · error handling import validation_
 
-**topics:** architecture, composite, css, decomposition, destructuring, extracted, findings, garden, grouped, handling, hof, instance, modal, prs, re-frame, slide-out, subviews, validation
+**topics:** architecture, composite, css, decomposition, destructuring, error, extracted, findings, garden, grouped, handling, hof, instance, modal, re-frame, slide-out, subviews, validation
 
 - Context
 - What Was Built
@@ -1867,7 +1882,7 @@ _error-handling-import-validation · error handling import validation_
 
 _expertise-chats · expertise chats_
 
-**topics:** 2026-11-08, area, audit, chat, chats, covered, expertise, hook, knowledge, messages, nudge, owner, prints, sessions, tokens, transcript, uncovered, versioned
+**topics:** 2026-11-08, area, audit, chat, chats, expertise, hook, knowledge, messages, nudge, owner, prints, sessions, tokens, tool, transcript, uncovered, versioned
 
 - Where the knowledge goes
 - Loading by area, not by chat (2026-11-08)
@@ -1878,7 +1893,7 @@ _expertise-chats · expertise chats_
 
 _extras-definitions · extras definitions_
 
-**topics:** capabilities, companion, conditions, copy, copy-on-adopt, creature, disjoint, enhancement, kind, per-creature, pet, plan-companions-and-wild-shape, promoted, promotion, ribbon, sidekick, statblock, wolf
+**topics:** capabilities, companion, conditions, copy, copy-on-adopt, creature, disjoint, enhancement, instance, kind, per-creature, pet, plan-companions-and-wild-shape, promotion, ribbon, sidekick, statblock, wolf
 
 - One record, capabilities toggled
 - Copy-on-adopt, not reference
@@ -1988,7 +2003,7 @@ _figwheel-jetty12 · figwheel jetty12_
 
 _filtered-list-staleness · filtered list staleness_
 
-**topics:** 2026-09-13, 669, cache, claude-branch-triage, computing, custom-content-lifecycle, defect, event, filter, handler, keystroke, plan-669-merge-verification, re-frame-subscribe-refactor, reframe-subscription-patterns, signals, staleness, subscribe-outside-reactive-context, subscription
+**topics:** 2026-09-13, cache, claude-branch-triage, computing, custom-content-lifecycle, defect, event, filter, handler, hunks, keystroke, plan-669-merge-verification, re-frame-subscribe-refactor, reframe-subscription-patterns, signals, staleness, subscribe-outside-reactive-context, subscription
 
 - The mechanism
 - The precondition — this is why it is not constantly obvious
@@ -2132,7 +2147,7 @@ _growable-option-menus · growable option menus_
 
 _handoff-669-final-pass · handoff 669 final pass_
 
-**topics:** 401, accounts, api, cljs-headless-harness, defect, e2e-logged-in-sessions, end, items, link-embedded, login, loop, merge, parents, plan-669-merge-verification, resolving, suite, union, unit
+**topics:** 401, accounts, api, cljs-headless-harness, defect, e2e-logged-in-sessions, end, items, link-embedded, login, loop, merge, parents, plan-669-merge-verification, resolving, union, unit, units
 
 - What the change is
 - Already verified — do not spend time re-running
@@ -2475,7 +2490,7 @@ _icon-workbench · icon workbench_
 
 _input-field-debounce · input field debounce_
 
-**topics:** 50-200ms, 500-2000ms, 500ms, cljs, debounce, debounced, edge, flicker, input-field, keystroke, keystrokes, lag, leading, rapid, settimeout, subscription, trailing, triggers
+**topics:** 50-200ms, 500ms, cljs, compute, debounce, debounced, edge, flicker, input-field, keystroke, keystrokes, lag, leading, rapid, settimeout, subscription, trailing, triggers
 
 - Current Design (post-refactor)
 - Data flow
@@ -2517,7 +2532,7 @@ _key-collision-behavior · key collision behavior_
 
 _keyword-trap-name-repair · keyword trap name repair_
 
-**topics:** -asdml, 2020, auto-coerce, auto-heal, digits, intent, invalid, junk, leading, least-destructive, mangled, quarantined, repair, restore, suggestion, translator, unnamed, word
+**topics:** -asdml, 2020, auto-coerce, auto-heal, digits, intent, invalid, junk, leading, least-destructive, mangled, quarantined, repair, restore, suggestion, translator, unnamed, wind
 
 - Principle (why this exists)
 - The repair chain (least-destructive first)
@@ -2580,7 +2595,7 @@ _lein-uberjar-hang · lein uberjar hang_
 
 _library-management-and-conflicts · library management and conflicts_
 
-**topics:** already-loaded, card, conflict, conflicts, content, disable, dismissal, enabled, import, item, library, modal, nondeterministic, off, same-key, source, twin, winner
+**topics:** already-loaded, conflict, conflicts, content, disable, dismissal, enabled, global, import, item, library, modal, nondeterministic, off, same-key, source, twin, winner
 
 - Data model
 - Why a duplicate key is a problem
@@ -2879,7 +2894,7 @@ _page-load-budget · page load budget_
 
 _pdf-form-techniques · pdf form techniques_
 
-**topics:** 2026-09, appearance, artwork, bytes, card, cards, field, fields, foot, page, pages, pdfbox, rank, rarity, sheet, stream, streams, widgets
+**topics:** 2026-09, appearance, artwork, bytes, card, cards, dpi, field, fields, foot, page, pages, pdfbox, rank, sheet, stream, streams, widgets
 
 - The one rule that explains most of the weirdness
 - Cloning a page without copying its artwork
@@ -2942,7 +2957,7 @@ _pdf-generated-vs-uploaded-images · pdf generated vs uploaded images_
 
 _pdf-generation-architecture · pdf generation architecture_
 
-**topics:** card, color, drawn, fillable, firefox, flatten, font, linux, macos, pdf, pdfbox, reflection, rendering, sigils, spell, templates, widget, widgets
+**topics:** card, color, drawn, fillable, firefox, flatten, linux, macos, pdf, pdfbox, reflection, rendering, sigils, spell, templates, widget, widgets, windows
 
 - Overview
 - Template Selection
@@ -3355,7 +3370,7 @@ _plan-hidden-pick-fix-and-grant-fields · plan hidden pick fix and grant fields_
 
 _plan-homebrew-generator · plan homebrew generator_
 
-**topics:** agents, command, fixtures, generator, hand-made, homebrew-guard, libraries, linked, lorem, pack, plausible, purpose-built, randomly, real-world, someday, srd-like, valid, varied
+**topics:** agents, command, fixtures, generator, hand-made, homebrew-guard, libraries, linked, lorem, pack, plausible, purpose-built, randomly, real-world, schema-driven, srd-like, valid, varied
 
 - Why
 - Design
@@ -3568,7 +3583,7 @@ _re-frame-subscribe-refactor · re frame subscribe refactor_
 
 _reagent-architecture-tenets · reagent architecture tenets_
 
-**topics:** 200, cache, caching, callback, freeze, hand-rolled, hiccup, keyed, lifetime, memoize, paint, react, rebuilds, spell, subscription, task, tenets, virtualise
+**topics:** 200, cache, caching, callback, dom, freeze, hand-rolled, hiccup, keyed, memoize, re-frame, react, rebuilds, spell, subscription, task, tenets, virtualise
 
 - 1. Build view markup in the view, never in the data layer
 - 2. Derive lazily; do not materialise the world and filter afterwards
@@ -3836,7 +3851,7 @@ _save-dc-sources · save dc sources_
 
 _second-opinion-briefs · second opinion briefs_
 
-**topics:** 2026-12-02, brief, character-heals, chat, chatgpt, designs, fenced, github, json, link, linked, owner, pasted, public, reply, reviewer, reviewers, unpushed
+**topics:** accurately, brief, character-heals, chat, chatgpt, designs, fenced, github, json, link, linked, owner, pasted, public, reply, reviewer, reviewers, unpushed
 
 - When to write one
 - Before writing
@@ -3847,7 +3862,7 @@ _second-opinion-briefs · second opinion briefs_
 
 _secrets-in-boot-output · secrets in boot output_
 
-**topics:** 7-bit, aggregator, alerting, banner, blanket, boot, branding, credential, ex-info, find-and-replace, innocuous, leak, log, logs, print, redact, settings-registry-and-boot-report, uri
+**topics:** 7-bit, aggregator, alerting, banner, blanket, boot, branding, credential, ex-info, innocuous, leak, log, logs, parameter, print, redact, settings-registry-and-boot-report, uri
 
 - It was in four places, not one
 - Redact at the boundary, and only what is logged
@@ -3875,7 +3890,7 @@ _settings-registry-and-boot-report · settings registry and boot report_
 
 _share-bundle-dependency-extraction · share bundle dependency extraction_
 
-**topics:** cljc, cljs, closure, def, direct, extractor, index, languages, plugins, recipient, reverse, selections, spell, spell-list, spells, subrace, subs, sweep
+**topics:** cljc, cljs, closure, def, direct, entity, extractor, languages, plugins, recipient, reverse, selections, spell, spell-list, spells, subrace, subs, sweep
 
 - Why this is not trivial
 - The content types (master list)
@@ -3918,6 +3933,14 @@ _share-links · share links_
 - Traps hit building it
 - Checks
 - Discord and long links (owner, 2026-08-12)
+
+## someday-roadmap.md
+
+_someday-roadmap · someday roadmap_
+
+**topics:** 2026-11-09, 2026-11-21, 2026-11-25, 2026-11-26, auth-library-assessment, charred, ci-signal-plan, compressed, decree, demo-content-tier, imminent, near-term, owner, patent, plan-homebrew-generator, roadmap, uncompressed, viewer
+
+- Items
 
 ## source-tagged-keys.md
 
@@ -4065,7 +4088,7 @@ _srd-2024-integration · srd 2024 integration_
 
 _srd-2024-roadmap · srd 2024 roadmap_
 
-**topics:** 2014, 2024, 2024-only, 2026-10-07, 5etools, content, data, edition, editions, monsters, open5e, owner, pdf, spells, srd, srd-2024-coverage, text, trunk
+**topics:** 2014, 2024, 2024-only, 2026-10-07, 5etools, content, data, edition, editions, monsters, open5e, owner, pdf, served, spells, srd, text, trunk
 
 - Long-term goal: a pure SPA
 - How SRD data is loaded
@@ -4120,7 +4143,7 @@ _srd-improvements · srd improvements_
 
 _srd-pdf-as-source-of-record · srd pdf as source of record_
 
-**topics:** 321, 339, carriage, conjuration, delta, dnld, gitea, import, items, name-level, open5e, pdfs, school, spells, srd, srd-2024-intergration, srd-5, srd-ogl
+**topics:** 321, 339, carriage, conjuration, delta, dnld, import, items, name-level, open5e, pdfs, resources, school, spells, srd, srd-2024-intergration, srd-5, srd-ogl
 
 - Extracting
 - Trap 1: the 5.1 text layer is pathological
@@ -4148,7 +4171,7 @@ _srd-vs-plugin-content · srd vs plugin content_
 
 _start-build · start build_
 
-**topics:** 2026-10-30, 2026-11-02, amber, badge, css, disk, file-time, folder, french, lein, outweigh, port, repl, spit, stamp, start, translatable, worktree
+**topics:** 2026-10-30, 2026-11-02, amber, badge, chrome, css, disk, file-time, folder, french, lein, outweigh, port, prefix, repl, stamp, start, worktree
 
 - Regenerating CSS without a second lein process
 
@@ -4202,7 +4225,7 @@ _style-and-branding-audit-prompt · style and branding audit prompt_
 
 _subscribe-diagnosis-techniques · subscribe diagnosis techniques_
 
-**topics:** app-code, approach, atom, cljs, dispatch, function, infinite, inner, loading, namespace, patching, preload, property, recursion, stack, subscribe, trace, warnings
+**topics:** approach, atom, calling, cljs, dispatch, function, infinite, inner, loading, namespace, patching, preload, property, recursion, stack, subscribe, trace, warnings
 
 - The Problem
 - What Doesn't Work
@@ -4344,7 +4367,7 @@ _typed-keys · typed keys_
 
 _unsaved-knowledge-on-prunable-branches · unsaved knowledge on prunable branches_
 
-**topics:** 2026-07-04, 2026-09-12, absent, auth-state-in-app-db, branches, conclusions, knowledge, multi-tab, nine, non-, phrase, prunable, ranked, searching, stringification, tip, triage, unique
+**topics:** 2026-07-04, 2026-09-12, absent, auth-state-in-app-db, blob, branches, conclusions, knowledge, nine, non-, phrase, prunable, ranked, searching, stringification, tip, triage, unique
 
 - The headline: agents/develop holds 70 of the repo's 128 KB docs
 - Why the guard did not catch this
@@ -4359,7 +4382,7 @@ _unsaved-knowledge-on-prunable-branches · unsaved knowledge on prunable branche
 
 _upstream-issues · upstream issues_
 
-**topics:** 2026-11-25, 728, 736, area, batch, changelogs, dev-site, dmv, issue, issues, orcpub, owner, polish, posted, remote, testers, umbrella, upstream
+**topics:** 728, 736, area, batch, changelogs, dev-site, dmv, issue, issues, orcpub, owner, polish, posted, posts, remote, testers, umbrella, upstream
 
 - Words used here
 - Which changes get an issue
