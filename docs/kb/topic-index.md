@@ -2864,7 +2864,7 @@ _open5e-upstream-notes · open5e upstream notes_
 - Where the fixes live
 - Filed upstream (2026-10-08)
 - Markdown in open5e data: match the document you're editing (owner decision, 2026-10-09)
-- SRD data checks: no wording the SRD does not use (owner, 2026-10-12)
+- SRD data checks
 - How the generators read it (2026-10-10)
 - 1. /v2/magicitems/ silently ignores documentkey — verified 2026-10-06
 - 2. Missing upcast data on three spells — verified against the PDFs

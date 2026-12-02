@@ -70,7 +70,9 @@ SRD run-in labels in bold italic as `**_Label._**`. When we add or edit text:
 #995 (its added text uses `*italic*` and two plain-bold labels) is left as it is; it was approved
 as sent.
 
-### SRD data checks: no wording the SRD does not use (owner, 2026-10-12)
+### SRD data checks
+
+No wording the SRD does not use (owner, 2026-10-12).
 
 **SRD text is the SRD's words.** Every text we add to or change in open5e's SRD data, and every
 SRD file we generate, uses the SRD's own wording. A fix changes what is broken (a typo, a hyphen,
