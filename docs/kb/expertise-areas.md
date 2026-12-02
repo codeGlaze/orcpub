@@ -18,6 +18,7 @@ only names them. These were six files in one machine's `~/.claude/expertise/` un
 - Tooling Claude agents need now (review-link fetching) is not deferred to a later row just because the plan bundled it there: say so and offer to build it early (owner, 2026-12-02).
 - New harness ideas go INTO the plan's rows, never beside them (owner + reviewer, 2026-11-30: I proposed three skills as a side project; srd-data was already row 7). Skills only work with row 8's index and row 11's reminders: Nemotron ignores a skill unless it is named.
 - Plan versions are major.minor.revision; a revision only corrects or rewords.
+- **Harness work found in a code-branch chat gets its own chat, never that branch's next step** (owner, 2026-12-02: "did we just drive into the cline plan work? what happened to the roadmap?"). A PR #103 chat filed the hook promotion as a harness-plan row and handed it off ahead of the PDF Options work. Record it in the plan, give the owner a separate prompt for it, and keep the branch's handoff pointing at its own roadmap.
 - Install kits myself; UI toggles and the Cline prompt are the owner's. Never ask for a new VS Code window: Cline moves itself with `cd <wt> && `.
 - Cline alone is the floor: every row must work with Claude absent.
 - Row 6 (2026-12-02): never `git stash` in orcpub-agents to "check HEAD state" (it reverted my uncommitted rewrite; `stash pop` saved it). Use `git show HEAD:<path>` instead.
