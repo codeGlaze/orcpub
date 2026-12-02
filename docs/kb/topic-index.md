@@ -1882,11 +1882,12 @@ _error-handling-import-validation · error handling import validation_
 
 _expertise-chats · expertise chats_
 
-**topics:** 2026-11-08, area, audit, chat, chats, expertise, hook, knowledge, messages, nudge, owner, prints, sessions, tokens, tool, transcript, uncovered, versioned
+**topics:** 2026-11-08, agent, area, chat, chats, expertise, hook, knowledge, messages, nudge, owner, prints, sessions, tokens, tool, transcript, uncovered, versioned
 
 - Where the knowledge goes
 - Loading by area, not by chat (2026-11-08)
 - Auditing a chat for what the expertise file missed
+- Graduating a file that has grown (2026-12-02)
 - What keeps it working
 
 ## extras-definitions.md

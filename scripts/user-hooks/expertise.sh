@@ -9,6 +9,7 @@
 # A file with none of these lines loads only by session, as before.
 # Output past ~9 KB is cut to a short preview by Claude Code, so files that would overflow it are
 # named instead of printed, with the command to read them.
+# EXPERTISE_PATHS=1 prints only the fitting files, one "<bytes> <path>" per line (expertise-nudge.sh).
 exec python3 -c '
 import json, re, subprocess, sys, glob, os
 try:
@@ -53,6 +54,10 @@ for path in sorted(glob.glob(os.path.expanduser("~/.claude/expertise/*.md"))):
     if why:
         hits.append((path, why, text))
 
+if os.environ.get("EXPERTISE_PATHS") == "1":
+    for path, why, text in hits:
+        print(len(text.encode()), path)
+    sys.exit(0)
 BUDGET = 9000
 rank = {"this": 0, "branch": 1, "folder": 2, "always": 3}
 hits.sort(key=lambda h: rank.get(h[1].split(" ")[0], 1))

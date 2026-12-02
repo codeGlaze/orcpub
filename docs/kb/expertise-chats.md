@@ -52,6 +52,24 @@ full and found 16 gaps and 4 stale entries. Ask the auditor to list everything n
 judging importance; the owner prunes. The first audit (owner's messages only, four months, before
 this script) cost 215k tokens.
 
+## Graduating a file that has grown (2026-12-02)
+
+`expertise.sh` prints fitting files only while their total stays under about 9 KB; past that a
+file is named with "read it now with cat", and an agent that skips the `cat` starts without it.
+So a covered file over 8 KB makes the hourly nudge add a second message naming it. The agent that
+gets it (it has the context; a cold summariser would not know what is load-bearing):
+
+1. Picks entries that are closed or stable: finished rows, settled decisions, traps that belong to
+   one tool or page.
+2. Moves each **word for word** into the KB page it belongs to on agents/develop (a new page only
+   when none fits, linked from `docs/kb/README.md`), and leaves a one-line pointer in the file.
+3. Checks the move with `scripts/check-claims.py`: one `quote` check per moved line at the pushed
+   commit, all VERIFIED.
+4. Keeps in the file: the header lines, "Start here", owner corrections still in force, live traps.
+
+Never summarise: each trap cost a round, and a summary drops the detail that made it one.
+Graduated knowledge is also seen by every agent and harness; the expertise file is on one machine.
+
 ## What keeps it working
 
 - `expertise.sh` (above) and `expertise-nudge.sh` (Stop, at most once an hour per session). The
