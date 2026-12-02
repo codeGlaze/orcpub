@@ -163,3 +163,10 @@ one.
 - [verification-discipline.md](verification-discipline.md) -- how to measure a claim like
   this instead of arguing it.
 - [README.md](README.md) -- KB index.
+
+## Notes folded from the PDF export and player-UI work (2026-11)
+
+- A `(fn ...)` made in a render and used as `[f ...]` is a new component type each render: it
+  remounts and drops r/atom state (open ? help). Call it as `(f ...)`. Same family: inline `arg-fn`
+  to the memoized `make-arg-event-handler` grows its cache (CodeRabbit on #84).
+- **Reagent trap:** an atom dereffed inside a lazy `for` in a component is not tracked, so clicking a toggle does nothing (What's New "Show all"). Deref at the top of the component in a `let`. Caught only by measuring the name count before/after the click in the running app.

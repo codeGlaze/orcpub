@@ -62,6 +62,9 @@ fingerprint. Follow-up the same day: the wait, with the transactor paused 25 s m
 - The transactor zip bundles its own Netty (4.1.131 in 1.0.7745). `project.clj`'s `:managed-dependencies` pin Netty only for the app's peer.
 - The live site stores Datomic in Postgres (`plan-lookup-indexes.md`); `./run --backup` handles both storages (next section).
 - Test trap: a check that compares two fingerprints must fail when either is empty. A script that sent the peer's errors to /dev/null reported two blank results as "same data".
+- Datomic 1.0.7745's transactor refuses `protocol=sql` without `sql-driver-class=org.postgresql.Driver`
+  (1.0.7482 apparently ran without it). A server-side `transactor.properties` that lacks it fails: the
+  app's "Error in component :conn" is only the symptom, so read the transactor log first.
 
 ## Postgres storage and monthly rotation (2026-11-18, #89)
 

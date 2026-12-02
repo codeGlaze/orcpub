@@ -257,6 +257,13 @@ Newest last. Date, ruling, and what it replaced.
 - Chrome offers to translate the site from French because of "5e": leave it (owner: "stupid, but
   harmless"; every fix failed). "D&D 5e" stays as text for search engines.
 
+## Site footer (owner, 2026-11-17)
+
+- The owner liked labelled groups (Help / Support / Legal + a muted legal band) for structure but
+  rejected one-link-per-line lists as wasting space; compact variants C (label + inline row) and D
+  (two across) are on https://claude.ai/artifact/GcDnqKt9tp85UmG2Ef7F4K.
+- The footer needs ~990px for DMV's full link set on one line; the one-line breakpoint is 1100px.
+
 ## Owner's notes (recorded 2026-11-01)
 
 - No emojis on the live site; use purposely chosen colourized SVG icons (2026-09-06).
@@ -299,3 +306,17 @@ press Tab until `document.activeElement` matches, then read the computed outline
   (selected, not, both themes).
 - `portrait_test` treats any map literal with a `:style` key in `portrait.cljs` as inline CSS: build
   such maps with `assoc`.
+
+## Notes folded from the PDF export and player-UI work (2026-11)
+
+- **Badges: reuse the site's.** A new filled green badge was "too loud"; the "Active" tag reuses
+  `.share-pill.share-pill-shared` (restated under `.pl-root.light-theme` for the drawer). Before
+  styling any small status, look for `.share-pill-*` / `.lib-badge-*` first. **Check every state a
+  piece can appear in** (selected and not, both themes) before sending: the pill on the amber
+  selected tab clashed and the owner asked "did you bother to use your design systems?".
+- **Owner correction, 2026-11-13 : "not even semi-professional" layout.** I dropped the support icons into the What's New footer beside the existing version text without laying the row out: the version floated between unrelated groups and the icons were centred over their words, off the label's left edge. While wrapping a release, every new UI piece gets an intentional layout before it is shown: decide the clusters, the shared edges and the shared axis, then MEASURE them in the running app (boundingBox: equal left x, equal centre y) before sending a screenshot. Fix used: the footer holds two clusters only (support | Got it), the version moved to the header beside the eyebrow on one baseline, icons inline with their words.
+- **Footer alignment, 2026-11-13 , three owner corrections in a row:** measure the WHOLE row in one script (each column's top, each line's left edge, and the legal block's top with and without the new element) before showing anything; fixing one edge per build cost three rebuilds. Traps: `.m-l-5` and other utility margins are `!important`, so a nested override loses (change the class instead); a taller middle column pushes the legal block down (support links never displace legal text).
+- Trap: .roll-button has min-width 68px (styles/core.clj ~2596); in a table cell it keeps a column wide even with short text. Phones override it with min-width 0 for ability scores (core.clj:1734).
+- (2026-11-24) Owner correction: a spell row is the digital version of the paper sheet's quick-view list; the spell's details are in the opened row, so "the row says nothing" was wrong. Research the existing UI before calling something missing.
+- (2026-11-24) My "rest button covers the last spell row" came from an element-cropped screenshot; scrolled to the end, the list clears it. The real overlap was the footer's version link and icon credits (fixed: padding under .content:has(> .site-footer) when .rest-fab-slot exists). Measure with elementsFromPoint at max scroll before claiming an overlap.
+- (2026-11-26) Codex as second opinion reads raw.githubusercontent.com, which caches (it quoted plan text one revision old) and can't run git (no history or churn). Give it pushed refs and expect stale reads; check its claims against the tree before accepting. Trap I shipped: role="tab" with tabIndex 0 on every tab, Enter and Space only, is a partial WAI-ARIA tabs pattern. The full one needs roving tabindex (only the selected tab is 0), Left/Right/Home/End, and aria-controls to a tabpanel.

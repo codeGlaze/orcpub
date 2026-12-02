@@ -107,6 +107,10 @@ them from `/dnd/5e/portrait-artists` when a portrait is shown.
   only counts `APP_*` settings. Check after a deploy:
   `curl -s <site>/ | grep -o '"dev-tip":"[^"]*"'`.
 
+- Owner (2026-11-16): "I thought we were dealing with the branding fork layer this whole time". I
+  talked about .env pre-fills and DMV defaults without first saying that BOTH copies of branding.clj
+  read social links from env only. State the current mechanism plainly before proposing a change to it.
+
 ## The landing page's pill row (owner, 2026-11-16)
 
 - What's New ranks above the two support links by shape, not size: `.support-pill-whats-new`, an amber

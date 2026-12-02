@@ -222,3 +222,10 @@ change the class, not a nested override. Support links never displace legal text
 
 Vanilla JS (`resources/public/js/cookies.js`), loaded server-side in `index.clj`.
 NOT a CLJS component. Forks customize by replacing `cookies.js`.
+
+## Notes folded from the PDF export and player-UI work (2026-11)
+
+- **Patron credits (owner, 2026-11-12):** Thanks tab in What's New, names pasted as markdown (## tier headings optional); never paste the Patreon CSV (emails, public repo). Public Patreon page shows no tiers (JS-loaded). Owner asked for explicit wording and a separate "tip the developer" link beside Patreon (server); open questions: wording, tip platform, names in fork branding vs whats_new.cljc.
+- **Patron credits design (owner, 2026-11-12, ):** must be a fork stub like all DMV customization (public repo: hook returns nil, tab hidden; DMV override reads a markdown credits file from config; later an opt-in list from accounts already carrying :patron/:patron-tier via fork/user_data.clj). Funding is NOT text links: owner wants labelled tiles, "Support the server" + Patreon button, "Support the dev" + Buy Me a Coffee button. Trap: nowrap button text in a 1fr/1fr grid makes tiles unequal; use minmax(0,1fr).
+- **Patron credits, owner's wording rule:** "AI stink" wording rejected ("paid for by patrons... keeping it online"); owner's line: "The server is supported by patrons on Patreon. Thank you for helping keep our lights on!" Write thanks like a person would.
+- **Patron credits format trap:** there are no comment lines: any line starting with `#` is a tier heading (dropped when it has no names). Example file for testing lives only in scratch, never under resources/public in a commit.

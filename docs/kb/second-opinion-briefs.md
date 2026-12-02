@@ -63,6 +63,9 @@ it into the other model. Open the reply with the audience line.
   `#octane-conversation-transcript` (the reply in `source.dil.fallbackMarkdown`), so reading the
   page's text gets only the frame, and WebFetch gets a stub. A page under 1000 characters is refused,
   not saved. When ChatGPT changes the page, fix the script, not the workflow.
+- **Before calling a site blocked,** grep `page.content()` for a phrase you expect. A frame-only
+  text read looked like bot blocking, but the chat was in the HTML all along (the owner had to push
+  twice, 2026-12-02). Use `fetch-share.js`; never re-write a scraper.
 - **Improve the tooling as you go.** An agent that finds a faster or more reliable way to fetch,
   read or check a review may change `fetch-share.js` or this page, with a commit saying what it
   measured; no owner's yes needed (owner, 2026-12-02).
@@ -75,3 +78,5 @@ it into the other model. Open the reply with the audience line.
   step with its subscription; true, but the function had no callers.
 - Report to the owner which findings held, which did not and why, then the plan. Batch review
   rounds: one per design, not one per step.
+- Owner pattern on review rounds: he wants the plan with knock-on effects, then a Sonnet second-opinion
+  agent on it, before any fix. Offer both up front instead of waiting to be asked.

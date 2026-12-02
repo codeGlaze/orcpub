@@ -216,3 +216,10 @@ Dead code: `default-input-style` 99 (5 lines). Corrected 2026-11-27: `validation
 7. Selects: `builder_fields/dropdown` (typed values, de-dup) against raw `[:select.builder-option.builder-option-dropdown ...]` at views 4637, 9066, 10325, character_builder 338 and 364, and `comps/selection` 78 and `selection-adder` 58 (C; I for whether each can use `dropdown`). Differences: placeholder row, auto width, form-button class. Survivor: `dropdown` (moves to components.cljc, since `comps/selection` and `selection-adder` already live there) with `:placeholder`, `:class-name`, `:reset?` options. 8 call sites in app code (C count), `comps/selection` has 0 live uses outside its def (I, grep pattern broad).
 8. `event-value` (builder_fields 8) against `(.. e -target -value)` written out: 22 in views, 8 in character_builder, 10 in auth, 4 in inventory, 4 in reference, 2 in components (C). Move `event-value` to components.cljc and replace; mechanical, 50 sites, 0 behaviour change.
 9. Modals: no shared modal exists. `deletion-modal-with` 10190, conflict_resolution `*-modal` (303, 450, 539) and views `confirm` overlay (`loading-style` 637, 648-660) each draw their own overlay and button row (I; not read in full). A `comps/modal [{:title :body :buttons}]` is a candidate; check before proposing.
+
+## Notes folded from the PDF export and player-UI work (2026-11)
+
+- **Trap: moving a shared fn breaks callers merged in later.** I removed `views/make-arg-event-handler`
+  (moved to comps); #83's `views/reference.cljs`, merged after, still called `views/...` -> the
+  Spells/Monsters/Items search boxes broke. Only a fig "Use of undeclared Var" warning showed it.
+  After merging integration, grep the build log for "undeclared Var" before calling it clean.

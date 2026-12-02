@@ -254,3 +254,10 @@ and falls back to the shell only when `.env` has none: the opposite of Compose a
 writes files every later start uses, and `start.sh` and `config.clj` read `/run/secrets` before the
 environment, so `.env` first keeps them reproducible. It warns when the shell holds a different value,
 naming the variable and saying `.env` was used (owner, 2026-11-18, #89).
+
+Owner correction (2026-11-18): "no recorded reason, nothing missed" read as dismissing his question.
+When asked "what is the argument?", build the strongest case first (here: `--secrets` writes durable
+files, so `.env`-first keeps them reproducible), then recommend. `read_passwords` warns per differing
+var and never prints values; test it by sed-extracting `read_env_val` + `read_passwords` into a file
+and sourcing it with stub info/warn/error. `run` is a heavy-Docker path: a push touching it runs
+about 20 minutes of Docker checks.

@@ -91,3 +91,7 @@ git show <that commit>:<file> | grep -F '<a removed line>'
 
 At the fold: every line in the folded section cites its issue, or has been checked and needs none.
 Draft any missing issues then.
+
+## Notes folded from the PDF export and player-UI work (2026-11)
+
+- Owner questioned lumping fixes under umbrella issues (#728/#729). Proposed test: a bug a player on upstream can hit today, or a change people search for, gets its own issue; small polish stays under the area umbrella; anything built and fixed within an unreleased update gets no issue. Each item must be checked against upstream code before drafting. Awaiting owner's yes.

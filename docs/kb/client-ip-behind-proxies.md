@@ -34,3 +34,7 @@ ranges + `real_ip_header CF-Connecting-IP`) and pass it in `X-Real-IP`, then tru
 from the proxy network. Deployments without Cloudflare (self-hosters) need the plain nginx case.
 The security log (`security/audit!`, below) records both `ip=` (`:remote-addr`) and `fwd=`
 (`X-Forwarded-For`) meanwhile.
+
+Current reading (owner's deployment notes): the first `X-Forwarded-For` entry is the client; nginx's
+`X-Real-IP` is the Cloudflare edge. `TRUSTED_PROXIES` is empty by default; the admin still owes the
+Traefik and Docker addresses.

@@ -31,6 +31,13 @@ Markers: **VERIFIED** = read from code + test-backed. All cljs paths are in `spe
 | **Spell lists** | `(merge-with merge-spell-lists …)` = `merge-with concat` (`:1277`, `:1253`) | **COEXIST** — keys merged, lists concatenated |
 | **Import** | `detect-duplicate-keys` → `find-key-conflicts` (`import_validation.cljs:1120/1097`) → `:internal-conflicts` (within the import) + `:external-conflicts` (vs existing); `import-plugin` shows a resolution modal (`events.cljs:3878`) | **CAUGHT** — rename / skip / replace, not a silent merge |
 
+**Overrides are by key** (2026-11-10): `::spells5e/spells` is a sorted set by `compare-keys`, homebrew
+first, so a homebrew entry with an SRD entry's key replaces it, and the last-loaded source wins
+a shared key. Other content types resolve overrides in their own subscriptions: check each.
+
+**Same name, different key is normal** (packs repeat names). Anything keyed by name breaks:
+React rows, expanded state, maps. Key by `:key`.
+
 ## Why the override is "plugin wins" (the load-bearing semantics) — VERIFIED by test
 `(into (sorted-set-by key-cmp) coll)` adds elements left-to-right; when a new element compares **equal**
 (same key) to one already present, `conj` on a set is a **no-op** — the element already in the set

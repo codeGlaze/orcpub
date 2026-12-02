@@ -1126,3 +1126,22 @@ so the suite fails rather than lies.
 - Find card pages with PDFTextStripper (fronts "Page 1", backs "Page 1 (reverse)").
 - The harness export adds a spell page only when the sheet names a `:spellcasting-class-1`.
 - Harness edits: assert each anchor occurs once.
+
+## Notes folded from the PDF export and player-UI work (2026-11)
+
+- Spell cards: item cards' `item-charges` rule (pdf/cards.clj) is the reusable "uses" drawing.
+- **Show designs as renders, not ASCII** (owner: the PDF mock "is more successful than your
+  text-only example"). Every list line carries the spell level; "at will" includes levelled spells
+  (invocations, Deep Gnome, items, Spell Mastery). Owner thought spell cards were punched up with
+  the item cards: check by rendering both before assuming.
+- Item cards were redesigned (frame, diamonds, CHARGES circles); spell cards were not - the owner
+  remembered right. New card designs should borrow the item-card frame and its charge circles.
+  Card pages: find them with PDFTextStripper (fronts "Page 1", backs "Page 1 (reverse)"); a
+  "did not fit" page 0 in a mock means the mock's data broke something - check before trusting.
+- **Cards: space first** (owner, 2026-11-12: "nice but waste a lot of space"). Measure fit before
+  designing: today 59% of SRD spells fit the front (78 pt header, 8 pt); every 10 pt of header
+  costs ~2-3%. Target a ~40-50 pt header, 7-7.5 pt text.
+- **"This one works best" = a base, not a reversal** (owner, 2026-11-12: "No. No. That works as a
+  base PLUS the changes I mentioned"). Praise for a render keeps every change already asked for;
+  never drop pending requests (here: uses on the subheading line, no count) because a new shot
+  was liked.

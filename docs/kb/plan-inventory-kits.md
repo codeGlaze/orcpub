@@ -448,3 +448,15 @@ and `kit-icon-workbench.html`, the page as the owner used it).
   outline on All items or after a pick. Grey is what reads disabled, not fading (owner). The centred
   "+" is settled; only its line colour and weight get tuned.
 - Mockups and shots: https://claude.ai/artifact/GZmCBChWwZMNS5aQCmnt1N
+
+## Owner corrections and traps carried from the area notes (2026-11)
+
+- "Buy" is wrong until coins are wired: say "Add". Designer copy: Re-bundle / Unbundled.
+- The owner reviews design from a dedicated designer agent's zip handoffs; their copy section is
+  final, but the owner's later decisions win (Packs preset over the designer's picker).
+- `for` cannot start with `:let`; garden has no `f-s-13`; a pseudo-element row breaks a table.
+- `equipment-map` shadows group keys (`:holy-symbol`) with plain items: use `equipment5e/groups`.
+- The builder's sheet preview has no id: never infer "builder" from nil id.
+- Owner (2026-11-16): "your Add a kit is grey" meant FIX THE GREY, not remove the icon tile. I replaced
+  the tile with the small header link and he asked why desktop's "cool icon button" became "a small orange
+  link". Read a complaint about a control's look as a request to restyle it, not delete it; ask if unsure.

@@ -8,8 +8,10 @@ handoff records state; the value is the owner's corrections, failed approaches a
 
 - **How to work with the owner** (corrections that apply to every task): `AGENTS.md`, "Working with
   the owner". Every agent loads it, including cloud sessions, which have no user-level hooks.
-- **An area's knowledge** (release and DMV, say): `~/.claude/expertise/<area>.md`, under about 8 KB,
-  pointing at KB pages for detail. Shared findings go in the KB, not there.
+- **An area's knowledge** (release and DMV, say): its section of
+  [expertise-areas.md](expertise-areas.md), under 2.5 KB, pointing at KB pages for detail. Until
+  2026-12-02 these were files in one machine's `~/.claude/expertise/`; harness row 15 folded them
+  into the KB, so every machine and harness sees them.
 - **Everything else stays searchable:** transcripts remain in `~/.claude/projects/`, and
   `~/.claude/hooks/chat-search.py 'REGEX'` searches them, tool output included. Search before
   re-asking the owner.
@@ -17,20 +19,20 @@ handoff records state; the value is the owner's corrections, failed approaches a
 ## Loading by area, not by chat (2026-11-08)
 
 `.claude/hooks/expertise.sh` (SessionStart, registered in `.claude/settings.json` on agents/develop)
-prints every expertise file whose header matches the session. Header lines, before the first `#`:
+prints every section of [expertise-areas.md](expertise-areas.md) whose match lines fit the session,
+read from agents/develop (`git show`, so it works on any branch):
 
 | Line | Loads in |
 |------|----------|
-| `session: <id>` | that chat (several lines allowed: every chat that added to the file) |
 | `branches: <regex>` | any chat on a matching branch |
 | `dirs: <regex>` | any chat in a matching worktree folder |
 | `always: yes` | every chat |
 
-When a file matches, it also prints the session's folder and branch; when none does it prints
+When an area matches, it also prints the session's folder and branch; when none does it prints
 nothing, so silence does not mean the hook failed. A chat started in the main checkout (detached,
-no branch) matches only `session:` and `always:` lines, whatever worktree it then works in. **Hook output is cut to a short preview somewhere
+no branch) matches by folder name (`orcpub`) and `always:` only, whatever worktree it then works in. **Hook output is cut to a short preview somewhere
 near 10 KB** (measured once, 2026-11), so the hook prints matches up to about 9 KB, most specific
-first, and names the rest with a `cat` command instead of letting them be cut silently. Before
+first, and names the rest with a `git show` command instead of letting them be cut silently. Before
 2026-11-08 it matched `session:` only, so a new chat in the same area started with nothing; that is
 why long chats kept being resumed.
 
@@ -68,6 +70,9 @@ gets it (it has the context; a cold summariser would not know what is load-beari
 4. Keeps in the file: the header lines, "Start here", owner corrections still in force, live traps.
 
 Never summarise: each trap cost a round, and a summary drops the detail that made it one.
+
+- For check-claims quotes over moved text, quote the target file's own link form (`](docs/kb/` at
+  root, `](` inside docs/kb/), or the quote reads MISMATCH.
 Graduated knowledge is also seen by every agent and harness; the expertise file is on one machine.
 
 ## What keeps it working
@@ -78,6 +83,11 @@ Graduated knowledge is also seen by every agent and harness; the expertise file 
   `.claude/hooks/` on agents/develop with `handoff-nudge.sh` (Stop: past 150k tokens of context,
   asks for a handoff and a fresh chat), registered in `.claude/settings.json`, so `agent-setup.sh`
   puts them in every worktree. No agent has to choose to use them, and none installs them by hand.
+- Transcript size is not context size (2026-12-01): a 3.6 MB transcript carried 97k tokens after a
+  summary; the file never shrinks, so a byte nudge nags forever. Measure the last reply's
+  `usage` (input + cache_read + cache_creation; jq is installed). `handoff-nudge.sh` counts tokens
+  (it was bytes until 2026-12-01). Measure whether chats get handed off sooner before changing it.
+- `handoff-nudge.sh` uses stderr + exit 2: VS Code never shows systemMessage.
 - **Until 2026-11-10 the nudge fired only for sessions already named in a file** (`session:`
   lines), so a chat in an area with no file was never asked to start one: a day of homebrew and
   reference-list work went unrecorded until the owner noticed. That is why it now asks uncovered

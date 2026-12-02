@@ -148,3 +148,8 @@ entity-options-architecture.md. The deep check runs in three places:
 - [fail-soft-rendering.md](fail-soft-rendering.md): the error boundaries this builds on
 - [entity-options-architecture.md](entity-options-architecture.md): load order, and the
   template cache
+
+## Notes folded from the PDF export and player-UI work (2026-11)
+
+- Homebrew load/view/save/re-import never duplicates (probes `scripts/e2e/probe-homebrew-dups.js`,
+  `probe-reimport.js`, untracked); renamed copies come from Copy/Move or a rename choice.

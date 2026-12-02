@@ -128,3 +128,13 @@ so.
 
 Pinned by four cljs tests and `test/e2e/source-key-tag.js` (placeholder not stored → typed tag
 normalizes → next key carries it → the first key stays put).
+
+## How the tag and the duplicate check work (2026-11-10)
+
+- **A source's tag:** the stored `:abbreviation` on the source if an author set one in My
+  Content (`::e5/set-source-abbreviation`), else `common/source-abbreviation` of the name
+  (first and last letter of each word, plus an override table: dflt, UA, PHB, DMG, MM). Nothing
+  is stored at import. New keys are minted with it (`address-for`, events.cljs). Kept that way
+  on purpose (owner, 2026-11-10): the tag follows a renamed source until someone chooses one.
+- **The duplicate check is on keys, not tags:** a save refuses a taken key (`:occupied`,
+  `:elsewhere`, `:ambiguous`). Two sources can derive the same tag; only rare names do.

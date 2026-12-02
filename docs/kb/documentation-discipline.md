@@ -371,3 +371,11 @@ While fixing that: `CLAUDE.md` had been telling every agent that browser e2e liv
 with `lib.js` holding the shared helpers — and `test/browser/` is the older parallel one. **The one
 file every agent reads was pointing them at the wrong directory**, which is a good measure of how
 easily a guaranteed-context file goes stale.
+
+## Notes folded from the PDF export and player-UI work (2026-11)
+
+- **One claim per item in a summary.** "The other two fixes ... The code was right" read as both
+  being right; the owner asked "the cache code was right?". A caveat that applies to one item goes
+  on that item's own line, and a review reply says whether the comment found a real bug.
+- **Name a bug by its mechanism, not the example.** I called the cantrip-slots note a cleric bug; owner: "clerics aren't the only ones with cantrips", then "what about feats, items, races?". Say who is affected (every source that reaches the code path) the first time.
+- (2026-11-19) Owner: prompts for other sessions must be ONE line; facts already in the repo and rules already in AGENTS.md are not repeated ("wtf is that giant block"). Say why a merge is needed (gh: #89 mergeable_state dirty) before telling another branch to merge.

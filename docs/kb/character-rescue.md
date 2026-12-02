@@ -389,3 +389,15 @@ Browser-only characters: the same bar and repair page, run from the browser's ow
 
 - 2026-10-06: the three open questions (storage, auth, builder id) settled by test; see the table
   at the top.
+
+## Notes folded from the PDF export and player-UI work (2026-11)
+
+- #295 CONFIRMED live (2026-11-25 rerun): Long Rest dissocs ::char5e/current-hit-points (absent = max), autosave POSTs 200, but the server keeps the old value. Cause: routes.clj `update-character` retracts only sub-entities whose ids vanished (`entity/db-ids` difference); a plain attribute dropped from an entity that keeps its id is never retracted. Same code upstream. Any "clear a field by dissoc" has the same bug.
+- (2026-11-25) Correction to the #295 notes: spell slots-used is a ref, so a rest resets slots correctly. Only plain values (current HP, maybe the features-used unit sets) are affected. The owner pushed back twice: "over-engineered", then "is it really that broad?". Once the design was explained ("nothing saved = baseline"), the server fix fits it, and that choice is back with the owner. The branch name is still open (`fix/rest-resets-not-saved` or `fix/cleared-values-not-saved`).
+- (2026-11-25) Owner correction: "why haven't you tested the other props" after rounds of "probably". Test before claiming scope. A JVM test through `do-save-character` with a `from-strict`/`to-strict` round trip settled it in two minutes (reuses features_used_save_test `with-conn`). Real results: HP, XP and a single unticked slot are lost; feature ticks and prepared spells work, because `update-values-from-strict` drops their ids so the record is replaced whole. Codex and I had both claimed feature ticks were broken; that came from reading the schema without the client's conversions. The server-side version check (`:db/cas` on ::se/version) is on unmerged feature/character-rescue; the client half has been on integration since 0d0ace873.
+- (2026-11-25) #295 fix on feature/character-rescue. Traps hit:
+  - A JVM test that round-trips `from-strict`/`to-strict` loses `::se/summary`, because the real client rebuilds and sends it on every save (events.cljs `make-summary`). Without it, the id diff retracts the summary and an "unrelated save" test fails for the wrong reason.
+  - In a removal walk over pulled entities, a card-one ref is a map; treating it as a collection emits retracts of MapEntries, which Datomic reads as lookup refs ("lookup-ref-attr-not-unique").
+  - The research tests r8 and r10 pinned "unversioned save still wins"; they were changed with the rule.
+  - Fail-first for a pure fn: give it the old logic first (blank HP parsed to NaN), see the test fail, then write the real body.
+- (2026-11-27) Data View suites need ledger.js (lein cljs:ledger); run.sh never built it, so a fresh worktree times out on an empty Data View page (rows:0). Build it first until run.sh's Needs: ledger lands (toolbox step 4).

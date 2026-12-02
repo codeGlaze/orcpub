@@ -102,6 +102,9 @@ Every run ends with one line:
 only: …"), so an inside-the-app pass cannot be mistaken for the site working. A suite with no
 result line counts as `FAIL`.
 
+`run.sh`'s `checks=` on a FAIL run counts passing checks only; compare the PASS/FAIL line lists, not
+the totals, before suspecting skipped checks.
+
 Landed on integration 2026-10-03 as PR #42 (`a3f23939`); shared servers and the header fixes in PR #43; parallel tests and opt-in probes in PR #44; build during server boot in PR #45. The standing checkout for integration
 runs is the `orcpub-int` worktree, detached at `origin/integration`; builds there are incremental.
 
@@ -177,6 +180,9 @@ tested the other worktree's server (fixed on `fix/pdf-export`). Write new suites
   finds (`f990b24af`, on its way to `integration` with `fix/item-stable-identity`). A What's New
   backdrop in a failure's call log means suppression missed: check which copy the suite loaded.
 
+- **More git-ignored files a fresh worktree misses:** `profiles.clj` (the licensed portrait art path),
+  `deploy/homebrew/*.orcbrew` paks and `.test-users`. Symlink them from the main checkout (copy `.env`).
+
 ## Known failures
 
 None as of 2026-10-04. `chunked_parse_spike` was archived to `test/browser/spikes/` (`b72e4c3e`):
@@ -246,3 +252,10 @@ pass or fail, they print counts and save screenshots. Copy one into a code branc
 
 Related: [account-flows.md](account-flows.md) (the stale-artifact asymmetry),
 [e2e-logged-in-sessions.md](e2e-logged-in-sessions.md), [agent-hooks.md](agent-hooks.md).
+
+## Notes folded from the PDF export and player-UI work (2026-11)
+
+- `run.sh` finds `scripts/e2e/` suites by bare name, but `test/browser/` suites need their path
+  (`run.sh test/browser/portrait_tab_e2e.js`), or it stops with "no such suite".
+- **"The local site is slow" (2026-11-18):** check what serves 8890 before blaming code: `ps` for `fig:watch` vs `lein run`, and `curl -s localhost:8890/js/compiled/orcpub.js | wc -c`. About 1 KB means a development build loading about 380 files, slow on a cold load with late styles. Also check `vmstat` swap: the 7 GB laptop swaps with two JVMs plus Datomic.
+- Probe trap: `lein e2e-server` doesn't seed users (401 on the seeded login). Use `scripts/e2e/server.sh start` with E2E_PORT=8893 CSP_POLICY=none. Builder Save selector still unknown (neither `[title="Save"]` nor `.header-tab` "Save").

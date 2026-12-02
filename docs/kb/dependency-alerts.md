@@ -89,3 +89,10 @@ an email address. `.personal-data-allow` lists that one address, with its reason
 
 `develop` went from 83 open alerts (3 critical, 33 high) to 7: 0 critical, 3 high (Jetty request smuggling, Jetty Digest auth, H2 console; all accepted in `osv-scanner.toml`), 3 medium and 1 low (Jetty 11, JLine). The Jetty and JLine ones are what #92 (`upgrade/pedestal-jetty12`) removes; H2 stays with Datomic.
 
+## Notes folded from the PDF export and player-UI work (2026-11)
+
+- Jetty is used directly (pedestal.jetty, system.clj GzipHandler); its pins in project.clj :managed-dependencies.
+- Check with `lein deps :tree` in a scratch worktree, not by reading pins.
+- Owner: wants buddy updated (security nervousness); nimbus replacement explained, not approved.
+- (2026-11-19) Owner lost track of what was retired/replaced across many dependency turns: after several library decisions, give ONE table (library, job, what happened, why, effect) instead of piecemeal answers.
+- Only buddy brings Bouncy Castle, cheshire, scrypt, clout/instaparse (lein deps :why). Nimbus has no required runtime deps.

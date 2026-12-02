@@ -124,3 +124,8 @@ Only change: links made relative to this folder. When an item starts, its branch
   are generated variants (`expand-weapon`, `expand-armor`). The full copy needs effects as data
   both the game and the builder read. Start from `::mi/edit-custom-item` (`events.cljs`); drop
   `:db/id` and `::mi/owner`.
+
+## Notes folded from the PDF export and player-UI work (2026-11)
+
+- (2026-11-25) Where a roll's result shows: every sheet roll button (`roll-button`, views.cljs ~2078; spells, weapons, skills, saves) reports through the site-wide `:show-message` banner (events.cljs ~4216, 5 s TTL, ONE slot so a second roll replaces the first), drawn in the sticky page header (`header`, views.cljs ~656), left-aligned, `fit-content`. On desktop a spell's Mod. button at the far right puts the result ~1,400 px away in the top-left. The owner flagged it (screenshot, Guiding Bolt). The existing fixed, trigger-anchored building block is `.srd-preview` (styles/core.clj ~315). BUT weapons already route through `:on-roll` to `weapon-roll-result` (views.cljs ~3192: bottom sheet on phone, a 380px card bottom-right on desktop, attack, damage, crit, turn total; styles/weapons.clj ~253). Only roll-buttons without `:on-roll` (spells, skills, saves) fall back to the header banner. The fix is to reuse that sheet (spell-rolls.edn has each spell's dice), not a new popup. A design choice: mockup first.
+- (2026-11-25) Before calling a roadmap step new, check `feature/srd-pipeline` and `srd52/develop`: integration already fetches rules, conditions and spell-rolls as static EDN on first use; srd-pipeline's only unmerged commit is weapons and armor from generated data (`96925ceeb`). `git cherry origin/integration <branch>` shows what really remains.

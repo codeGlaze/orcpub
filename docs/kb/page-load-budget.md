@@ -76,3 +76,8 @@ What really went wrong was the check:
   quietly checks a booted app. Use `APP_BUNDLE` from `test/e2e/lib.js` (a pathname match). Three
   Data View suites and `boot_rescue_e2e.js` had the glob; their "never requested" counts read 0
   because nothing matched, not because nothing was asked for.
+
+## Notes folded from the PDF export and player-UI work (2026-11)
+
+- **Don't estimate, measure.** I claimed dropping cljs.pprint saves ~24 KB compressed; measured 255
+  bytes ("How?!"). Size by source map first.

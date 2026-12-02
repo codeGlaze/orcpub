@@ -247,3 +247,8 @@ fixtures used while building were all resolved in the clean branch:
 One perf fix worth noting: `guarded-feature-list` originally ran `render-coll` twice
 on the happy path (once to probe for a throw, once to return). It now renders once
 and reuses the realized result, so only the error path pays the isolation cost.
+
+## Notes folded from the PDF export and player-UI work (2026-11)
+
+- (2026-11-24) Owner, angry: an SRD control must NEVER vanish because of homebrew; "can't inspect the homebrew" is not an answer. Class drop-down vanished on Gitea dev build (Barbarian -> Wizard, desktop). Not reproduced in 3 tries (no homebrew; all-content(2)+MegaPak UA imported then reloaded; Chrome and Firefox). Root fragility found: character_builder.cljs class-levels-selector draws class rows from ::char5e/levels, a character-sub of the BUILT character (subs.cljs ~1120), not the stored picks; screenshot shows Level 0 + "select at least 1", i.e. the build had no class, so the row and its select vanish. Import in a probe by dispatching [::e5/import-plugin name text] (My Content has no file input signed out). Only ~2.16M chars of library reached localStorage after importing all-content(2) + MegaPak UA: check the storage ceiling.
+- Class drop-down vanishing REPRODUCED by a picked class absent from content (:no-such-class): fixed on fix/class-picker-from-picks (#97) by drawing rows from stored picks (class-rows). test/browser/class_picker_e2e.js must click the Class / Level page first (builder opens on Race).

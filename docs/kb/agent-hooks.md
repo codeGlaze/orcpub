@@ -72,6 +72,11 @@ or when `stop_hook_active` is set).
 lines with `comment_discipline_test`'s pattern. It runs in every worktree, because `core.hooksPath`
 is shared by the clone.
 
+## KB commits on agents/develop
+
+Run `bash docs/kb/tools/topic-index.sh` BEFORE committing a changed KB page, or pre-commit blocks it
+("topic-index.md is out of date"); a push after a blocked commit sends nothing.
+
 ## Why it is built this way
 
 By 2026-09-30 four separate things were arming hooks, each written without seeing the others:

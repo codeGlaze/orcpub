@@ -25,7 +25,7 @@ every section heading it contains.
 
 _DATOMIC_JAVA21_TEST_RESULTS · DATOMIC_JAVA21_TEST_RESULTS_
 
-**topics:** 5703, activemq, artemis, connection, connections, datomic, free, https, java, peer, peer-to-transactor, pro, releases-pro, ssl, successfully, tls, transactor, unit
+**topics:** 5703, activemq, apache, artemis, connection, connections, datomic, free, https, java, peer, peer-to-transactor, pro, releases-pro, ssl, successfully, tls, transactor
 
 - Executive Summary
 - Test Results Matrix
@@ -55,7 +55,7 @@ _DATOMIC_JAVA21_TEST_RESULTS · DATOMIC_JAVA21_TEST_RESULTS_
 
 _DEPENDENCY_VALIDATION · DEPENDENCY_VALIDATION_
 
-**topics:** 2-jre, automated, backward, com, compatibility, cves, dependencies, dependency, fasterxml, github, guava, jackson, maintain, maintains, outdated, pedestal, pre-upgrade, vulnerabilities
+**topics:** 2-jre, automated, backward, com, compatibility, cves, dependencies, dependency, fasterxml, guava, jackson, maintain, maintains, outdated, pedestal, pre-upgrade, transitive, vulnerabilities
 
 - Summary
 - Changes Made
@@ -171,7 +171,7 @@ _SESSION-SUMMARY · SESSION SUMMARY_
 
 _UPGRADE_DEPENDENCIES · UPGRADE_DEPENDENCIES_
 
-**topics:** allows, clojurescript, closure, csp, dev, doesn, ecosystem, figwheel-main, java, loader, nonce, nonce-based, nonces, pedestal, protection, scripts, support, xss
+**topics:** allows, clojurescript, closure, csp, dev, development, ecosystem, figwheel-main, java, loader, nonce, nonce-based, nonces, pedestal, protection, scripts, support, xss
 
 - Java 9+/21 & Servlet API
 - Datomic Pro
@@ -232,7 +232,7 @@ _UPGRADE_PLAN · UPGRADE_PLAN_
 
 _ability-increase-spreads · ability increase spreads_
 
-**topics:** asi, asis, authoring, breakdown, feat, floating, increment, mental, opt-in, pool, race, released, rider, save, spread, standalone, terse, widget
+**topics:** asi, asis, authoring, breakdown, feat, floating, increment, mental, pool, race, released, rider, save, spread, spreads, standalone, terse, widget
 
 - The format
 - Examples
@@ -282,7 +282,7 @@ _account-flows · account flows_
 
 _agent-harnesses · agent harnesses_
 
-**topics:** auto-approve, bot, claude, cline, com, command, configuration, copilot, customization, harness, hook, hooks, https, plugins, sdk, skill, skills, task
+**topics:** auto-approve, bot, claude, cline, com, command, configuration, copilot, customization, hook, hooks, https, plugins, sdk, skill, skills, task, taskcomplete
 
 - Rules files
 - Skills
@@ -293,6 +293,7 @@ _agent-harnesses · agent harnesses_
 - Writing instructions that get followed
 - Corrections made on the way (2026-11-22)
 - Related
+- Notes folded from the PDF export and player-UI work (2026-11)
 
 ## agent-hooks.md
 
@@ -305,6 +306,7 @@ _agent-hooks · agent hooks_
 - The trap this closes (2026-10-05)
 - The Stop hook nagged everyone (2026-10-14)
 - The docstring gate
+- KB commits on agents/develop
 - Why it is built this way
 - Limits
 - Branch shape
@@ -314,7 +316,7 @@ _agent-hooks · agent hooks_
 
 _already-held-grants · already held grants_
 
-**topics:** builder-disposition-audit, content-extensibility-framework, duplicate, expertise, fixture, grant, implements, option-prereq, pool, pool-grant-map, proficiencies, proficiency, race, replacement, skill, srd, tools, wasted
+**topics:** builder-disposition-audit, choose, content-extensibility-framework, duplicate, expertise, grant, implements, option-prereq, pool, pool-grant-map, proficiencies, proficiency, race, replacement, skill, srd, tools, wasted
 
 - The rule being modelled
 - The four paths
@@ -406,7 +408,7 @@ _auth-abuse-limits · auth abuse limits_
 
 _auth-library-assessment · auth library assessment_
 
-**topics:** argon2, bcrypt, bouncy, buddy, buddy-auth, buddy-core, buddy-hashers, buddy-sign, castle, charred, crypto, mib, password4j, passwords, scrypt, sha-512, sign-in, tokens
+**topics:** 2026-11-19, argon2, bcrypt, bouncy, buddy, buddy-auth, buddy-core, buddy-hashers, buddy-sign, castle, charred, crypto, mib, password4j, passwords, sha-512, sign-in, tokens
 
 - What buddy does for us
 - Is it safe
@@ -418,7 +420,7 @@ _auth-library-assessment · auth library assessment_
 
 _auth-state-in-app-db · auth state in app db_
 
-**topics:** 24-hour, 401, 669, account, deletes, env-and-auth, filtered-list-staleness, kaylee, loader, log, logged, login, merges, reframe-subscription-patterns, response, server, token, tracked-issues
+**topics:** 24-hour, 401, 669, account, deletes, env-and-auth, filtered-list-staleness, item-by-id, kaylee, loader, log, logged, login, reframe-subscription-patterns, response, server, token, tracked-issues
 
 - The shape
 - Read the token with get-auth-token
@@ -647,7 +649,7 @@ _branch-md-2026-12-02 · branch md 2026 12 02_
 
 _branding-setup · branding setup_
 
-**topics:** 2026-11-16, artist, artist-links-and-referrer, branding, dmv, docker, email, emails, footer, fork, fork-customization, glow, links, privacy, public, settings-registry-and-boot-report, swarm, url
+**topics:** 2026-11-16, artist, artist-links-and-referrer, branding, dmv, docker, email, emails, footer, fork, fork-customization, glow, links, public, settings-registry-and-boot-report, social, swarm, url
 
 - Two ways a deployment brands itself
 - How a value is read
@@ -684,7 +686,7 @@ _builder-and-sheet-copies · builder and sheet copies_
 
 _builder-conversion-gallery · builder conversion gallery_
 
-**topics:** ---, add-bar, assets, bespoke, builder-comparison, chip, chips, controls, conversion, field, form, gallery, height, jpg, mockup, row, rows, toggle
+**topics:** ---, add-bar, assets, bespoke, builder-comparison, chip, chips, controls, conversion, form, gallery, height, jpg, metric, mockup, row, rows, toggle
 
 - Pair 1 — Language builder (tier 1): 21 lines → 1
 - The code
@@ -754,7 +756,7 @@ _builder-disposition-audit · builder disposition audit_
 
 _builder-form-schemas · builder form schemas_
 
-**topics:** ---, bespoke, builders, compiler, creatures, feat, field, form, fragment, framework, june, node, schema, tier, titled, traits, type, widgets
+**topics:** ---, 2026-06-15, bespoke, builders, compiler, creatures, feat, form, fragment, framework, june, node, schema, tier, titled, traits, type, widgets
 
 - 0. Three tiers of content type
 - 1–2a. The model and the field node
@@ -814,7 +816,7 @@ _built-character-representation · built character representation_
 
 _character-heals · character heals_
 
-**topics:** binding, character, characters, class, former, former-key, heal, healed, heals, indexes, key, misfiled, pick, plan-item-stable-identity, renamed, report, saved, spell-selection
+**topics:** binding, character, characters, class, former, former-key, heal, healed, heals, indexes, key, misfiled, pick, plan-item-stable-identity, renamed, saved, spell-selection, toast
 
 - The three things that happen when a character loads
 - Where heals run
@@ -882,7 +884,7 @@ _character-rescue-console · character rescue console_
 
 _character-rescue · character rescue_
 
-**topics:** 100, 2026-10-16, address, browser-only, character, draft, invalid, opened, pick, r10, remove, repair, rescue, save, saves, scores, selection, stored
+**topics:** 100, 2026-10-16, browser-only, character, draft, invalid, ledger, opened, owner, pick, r10, remove, repair, rescue, retracts, save, stored, view
 
 - The ledger: the Character data page (decided 2026-10-06; commits 1 and 2 built)
 - Save replaces an invalid character (fixed 2026-10-08: same id)
@@ -898,6 +900,7 @@ _character-rescue · character rescue_
 - Open, for the owner
 - Decided
 - History
+- Notes folded from the PDF export and player-UI work (2026-11)
 
 ## character-validation.md
 
@@ -915,7 +918,7 @@ _character-validation · character validation_
 
 _ci-signal-plan · ci signal plan_
 
-**topics:** 2026-11-24, allowance, art, baseline, billing, dmv, failed, github, hook, job, lock, pre-push, push, ran, ratchet, restarted, skipped, workflow
+**topics:** 2026-11-24, 2026-11-26, allowance, baseline, billing, dev, dmv, failed, job, lock, maven, min, pre-push, push, ran, scan, skipped, workflow
 
 - The owner's rule
 - What set it off
@@ -925,6 +928,7 @@ _ci-signal-plan · ci signal plan_
 - 5. Intentional holds
 - 6. The lint ratchet
 - 7. No job hangs (2026-11-26)
+- Notes folded from the PDF export and player-UI work (2026-11)
 
 ## class-builder-extraction-plan.md
 
@@ -1012,7 +1016,7 @@ _claude-files-in-branch-history · claude files in branch history_
 
 _client-ip-behind-proxies · client ip behind proxies_
 
-**topics:** 2026-10-22, address, addresses, client-controlled, cloudflare, edge, limits, minute, mistyping, nginx, per-address, player, players, proxy, sign-in, sign-up, spray, trust
+**topics:** 2026-10-22, address, addresses, client-controlled, cloudflare, edge, limits, minute, mistyping, nginx, per-address, players, proxy, sign-in, sign-up, spray, traefik, trust
 
 - The finding
 - What it does on the live site
@@ -1262,7 +1266,7 @@ _data-safety-layers · data safety layers_
 
 _datomic-backups · datomic backups_
 
-**topics:** 2026-11-18, 7745, backup, backups, checksum, database, datomic, folder, month, offline, peer, postgres, restore, root-owned, sql, stack, transactor, zip
+**topics:** 2026-11-18, 7482, 7745, backup, backups, checksum, database, datomic, folder, month, offline, peer, postgres, restore, root-owned, sql, transactor, zip
 
 - Traps (verified)
 - What was tested (isolated stack, 5k entities)
@@ -1345,7 +1349,7 @@ _decision-gate-hidden-picks · decision gate hidden picks_
 
 _decision-vocabulary · decision vocabulary_
 
-**topics:** asi, caster, choice, choices, cross-silo, custom, feat-only, grant, innate, non-caster, prereqs, spell, spell-choice, spellcasting, subclass, sustainability, vocab, vocabulary
+**topics:** asi, caster, choice, choices, cross-silo, feat-only, grant, innate, prereqs, prof, rich, spell, spell-choice, spellcasting, subclass, sustainability, vocab, vocabulary
 
 - Compile paths (load-time: decision data → content), verified
 - :props has TWO sides
@@ -1376,7 +1380,7 @@ _decision-vocabulary · decision vocabulary_
 
 _declarative-grant-vocabulary · declarative grant vocabulary_
 
-**topics:** and-list, cantrips, choice, compound, creator, dependent, descriptive, filters, grant, idiomatic, layer-a, mis-attribution, progression, repeatable, select, spell, two-level, vocabulary
+**topics:** agreed, and-list, cantrips, choice, compound, creator, dependent, descriptive, grant, idiomatic, layer-a, mis-attribution, progression, repeatable, select, spell, two-level, vocabulary
 
 - Two layers, kept separate (agreed)
 - The vocabulary (DESIGN)
@@ -1408,7 +1412,7 @@ _demo-content-tier · demo content tier_
 
 _dependency-alerts · dependency alerts_
 
-**topics:** 2026-11-18, 2026-11-20, alert, alerts, critical, dependabot, high, jars, jetty, jline, jsoup, libraries, low, netty, rebel-readline, repl, rewrite-clj, scan
+**topics:** 2026-11-18, 2026-11-20, alert, alerts, critical, dependabot, high, jars, jetty, jline, jsoup, low, netty, rebel-readline, repl, rewrite-clj, scan, smuggling
 
 - Where the alerts come from
 - Triage, 2026-11-18
@@ -1416,6 +1420,7 @@ _dependency-alerts · dependency alerts_
 - Pinning Netty: include the native jars
 - Status 2026-11-20
 - After the release (2026-11-20, #91)
+- Notes folded from the PDF export and player-UI work (2026-11)
 
 ## dev-tooling-decisions.md
 
@@ -1523,7 +1528,7 @@ _docker-setup-flow · docker setup flow_
 
 _docker-swarm-compat · docker swarm compat_
 
-**topics:** cli, codespaces, compose, datomic, deploy, dmv-production-changes, dns, docker, host, incompatibilities, outputs, service, specification, stack, swarm, task, vip, yaml
+**topics:** cli, codespaces, compose, datomic, deploy, dns, docker, host, incompatibilities, nginx, outputs, service, specification, stack, swarm, task, vip, yaml
 
 - Context
 - Solution
@@ -1574,7 +1579,7 @@ _docker-testing-guide · docker testing guide_
 
 _documentation-discipline · documentation discipline_
 
-**topics:** about, agent, audit, before-you-start, claim, comments, confident, docstring, docstrings, generator, history, irreducible, ledger, narrative, session, stale, topic, wrong
+**topics:** about, agent, audit, before-you-start, claim, comments, confident, docstring, docstrings, generator, history, irreducible, ledger, narrative, say, session, topic, wrong
 
 - What earns a doc
 - Verify, don't remember
@@ -1596,6 +1601,7 @@ _documentation-discipline · documentation discipline_
 - 2026-09-05 — full KB audit (45 docs, ~7,700 lines)
 - Surfacing review lessons where they are needed (2026-09-07)
 - The two obvious objections, answered
+- Notes folded from the PDF export and player-UI work (2026-11)
 
 ## documentation-tenets.md
 
@@ -1625,7 +1631,7 @@ _dropdown-value-coercion · dropdown value coercion_
 
 _duplicate-key-durability-roadmap · duplicate key durability roadmap_
 
-**topics:** abbreviation, bulk, characters, dash, derivation, item, key, orphans, rebind, relink, rename, repair, rung, save, shim, trailing, trim, trimming
+**topics:** abbreviation, bulk, characters, dash, derivation, item, key, orphans, rebind, relink, renames, repair, rung, save, shim, trailing, trim, trimming
 
 - The problem, stated properly
 - The invariant to establish
@@ -1679,7 +1685,7 @@ _e2e-logged-in-sessions · e2e logged in sessions_
 
 _e2e-runner · e2e runner_
 
-**topics:** 8890, 8891, batch, bundle, busy, min, port, probe, probes, production, profile, run, runner, server, servers, suite, suites, worktree
+**topics:** 8890, 8891, batch, bundle, busy, checkout, min, port, probe, probes, production, profile, run, server, servers, suite, suites, worktree
 
 - The rule
 - Production is the default
@@ -1691,6 +1697,7 @@ _e2e-runner · e2e runner_
 - Fresh-server suites run beside each other (2026-10-05, PR #51)
 - Probes kept for reuse (scripts/research/e2e-probes/)
 - Still open
+- Notes folded from the PDF export and player-UI work (2026-11)
 
 ## edition-drift.md
 
@@ -1769,7 +1776,7 @@ _entity-options-architecture · entity options architecture_
 
 _env-and-auth · env and auth_
 
-**topics:** 2026-10-19, 500, auth, authenticated, clj, compose, dev, dev-mode, env, jwt, prod, profile, project, shell, signature, token, uncommented, vars
+**topics:** 2026-10-19, 500, auth, authenticated, clj, compose, dev, dev-mode, env, jwt, prod, profile, shell, signature, sourcing, token, uncommented, vars
 
 - How env vars are loaded
 - 1. ./menu and ./scripts/start.sh
@@ -1882,15 +1889,20 @@ _error-handling-import-validation · error handling import validation_
 
 _expertise-areas · expertise areas_
 
-**topics:** 2026-12-02, area, areas, expertise, expertise-chats, fits, folder, force, git, graduates, machine, pointer, pointers, regex, section, session, sessionstart, word
+**topics:** 2026-12-02, agent-harnesses, art, client-ip-behind-proxies, cline, detail, dirs, dmv, docker-swarm-compat, expertise-chats, kit, kits, owner, pdf-form-techniques, release-deploy-traps, row, ux-guide, writing-browser-tests
 
-
+- Agent harnesses (Claude Code, Cline, Copilot)
+- Release, deployment and DMV merges
+- PDF export, PDF Options and the player sheet
+- Inventory and kits
+- Homebrew sources, keys and the reference lists
+- Running origin/integration locally
 
 ## expertise-chats.md
 
 _expertise-chats · expertise chats_
 
-**topics:** 2026-11-08, agent, area, chat, chats, covered, expertise, hook, knowledge, messages, nudge, owner, prints, sessions, tokens, tool, transcript, uncovered
+**topics:** 2026-11-08, 2026-12-01, area, cache, chat, chats, develop, expertise, expertise-areas, hook, knowledge, messages, nudge, owner, sessions, tokens, transcript, uncovered
 
 - Where the knowledge goes
 - Loading by area, not by chat (2026-11-08)
@@ -1902,7 +1914,7 @@ _expertise-chats · expertise chats_
 
 _extras-definitions · extras definitions_
 
-**topics:** capabilities, companion, conditions, copy, copy-on-adopt, creature, disjoint, enhancement, instance, kind, per-creature, pet, plan-companions-and-wild-shape, promotion, ribbon, sidekick, statblock, wolf
+**topics:** capabilities, companion, conditions, copy, copy-on-adopt, creature, disjoint, enhancement, kind, per-creature, pet, plan-companions-and-wild-shape, promoted, promotion, ribbon, sidekick, statblock, wolf
 
 - One record, capabilities toggled
 - Copy-on-adopt, not reference
@@ -1915,7 +1927,7 @@ _extras-definitions · extras definitions_
 
 _fail-soft-rendering · fail soft rendering_
 
-**topics:** app-root, bad, bake, boundaries, boundary, coerce, comparator, culprit, evasion, hunter, isolation, non-string, portrait, portraits, sort, throw, throws, trace
+**topics:** all-content, bad, bake, boundaries, boundary, coerce, comparator, drop-down, evasion, hunter, isolation, non-string, portrait, portraits, sort, throw, throws, trace
 
 - The goals, in priority order (this ordering drove the design)
 - Layered error boundaries — why three, not one
@@ -1929,6 +1941,7 @@ _fail-soft-rendering · fail soft rendering_
 - A control draws from what was picked, not from the build (2026-11-24, PR #97)
 - Diagnosing a new occurrence
 - Landing (done)
+- Notes folded from the PDF export and player-UI work (2026-11)
 
 ## fast-browser-probes.md
 
@@ -1999,7 +2012,7 @@ _fighting-style-vocabulary-gap · fighting style vocabulary gap_
 
 _figwheel-jetty12 · figwheel jetty12_
 
-**topics:** 2025-02-18, 2026-11-18, 787, aircompressor, clojars, dependency-alerts, figwheel, gzip, jars, jetty, master, pedestal, release, repos, ring-jetty-adapter, sse, uberjar, websocket
+**topics:** 2025-02-18, 2026-11-18, 787, charred, cheshire, dependency-alerts, figwheel, gzip, jackson, jars, jetty, master, pedestal, release, ring-jetty-adapter, sse, uberjar, websocket
 
 - Why it matters
 - What blocks it
@@ -2007,6 +2020,7 @@ _figwheel-jetty12 · figwheel jetty12_
 - Why there is no release (as far as the record shows)
 - Tested 2026-11-18 (scratch worktree, nothing committed)
 - Options
+- Notes folded from the PDF export and player-UI work (2026-11)
 
 ## filtered-list-staleness.md
 
@@ -2027,7 +2041,7 @@ _filtered-list-staleness · filtered list staleness_
 
 _folder-hardening · folder hardening_
 
-**topics:** clause, client, error, evolution, folders, handler, hardening, http, optimistic, pattern, pre-mutation, problem, re-fetch, re-fetches, rollback, server, solution, tempid
+**topics:** clause, client, error, evolution, folders, handler, hardening, http, optimistic, pre-mutation, problem, re-fetch, re-fetches, rollback, server, solution, tempid, tempids
 
 - Context
 - Pattern: On-Failure Rollback via Server Re-Fetch
@@ -2053,7 +2067,7 @@ _fonts · fonts_
 
 _fork-customization · fork customization_
 
-**topics:** adsense, bridge, cljs, credits, dmv, domains, fork, integrations, matomo, override, patreon, patron, patrons, production, public, stubs, tier, views
+**topics:** 1fr, 2026-11-12, adsense, bridge, cljs, credits, dmv, fork, integrations, override, patreon, patron, patrons, production, public, tier, tiles, views
 
 - Override File Pattern
 - Architecture
@@ -2072,6 +2086,7 @@ _fork-customization · fork customization_
 - The fork contract, and how it broke (2026-11-14)
 - Patron credits and support links (owner, 2026-11-12/13)
 - Cookie Consent
+- Notes folded from the PDF export and player-UI work (2026-11)
 
 ## frontend-redesign-parallel-work.md
 
@@ -2171,7 +2186,7 @@ _handoff-669-final-pass · handoff 669 final pass_
 
 _handoff-grant-rows · handoff grant rows_
 
-**topics:** acceptance, feat, fixed-class, frozen, grants, legacy, nested, normalization, normalize, pool, race, registry, rows, silo, step, steps, strike, widgets
+**topics:** acceptance, compiles, feat, fixed-class, frozen, grants, legacy, nested, normalization, normalize, pool, race, registry, silo, step, steps, strike, widgets
 
 - Where you are
 - The work, in order
@@ -2207,7 +2222,7 @@ _handoff-integration-branches · handoff integration branches_
 
 _handoff-rest-controls · handoff rest controls_
 
-**topics:** 2026-10-23, charge, charges, dawn, dismissible, drawing, dusk, item, lasts, maximum, powers, regain, regains, rest, rests, rolled, undo, wand
+**topics:** 2026-10-23, charge, charges, dawn, dismissible, drawing, dusk, item, lasts, powers, regain, regained, regains, rest, rests, rolled, undo, wand
 
 - Where it is
 - The design in one paragraph
@@ -2222,7 +2237,7 @@ _handoff-rest-controls · handoff rest controls_
 
 _handoff-weapons-table · handoff weapons table_
 
-**topics:** 2026-10-17, 2d6, about, bullets, crit, damage, desktop, graze, mastery, no-roll, owner, pdf, phone, shield, sun, weapon, weapons, weapons-extra-damage-design
+**topics:** 2026-10-17, 2d6, about, bullets, crit, damage, desktop, graze, mastery, no-roll, owner, phone, shield, sun, vex, weapon, weapons, weapons-extra-damage-design
 
 - Where things are
 - Decisions the v5 handoff does not carry
@@ -2237,7 +2252,7 @@ _handoff-weapons-table · handoff weapons table_
 
 _heartbeat · heartbeat_
 
-**topics:** beat, beats, clock, database, expires, hour, job, jobs, jumped, monitor, outage, pruning, running, server, three-day, tick, time, unrecorded
+**topics:** beat, beats, clock, database, expires, hour, job, jobs, jumped, monitor, outage, outages, pruning, running, server, three-day, tick, unrecorded
 
 - What it records
 - Using it
@@ -2311,7 +2326,7 @@ _homebrew-content-merge · homebrew content merge_
 
 _homebrew-fixes-persist · homebrew fixes persist_
 
-**topics:** 2026-11-10, app-db, aside, copy, damaged, dialog, entry, error-handling-import-validation, fast-browser-probes, homebrew-safety-net, import, library, load, needs-attention, reload, stored, untracked, writes
+**topics:** 2026-11-10, app-db, aside, copy, damaged, dialog, entry, error-handling-import-validation, fast-browser-probes, homebrew-safety-net, import, library, load, needs-attention, probe, reload, stored, writes
 
 - The rule
 - Where the writes happen
@@ -2327,7 +2342,7 @@ _homebrew-fixes-persist · homebrew fixes persist_
 
 _homebrew-guard · homebrew guard_
 
-**topics:** 659, aside, audit, deep, entry, event, grant-rows, guard, integration, interceptor, junk, library, link, offered, quarantine, repairs, startup, unreadable
+**topics:** 659, aside, audit, deep, entry, event, grant-rows, guard, integration, interceptor, junk, library, offered, quarantine, repairs, startup, throws, unreadable
 
 - The problem in one paragraph
 - How we got here
@@ -2440,6 +2455,7 @@ _homebrew-safety-net · homebrew safety net_
 - Gotchas found on the way
 - Tests
 - Related
+- Notes folded from the PDF export and player-UI work (2026-11)
 
 ## homebrew-save-rework.md
 
@@ -2499,7 +2515,7 @@ _icon-workbench · icon workbench_
 
 _input-field-debounce · input field debounce_
 
-**topics:** 50-200ms, 500ms, cljs, compute, debounce, debounced, edge, flicker, input-field, keystroke, keystrokes, lag, leading, rapid, settimeout, subscription, trailing, triggers
+**topics:** 50-200ms, 500-2000ms, 500ms, cljs, debounce, debounced, edge, flicker, input-field, keystroke, keystrokes, lag, leading, rapid, settimeout, subscription, trailing, triggers
 
 - Current Design (post-refactor)
 - Data flow
@@ -2514,7 +2530,7 @@ _input-field-debounce · input field debounce_
 
 _key-collision-behavior · key collision behavior_
 
-**topics:** address, author, coexist, consent, item, key, library, minted, move, origin, override, pak, refusal, rename, replace, round, save, source
+**topics:** address, author, coexist, consent, entry, item, key, library, minted, move, origin, pak, refusal, rename, replace, round, save, source
 
 - TL;DR
 - The map (VERIFIED)
@@ -2679,7 +2695,7 @@ _memoize-antipattern-scan · memoize antipattern scan_
 
 _merging-across-a-refactor · merging across a refactor_
 
-**topics:** 669, bare, branch, call, cleanly, conflict, cut, fetch, filtered-list-staleness, handler, handoff-669-final-pass, merge, merging, newer, plan-669-merge-verification, refactor, side, undeclared
+**topics:** 669, bare, branch, call, cleanly, conflict, fetch, filtered-list-staleness, handler, handoff-669-final-pass, inlines, merge, merging, newer, plan-669-merge-verification, refactor, side, undeclared
 
 - Case 1: the clean merge that was already broken
 - Case 2: the conflict whose obvious resolution restores a bug
@@ -2693,7 +2709,7 @@ _merging-across-a-refactor · merging across a refactor_
 
 _mockup-review-pages · mockup review pages_
 
-**topics:** 2026-10-22, 2026-11-11, artifact, box, drawn, look, owner, page, phone, png, printed, publish, publishing, sheet, shot, shots, shrunk, theme-aware
+**topics:** 2026-10-22, 2026-11-11, artifact, box, drawn, look, mock, owner, page, phone, png, printed, publish, sheet, shot, shots, shrunk, theme-aware
 
 - The three pieces (all in scripts/design/ on this branch)
 - Steps
@@ -2702,12 +2718,13 @@ _mockup-review-pages · mockup review pages_
 - Traps
 - Fresh-browser traps (2026-11-15)
 - Checking shots without looking at them (2026-12-01, PDF Options v2 to v4)
+- Notes folded from the PDF export and player-UI work (2026-11)
 
 ## modifier-vs-trait-slots.md
 
 _modifier-vs-trait-slots · modifier vs trait slots_
 
-**topics:** 1342, 1925, black-screen, breath, dragon, entity-options-architecture, evasion, evasions, features-tab, fiery, hunter, inert, map, monk, plain, rogue, trait, vector
+**topics:** 1342, 1925, black-screen, breath, dragon, entity-options-architecture, evasion, evasions, features-tab, fiery, hunter, inert, inertness, monk, plain, rogue, trait, vector
 
 - The mechanism
 - Worked example: opt5e/evasion and the three Evasions
@@ -2718,7 +2735,7 @@ _modifier-vs-trait-slots · modifier vs trait slots_
 
 _monolith-decomposition-plan · monolith decomposition plan_
 
-**topics:** -------, 2026-11-27, builder, caret, checkbox-grid, cljc, cljs, components, domain, helpers, monolith, on-click, shared, sites, split, survivor, tier, views
+**topics:** -------, builder, caret, checkbox-grid, cljc, cljs, components, domain, helpers, monolith, on-click, shared, sites, split, survivor, tier, views, wrappers
 
 - 1. Did the Builders Split Make Issues Easier to Find?
 - 2. What Files Can or Should Be Broken Down?
@@ -2740,12 +2757,13 @@ _monolith-decomposition-plan · monolith decomposition plan_
 - 3. Look generic, are not (stay)
 - 4. Totals
 - 5. Duplicates across src/, ordered by value (lines saved x call sites)
+- Notes folded from the PDF export and player-UI work (2026-11)
 
 ## multi-system-expansion.md
 
 _multi-system-expansion · multi system expansion_
 
-**topics:** 2014, 2024, apps, com, creator, daggerheart, daggers, darrington, dpcgl, game, heart, licence, nimble, permitted, shell, srd-2024-roadmap, system, systems
+**topics:** 2014, 2024, apps, com, creator, daggerheart, daggers, darrington, dpcgl, game, heart, licence, nimble, permitted, shell, srd-2024-roadmap, system, vtt
 
 - Licensing — the constraint you cannot see from the code
 - How well the rules fit our engine
@@ -2814,7 +2832,7 @@ _name-to-kw-audit · name to kw audit_
 
 _namespace-architecture · namespace architecture_
 
-**topics:** 148, 2026-09-15, anomalies, constants, corrections, crud, csp, handlers, helpers, html5history, http-fx-patterns, namespace, namespaces, nonce, revision, server-rendered, side-effect, specs
+**topics:** 148, 2026-09-15, anomalies, constants, crud, csp, handlers, helpers, html5history, http-fx-patterns, namespace, namespaces, nonce, previous, revision, server-rendered, side-effect, specs
 
 - Directory Layout
 - Entry Points
@@ -2899,12 +2917,13 @@ _page-load-budget · page load budget_
 - Related
 - Checking caching from a browser (2026-10-15, corrected)
 - The bundle ceiling, and what the stamps do
+- Notes folded from the PDF export and player-UI work (2026-11)
 
 ## pdf-form-techniques.md
 
 _pdf-form-techniques · pdf form techniques_
 
-**topics:** 2026-09, appearance, artwork, bytes, card, cards, dpi, field, fields, foot, page, pages, pdfbox, rank, sheet, stream, streams, widgets
+**topics:** 2026-09, appearance, artwork, bytes, card, cards, diamonds, field, fields, foot, page, pages, pdfbox, rank, sheet, stream, streams, widgets
 
 - The one rule that explains most of the weirdness
 - Cloning a page without copying its artwork
@@ -2950,6 +2969,7 @@ _pdf-form-techniques · pdf form techniques_
 - The byte cap did not bound TIME
 - Closing the resolve/connect gap
 - PDF design rules (owner, 2026-11-11/12)
+- Notes folded from the PDF export and player-UI work (2026-11)
 
 ## pdf-generated-vs-uploaded-images.md
 
@@ -2967,7 +2987,7 @@ _pdf-generated-vs-uploaded-images · pdf generated vs uploaded images_
 
 _pdf-generation-architecture · pdf generation architecture_
 
-**topics:** card, color, drawn, fillable, firefox, flatten, linux, macos, pdf, pdfbox, reflection, rendering, sigils, spell, templates, widget, widgets, windows
+**topics:** card, color, drawn, fillable, firefox, flatten, linux, macos, modes, pdf, pdfbox, reflection, rendering, sigils, spell, templates, widget, widgets
 
 - Overview
 - Template Selection
@@ -2987,6 +3007,7 @@ _pdf-generation-architecture · pdf generation architecture_
 - PDFBox 3.0.6 verified facts
 - Known unknown — fix-widget-page-refs! mechanism
 - Cross-browser PDF rendering
+- Notes folded from the PDF export and player-UI work (2026-11)
 
 ## pdf-namespace-family.md
 
@@ -3029,7 +3050,7 @@ _pdf-namespace-family · pdf namespace family_
 
 _pedestal-csp-history · pedestal csp history_
 
-**topics:** blocked, configuration, csp, dev, enforcing, evaluates, figwheel, injects, interceptor, load-time, nonce, nonce-based, nonces, pedestal, presented, scripts, upgrade, violations
+**topics:** behavior, blocked, configuration, csp, enforcing, evaluates, figwheel, injects, interceptor, load-time, nonce, nonce-based, nonces, pedestal, presented, scripts, upgrade, violations
 
 - Timeline
 - Pedestal 0.5.1 (original project version)
@@ -3066,7 +3087,7 @@ _perf-entity-build · perf entity build_
 
 _perf-homebrew-builder-loop · perf homebrew builder loop_
 
-**topics:** ---, 130, builder-open, cache, casters, chunking, class, freeze, heap, lazy, library, longest, mega-64, pack, paint, parse, per-source, task
+**topics:** ---, 130, builder-open, casters, chunking, class, freeze, heap, lazy, library, longest, mega-64, pack, paint, parse, per-source, spike, task
 
 - Method
 - The fixtures
@@ -3135,7 +3156,7 @@ _perf-homebrew-builder-loop · perf homebrew builder loop_
 
 _personal-data-scan · personal data scan_
 
-**topics:** 2026-11-19, address, addresses, allow, allow-list, author, aws, commits, dotted, email, github, hashes, personal-data, private, public, range, scan, scanned
+**topics:** 2026-11-19, address, addresses, allow, allow-list, author, aws, commits, dotted, email, hashes, personal-data, private, public, range, ranges, scan, scanned
 
 - What runs, and when
 - Rules
@@ -3181,7 +3202,7 @@ _plan-669-merge-verification · plan 669 merge verification_
 
 _plan-agent-harness · plan agent harness_
 
-**topics:** 2026-11-27, 6aeea4ab8d46c167855e7e96e0b3c80347437c1e, claude, cline, codeglaze, command, folder, githubusercontent, guard, owner, protected, push, row, self-test, skill, task, tasks, worktree
+**topics:** 6aeea4ab8d46c167855e7e96e0b3c80347437c1e, checker, claude, cline, codeglaze, command, folder, githubusercontent, guard, owner, protected, push, row, self-test, skill, task, tasks, worktree
 
 - Tested (2026-11-23, Cline 4.1.26 in WSL, model cline-free/nemotron-3.5-super-vl)
 - Sources for reviewers
@@ -3222,7 +3243,7 @@ _plan-agent-harness · plan agent harness_
 
 _plan-browser-toolbox · plan browser toolbox_
 
-**topics:** 2026-11-26, 2026-11-27, accessible, census, control, controls, enter, journey, keyboard, preconditions, recipes, role, setup, suite, suites, tabs, toolbox, viewport
+**topics:** 2026-11-27, accessible, census, control, controls, enter, failed, journey, keyboard, preconditions, recipes, role, setup, suite, suites, tabs, toolbox, viewport
 
 - The problem, measured
 - What it is
@@ -3404,7 +3425,7 @@ _plan-homebrew-markdown-export · plan homebrew markdown export_
 
 _plan-inventory-kits · plan inventory kits_
 
-**topics:** 2026-10-22, 2026-10-23, backpack, bag, equipment, gear, inventory, items, kit, kits, owner, pack, packs, quantity, refill, restock, torches, undo
+**topics:** 2026-10-22, backpack, bag, equipment, gear, inventory, items, kit, kits, owner, pack, packs, quantity, refill, restock, sheet, torches, undo
 
 - The problems today
 - The model
@@ -3426,6 +3447,7 @@ _plan-inventory-kits · plan inventory kits_
 - Kit icons: a bag per pack, colour as an account choice (owner, 2026-11-15)
 - The picks (owner, 2026-11-17, from the workbench's Result box)
 - Packs chips and the Add a kit tile (owner, 2026-11-15/16)
+- Owner corrections and traps carried from the area notes (2026-11)
 
 ## plan-item-stable-identity.md
 
@@ -3455,7 +3477,7 @@ _plan-lookup-indexes · plan lookup indexes_
 
 _plan-next · plan next_
 
-**topics:** advanced, agent-dev-loop, armour, capabilities, contributor, control, damage, macro, natural-armor, number, picked, requirements, row, support-session-ledger, templates, tier, understood, warforged
+**topics:** advanced, agent-dev-loop, armour, capabilities, contributor, creator, damage, macro, natural-armor, number, picked, requirements, row, support-session-ledger, templates, tier, understood, warforged
 
 - 0. Standing, do these first
 - 0b. September support sessions — tracked separately
@@ -3502,7 +3524,7 @@ _plan-pdf-page-sizes · plan pdf page sizes_
 
 _plan-spell-uses-by-source · plan spell uses by source_
 
-**topics:** 2014, 2026-11-11, 2026-11-12, 521, box, boxes, card, cards, cast, casting, circles, crest, initiate, level, row, slots, spell, tiefling
+**topics:** 2014, 2026-11-11, 2026-11-12, 521, box, boxes, card, cards, cast, casting, crest, free, initiate, level, row, slots, spell, tiefling
 
 - The rules: a catalogue of casting modes, by edition and era
 - What the app has (checked 2026-11-11, fix/pdf-export)
@@ -3515,6 +3537,7 @@ _plan-spell-uses-by-source · plan spell uses by source_
 - Build plan (not started; each step its own commit, tests seen failing first)
 - Build order (each step small and shippable)
 - Open, for the owner
+- Notes folded from the PDF export and player-UI work (2026-11)
 
 ## pool-grant-map.md
 
@@ -3538,17 +3561,18 @@ _pool-grant-map · pool grant map_
 
 _portrait-and-image-picture · portrait and image picture_
 
-**topics:** 2026-11-10, aside, character-image-routes, deletion, draw, editor, getters, image, link, one-or-other, pdf-generated-vs-uploaded-images, picture, portrait, rulings, share-card, switching, ux-guide, web
+**topics:** 2026-11-10, aside, character-image-routes, colours, drawer, editor, getters, image, link, one-or-other, pdf-generated-vs-uploaded-images, picture, pictures, portrait, randomize, switch, ux-guide, web
 
 - The one rule
 - Decided 2026-11-10 (owner)
 - The editor
+- Notes folded from the PDF export and player-UI work (2026-11)
 
 ## proposal-indexeddb-storage.md
 
 _proposal-indexeddb-storage · proposal indexeddb storage_
 
-**topics:** asynchronous, capacity, chunking, cross-tab, drawbacks, goal, indexeddb, library, localstorage, long-term, on-demand, per-key, perf-homebrew-builder-loop, plan-chunked-library-storage, quota, recorded, safari, storage
+**topics:** asynchronous, capacity, chunking, cross-tab, drawbacks, goal, indexeddb, library, localstorage, long-term, on-demand, per-key, perf-homebrew-builder-loop, plan-chunked-library-storage, quota, risks, safari, storage
 
 - The idea
 - Why it is worth looking at
@@ -3561,7 +3585,7 @@ _proposal-indexeddb-storage · proposal indexeddb storage_
 
 _re-frame-subscribe-refactor · re frame subscribe refactor_
 
-**topics:** apis, cached, chain, component, direct, event-utils, extract, handler, methods, pattern, re-frame, reactive, reagent, subscribe, subscription, subscriptions, verify, verify-user-session
+**topics:** apis, cached, chain, component, direct, event-utils, extract, handler, low, methods, re-frame, reactive, reagent, subscribe, subscription, subscriptions, verify, verify-user-session
 
 - The Problem
 - What actually happens when you subscribe in a handler
@@ -3594,7 +3618,7 @@ _re-frame-subscribe-refactor · re frame subscribe refactor_
 
 _reagent-architecture-tenets · reagent architecture tenets_
 
-**topics:** 200, cache, caching, callback, dom, freeze, hand-rolled, hiccup, keyed, memoize, re-frame, react, rebuilds, spell, subscription, task, tenets, virtualise
+**topics:** 200, cache, caching, component, freeze, hand-rolled, hiccup, keyed, memoize, re-frame, react, reagent, render, spell, subscription, task, tenets, virtualise
 
 - 1. Build view markup in the view, never in the data layer
 - 2. Derive lazily; do not materialise the world and filter afterwards
@@ -3607,6 +3631,7 @@ _reagent-architecture-tenets · reagent architecture tenets_
 - What to do instead of reaching for another cache
 - When memoize IS right, so this is not read as "rip it out"
 - Related
+- Notes folded from the PDF export and player-UI work (2026-11)
 
 ## reframe-subscription-patterns.md
 
@@ -3650,9 +3675,11 @@ _registry-before-after · registry before after_
 
 _release-deploy-traps · release deploy traps_
 
-**topics:** alt-host, de-index, dmv, folder, hand-insert, host, in-browser, lag, logged, parsers, pprinted, projects, release, robots, sigpipe, slips, start-time, swarm
+**topics:** 2026-11-27, art, bash, changelog, coderabbit, dmv, fold, folder, gitea, graphql, insert, orcpub, push, rate, release, reply, review, wait
 
+- DMV merges and release mechanics
 - Open and unchecked
+- Notes folded from the PDF export and player-UI work (2026-11)
 
 ## remote-dev.md
 
@@ -3705,7 +3732,7 @@ _rescued/browser-testing-traps · rescued/browser testing traps_
 
 _rescued/comment-style-tense · rescued/comment style tense_
 
-**topics:** 1313, 2026-11-19, 2679, comment, describing, journal, narration, operating, past, present, readme, reintroducing, rescued, stripping, tense, topic, unwired, warning
+**topics:** 1313, 2679, comment, delete, describing, journal, narration, operating, past, present, readme, reintroducing, rescued, stripping, tense, topic, unwired, warning
 
 - Past tense goes, present tense stays
 
@@ -3713,7 +3740,7 @@ _rescued/comment-style-tense · rescued/comment style tense_
 
 _rescued/half-caster-prepared-spells-handoff · rescued/half caster prepared spells handoff_
 
-**topics:** caster, class, dropdown, grant, half-caster, key-based, learns, one-line, paladin, phase, prepare, prepared, prepared-spells, prepares, reconciler, sibling, spellcasting, spells
+**topics:** caster, class, dropdown, grant, half-caster, key-based, learns, paladin, phase, prepare, prepared, prepared-spells, prepares, reconciler, sibling, spell-selection, spellcasting, spells
 
 - The user's ask
 - Branch state — important
@@ -3829,7 +3856,7 @@ _rule-preview-cards · rule preview cards_
 
 _rules-override-layer · rules override layer_
 
-**topics:** armor, campaign, computation, everyone, expressed, expressible, feat, granted, layer, ledger, permission, permissions, prop, rules, table-wide, tortle, wear, writs
+**topics:** armor, campaign, computation, everyone, expressed, expressible, feat, granted, layer, ledger, party, permission, permissions, prop, table-wide, tortle, wear, writs
 
 - What it is
 - Why it can't just be "make a feat for it"
@@ -3862,7 +3889,7 @@ _save-dc-sources · save dc sources_
 
 _second-opinion-briefs · second opinion briefs_
 
-**topics:** accurately, brief, character-heals, chat, chatgpt, designs, fenced, github, json, link, linked, owner, pasted, public, reply, reviewer, reviewers, unpushed
+**topics:** 2026-12-02, brief, character-heals, chat, chatgpt, designs, fenced, github, json, link, owner, pasted, reply, review, reviewer, reviewers, second-opinion, unpushed
 
 - When to write one
 - Before writing
@@ -3949,15 +3976,16 @@ _share-links · share links_
 
 _someday-roadmap · someday roadmap_
 
-**topics:** 2026-11-09, 2026-11-21, 2026-11-25, 2026-11-26, auth-library-assessment, charred, ci-signal-plan, compressed, decree, demo-content-tier, imminent, near-term, owner, patent, plan-homebrew-generator, roadmap, uncompressed, viewer
+**topics:** 2026-11-09, 2026-11-21, 2026-11-25, 2026-11-26, auth-library-assessment, ci-signal-plan, compressed, crit, decree, owner, patent, roadmap, roll, sheet, spell-rolls, uncompressed, viewer, weapons
 
 - Items
+- Notes folded from the PDF export and player-UI work (2026-11)
 
 ## source-tagged-keys.md
 
 _source-tagged-keys · source tagged keys_
 
-**topics:** 2026-09-13, abbreviation, author, clashes, curios, d10a, drift, elf, first-letter-plus-last-letter, initials, key, mint, minted, source, source-level, stone, tag, tidewater
+**topics:** 2026-09-13, 2026-11-10, abbreviation, author, clashes, curios, d10a, elf, first-letter-plus-last-letter, initials, key, mint, minted, override, source, stone, tag, tidewater
 
 - What exists today
 - The proposal
@@ -3966,6 +3994,7 @@ _source-tagged-keys · source tagged keys_
 - Still to be said out loud, but not blocking
 - As built
 - A source carries its own tag (built 2026-09-13)
+- How the tag and the duplicate check work (2026-11-10)
 
 ## spa-routing-architecture.md
 
@@ -3987,7 +4016,7 @@ _spa-routing-architecture · spa routing architecture_
 
 _spell-granting-across-silos · spell granting across silos_
 
-**topics:** cast, castable, chain, class-gated, creator-declarable, magic-item, not-tested, per-silo, primitive, primitives, race, races, silo, spell, spells, sustainable, verified, wrapper
+**topics:** assembly, cast, castable, chain, class-gated, creator-declarable, magic-item, not-tested, per-silo, primitive, primitives, races, silo, spell, spells, sustainable, verified, wrapper
 
 - The two core primitives (what every bespoke spell function wraps)
 - Fixed spell — the chain per silo
@@ -4029,7 +4058,7 @@ _spell-slot-progression · spell slot progression_
 
 _spellbook-print · spellbook print_
 
-**topics:** cards, chapter, column, columns, crest, figures, head, heading, level, opentype, packed, pact, prep, re-split, slots, spell, spellbook, taller
+**topics:** cards, chapter, column, columns, crest, emblems, figures, head, heading, level, opentype, packed, pact, prep, re-split, spell, spellbook, taller
 
 - What it prints
 - Why the layout works the way it does
@@ -4099,7 +4128,7 @@ _srd-2024-integration · srd 2024 integration_
 
 _srd-2024-roadmap · srd 2024 roadmap_
 
-**topics:** 2014, 2024, 2024-only, 2026-10-07, 5etools, content, data, edition, editions, monsters, open5e, owner, pdf, served, spells, srd, text, trunk
+**topics:** 2014, 2024, 2024-only, 2026-10-07, 5etools, content, data, edition, editions, monsters, open5e, owner, served, spells, srd, srd-2024-coverage, text, trunk
 
 - Long-term goal: a pure SPA
 - How SRD data is loaded
@@ -4154,7 +4183,7 @@ _srd-improvements · srd improvements_
 
 _srd-pdf-as-source-of-record · srd pdf as source of record_
 
-**topics:** 321, 339, carriage, conjuration, delta, dnld, import, items, name-level, open5e, pdfs, resources, school, spells, srd, srd-2024-intergration, srd-5, srd-ogl
+**topics:** 1959, 321, 339, carriage, conjuration, delta, dnld, import, items, name-level, open5e, pdfs, school, spells, srd, srd-2024-intergration, srd-5, srd-ogl
 
 - Extracting
 - Trap 1: the 5.1 text layer is pathological
@@ -4182,7 +4211,7 @@ _srd-vs-plugin-content · srd vs plugin content_
 
 _start-build · start build_
 
-**topics:** 2026-10-30, 2026-11-02, amber, badge, chrome, css, disk, file-time, folder, french, lein, outweigh, port, prefix, repl, stamp, start, worktree
+**topics:** 2026-10-30, 2026-11-02, amber, badge, css, disk, file-time, folder, french, lein, outweigh, port, prefix, repl, spit, stamp, start, worktree
 
 - Regenerating CSS without a second lein process
 
@@ -4221,7 +4250,7 @@ _starting-equipment · starting equipment_
 
 _style-and-branding-audit-prompt · style and branding audit prompt_
 
-**topics:** 2026-11-16, audit, audit-only, audits, branding, cleanup, despite, inventory, layer, messy, near-duplicate, paste, piled, plans, prompt, rails, stylesheets, update
+**topics:** 2026-11-16, audit, audit-only, audits, branding, cleanup, despite, inventory, layer, messy, near-duplicate, paste, piled, plans, prompt, rails, stylesheets, went
 
 - The job
 - Scope
@@ -4236,7 +4265,7 @@ _style-and-branding-audit-prompt · style and branding audit prompt_
 
 _subscribe-diagnosis-techniques · subscribe diagnosis techniques_
 
-**topics:** approach, atom, calling, cljs, dispatch, function, infinite, inner, loading, namespace, patching, preload, property, recursion, stack, subscribe, trace, warnings
+**topics:** app-code, approach, atom, cljs, dispatch, function, infinite, inner, loading, namespace, patching, preload, property, recursion, stack, subscribe, trace, warnings
 
 - The Problem
 - What Doesn't Work
@@ -4274,7 +4303,7 @@ _subscribe-refactor-phase2 · subscribe refactor phase2_
 
 _support-session-ledger · support session ledger_
 
-**topics:** 2026-09-20, 695, bodies, booted, cherry-picked, commits, fa4, fork, github, hotfix, icon-font-failure, locale, locale-safety, port, session, upstream, upstreamable, windows
+**topics:** 2026-09-20, 695, bodies, booted, cherry-picked, commits, fa4, fork, hotfix, icon-font-failure, locale, locale-safety, port, proxy, session, upstream, upstreamable, windows
 
 - WHERE WE ARE — 2026-09-20, paused mid-review
 - The Copilot review — 6 medium + 1 low, NOT yet triaged
@@ -4309,7 +4338,7 @@ _test-suite-state · test suite state_
 
 _testing-infrastructure · testing infrastructure_
 
-**topics:** 2026-02-18, assertions, classpath, cljs, cljs-compatible, cljs-headless-harness, compile, conditionals, effects, extracting, handlers, jvm, ranger, re-frame, re-frame-test, reg-event-db, testing, utilities
+**topics:** assertions, break, classpath, cljs, cljs-headless-harness, compile, conditionals, effects, extracting, fail-first, handlers, namespace, ranger, re-frame, re-frame-test, reg-event-db, testing, utilities
 
 - Verified Facts
 - Test Runners
@@ -4332,6 +4361,7 @@ _testing-infrastructure · testing infrastructure_
 - Pattern: Testing a reg-event-db Handler
 - Pattern: Testing a .cljc Pure Function
 - Anti-Pattern: Garbage Assertions
+- Notes folded from the PDF export and player-UI work (2026-11)
 
 ## tracked-issues.md
 
@@ -4378,7 +4408,7 @@ _typed-keys · typed keys_
 
 _unsaved-knowledge-on-prunable-branches · unsaved knowledge on prunable branches_
 
-**topics:** 2026-07-04, 2026-09-12, absent, auth-state-in-app-db, blob, branches, conclusions, knowledge, nine, non-, phrase, prunable, ranked, searching, stringification, tip, triage, unique
+**topics:** 2026-07-04, 2026-09-12, 204, absent, auth-state-in-app-db, blob, branches, conclusions, knowledge, nine, non-, prunable, ranked, searching, stringification, tip, triage, unique
 
 - The headline: agents/develop holds 70 of the repo's 128 KB docs
 - Why the guard did not catch this
@@ -4393,19 +4423,20 @@ _unsaved-knowledge-on-prunable-branches · unsaved knowledge on prunable branche
 
 _upstream-issues · upstream issues_
 
-**topics:** 728, 736, area, batch, changelogs, dev-site, dmv, issue, issues, orcpub, owner, polish, posted, posts, remote, testers, umbrella, upstream
+**topics:** 728, 729, 736, area, batch, changelogs, dev-site, dmv, gets, issue, issues, owner, polish, posted, remote, testers, umbrella, upstream
 
 - Words used here
 - Which changes get an issue
 - Checking where a bug reached
 - Writing and posting
 - When to do it
+- Notes folded from the PDF export and player-UI work (2026-11)
 
 ## ux-guide.md
 
 _ux-guide · ux guide_
 
-**topics:** amber, assets, box, desktop, details, notice, phone, planned, player, png, portrait, replaced, row, steel, undo, undone, ux-guide, width
+**topics:** amber, assets, box, column, desktop, details, footer, legal, notice, phone, planned, player, png, portrait, row, undo, ux-guide, width
 
 - A floor, not a ceiling
 - Show it beside the control that changes it
@@ -4419,17 +4450,19 @@ _ux-guide · ux guide_
 - Where things go
 - Phone to desktop, and how designs are reviewed
 - Decisions log
+- Site footer (owner, 2026-11-17)
 - Owner's notes (recorded 2026-11-01)
 - Decided 2026-11-02 (owner)
 - A card with its own background sets its own text colour (found 2026-11-05)
 - Focus rings
 - The portrait drawer's CSS traps
+- Notes folded from the PDF export and player-UI work (2026-11)
 
 ## verification-discipline.md
 
 _verification-discipline · verification discipline_
 
-**topics:** armed, baseline, behavior, bracers, caller, characterization, check, claims, confident, falsifiable, fixture, freeze, green, miss, perf-homebrew-builder-loop, proves, running, synthetic
+**topics:** armed, baseline, behavior, bracers, caller, characterization, check, claims, confident, falsifiable, fixture, freeze, green, miss, perf-homebrew-builder-loop, proves, synthetic, tells
 
 - Lessons (each with the concrete miss that taught it)
 - A check that has never failed has never been tested
@@ -4550,7 +4583,7 @@ _weapons-extra-damage-handoff · weapons extra damage handoff_
 
 _weapons-table-follow-ups · weapons table follow ups_
 
-**topics:** 2024, 713, band, branding, cast, fighting-style-vocabulary-gap, fmy7pe4i1k8noalgwxgcf3, low-strength, mastery, monks, plumbing, roll-result, smite, srd-improvements, summaries, upstream, weapon-mastery-plan, weapons-table
+**topics:** 2024, 713, attacks, band, branding, cast, fighting-style-vocabulary-gap, fmy7pe4i1k8noalgwxgcf3, low-strength, mastery, monks, plumbing, roll-result, smite, srd-improvements, summaries, weapon-mastery-plan, weapons-table
 
 - Waiting on 2024 data (the owner keeps 2024 content off this branch)
 - For the refactor's homebrew vocabulary
@@ -4574,7 +4607,7 @@ _weapons-table-spec · weapons table spec_
 
 _writing-browser-tests · writing browser tests_
 
-**topics:** break, click, desktop, disposes, dump, e2e-runner, fast-browser-probes, menus, phone, pulse, run, stand-in, subscriptions, symlink, tab, view, wait, worktree
+**topics:** break, click, desktop, disposes, e2e, e2e-runner, fast-browser-probes, guessing, phone, pidfile, probe, pulse, run, suites, unseen, view, wait, worktree
 
 - Start from a working test
 - 1. Load the character with the app's own event, not by clicking the builder
@@ -4588,4 +4621,5 @@ _writing-browser-tests · writing browser tests_
 - 10. A real die can make a check fail 1 run in 20
 - 9. Screenshots for review
 - More traps
+- Notes folded from the PDF export and player-UI work (2026-11)
 

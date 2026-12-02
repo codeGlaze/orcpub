@@ -91,6 +91,8 @@ Cline 4.1.26 in WSL, 2026-11-23. Re-test after a Cline update that mentions hook
 - Cline has no command allowlist: auto-approve is per kind of action, and "safe commands" is the
   model's judgement. Switching a planned task to Act mode runs the plan without asking.
 - A task's working folder is the VS Code window's folder: open the worktree the task belongs to.
+- Read the vendor's docs to the end and grep the installed code before claiming coverage
+  (`~/.vscode-server/extensions/saoudrizwan.claude-dev-<version>/dist/extension.js`).
 
 ## Cline plugin payloads
 
@@ -111,6 +113,8 @@ the approval and blocking results were run on 4.1.26 the same day. The guard
 - **The command auto-approve switch is `actions.executeSafeCommands`** in
   `~/.cline/data/globalState.json` (Cline's approval check reads only that one for commands);
   `executeAllCommands` can stay `true` while the "Execute commands" box is off.
+- **Cline's settings file** (`~/.cline/data/globalState.json`) is rewritten from memory while VS Code
+  runs: edits are lost.
 - **Plugins load at the first task after a restart:** a file added or removed later is not seen
   until VS Code restarts (a removed one fails "Unknown sandbox plugin id").
 - **`git log` hangs in Cline's terminal:** it is a terminal, so git starts its pager and waits;
@@ -167,3 +171,7 @@ in AGENTS.md; nothing here loosens them.
 - [agent-hooks.md](agent-hooks.md): the git hooks and the one way to arm them
 - [copilot-agents.md](copilot-agents.md): running a Copilot agent here
 - [verification-discipline.md](verification-discipline.md): the bar for claims about code
+
+## Notes folded from the PDF export and player-UI work (2026-11)
+
+- (2026-11-27) a session restart kills background subagents mid-step (step 5 left an unpushed code commit + uncommitted tests). Record the stopping point in the branch handoff before a long subagent step, and check git status/log in its worktree after any restart before assuming anything landed.

@@ -21,6 +21,24 @@ as a regression suite: rerun the tasks a harness change touches.
 Every brief ends with [brief-footer.txt](brief-footer.txt): the rules and the result block (row 5's
 format plus its optional `answer` object).
 
+## What the runs showed
+
+- **The staged benchmark measured unattended running only;** say so up front when asked whether it
+  is real work (owner asked twice, 2026-11-29/30).
+- **Real-work evaluation (row 4), closed:** Cline fixed 45 of 48 shadowed-name warnings on
+  `perf/srd-spells-static` (all correct; one stale docstring and one restructure caught in audit).
+  Cost was owner babysitting: off-brief doubt checks (`lein run`, a cljs REPL left on :9000).
+  Fix is brief rule B (below, "Writing a brief", item 4) plus the planned
+  `one-at-a-time` skill. Metric "Claude tokens per merge-ready change" is not measured yet: log
+  real token counts per task from now on (reviewer).
+- **Audit for mechanical batches:** diff (scope, kept keys, stale docstrings, no restructuring),
+  lint, full `lein test` (plan requires it), cljs build+suite for cljs/cljc, `git status` for
+  scratch files, `ps` for leftover task processes. No Sonnet review.
+- **Cline's strengths:** correct mechanical work first time, recovered from failed edits, and on the
+  lint task it bisected its own test failure (copied its file away, tested the original). Weakness:
+  diagnosis of the unexpected (read the environ "overwritten" warning and never tied it to 2
+  failures). Off-brief probes (version checks, here-doc scripts) caused the remaining asks.
+
 ## Writing a brief (benchmark or real work)
 
 1. **Name every command the task needs** in the brief, in the form Cline will run it
@@ -61,6 +79,36 @@ format plus its optional `answer` object).
    shape was not. Lint alone cannot prove meaning; the audit's tests do. The audit deletes
    listed scratch files and checks no task process is left.
 
+### More rules that cost a round
+
+- Lint: `lein trampoline with-profile lint run -m clj-kondo.main --lint <files> --fail-level error`
+  (without `trampoline` it asks). python3 scripts other than clj-grep/kb.py ask.
+- Preflight with `leinRunning` stubbed false: a running lein makes everything ask.
+- Tests: run `lein test <ns...>` once, directly; tell the owner not to press "Proceed While Running"
+  (only a click sends it; then output goes to /tmp/cline/proceed-while-running-*.log and Cline
+  polls it). Cline stops a task after 5 identical calls (warns at 3).
+- Report block: say values are measured, never the template's numbers.
+- Ask the owner to close stale Cline terminals (one carried `SIGNATURE` from `.env` and failed 2
+  security tests).
+- Preflight every command a brief or the FOOTER names, footer edits included: row 5 put
+  `git show ...check-claims.py | python3 -I -` in the footer and the guard asks on it every call
+  (fixed `07f7d119a`: grep -cF / wc -l / sed -n). Cline can't run check-claims.py until the guard
+  lists it (deferred to row 11, the guard allowlist).
+- **Carried to row 11 (reviewer, 2026-12-02; guard unchanged till then):** the spec makes
+  check-claims.py Cline's counting tool, but the guard asks on it, so the footer uses grep -cF /
+  wc -l / sed -n / grep -n '^#' as an interim workaround (`07f7d119a`). `wc -l` counts newlines, the
+  checker logical lines: they differ on a file with no final newline. At row 11, allow only
+  `count`, `lines`, `quote`, `heading` against a trusted (hashed) checker; never `--log` (writes
+  the guard folder) or `--self-test` (makes a temp repo). Not a blocker for row 6. Reviewer: build
+  forward, don't polish finished rows.
+- Briefs go in the chat as copy blocks (four-backtick fence).
+- The owner watches Cline for dialogs: Cline gives no alert, one sat unseen ~30 min. Fewer asks
+  matters more than anything else about a run.
+- Cline experiments off-brief when unsure (2026-12-01, .cljs batch: 3 commands briefed, 38 run,
+  ~25 asks, owner babysat for hours). `lein run -m cljs.main` left a REPL on :9000 that makes every
+  later lein ask. "Say what and why, then wait" turns doubts into dialogs: briefs should say "put
+  doubts in `unsure` and finish". Auto-mode refused to kill the REPL; the owner must.
+
 ## Running one task
 
 1. `bash docs/kb/benchmark/setup.sh docs/kb/benchmark/tasks/<task> ../orcpub-cline-bench-<task> <run-dir>`
@@ -95,6 +143,11 @@ they cannot be checked after it is gone. Never a hand reading in its place.
   folder and counts `ask` decisions. It is an estimate: the replay uses the guard version in this
   checkout (`guard_rev`), today's repo state and today's task-roots file, not the run's. Report
   it as "asks (replayed)".
+- **Session status:** `~/.cline/data/sessions/<id>/<id>.json` has `status`/`ended_at` (task 1 read
+  as "stopped itself" was `cancelled` hours later after a stalled call).
+- **tally.js replays the guard against LIVE state:** run it while no lein runs in the task root, or
+  every lein call counts as an ask (5 false asks, 2026-11-30). It needs its repo layout
+  (`scripts/cline/orcpub-guard.js` two levels up) and an output DIR; `orcpub-agents` lacked it.
 - **Tool errors:** error results that are not guard blocks. **Unanswered calls:** tool calls with
   no result.
 
@@ -109,6 +162,10 @@ for T2 the agent's tests run on the planted bug in a fresh worktree. Tasks diffe
 reference solution must pass every check, and each listed break must fail exactly the checks it
 names. T2 runs `lein test orcpub.env-test` about eleven times, about 10 minutes; the rest take a
 few seconds each. Run it after any change to the scorer, a task or a plant.
+
+`selftest.py` runs past 2 min and builds worktrees under /tmp; stopping it leaves one
+(`git worktree list | grep selftest`, remove it). It covers score.py and tasks only, not finish.sh
+or the footer: skip it for those.
 
 **Once row 5 exists,** `score.py` should read the result block with `check-claims.py`'s parser
 instead of its own copy.

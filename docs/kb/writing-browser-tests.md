@@ -121,6 +121,13 @@ AGENTS.md requires every check to be seen failing first. A browser run is 3 to 4
 - A break that fails nothing means the check is weak, not that the code is right. The pulse test
   "touching it stops the pulse" passed with the stop broken, because touching 2H also ends the
   pulse; it now touches the already-chosen 1H.
+- Break checks one claim at a time: a check that leans on another fix (keyboard switch -> adding box)
+  passes for the wrong reason when both are broken.
+- Fail-first in batches works well: 3 builds, breaks chosen so cascades are predictable; make
+  clicks that depend on a broken feature `.catch(() => {})` with a 5 s timeout so a break shows as FAIL,
+  not a 30 s crash.
+- A test that only checks new behaviour can pass against old code for the wrong reason (patron-credits
+  `:patreon?` was false before because the link was empty): pick the break that isolates the claim.
 
 ## 10. A real die can make a check fail 1 run in 20
 
@@ -151,3 +158,25 @@ outcome the dice allow, or set the result first.
 - **Prod builds rename functions:** profile with `:pseudo-names`.
 - **A count that changes after clearing a filter with nothing loading is a rendering bug.**
 - **`dev/scale_orcbrew_pack.clj` clones keep every name,** which exposed the ghost rows.
+
+## Notes folded from the PDF export and player-UI work (2026-11)
+
+- My Content URL is `/dnd/5e/my-content` (no `/pages`); sections start collapsed ("expand" links).
+- Renaming a button breaks the browser suites that click it by name: grep `test/browser/` and
+  `scripts/e2e/` for the old label (and `.pl-launcher`-style classes) before the full run.
+- Trap: the e2e server serves the prebuilt resources/public (js/compiled + css/compiled); after a code change run `lein garden once` and `lein fig:build` (server stopped) or the browser sees the old build. A running old build doubles as the fail-first break run.
+- Trap: sheet autosave fires 7.5 s after the last edit (`autosave_fx.cljs` `throttled-save-timeout 7500`). A browser probe that reloads sooner loses the edit and looks like a lost-save bug. Wait for the POST to `/dnd/5e/characters`, not a fixed delay. The builder's Save is an icon button (character_builder.cljs ~2569); `[title="Save"]` doesn't find it.
+- (2026-11-26) character-rescue browser suites before its PR. Owner correction and traps:
+  - Owner: "Did you ever reference the KB?" Search `docs/kb/character-rescue.md` (and the KB) BEFORE calling a browser failure unexplained; it named `index.clj load-rescue` and the boot flag at once.
+  - Three failures in a row were the tests, not the app: suites calling `dbAt` without `// Needs: dev bundle` run on prod and die on `cljs.core.get_in`; a faked 409 regex without `/g` renamed only the summary's name; `route('**/js/compiled/orcpub.js')` misses the `?v=` stamped bundle (use `APP_BUNDLE` in test/e2e/lib.js). Probe the live page before guessing; two of my guesses were wrong.
+  - `scripts/e2e/server.sh stop` reads E2E_PORT for its pidfile; without it, it targets :8890's pidfile and leaves :8893 running, which blocks the next run.sh ("something already answers").
+  - The safety check refuses `rm -f $D/*.log`; write into a fresh folder or use `"${D:?}"`.
+- (2026-11-27) regex inserting '() => ' into attempt/must calls doubled existing arrows via \s* backtracking past a negative lookahead; after any mechanical rewrite grep for the doubled form before running.
+- (2026-11-27) owner on token burn: subagents read the 67 KB generated CLAUDE.md (~17k tokens) before any work; small items belong in-chat, briefs paste rules instead, full checks once per batch. spell_layout_pdf_e2e.js reads ORCPUB_E2E_URL, not E2E_PORT, and fails 2/24 on integration-era code (open in the toolbox handoff).
+- **Shot scripts pick the gear box by position** (first `.inv-combo` below the Kits header), never
+  `.inv-combo-input` `.last()`/`.first()`: the builder has several boxes (magic items, treasure).
+- **A mock or probe must never set localStorage `whats-new-seen` itself:** it overrides
+  `suppressOverlays`' stamp and the What's New panel covers every shot.
+- **Before building UI that emphasises What's New only while unseen:** the panel auto-opens while
+  unseen and closing stamps seen, so the emphasis would never show. Check how a state is actually
+  reached before building UI keyed on it.

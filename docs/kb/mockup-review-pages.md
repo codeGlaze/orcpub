@@ -126,3 +126,10 @@ through". Each round, rework the page, do not append to it:
   `style="..."` attribute breaks on the quotes and paints nothing: put it in a `<style>` block.
 - **`embed-shots.py` only matches `src="shots/..."`:** a page pointing at another folder embeds
   nothing (the v4 page came out at 7 KB).
+
+## Notes folded from the PDF export and player-UI work (2026-11)
+
+- Harness traps (2026-11-11): the export adds a spell page only when the sheet names a
+  :spellcasting-class-1 (pass "" for a non-caster mock); text drawn with draw/sans :bold via
+  draw/draw-text rendered visibly lighter than pdf/draw-column-heading!'s on the same page -
+  FIXED: render a saved+reloaded copy (fonts embed on save). The spell-page "rule" I stated was a mock omission: the builder sends spellcasting-class-N per page of spells.

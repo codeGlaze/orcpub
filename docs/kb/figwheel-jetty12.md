@@ -96,3 +96,12 @@ building production with `cljs.main` works:
 The other alerts on the same push: carmine 3.7.0 (nippy 3.9.0, aircompressor 2.0.3) clears the
 aircompressor alert; H2 2.1.214 comes from `com.datomic/peer` 1.0.7745, which is the latest, and
 waits on Datomic. Triage in general: [dependency-alerts.md](dependency-alerts.md).
+
+## Notes folded from the PDF export and player-UI work (2026-11)
+
+- project.clj starts with (require ...) forms: a test reading it must find the defproject form, not (read r) once (first try silently parsed nothing and passed).
+- cheshire was used UNDECLARED (via Pedestal 0.7 and clj-http :as :json in security.clj turnstile). Pedestal 0.8 drops it (uses charred); switched app JSON to charred, kept aliases. charred escapes "/" by default: pass :escape-slash false to keep page output identical.
+- lein lint broke because :lint merged app deps (Jackson 2.15.2 pin vs kondo's cheshire 5.13): fixed with :dependencies ^:replace in :lint.
+- buddy-core 1.12 / buddy-sign 3.6.1 need Jackson >= 2.16 (cheshire 5.13): NoClassDefFoundError StreamWriteConstraints on Jackson 2.15.2. Wait for #89's Jackson 2.18.12.
+- routes_test reset-race request lacked :scheme -> password-changed notice silently not built (pre-existing on integration); fixed fixture.
+- Trap: merging #89 into upgrade/pedestal-jetty12 produced TWO :managed-dependencies keys with no git conflict (both branches added one); lein then misparsed. Always grep -c ':managed-dependencies' after merging project.clj. Regex edits of that block cut at the first ']' twice: edit it line by line.

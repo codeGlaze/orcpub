@@ -160,3 +160,9 @@ event_utils.cljc (src/cljc/)     compute.cljc (src/cljc/)
 (is (= 2 (count result)))
 (is (= ["Fire Bolt" "Fireball"] (mapv :name result)))
 ```
+
+## Notes folded from the PDF export and player-UI work (2026-11)
+
+- **A break run with a failed Edit proves nothing:** check the test is actually in the file (git diff --stat) before reading a break's "0 failures".
+- **Fail-first without stopping the owner's server:** commit the fix, `git -C orcpub-pdf-export-probe checkout --detach <sha>`, copy the uncommitted tests in, break with `git checkout HEAD~1 -- <src files>`, run, restore. Two lein processes never share a worktree this way.
+- **A fail-first break that deletes a def the new test names fails the whole namespace (2026-11-14):** reverting cards.clj dropped `max-use-circles`, so every spell card test would error. Add only that constant back into the broken file, so just the claimed checks fail. The spell-card namespace takes over 10 minutes (every SRD spell), so run it in the background.

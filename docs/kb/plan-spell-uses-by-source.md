@@ -475,3 +475,30 @@ data; 5 adds per-grant uses to the character (schema); 6 adds homebrew fields (t
 - Which branch carries steps 1-4 (`fix/pdf-export` is the PDF bug's branch; the app side is wider).
 - Whether the 2014 Magic Initiate follows its printed text (free use only) or the ruling (slots
   too).
+
+## Notes folded from the PDF export and player-UI work (2026-11)
+
+- **Don't call a quirk "accurate" without the rules.** I said "1st Level · 0 remaining" for a
+  race-spell-only character was correct; owner disagreed, rightly: 2014 race spells are their own
+  free castings (usually 1/long rest, no slots), Magic Initiate is free use + may use slots, items
+  use charges, 2024 species/feats allow both. Slots on race/feat pages (PDF) and "N remaining"
+  from the slot pool (app, views.cljs spells-table) are both wrong for non-class sources.
+  Cause in PDF: pdf_spec `spell-page-fields` ~597 and `packing-classes` :slots give every source
+  the shared pool. Open: do grants store their uses (qualifier?) - check before planning.
+- **Don't collapse rules research into "the editions differ by default".** I summarised 2014 as
+  free-casts-only and 2024 as free-plus-slots; owner: 2014 already has free-plus-slots (Tasha's,
+  MotM, Magic Initiate ruling) and the research must show overlap per mode. Catalogue modes x
+  edition x era, check against the SRD text on srd52/develop (resources/srd/*.readable.txt), mark
+  book rows unchecked. Result: kb plan-spell-uses-by-source.md (modes A-J; F slot-limited is 2014-only).
+- **Edition is a research category, not a code switch** (owner, 2026-11-11): use it to find modes
+  specific to one edition and to miss nothing; the code never keys on edition. Counts are any N
+  ("N/day = 1/day, customizable").
+- Spell casting modes: `:casting` on spells-known entries, `char5e/slot-castable?`/`casting-note`,
+  `mod5e/merge-spell-cfg` keeps slots open when a free grant meets a plain one (commit 54e609b18).
+- **Spell-uses design direction (owner, 2026-11-11, being planned, not agreed):** no "free"
+  wording (the game says "once with this trait", "without a spell slot", "1/day"); no row per way
+  of casting (unwieldy); separate-by-source sections by default with an account "combine" toggle;
+  uses count down like slots ("1 remaining"). Plan ideas cheaply first, mockups before code.
+- **DC is per grant ability** (`?spell-save-dc` by ability, template_base ~258). Gaps: no player
+  ability pick (2024 / Tasha's / MotM grants); Rod of the Pact Keeper bonus applies to ALL spells
+  (should be warlock only) - found 2026-11-11, not fixed, asked.

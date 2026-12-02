@@ -329,3 +329,11 @@ documented in `e2e/AGENT-GUIDE.md` on that branch; key facts:
 
 For programmatic field-counting (no native viewer required), use the
 vendored `pdf-lib` UMD bundle in `e2e/fixtures/pdf-lib.min.js`.
+
+## Notes folded from the PDF export and player-UI work (2026-11)
+
+- Freeze on ticking cards/spellbook never reproduced (prod/dev, 6x CPU, homebrew class+race+325
+  spells, portrait); server takes 3-4 s with cards+spellbook. Numbers in the handoff.
+- Lining figures as outlines are not extractable text: limit them to strings with digits.
+  A pinned test asserting "modes differ" encoded the old design; measure what modes change
+  (compare baseline blocks) before rewriting such an assertion.

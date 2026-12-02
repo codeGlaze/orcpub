@@ -83,3 +83,12 @@ The owner's rule: a step that waits more than 5 to 10 minutes is a defect, never
 - `lein deps` stops at 15 minutes and is tried once more.
 
 A new job or waiting step gets its bound in the same commit.
+
+## Notes folded from the PDF export and player-UI work (2026-11)
+
+- CodeRabbit "Full review finished" with an empty pulls/N/reviews list means no actionable comments; the summary comment says "No actionable comments were generated".
+- clj-kondo lints dev scripts without an `ns` form as one shared `user` namespace: their requires/defs show as "duplicate require" / "redefined var" / misattributed unused imports. Fix = give each script an `ns`, not suppression.
+- (2026-11-25) Trap: a move commit (e47590c22, email-configured? branding -> orcpub.email) missed dev/orcpub/dev/report_preview.clj because dev/ warnings were never failing; owner asked "is it supposed to exist?" -- answer with the git -S trace, not a guess. dev pack scripts (spellcaster_pack, scale_orcbrew_pack) need io/make-parents: dev-scratch/ is gitignored and absent on fresh checkouts.
+- (2026-11-26) CI trap: a red "Library security scan" can be a Maven Central download hang (lein version stuck ~2.8 h, "Failed to read artifact descriptor"), meaning the scan never ran. Read the job log via `gh api repos/codeGlaze/orcpub/actions/jobs/<id>/logs` (`gh run view` in a worktree resolves to Orcpub/orcpub and 404s). Report it as an infra failure, never as a finding and never dropped.
+- (2026-11-26) owner corrections. (1) An allow list that grows per instance means the rule is wrong: fix the rule, with a table test (the scan's Chrome/ UA versions). (2) Any hang over 5 to 10 min is a bug: find what it waited on and bound it (install-lein ran `lein version` inside the project, fetching plugins before the cache). Trap: my own commits in a shared worktree interleave with a subagent's, which breaks the rule that a review-fix push holds nothing else. Use `git commit -- <paths>` and reorder by cherry-pick after it finishes.
+- (2026-11-26) owner correction "wtf" when I gave the release build 90 min from a multi-arch/QEMU guess; it is amd64-only and runs about 3.5 min. Measure a job's real duration (`gh api .../runs/<id>/jobs` started_at/completed_at, upstream if the fork has no runs) before setting a timeout. Trap: a scan's own table test must not hold a literal public IP, or pre-push blocks it; join it at run time. Same for KB notes quoting examples on a branch with the older scan: use 203.0.113.x, plus the `personal-data: ok` marker for UA strings.
