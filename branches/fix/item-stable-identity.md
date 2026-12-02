@@ -116,7 +116,7 @@ characters that have it. **Base:** `integration` (merged in at `f90868657`, thro
     `mastery-mockups.js` and the toolbox; measure for agent checks (`bgStats`, `peekCheck`,
     `popCheck`), screenshots for the owner's review only; one review page per area; runs in a
     subagent with a tool-call limit and a log file; the traps in memory `mockup-review-pages`.
-    Reviewer's conditions (ChatGPT, pulled with `scripts/research/pull-shared-reply.js`): the hook
+    Reviewer's conditions (ChatGPT, pulled with `scripts/fetch-share.js`): the hook
     targets screenshot and mockup image reads only, has an explicit bypass for a deliberate look
     (a design can only be judged by eye), does not fire on the skill's own reads, stays cheap on
     ordinary calls, and is tested both firing and not firing before the push.
