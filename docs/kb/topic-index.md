@@ -1073,7 +1073,7 @@ _content-extensibility-compatibility · content extensibility compatibility_
 
 _content-extensibility-decisions · content extensibility decisions_
 
-**topics:** bespoke, boilerplate, capability, catalog, catalogs, d12, d16, d17, d17b, d19, d23, factories, grant, indirection, pool, re-derivation, readability, rejected
+**topics:** bespoke, boilerplate, catalog, catalogs, d12, d16, d17, d17b, d19, d23, factories, flexibility, grant, indirection, pool, re-derivation, readability, rejected
 
 - Status at a glance
 - Part 1 — How the thinking evolved (audit)
@@ -3171,7 +3171,7 @@ _plan-669-merge-verification · plan 669 merge verification_
 
 _plan-agent-harness · plan agent harness_
 
-**topics:** 2026-11-27, 6aeea4ab8d46c167855e7e96e0b3c80347437c1e, claude, cline, codeglaze, command, folder, githubusercontent, guard, orcpub, owner, protected, row, self-test, skill, task, tasks, worktree
+**topics:** 2026-11-27, 6aeea4ab8d46c167855e7e96e0b3c80347437c1e, claude, cline, codeglaze, command, folder, githubusercontent, guard, owner, protected, push, row, self-test, skill, task, tasks, worktree
 
 - Tested (2026-11-23, Cline 4.1.26 in WSL, model cline-free/nemotron-3.5-super-vl)
 - Sources for reviewers
@@ -3199,6 +3199,7 @@ _plan-agent-harness · plan agent harness_
 - Row 13: bootstrap texts
 - Starting a session
 - Row 14: the generic layer in dotfiles
+- Row 15: promote the project's hooks and expertise
 - Working rules for free models
 - Several agents at once
 - Making free models better

@@ -1,4 +1,4 @@
-# Plan: shared agent core, thin harness layers (v4.24.0, 2026-12-01; versions are major.minor.revision, a revision only corrects or rewords)
+# Plan: shared agent core, thin harness layers (v4.25.0, 2026-12-02; versions are major.minor.revision, a revision only corrects or rewords)
 
 **Goal.** Claude Code and Cline (Copilot as an emergency hatch) work in codeGlaze/orcpub from one
 shared core: one rules file (`AGENTS.md`), one set of checks (`scripts/`, `.githooks/`, CI), one
@@ -26,6 +26,12 @@ blockers raised early). A row need not serve all three; it must not harm one wit
 after fact 10). Row 1 **done** (owner's go 2026-11-24; pushed as `492b5e800`..`0563c819f`,
 `agents/develop` now at `0563c819f`; `pedestal-0.8.md` had already been carried by `205948a06`;
 `topic-index.md` regenerated, not patched). Row 2 **done** (`ca54524a5`). No other row approved.
+v4.25.0 (owner, 2026-12-02): **row 15, promote the project's hooks, approved to build now, ahead
+of row order.** Since 2026-11-08 three orcpub hooks ran from `~/.claude/` with only a copy in
+`scripts/user-hooks/`, so fixes never reached other chats. Two ChatGPT reviews; the owner: "seems
+like we agree that we can move forward with the steps as long as we're careful". This approves
+row 15's protected pushes (`.claude/`, `agent-setup.sh`, `AGENTS.md`); do not ask again.
+
 v4.24.0 (owner, 2026-12-01): **`one-at-a-time`, the last amendment before building resumes.** Row 7
 gains a thirteenth skill for what runs once per worktree (lein, REPLs, builds, servers): it never
 stops a process it did not start, checks ports across worktrees, and is guidance, not a lock. Row
@@ -310,6 +316,7 @@ sections it names to a file an earlier row wrote; none rewrites earlier text.
 | 12 | 9 | **`agent-setup.sh`**: the root `AGENTS.md` copy carries `BRANCH.md` + handoff; new `scripts/cline/global-rule.md`; `--cline` installs the guard and the global rule and checks the canary; `--check` reports Cline separately; dependencies and tools provisioned (spec below) | row 3 | Claude Code | on a fresh worktree: the copy has all three parts; each canary case prints its message; `--check` reports every inventoried tool ready, and `node test/e2e/cljs-harness.js` and `scripts/e2e/run.sh` find Playwright and Chromium with no manual install |
 | 14 | new | **The generic layer moves to dotfiles** (`codeGlaze/dotfiles`), only after rows 1-13 are done (spec below) | rows 1-13 | Claude Code | a second repo, with only its own policy file, gets the guard, the claim checker, the generic skills and the global rules from one dotfiles install; orcpub works as before |
 | 13 | 10 | **Bootstrap.** `START-HERE.md` first paragraph; `agent-harnesses.md` gains "Starting a session" (texts below); the owner copies the global rule once per machine (row 12 keeps it current after) | row 12 | Claude Code drafts; owner installs | a new Cline task in an orcpub worktree, with only the global rule, runs `agent-setup.sh --cline` and reads `BRANCH.md` before other work (owner watches once) |
+| 15 | new | **Promote the project's hooks and expertise into `agents/develop`** (spec below). Approved 2026-12-02, builds before row 5 | nothing | Claude Code | the spec's checks pass from a fresh code-branch worktree |
 
 Dropped from v3.7: row 6 (the Cline test: done, "Tested" above); row 8 (`.clinerules` guard in
 pre-commit: no `.clinerules/` folder).
@@ -1394,6 +1401,43 @@ Done last, so two copies are never kept in step while rows change.
 - **Never moves:** replay data and anything derived from sessions (the dotfiles repo is public).
 - **dotfiles changes:** an install that updates (version-checked, as `agent-setup.sh` checks the
   guard), not a first-run seed only; WSL and plain Linux as well as Codespaces.
+
+
+### Row 15: promote the project's hooks and expertise
+
+**Why.** Hooks were prototyped in a chat, then copied to `scripts/user-hooks/` and installed by
+hand into `~/.claude/`: half-promoted, so a fix pushed here reached no other chat
+(`handoff-nudge.sh`, 2026-12-01). Promotion means file, registration, docs and test in the repo.
+
+**Steps** (one push each, verified before the next):
+
+1. **Hooks.** `expertise.sh` (SessionStart), `expertise-nudge.sh` and `handoff-nudge.sh` (Stop) move
+   from `scripts/user-hooks/` to `.claude/hooks/`, registered in `.claude/settings.json` with
+   `$CLAUDE_PROJECT_DIR` paths like the others; `scripts/user-hooks/` copies deleted. Fixes in
+   the same push: `handoff-nudge.sh` honours `stop_hook_active`; `expertise-nudge.sh` creates its
+   stamp folder; `session-start.sh`'s comment counts the git hooks it really installs (five).
+2. **Verify, then retire the personal copies.** From a fresh code-branch worktree, show each hook
+   fires from the repo copy (and does not fire twice). Only then remove their entries from
+   `~/.claude/settings.json` and the files from `~/.claude/hooks/`.
+3. **Drift check in `agent-setup.sh`.** Warn when `~/.claude/settings.json` registers a hook whose
+   script names this repo, `agents/develop` or a file under `.claude/` here: "tested locally, not
+   promoted". Leave unrelated personal hooks alone. Visible under `--session` (which silences
+   `say()`), and `--check` exits nonzero on it.
+4. **Expertise notes into the KB.** The six `~/.claude/expertise/*.md` (~98 KB): drop private details,
+   stale advice and what the KB already says; fold the rest into the KB pages they concern, not
+   six parallel pages. `expertise.sh` then reads from the repo.
+5. **Memory index size warning** in the promoted `expertise-nudge.sh`: bytes, not characters; warn at
+   22 KB or 180 lines; throttled; never rewrites or deletes. The index itself is shortened by hand
+   on the machine (every entry kept, lines to ~120 characters).
+6. **`AGENTS.md` rule:** project-specific agent infrastructure (skills, scripts, hooks, subagents,
+   expertise, reusable procedures) lives on `agents/develop`. Prototyping locally is fine;
+   promotion is done only when the tool, what activates it, its docs and its check are versioned
+   and distributed by setup. Personal config and memory are never the only home of a project
+   capability or fact.
+
+**Not in this row:** the daily fetch in `session-start.sh` stays; how to propagate faster without a
+fetch on every start is a separate question for the owner. No installer for global hooks, no hash
+tracking (reviewer, 2026-12-02: reject).
 
 ## Working rules for free models
 
