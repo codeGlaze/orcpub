@@ -39,6 +39,20 @@ const CASES = [
   ["git add --all", "block"], ["git add -u", "block"], ["git add ./", "block"], ["git add :/", "block"], ["git add .", "block"],
   ["git add src", "block"], ["git add 'src/*.clj'", "block"], ["git commit --all -m x", "block"], ["git commit -am x", "block"],
   // runners
+  // the claim checker's counting tools run; --log, --self-test, check and a changed copy ask
+  ["python3 scripts/check-claims.py count docs/a.md 'KB: none'", "run"], ["python3 scripts/check-claims.py lines docs/a.md", "run"],
+  ["python3 scripts/check-claims.py quote docs/a.md 12 'some text'", "run"], ["python3 scripts/check-claims.py heading docs/a.md --rev HEAD", "run"],
+  ["python3 scripts/check-claims.py count docs/a.md x", "ask", { changed: () => true }],
+  ["python3 scripts/check-claims.py check r.md --log --model m --task-type t", "ask"], ["python3 scripts/check-claims.py --self-test", "ask"],
+  ["python3 scripts/check-claims.py count docs/a.md x --log", "ask"],
+  ["git show origin/agents/develop:scripts/check-claims.py | python3 -I - count docs/a.md 'KB: none'", "run"],
+  ["git show origin/agents/develop:scripts/check-claims.py | python3 -I - quote docs/a.md 3 'a b'", "run"],
+  ["git show origin/agents/develop:scripts/check-claims.py | python3 -I - --self-test", "ask"],
+  ["git show origin/agents/develop:scripts/check-claims.py | python3 -I - check r.md --log --model m --task-type t", "ask"],
+  ["git show HEAD:scripts/check-claims.py | python3 -I - count docs/a.md x", "ask"],
+  ["git show origin/agents/develop:scripts/check-claims.py | python3 -I - count a x | sh", "ask"],
+  ["cat x | python3 -I - count docs/a.md x", "ask"],
+  ["git show origin/agents/develop:scripts/check-claims.py | python3 -I - count a x > AGENTS.md", "ask"],
   ["python3 scripts/clj-grep.py foo src", "run"], ["python3 scripts/clj-grep.py foo src", "ask", { changed: () => true }],
   ["lein test orcpub.security-test", "run"], ["bash scripts/check-docs.sh", "run"],
   // tripwire
