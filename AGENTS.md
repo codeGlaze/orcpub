@@ -28,6 +28,13 @@ milestone, and always before the branch merges into `integration` (which ships u
 there, then delete them from the branch in a normal commit. Branch handoffs and every other file
 here are written on agents/develop directly.
 
+**Project agent infrastructure lives on agents/develop too** (owner, 2026-12-02): skills, scripts,
+hooks, subagents, expertise notes and reusable procedures. Prototyping one in `~/.claude/` is fine,
+but it is promoted only when the tool, what activates it (a hook registration, a trigger line), its
+docs and its check are versioned there and distributed by `agent-setup.sh`; then remove the
+personal copy. Personal config and memory are never the only home of a project capability or fact.
+`agent-setup.sh` warns at session start while a personal hook runs this repo's tooling.
+
 **Write to agents/develop** (a KB page, a doc fix, a branch handoff) from a separate worktree of
 it, one per code branch, never by switching the code branch's worktree, and push straight to it, no PR:
 the commands are in `docs/GIT_WORKFLOW.md`, "Writing to agents/develop". Writing there is part of
