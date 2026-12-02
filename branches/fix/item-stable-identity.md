@@ -113,8 +113,9 @@ characters that have it. **Base:** `integration` (merged in at `f90868657`, thro
     range 9 and 12.3 dark, 11.9 and 16 light, 12.9 on a phone). 19 shots in
     `/home/codeglaze/design-shots/pdfopt-v4.1/shots` (log `run.log` beside them). **Next:** build the
     review page (backgrounds flat / gradient / mark / gradient+mark in both themes, card 5 with
-    hover and pop) from `mockup-review-template.html` + `embed-shots.py`, republish artifact
-    `HhtnuqZNm18YjzvitprTh1` as v4.1.0, then the owner picks background and card.
+    hover and pop), republish artifact `HhtnuqZNm18YjzvitprTh1`. **Published 2026-12-02 as
+    v4.1.0** (version `1796228708-b402`; v4.0 behind a tab; builder `rev41/build.py` in that session's
+    scratchpad). Waiting for the owner's pick: background 1-4 and card 5.
     Next: re-run for the watermark shots, then the owner picks background and card.
   - **Done 2026-12-02 (`2de89c278`):** skill `screenshots`, `.claude/hooks/image-read-guard.sh`, `scripts/design/look-thumb.js`.
   - **Before the re-run (owner, 2026-12-01): build a screenshots skill and an image-Read hook**
