@@ -1902,7 +1902,7 @@ _expertise-areas · expertise areas_
 
 _expertise-chats · expertise chats_
 
-**topics:** 2026-11-08, 2026-12-01, area, cache, chat, chats, develop, expertise, expertise-areas, hook, knowledge, messages, nudge, owner, sessions, tokens, transcript, uncovered
+**topics:** 2026-11-08, 2026-12-01, 2026-12-02, area, cache, chat, chats, develop, expertise, expertise-areas, hook, knowledge, messages, nudge, sessions, tokens, transcript, uncovered
 
 - Where the knowledge goes
 - Loading by area, not by chat (2026-11-08)
@@ -2568,7 +2568,7 @@ _keyword-trap-name-repair · keyword trap name repair_
 
 _language-selection-fix · language selection fix_
 
-**topics:** aquan, characters, corrections, enemy, exotic, fallback, favored, fey, language, language-map, languages, non-nil, option, plugin, plugin-defined, primordial, shim, typo
+**topics:** aquan, corrections, enemy, exotic, fallback, favored, fey, language, language-map, languages, non-nil, option, plugin, plugin-defined, primordial, ranger, shim, typo
 
 - Overview
 - The Corruption Chain (Before Fix)

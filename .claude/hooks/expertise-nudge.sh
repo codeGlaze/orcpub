@@ -17,6 +17,18 @@ mkdir -p ~/.claude/expertise 2>/dev/null
 stamp=~/.claude/expertise/.nudged-$id
 [ -n "$(find "$stamp" -mmin -60 2>/dev/null)" ] && exit 0
 touch "$stamp"
+# The memory index loads into every session and Claude Code cuts it past ~24 KB (2026-12-02), so the
+# last entries stop loading. Warns once per session from 22 KB (bytes) or 180 lines; never edits it.
+tpath=$(printf '%s' "$input" | python3 -c 'import json, sys; print(json.load(sys.stdin).get("transcript_path", ""))')
+mem="$(dirname "$tpath")/memory/MEMORY.md"
+mstamp=~/.claude/expertise/.memory-warned-$id
+if [ -n "$tpath" ] && [ -f "$mem" ] && [ ! -e "$mstamp" ]; then
+  mbytes=$(wc -c <"$mem"); mlines=$(wc -l <"$mem")
+  if [ "$mbytes" -ge 22528 ] || [ "$mlines" -ge 180 ]; then
+    touch "$mstamp"
+    echo "The memory index $mem is $((mbytes / 1024)) KB in $mlines lines, past the 22 KB or 180 lines this warns at; Claude Code stops loading it at about 24 KB. Shorten it by hand: keep every entry, one line each under ~120 characters, detail moved into the memory file the line points to. Never drop an entry." >&2
+  fi
+fi
 covered=$(printf '%s' "$input" | bash "$here/expertise.sh" 2>/dev/null)
 if [ -n "$covered" ]; then
   echo "Anything from the last hour worth keeping? Add owner corrections, failed approaches and traps to the KB on agents/develop: the area's section of docs/kb/expertise-areas.md if every session here must see it at start, otherwise the KB page the area points to. If nothing, carry on." >&2

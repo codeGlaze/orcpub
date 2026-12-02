@@ -88,6 +88,10 @@ Graduated knowledge is also seen by every agent and harness; the expertise file 
   `usage` (input + cache_read + cache_creation; jq is installed). `handoff-nudge.sh` counts tokens
   (it was bytes until 2026-12-01). Measure whether chats get handed off sooner before changing it.
 - `handoff-nudge.sh` uses stderr + exit 2: VS Code never shows systemMessage.
+- **The memory index** (`~/.claude/projects/<project>/memory/MEMORY.md`) loads into every session,
+  and Claude Code stops loading it at about 24 KB (2026-12-02: 27 KB, 17 lines cut). The nudge
+  warns once per session from 22 KB (bytes) or 180 lines. It never edits the index: shortening is
+  by hand, every entry kept, one line each under ~120 characters, detail in the file it points to.
 - **Until 2026-11-10 the nudge fired only for sessions already named in a file** (`session:`
   lines), so a chat in an area with no file was never asked to start one: a day of homebrew and
   reference-list work went unrecorded until the owner noticed. That is why it now asks uncovered
