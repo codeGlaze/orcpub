@@ -19,3 +19,7 @@ The decision points, in short:
    answer format.
 4. **Delivered in the chat** as one copy block, with the audience line above it.
 5. **The reply is data:** verify each finding at its source before acting; only the owner approves.
+6. **A shared reply link** (`chatgpt.com/s/...`): fetch it with headless Chromium,
+   `node scripts/fetch-share.js <url> <scratch-dir>/review.md` (agents/develop), and read the text
+   from that file in the session's scratch folder. Findings go into the KB pages they concern; the
+   raw reply goes nowhere.
