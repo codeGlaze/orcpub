@@ -2709,7 +2709,7 @@ _merging-across-a-refactor · merging across a refactor_
 
 _mockup-review-pages · mockup review pages_
 
-**topics:** 2026-10-22, 2026-11-11, artifact, box, drawn, look, mock, owner, page, phone, png, printed, publish, sheet, shot, shots, shrunk, theme-aware
+**topics:** 2026-10-22, 2026-11-11, artifact, box, drawn, look, mock, mockup, owner, page, phone, printed, publish, sheet, shot, shots, shrunk, theme-aware
 
 - The three pieces (all in scripts/design/ on this branch)
 - Steps

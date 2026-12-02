@@ -8,6 +8,7 @@ installed into `~/.claude/`.
 |------|------|------|
 | `session-start.sh` | SessionStart | Runs `agent-setup.sh --session`: tooling, `CLAUDE.md`, git hooks |
 | `expertise.sh` | SessionStart | Prints the expertise notes that fit the session (`docs/kb/expertise-chats.md`) |
+| `image-read-guard.sh` | PreToolUse, Read | Refuses reading a screenshot or mockup back; a `look/` thumbnail passes (skill `screenshots`) |
 | `kb-doc-reminder.sh` | PreToolUse, `git push` | Code changed and no docs: a nudge (below) |
 | `kb-audit-reminder.sh` | Stop | The same nudge at the end of a turn (below) |
 | `expertise-nudge.sh` | Stop | At most hourly: record what was learned; names an area over 2.5 KB; once per session, warns when the memory index passes 22 KB or 180 lines |

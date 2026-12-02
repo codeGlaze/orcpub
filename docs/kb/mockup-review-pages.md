@@ -5,6 +5,12 @@ harness for artifact mockups"): shots of the **real app** with the proposed part
 on one Artifact page with a numbered label, a line on what to look at, and the open questions at the
 end. First used for Weapon Mastery: https://claude.ai/artifact/2AKaCTen9rCcchJfphJGMr
 
+
+**Never read a shot back into the chat to check it** (2026-12-02: the PDF Options v2 to v4 rounds
+read 740 KB of shots into a 3.5 MB transcript). The `screenshots` skill (`.claude/skills/`) holds the
+steps; `.claude/hooks/image-read-guard.sh` refuses a Read of a shot or mockup image, and
+`scripts/design/look-thumb.js` makes the 600px thumbnail (into `look/`) that a deliberate look reads.
+
 ## The three pieces (all in `scripts/design/` on this branch)
 
 | File | What it does |
