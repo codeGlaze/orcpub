@@ -867,7 +867,7 @@ _character-rescue-console · character rescue console_
 
 _character-rescue · character rescue_
 
-**topics:** 100, 2026-10-16, address, browser-only, character, draft, invalid, opened, page, pick, r10, remove, repair, rescue, save, scores, selection, stored
+**topics:** 100, 2026-10-16, address, browser-only, character, draft, invalid, opened, owner, pick, r10, remove, repair, rescue, save, scores, selection, stored
 
 - The ledger: the Character data page (decided 2026-10-06; commits 1 and 2 built)
 - Save replaces an invalid character (fixed 2026-10-08: same id)
@@ -3836,7 +3836,7 @@ _save-dc-sources · save dc sources_
 
 _second-opinion-briefs · second opinion briefs_
 
-**topics:** accurately, brief, character-heals, chat, chatgpt, designs, fenced, github, l460, link, linked, owner, pasted, public, reply, reviewer, reviewers, unpushed
+**topics:** 2026-12-02, brief, character-heals, chat, chatgpt, designs, fenced, github, json, link, linked, owner, pasted, public, reply, reviewer, reviewers, unpushed
 
 - When to write one
 - Before writing
