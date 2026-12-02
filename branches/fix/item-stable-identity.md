@@ -110,6 +110,16 @@ characters that have it. **Base:** `integration` (merged in at `f90868657`, thro
     grey FA5 d20, `MARK` in the script) did not render: `"\f6cf"` in a JS template is a form feed.
     Escaped since, NOT re-run; its gradient check needed a higher bar (the gradient alone spans 5).
     Next: re-run for the watermark shots, then the owner picks background and card.
+  - **Before the re-run (owner, 2026-12-01): build a screenshots skill and an image-Read hook**
+    (`.claude/` push to agents/develop approved). Why: the v2 to v4 rounds read shots back into the
+    chat, 740 KB of a 3.5 MB transcript (AGENTS.md Token habits). Skill: start from
+    `mastery-mockups.js` and the toolbox; measure for agent checks (`bgStats`, `peekCheck`,
+    `popCheck`), screenshots for the owner's review only; one review page per area; runs in a
+    subagent with a tool-call limit and a log file; the traps in memory `mockup-review-pages`.
+    Reviewer's conditions (ChatGPT, pulled with `scripts/research/pull-shared-reply.js`): the hook
+    targets screenshot and mockup image reads only, has an explicit bypass for a deliberate look
+    (a design can only be judged by eye), does not fire on the skill's own reads, stays cheap on
+    ordinary calls, and is tested both firing and not firing before the push.
   - v4 page builder: `build-review4.py` + `summary4.html` in the session scratchpad (shots in shots/).
   - v3 inputs (sheet thumbs, page builder `build-review3.py`, summary) live in a session scratchpad:
     render thumbs again with `pdf-options/render-sheet-thumbs.clj` if it is gone.
