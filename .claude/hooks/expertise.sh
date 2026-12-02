@@ -1,47 +1,54 @@
 #!/usr/bin/env bash
-# SessionStart: prints the expertise files that fit this session into its context.
+# SessionStart: prints the expertise areas that fit this session into its context.
 #
-# A file in ~/.claude/expertise/*.md fits when a header line (before the first "#" heading) matches:
-#   session: <id>          this exact chat (the original behaviour)
-#   branches: <regex>      the current git branch, e.g.  branches: ^(premerge/|fix/release)
-#   dirs: <regex>          the worktree folder's name, e.g. dirs: ^orcpub-(dmv|agents)$
-#   always: yes            every session
-# A file with none of these lines loads only by session, as before.
-# Output past ~9 KB is cut to a short preview by Claude Code, so files that would overflow it are
+# Reads docs/kb/expertise-areas.md from agents/develop (the working copy on an agents/* branch,
+# else origin/agents/develop, else the local agents/develop ref). Each "## " section is an area; it
+# fits when one of its match lines matches:
+#   - branches: `<regex>`    the current git branch
+#   - dirs: `<regex>`        the worktree folder's name
+#   - always: yes            every session
+# Output past ~9 KB is cut to a short preview by Claude Code, so areas that would overflow it are
 # named instead of printed, with the command to read them.
-# EXPERTISE_PATHS=1 prints only the fitting files, one "<bytes> <path>" per line (expertise-nudge.sh).
+# EXPERTISE_PATHS=1 prints only the fitting areas, one "<bytes> <area>" per line (expertise-nudge.sh).
 exec python3 -c '
-import json, re, subprocess, sys, glob, os
+import json, re, subprocess, sys, os
 try:
     inp = json.load(sys.stdin)
 except Exception:
     sys.exit(0)
-sid = inp.get("session_id", "")
 cwd = inp.get("cwd") or os.getcwd()
 def git(*a):
     try:
-        return subprocess.run(["git", "-C", cwd, *a], capture_output=True, text=True, timeout=3).stdout.strip()
+        return subprocess.run(["git", "-C", cwd, *a], capture_output=True, text=True, timeout=3).stdout
     except Exception:
         return ""
-branch = git("branch", "--show-current")
-top = os.path.basename(git("rev-parse", "--show-toplevel") or cwd)
+branch = git("branch", "--show-current").strip()
+toplevel = git("rev-parse", "--show-toplevel").strip()
+top = os.path.basename(toplevel or cwd)
+PAGE = "docs/kb/expertise-areas.md"
+text, where = "", ""
+if branch.startswith("agents/") and toplevel and os.path.isfile(os.path.join(toplevel, PAGE)):
+    text, where = open(os.path.join(toplevel, PAGE), encoding="utf-8").read(), PAGE
+else:
+    for ref in ("origin/agents/develop", "agents/develop"):
+        text = git("show", ref + ":" + PAGE)
+        if text:
+            where = "git show " + ref + ":" + PAGE
+            break
+if not text:
+    sys.exit(0)
 
 hits = []
-for path in sorted(glob.glob(os.path.expanduser("~/.claude/expertise/*.md"))):
-    try:
-        text = open(path, encoding="utf-8").read()
-    except OSError:
-        continue
+for chunk in re.split(r"(?m)^(?=## )", text)[1:]:
+    name = chunk.splitlines()[0][3:].strip()
     why = None
-    for line in text.splitlines():
-        if line.startswith("#"):
-            break
-        key, _, val = line.partition(":")
-        key, val = key.strip().lower(), val.strip()
+    for line in chunk.splitlines()[1:]:
+        m = re.match(r"\s*-\s*(branches|dirs|always):\s*`?(.*?)`?\s*$", line)
+        if not m:
+            continue
+        key, val = m.groups()
         try:
-            if key == "session" and sid and val == sid:
-                why = "this chat"
-            elif key == "branches" and branch and re.search(val, branch):
+            if key == "branches" and branch and re.search(val, branch):
                 why = "branch " + branch
             elif key == "dirs" and re.search(val, top):
                 why = "folder " + top
@@ -52,24 +59,24 @@ for path in sorted(glob.glob(os.path.expanduser("~/.claude/expertise/*.md"))):
         if why:
             break
     if why:
-        hits.append((path, why, text))
+        hits.append((name, why, chunk.rstrip() + "\n"))
 
 if os.environ.get("EXPERTISE_PATHS") == "1":
-    for path, why, text in hits:
-        print(len(text.encode()), path)
+    for name, why, chunk in hits:
+        print(len(chunk.encode()), name)
     sys.exit(0)
 BUDGET = 9000
-rank = {"this": 0, "branch": 1, "folder": 2, "always": 3}
+rank = {"branch": 0, "folder": 1, "always": 2}
 hits.sort(key=lambda h: rank.get(h[1].split(" ")[0], 1))
 if hits:
-    print("Session is in folder " + top + ", branch " + (branch or "(none)") + ".")
-    used, skipped = 200, []
-    for path, why, text in hits:
-        if used + len(text.encode()) > BUDGET:
-            skipped.append((path, why))
+    print("Session is in folder " + top + ", branch " + (branch or "(none)") + ". Expertise from " + where + ":")
+    used, skipped = 300, []
+    for name, why, chunk in hits:
+        if used + len(chunk.encode()) > BUDGET:
+            skipped.append((name, why))
             continue
-        used += len(text.encode()) + 80
-        print(f"\n=== Expertise: {os.path.basename(path)} (loaded for {why}) ===\n{text}")
-    for path, why in skipped:
-        print(f"\nAlso fits this session but too long to print here ({why}): read it now with cat {path}")
+        used += len(chunk.encode()) + 80
+        print(f"\n=== Expertise (loaded for {why}) ===\n{chunk}")
+    for name, why in skipped:
+        print(f"\nAlso fits this session but too long to print here ({why}): read section \"{name}\" with {where}")
 '

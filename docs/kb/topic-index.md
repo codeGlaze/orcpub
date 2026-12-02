@@ -232,7 +232,7 @@ _UPGRADE_PLAN · UPGRADE_PLAN_
 
 _ability-increase-spreads · ability increase spreads_
 
-**topics:** asi, asis, authoring, breakdown, feat, floating, increment, mental, pool, race, released, rider, save, spread, spreads, standalone, terse, widget
+**topics:** asi, asis, authoring, breakdown, feat, floating, increment, mental, opt-in, pool, race, released, rider, save, spread, standalone, terse, widget
 
 - The format
 - Examples
@@ -1194,7 +1194,7 @@ _content-naming-style · content naming style_
 
 _content-tiers-and-key-resolution · content tiers and key resolution_
 
-**topics:** disable, disable-based, disabled, duplicate-key, example, fork, graduates, item-level, nondeterministic, nondeterministic-override, notify, override, owned, per-account, prereq, same-key, variant, versioned
+**topics:** dedup, disable, disable-based, disabled, duplicate-key, example, fork, item-level, nondeterministic, nondeterministic-override, notify, override, owned, per-account, prereq, same-key, variant, versioned
 
 - 0. The one idea that ties it together
 - 1. Duplicate-key behavior today (VERIFIED — summary; full map in key-collision-behavior.md)
@@ -1877,6 +1877,14 @@ _error-handling-import-validation · error handling import validation_
 - Deferred Items
 - Test Coverage
 - Kondo Config
+
+## expertise-areas.md
+
+_expertise-areas · expertise areas_
+
+**topics:** 2026-12-02, area, areas, expertise, expertise-chats, fits, folder, force, git, graduates, machine, pointer, pointers, regex, section, session, sessionstart, word
+
+
 
 ## expertise-chats.md
 
@@ -3447,7 +3455,7 @@ _plan-lookup-indexes · plan lookup indexes_
 
 _plan-next · plan next_
 
-**topics:** advanced, agent-dev-loop, armour, capabilities, contributor, control, creator, damage, macro, natural-armor, picked, requirements, row, support-session-ledger, templates, tier, understood, warforged
+**topics:** advanced, agent-dev-loop, armour, capabilities, contributor, control, damage, macro, natural-armor, number, picked, requirements, row, support-session-ledger, templates, tier, understood, warforged
 
 - 0. Standing, do these first
 - 0b. September support sessions — tracked separately
