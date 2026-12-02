@@ -17,6 +17,15 @@ const GLOB_OK = new Set(["ls", "cat", "head", "tail", "wc", "stat", "grep", "ech
 const TASK_ROOTS_FILE = path.join(os.homedir(), ".cline", "orcpub-guard", "task-roots")
 const RISKY_GIT_CONFIG = [/^core\.fsmonitor$/, /^core\.pager$/, /^pager\./, /^diff\.external$/,
   /^diff\..*\.command$/, /\.textconv$/, /^filter\./, /^alias\./, /^core\.sshcommand$/]
+// The claim checker's read-only counting tools; never --log (writes the guard folder) or --self-test (makes a temp repo).
+const CLAIMS_TOOLS = new Set(["count", "lines", "quote", "heading"])
+const CLAIMS_SHOW = ["git", "show", "origin/agents/develop:scripts/check-claims.py"]
+
+/** True when args (after the script) name one counting tool and no --log or --self-test. Args: a, the words after the script. */
+function claimsToolArgs(a) {
+  return CLAIMS_TOOLS.has(a[0]) && !a.includes("--log") && !a.includes("--self-test")
+}
+
 const SETUP = /^git show origin\/agents\/develop:scripts\/(agent-setup\.sh|kb-audit\.sh|line-counts\.sh) \| bash( -s -- (--check|--cline|--push|[A-Za-z0-9._\/-]+( [A-Za-z0-9._\/-]+)?))?$/
 
 /** Result helpers: each decision is {decision: "run"|"ask"|"block", reason: "<code>: <text>"}. */
@@ -315,6 +324,7 @@ function allowWords(words, cwd, env, isFilter, home) {
   switch (c) {
     case "python3":
       if (a[0] === "scripts/clj-grep.py" || a[0] === "docs/kb/tools/kb.py") return env.changed(a[0], cwd) ? ask("runner script changed") : run()
+      if (a[0] === "scripts/check-claims.py" && claimsToolArgs(a.slice(1))) return env.changed(a[0], cwd) ? ask("runner script changed") : run()
       return ask("not listed: python3")
     case "bash":
       if (a.length === 1 && (a[0] === "docs/kb/tools/topic-index.sh" || a[0] === "scripts/check-docs.sh")) return env.changed(a[0], cwd) ? ask("runner script changed") : run()
@@ -452,6 +462,9 @@ function decide(cmd, env) {
       if (!(s.op === "start" || s.op === "&&")) sure = false
       cwd = path.resolve(cwd, s.words[1]); continue
     }
+    const prev = p.segments[i - 1]
+    if (s.op === "|" && prev && prev.op !== "|" && prev.words.join(" ") === CLAIMS_SHOW.join(" ") && !prev.redirs.length &&
+        s.words.slice(0, 3).join(" ") === "python3 -I -" && claimsToolArgs(s.words.slice(3)) && !p.segments[i + 1]) continue
     const home = sure && inside(cwd, ".", env)
     const r = allowWords(s.words, cwd, env, s.op === "|", home)
     if (r.decision !== "run") return r
