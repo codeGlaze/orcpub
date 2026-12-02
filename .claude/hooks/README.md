@@ -1,7 +1,19 @@
 # Hooks
 
-Drop-in hooks for agents working on this repo. Copy what you want into your own setup — nothing
-here is applied automatically to your machine.
+Hooks for agents working on this repo, registered in `.claude/settings.json`. `agent-setup.sh`
+copies this folder into every worktree, so they run in any session started there; nothing is
+installed into `~/.claude/`.
+
+| Hook | When | What |
+|------|------|------|
+| `session-start.sh` | SessionStart | Runs `agent-setup.sh --session`: tooling, `CLAUDE.md`, git hooks |
+| `expertise.sh` | SessionStart | Prints the expertise notes that fit the session (`docs/kb/expertise-chats.md`) |
+| `kb-doc-reminder.sh` | PreToolUse, `git push` | Code changed and no docs: a nudge (below) |
+| `kb-audit-reminder.sh` | Stop | The same nudge at the end of a turn (below) |
+| `expertise-nudge.sh` | Stop | At most hourly: record what was learned; names an expertise file over 8 KB |
+| `handoff-nudge.sh` | Stop | Past 150k tokens of context: finish the unit of work, hand off, start fresh |
+
+The Stop hooks that answer with exit 2 stay silent when `stop_hook_active` is set, so they cannot loop.
 
 ## `kb-audit-reminder.sh`
 

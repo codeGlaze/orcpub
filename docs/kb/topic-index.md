@@ -1882,7 +1882,7 @@ _error-handling-import-validation · error handling import validation_
 
 _expertise-chats · expertise chats_
 
-**topics:** 2026-11-08, agent, area, chat, chats, covered, expertise, hook, knowledge, messages, nudge, owner, prints, sessions, tokens, tool, uncovered, versioned
+**topics:** 2026-11-08, agent, area, chat, chats, covered, expertise, hook, knowledge, messages, nudge, owner, prints, sessions, tokens, tool, transcript, uncovered
 
 - Where the knowledge goes
 - Loading by area, not by chat (2026-11-08)
@@ -3384,7 +3384,7 @@ _plan-homebrew-generator · plan homebrew generator_
 
 _plan-homebrew-markdown-export · plan homebrew markdown export_
 
-**topics:** 150k, 2026-11-06, always-prepared, benefits, export, feedback, fill-in, formattable, lent, level, markdown, piece, simple, subclasses, table, types, whole-library, writer
+**topics:** 2026-11-06, always-prepared, benefits, export, feedback, fill-in, formattable, lent, level, markdown, piece, readable, simple, subclasses, table, types, whole-library, writer
 
 - Decisions (owner)
 - Shape

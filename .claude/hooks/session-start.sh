@@ -6,7 +6,7 @@
 #
 # This runs agent-setup.sh --session, read from the local agents/develop ref,
 # fetched first when that copy is over a day old. It copies .claude/ and a generated CLAUDE.md into this worktree
-# (both kept out of commits), copies the three git hooks into .git/agent-hooks/
+# (both kept out of commits), copies the five git hooks into .git/agent-hooks/
 # and points core.hooksPath there. It changes no tracked file and always exits 0.
 # When it had to write CLAUDE.md it prints a line asking the agent to read it,
 # since CLAUDE.md is loaded before this hook runs.
@@ -16,7 +16,8 @@
 #
 # The hooks: commit-msg strips agent attribution trailers, pre-commit runs the
 # docs check where it exists, pre-push refuses an un-folded branch changelog onto
-# integration/develop/main. A guard nobody remembers to arm is not a guard, so a
+# integration/develop/main; branch-shape (file count, stray files) and agent-trailers
+# are helpers pre-commit and pre-push call. A guard nobody remembers to arm is not a guard, so a
 # session arms it. Everything that sets core.hooksPath goes through this one
 # script (docs/kb/agent-hooks.md).
 

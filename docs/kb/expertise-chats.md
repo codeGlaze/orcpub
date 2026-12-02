@@ -16,7 +16,7 @@ handoff records state; the value is the owner's corrections, failed approaches a
 
 ## Loading by area, not by chat (2026-11-08)
 
-`~/.claude/hooks/expertise.sh` (SessionStart; versioned copy in `scripts/user-hooks/expertise.sh`)
+`.claude/hooks/expertise.sh` (SessionStart, registered in `.claude/settings.json` on agents/develop)
 prints every expertise file whose header matches the session. Header lines, before the first `#`:
 
 | Line | Loads in |
@@ -74,9 +74,10 @@ Graduated knowledge is also seen by every agent and harness; the expertise file 
 
 - `expertise.sh` (above) and `expertise-nudge.sh` (Stop, at most once an hour per session). The
   nudge runs `expertise.sh` to decide, so "covered" means the same in both: a covered session is
-  asked to add to its file, an uncovered one to start a file for its area. Versioned copies of
-  both are in `scripts/user-hooks/`; install with `cp` into `~/.claude/hooks/`. No agent has to
-  choose to use them.
+  asked to add to its file, an uncovered one to start a file for its area. Both live in
+  `.claude/hooks/` on agents/develop with `handoff-nudge.sh` (Stop: past 150k tokens of context,
+  asks for a handoff and a fresh chat), registered in `.claude/settings.json`, so `agent-setup.sh`
+  puts them in every worktree. No agent has to choose to use them, and none installs them by hand.
 - **Until 2026-11-10 the nudge fired only for sessions already named in a file** (`session:`
   lines), so a chat in an area with no file was never asked to start one: a day of homebrew and
   reference-list work went unrecorded until the owner noticed. That is why it now asks uncovered
