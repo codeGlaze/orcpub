@@ -109,7 +109,14 @@ characters that have it. **Base:** `integration` (merged in at `f90868657`, thro
     tap pops a 230px sheet, a second click closes), checks pass at 1857 to 344. The watermark (a
     grey FA5 d20, `MARK` in the script) did not render: `"\f6cf"` in a JS template is a form feed.
     Escaped since, NOT re-run; its gradient check needed a higher bar (the gradient alone spans 5).
+    **Re-run 2026-12-02 (v4.1):** 108 checks, 0 failed; the watermark renders everywhere (luminance
+    range 9 and 12.3 dark, 11.9 and 16 light, 12.9 on a phone). 19 shots in
+    `/home/codeglaze/design-shots/pdfopt-v4.1/shots` (log `run.log` beside them). **Next:** build the
+    review page (backgrounds flat / gradient / mark / gradient+mark in both themes, card 5 with
+    hover and pop) from `mockup-review-template.html` + `embed-shots.py`, republish artifact
+    `HhtnuqZNm18YjzvitprTh1` as v4.1.0, then the owner picks background and card.
     Next: re-run for the watermark shots, then the owner picks background and card.
+  - **Done 2026-12-02 (`2de89c278`):** skill `screenshots`, `.claude/hooks/image-read-guard.sh`, `scripts/design/look-thumb.js`.
   - **Before the re-run (owner, 2026-12-01): build a screenshots skill and an image-Read hook**
     (`.claude/` push to agents/develop approved). Why: the v2 to v4 rounds read shots back into the
     chat, 740 KB of a 3.5 MB transcript (AGENTS.md Token habits). Skill: start from
