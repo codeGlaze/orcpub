@@ -108,3 +108,21 @@ through". Each round, rework the page, do not append to it:
 - **The cookie banner sits over the bottom of a phone shot:** remove the fixed element whose text says
   "uses cookies" before the screenshot. Neither shows on a dev's own browser, so shots taken there hide them.
 - **More than one `.inv-combo` is on the page:** mark the one you change (`data-mk`) before drawing in it.
+
+## Checking shots without looking at them (2026-12-01, PDF Options v2 to v4)
+
+- **Never read the screenshots back into the chat.** The PDF Options rounds did, to check them: 740 KB
+  of images in a 3.5 MB transcript, re-sent on every call until a summary (AGENTS.md, Token habits).
+  Shots go to the owner on the review page; the agent checks with numbers measured on the page.
+- **Measure from the page:** `layoutStats`, `bgStats`, `popCheck`, `peekCheck` and `markStats` in
+  `scripts/design/pdf-options-mockups.js` print column spread, gaps, pixel spread of a texture and
+  where a popped preview lands. Copy them before writing new ones.
+- **Run the harness in a subagent** with a tool-call limit, its log in a file, and a few lines back.
+- **Subtle textures:** a grain reported done looked flat to the owner. It rendered (pixel spread ~2
+  of 255) but a full-width shot shrunk to a phone averaged it away. Measure it (`bgStats`) and show
+  it in 1:1 crops, never only in a shrunk full-panel shot.
+- **Escapes in injected CSS:** `"\f6cf"` inside a JS template literal is a form feed, so a Font
+  Awesome glyph silently does not render; write `"\\f6cf"`. A `url("data:...")` inside a
+  `style="..."` attribute breaks on the quotes and paints nothing: put it in a `<style>` block.
+- **`embed-shots.py` only matches `src="shots/..."`:** a page pointing at another folder embeds
+  nothing (the v4 page came out at 7 KB).

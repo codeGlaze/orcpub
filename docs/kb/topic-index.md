@@ -1882,7 +1882,7 @@ _error-handling-import-validation · error handling import validation_
 
 _expertise-chats · expertise chats_
 
-**topics:** 2026-11-08, agent, area, chat, chats, expertise, hook, knowledge, messages, nudge, owner, prints, sessions, tokens, tool, transcript, uncovered, versioned
+**topics:** 2026-11-08, agent, area, chat, chats, covered, expertise, hook, knowledge, messages, nudge, owner, prints, sessions, tokens, tool, uncovered, versioned
 
 - Where the knowledge goes
 - Loading by area, not by chat (2026-11-08)
@@ -2685,7 +2685,7 @@ _merging-across-a-refactor · merging across a refactor_
 
 _mockup-review-pages · mockup review pages_
 
-**topics:** 2026-10-22, 2026-11-11, artifact, box, drawn, look, owner, page, phone, png, printed, publish, publishing, scenes, sheet, shot, shots, theme-aware
+**topics:** 2026-10-22, 2026-11-11, artifact, box, drawn, look, owner, page, phone, png, printed, publish, publishing, sheet, shot, shots, shrunk, theme-aware
 
 - The three pieces (all in scripts/design/ on this branch)
 - Steps
@@ -2693,6 +2693,7 @@ _mockup-review-pages · mockup review pages_
 - Keep it easy to look through
 - Traps
 - Fresh-browser traps (2026-11-15)
+- Checking shots without looking at them (2026-12-01, PDF Options v2 to v4)
 
 ## modifier-vs-trait-slots.md
 
@@ -3462,7 +3463,7 @@ _plan-next · plan next_
 
 _plan-npc-statblock-customizer · plan npc statblock customizer_
 
-**topics:** adjust, attack, averaged, dcs, derivation, dex, extras, initiative, npc, recompute, reskin, saves, score, scores, skills, statblock, str, wis
+**topics:** adjust, attack, botched, dcs, derivation, dex, extras, initiative, npc, recompute, reskin, saves, score, scores, skills, statblock, str, wis
 
 - The cascade
 - What the app has
