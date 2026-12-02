@@ -15,6 +15,13 @@ installed into `~/.claude/`.
 
 The Stop hooks that answer with exit 2 stay silent when `stop_hook_active` is set, so they cannot loop.
 
+**A hook for this repo lives here, never only in `~/.claude/`.** Prototyping one there is fine, but
+a fix pushed here never reaches a personal copy, and no other chat runs it. `agent-setup.sh` warns
+at every session start while `~/.claude/settings.json` registers a hook whose command names a
+worktree of this repo, `agents/develop`, or a file of this folder, and `--check` exits 1 on it.
+Promote it: the script here, its entry in `.claude/settings.json`, a row above, a check that it
+fires; then remove the personal entry and file.
+
 ## `kb-audit-reminder.sh`
 
 The same nudge at a different moment: a **Stop** hook rather than a `git push` one, so the gap

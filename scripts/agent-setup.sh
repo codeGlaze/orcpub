@@ -12,7 +12,8 @@
 # Run from anywhere in the repo, on any branch, as often as you like:
 #   git show origin/agents/develop:scripts/agent-setup.sh | bash
 #
-# --check       verify only, change nothing.
+# --check       verify only, change nothing. Exits 1 when ~/.claude/settings.json registers a
+#               hook that runs this repo's tooling (tested locally, not promoted).
 # --hooks-only  arm the git hooks from the local copy of agents/develop and stop: no fetch,
 #               no tooling, no output beyond one line. What setup-hooks.sh calls.
 # --session     everything but the fetch, silently: tooling, CLAUDE.md and the git hooks from
@@ -225,6 +226,39 @@ else
   fi
 fi
 [ $HOOKS_ONLY -eq 1 ] && exit 0
+
+# --- hooks tested locally, not promoted --------------------------------------------------
+# A hook in ~/.claude/settings.json that runs this repo's tooling reaches no other chat, and a
+# fix pushed here never reaches it. Printed even under --session; --check exits nonzero on it.
+# Unrelated personal hooks are left alone. .claude/hooks/README.md.
+drift="$(KB_REF="$KB_REF" python3 - "$HOME/.claude/settings.json" 2>/dev/null <<'PY'
+import json, os, re, subprocess, sys
+try:
+    hooks = json.load(open(sys.argv[1])).get("hooks") or {}
+except Exception:
+    sys.exit(0)
+def git(*a):
+    return subprocess.run(["git", *a], capture_output=True, text=True).stdout
+names = {os.path.basename(f) for f in git("ls-tree", "-r", "--name-only", os.environ["KB_REF"], ".claude").split()}
+names -= {"README.md", "settings.json", "settings.local.json"}
+trees = [l[9:] for l in git("worktree", "list", "--porcelain").splitlines() if l.startswith("worktree ")]
+def ours(cmd):
+    if "agents/develop" in cmd or any(t and t in cmd for t in trees):
+        return True
+    return any(re.search(r"(^|[/\s'\"])" + re.escape(n) + r"($|[\s'\"])", cmd) for n in names)
+for event, groups in hooks.items():
+    for g in groups or []:
+        for h in g.get("hooks") or []:
+            cmd = h.get("command", "")
+            if cmd and ours(cmd):
+                print(f"{event}: {cmd}")
+PY
+)"
+if [ -n "$drift" ]; then
+  printf '%s\n' "agent-setup: ~/.claude/settings.json registers hooks that run this repo's tooling: tested locally, not promoted. Move each to .claude/hooks/ on $KB, register it in .claude/settings.json there, then remove it from ~/.claude (.claude/hooks/README.md):"
+  printf '%s\n' "$drift" | sed 's/^/    /'
+fi
+
 if [ $SESSION -eq 1 ]; then
   [ $ENTRY_WRITTEN -eq 1 ] && printf '%s\n' "agent-setup: CLAUDE.md in $(pwd) was missing or out of date and has just been written. It was not loaded at session start: read it now (it holds the project's MUST FOLLOW rules)."
   exit 0
@@ -259,3 +293,5 @@ if [ -f scripts/clj-grep.py ]; then
   say "  classes.cljc are #_ discarded and a plain grep reports them as live."
   say ""
 fi
+[ $CHECK_ONLY -eq 1 ] && [ -n "$drift" ] && exit 1
+exit 0
