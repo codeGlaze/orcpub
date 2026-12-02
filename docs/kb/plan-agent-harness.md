@@ -1,4 +1,4 @@
-# Plan: shared agent core, thin harness layers (v4.25.1, 2026-12-02; versions are major.minor.revision, a revision only corrects or rewords)
+# Plan: shared agent core, thin harness layers (v4.26.0, 2026-12-02; versions are major.minor.revision, a revision only corrects or rewords)
 
 **Goal.** Claude Code and Cline (Copilot as an emergency hatch) work in codeGlaze/orcpub from one
 shared core: one rules file (`AGENTS.md`), one set of checks (`scripts/`, `.githooks/`, CI), one
@@ -26,6 +26,13 @@ blockers raised early). A row need not serve all three; it must not harm one wit
 after fact 10). Row 1 **done** (owner's go 2026-11-24; pushed as `492b5e800`..`0563c819f`,
 `agents/develop` now at `0563c819f`; `pedestal-0.8.md` had already been carried by `205948a06`;
 `topic-index.md` regenerated, not patched). Row 2 **done** (`ca54524a5`). No other row approved.
+v4.26.0 (owner, 2026-12-02): **row 7 (the skills) built; row 9 (`scripts/kb-audit.sh`) goes to Cline
+now, ahead of row 8 (trimming `AGENTS.md`).** Row 9 needs only row 7, and the plan already has Cline
+draft it with Claude reviewing. Row 7: thirteen skills word for word, `second-opinion-brief`'s fetch
+step, `check-docs.sh` section 4 (seen failing on three broken citations, then clean); its push waits
+for the owner's yes, and Cline's Skills tab and the `before-commit` task are the owner's to check.
+Cline works in a detached worktree, `orcpub-agents-kbaudit`; Claude reviews and commits.
+
 v4.25.0 (owner, 2026-12-02): **row 15, promote the project's hooks, approved to build now, ahead
 of row order.** Since 2026-11-08 three orcpub hooks ran from `~/.claude/` with only a copy in
 `scripts/user-hooks/`, so fixes never reached other chats. Two ChatGPT reviews; the owner: "seems
