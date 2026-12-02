@@ -94,6 +94,10 @@ format plus its optional `answer` object).
   `git show ...check-claims.py | python3 -I -` in the footer and the guard asks on it every call
   (fixed `07f7d119a`: grep -cF / wc -l / sed -n). Cline can't run check-claims.py until the guard
   lists it (deferred to row 11, the guard allowlist).
+- **The claim checker's counting tools run in Cline** (owner, 2026-12-02, built ahead of row 11):
+  `python3 scripts/check-claims.py count|lines|quote|heading ...` on an unchanged copy, or piped from
+  `git show origin/agents/develop:scripts/check-claims.py | python3 -I - ...`. `check`, `--log` and
+  `--self-test` still ask. The note below is history for the footer's grep/wc workaround.
 - **Carried to row 11 (reviewer, 2026-12-02; guard unchanged till then):** the spec makes
   check-claims.py Cline's counting tool, but the guard asks on it, so the footer uses grep -cF /
   wc -l / sed -n / grep -n '^#' as an interim workaround (`07f7d119a`). `wc -l` counts newlines, the
