@@ -1,4 +1,4 @@
-# Plan: shared agent core, thin harness layers (v4.25.0, 2026-12-02; versions are major.minor.revision, a revision only corrects or rewords)
+# Plan: shared agent core, thin harness layers (v4.25.1, 2026-12-02; versions are major.minor.revision, a revision only corrects or rewords)
 
 **Goal.** Claude Code and Cline (Copilot as an emergency hatch) work in codeGlaze/orcpub from one
 shared core: one rules file (`AGENTS.md`), one set of checks (`scripts/`, `.githooks/`, CI), one
@@ -30,7 +30,12 @@ v4.25.0 (owner, 2026-12-02): **row 15, promote the project's hooks, approved to 
 of row order.** Since 2026-11-08 three orcpub hooks ran from `~/.claude/` with only a copy in
 `scripts/user-hooks/`, so fixes never reached other chats. Two ChatGPT reviews; the owner: "seems
 like we agree that we can move forward with the steps as long as we're careful". This approves
-row 15's protected pushes (`.claude/`, `agent-setup.sh`, `AGENTS.md`); do not ask again.
+row 15's protected pushes (`.claude/`, `agent-setup.sh`, `AGENTS.md`); do not ask again. **Row 15 done**
+(2026-12-02): step 1 `1154a15e1`; step 2 checked from a fresh `integration` worktree (each hook ran
+once, from the repo copy) before the `~/.claude` copies were removed; step 3 `3edf1b2c7`; step 4
+`e6b69287c`, `c3b6c78dd` (one page, [expertise-areas.md](expertise-areas.md), not six); step 5
+`5dbca1354`, the index shortened from 28 KB to 15 KB with all 131 entries; step 6 the `AGENTS.md`
+rule in this push.
 
 v4.24.0 (owner, 2026-12-01): **`one-at-a-time`, the last amendment before building resumes.** Row 7
 gains a thirteenth skill for what runs once per worktree (lein, REPLs, builds, servers): it never
