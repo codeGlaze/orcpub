@@ -49,6 +49,10 @@ adopted by Copilot and VS Code among others ([Anthropic](https://www.anthropic.c
 - **A skill is chosen by its description, so use is not guaranteed.** Write the description as a
   trigger ("Use before running `git merge integration`"); for a step that matters, add a hook on
   the command (below).
+- **Checking the skill list with headless `claude -p` did not work** (2026-12-02, three runs).
+  `--disallowedTools` takes several values, so a prompt after it is read as tool names: send the
+  prompt on stdin. With the prompt sent that way, the reply was a Stop-hook KB note saying "no
+  skills listed", not a list. Check with `/skills` in an interactive session instead.
 
 ## Hooks
 
