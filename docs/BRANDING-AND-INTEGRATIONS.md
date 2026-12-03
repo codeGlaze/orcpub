@@ -132,8 +132,10 @@ ClojureScript cannot read environment variables, so the page carries them.
 
 **Hooks the shared code calls** (in `fork/integrations.cljs`): `track-page-view!`,
 `on-app-mount!`, `track-character-list!` (no return value); `content-slot`, `supporter-link`,
-`support-banner`, `pdf-options-slot`, `pdf-sheet-mark` (a faint watermark behind PDF Options, in its
-lower right) (return hiccup or nil); `sheet-styles` (styles for the character sheet); `share-url` (every share link passes through it). Gate anything tier-specific
+`support-banner`, `pdf-sheet-mark` (a faint watermark behind PDF Options, in its lower right,
+darkened on the light theme) (return hiccup or nil); `pdf-options-slot` (hiccup, nil, or a map that
+PDF Options draws as a fold-away card: open the first time, closed after, a reader's toggle
+remembered; its keys are in `views/disclosure_card.cljs`); `sheet-styles` (styles for the character sheet); `share-url` (every share link passes through it). Gate anything tier-specific
 with `@(subscribe [:user-tier])`.
 
 **Share links.** The share controls are shared code (`views/share.cljs`), the same on every fork.

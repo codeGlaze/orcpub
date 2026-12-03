@@ -4,7 +4,8 @@
                [orcpub.constants :as const]
                [orcpub.styles.weapons :as weapons]
                [garden.selectors :as s]
-               [orcpub.styles.portrait :as portrait]))
+               [orcpub.styles.portrait :as portrait]
+               [orcpub.styles.disclosure-card :as disclosure-card]))
 
 ;; Color palette — used across UI for consistent theming
 (def orange "#f0a100")
@@ -773,6 +774,8 @@
      [:>* {:display :block :width "100%" :height "100%"}]]]
    [".app.light-theme .pdf-sheet" {:background-color "#fff"
                                    :background-image "linear-gradient(180deg,#ffffff,#eef1f5)"}]
+   ;; A fork's faint art reads too pale on light; darkening it keeps it as faint as on dark.
+   [".app.light-theme .pdf-sheet-mark" {:filter "brightness(.35)"}]
    [:.pdf-sheet-bar {:flex "none" :display :flex :align-items :center :justify-content :space-between
                      :padding "4px 8px 4px 20px" :border-bottom "1px solid rgba(128,128,128,.35)"}]
    [:.pdf-sheet-title {:font-size "20px" :font-weight :bold :margin 0}]
@@ -4349,6 +4352,7 @@
    font-sizes
    props
    weapons/weapons
+   disclosure-card/styles
    media-queries
    ;; last: the portrait rules win ties with the rules above
    portrait/styles) ;concat

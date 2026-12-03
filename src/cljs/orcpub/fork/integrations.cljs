@@ -88,18 +88,18 @@
 ;; Fork overrides: return hiccup for premium feature promos, etc.
 
 (defn pdf-options-slot
-  "Additional content below PDF options. Returns nil by default.
-
-   Fork overrides: key this on the same predicate that gates `sheet-styles`, so
-   the pitch appears exactly when the extra styles are locked."
+  "Content under the sheet style in PDF Options, for `user-tier`: hiccup, or a map PDF Options
+   draws as a fold-away card (views.disclosure-card/disclosure-card lists its keys). nil, the
+   default, shows nothing. Fork overrides: key it on the predicate that gates `sheet-styles`, so
+   the pitch shows exactly when the extra styles are locked."
   [_user-tier]
   nil)
 
 (defn pdf-sheet-mark
   "A faint watermark drawn behind PDF Options, in its lower right (.pdf-sheet-mark sizes and
    places it), for `user-tier`. Returns hiccup, or nil for none, the default.
-   Fork overrides: return the art (an [:img] or inline SVG) already faint; a light-theme
-   treatment goes in the fork's own styles."
+   Fork overrides: return the art (an [:img] or inline SVG) already faint, as drawn on the dark
+   theme; the light theme darkens it (styles/core.clj, .pdf-sheet-mark)."
   [_user-tier]
   nil)
 

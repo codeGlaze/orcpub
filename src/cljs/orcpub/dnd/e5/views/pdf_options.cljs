@@ -18,6 +18,7 @@
             [orcpub.dnd.e5.spell-packing :as packing]
             [orcpub.dnd.e5.spells :as spells]
             [orcpub.fork.integrations :as integrations]
+            [orcpub.dnd.e5.views.disclosure-card :refer [disclosure-card]]
             [orcpub.dnd.e5.views.builder-fields :refer [option-checkbox option-group labeled-dropdown
                                                         with-help]]))
 
@@ -366,6 +367,13 @@
      :value (name value)
      :on-change (spellbook-option-handler k)}]])
 
+(defn options-slot
+  "What the fork's integrations/pdf-options-slot gives for `user-tier`, under the sheet style: a
+   map is drawn as a disclosure-card, hiccup as is, nil as nothing. Returns hiccup or nil."
+  [user-tier]
+  (let [slot (integrations/pdf-options-slot user-tier)]
+    (if (map? slot) [disclosure-card slot] slot)))
+
 (defn spellbook-group
   "The Spellbook group: Print Spellbook and, when it is on, the layout, class break, level tabs
    and each casting class's emblem. `spellbook-options` are the stored choices, `casting-classes`
@@ -483,7 +491,7 @@
                         (integrations/sheet-styles @(subscribe [:user-tier])))
            :value print-character-sheet-style?
            :on-change (make-arg-event-handler ::char/set-print-character-sheet-style? js/parseInt)}]]
-        [integrations/pdf-options-slot @(subscribe [:user-tier])]
+        [options-slot @(subscribe [:user-tier])]
         [option-checkbox
          "Print Abilities Large (and Bonuses Small)"
          print-large-abilities?
