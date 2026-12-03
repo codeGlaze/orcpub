@@ -42,6 +42,7 @@ agents/develop.
 ## Changed
 
 - **Site:** above phone widths the footer's Help, Support and Legal links are three columns side by side, each label above its links, instead of one group per line below 1100px.
+- **PDF Options:** the options sit in fixed columns that read left to right, four on wide screens; the footer says why Create PDF is off until a sheet style is chosen; Other PDFs moves into the footer (to the end of the options on phones); the panel has a soft gradient.
 - **Magic items:** a custom magic item's name is limited to the site's text field length (255 characters unless the site changes it); an item saved earlier with a longer name keeps it until renamed.
 
 ## Fixed
