@@ -92,8 +92,10 @@ const measure = page => page.evaluate(() => {
       });
       const want = support ? 'Help,Support,Legal' : 'Help,Legal';
       check(`the rows are labelled ${want.replace(/,/g, ', ')}`, m.labels.join() === want, m.labels.join());
-      check('production\'s links are all there (Help and Cookie Policy)',
-            m.links.flat().includes('Help') && m.links.flat().includes('Cookie Policy'), JSON.stringify(m.links));
+      // Help shows only when APP_HELP_URL is set (branding help-url), as Support does above.
+      const help = await page.evaluate(() => Boolean(((window.__BRANDING__ || {})['help-url'] || '').trim()));
+      check(`production's links are all there (${help ? 'Help and ' : ''}Cookie Policy)`,
+            m.links.flat().includes('Cookie Policy') && m.links.flat().includes('Help') === help, JSON.stringify(m.links));
     }
     if (w <= 600) {
       const stacked = m.groups.every((g, i) => i === 0 || g.t >= m.groups[i - 1].b - 1);
