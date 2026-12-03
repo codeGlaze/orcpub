@@ -3,7 +3,8 @@
 // cards and appearance; spellbook and file name), four columns from 1500px when there is a
 // spellbook, two under 1160px, one on a phone; the footer says why Create PDF is off; Other PDFs
 // sits in the footer, or at the end of the options on a phone; the sheet has its gradient; and a
-// fork's watermark (integrations/pdf-sheet-mark) draws behind the options without blocking them.
+// fork's watermark (integrations/pdf-sheet-mark) draws behind the options without blocking them, darker
+// on light; and a fork's fold-away card (pdf-options-slot as a map) opens once, then stays as left.
 //
 // Run:  ./scripts/e2e/run.sh test/browser/pdf_options_layout_e2e.js   (~90 s; builds a caster)
 // Exit code 0 = all checks passed.
@@ -58,6 +59,23 @@ async function buildCaster(page) {
   await X.selectSpells(page, 3, quiet);
   return page.evaluate(() => cljs.core.pr_str(cljs.core.get(cljs.core.deref(re_frame.db.app_db), cljs.reader.read_string(':character'))));
 }
+/** Makes the fork's pdf-options-slot return a three-item fold-away card (images are small SVGs). */
+const forkCard = page => page.evaluate(() => {
+  const img = 'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 10 14%27%3E%3Crect width=%2710%27 height=%2714%27 fill=%27%23888%27/%3E%3C/svg%3E';
+  const items = ['One', 'Two', 'Three'].map(l => `{:label "${l}" :image "${img}"}`).join(' ');
+  orcpub.fork.integrations.pdf_options_slot = () => cljs.reader.read_string(`{:id "e2e" :icon "fas fa-dragon" :title "3 more sheet styles" :sub "A line" :items [${items}] :action {:label "Join" :icon "fab fa-patreon" :href "https://example.invalid/"}}`);
+});
+/** The fold-away card's state: open, aria-expanded, items shown, action shown, and where its toggle and action sit. */
+const card = page => page.evaluate(() => {
+  const c = document.querySelector('.disclosure-card'); if (!c) return null;
+  const t = c.querySelector('.disclosure-toggle').getBoundingClientRect(), a = c.querySelector('.disclosure-action');
+  const ar = a && a.getBoundingClientRect();
+  return { open: !c.classList.contains('closed'), aria: c.querySelector('.disclosure-toggle').getAttribute('aria-expanded'),
+    items: c.querySelectorAll('.disclosure-item').length, action: !!ar && ar.width > 0, height: Math.round(c.getBoundingClientRect().height),
+    sameRow: !!ar && ar.top < t.bottom && ar.bottom > t.top, below: !!ar && ar.top >= t.bottom - 1, pop: !!c.querySelector('.disclosure-pop') };
+});
+/** Closes PDF Options and opens it again: a later showing of the card. */
+const reopen = async page => { await ev(page, `[${C}hide-options]`); await openPanel(page); };
 const setChar = (page, edn) => page.evaluate(edn => re_frame.core.dispatch_sync(cljs.core.PersistentVector.fromArray([cljs.reader.read_string(':set-character'), cljs.reader.read_string(edn)], true)), edn);
 const fighter = page => page.evaluate(() => {
   const rd = cljs.reader.read_string, s = 'orcpub.entity.strict', c = 'orcpub.dnd.e5.character';
@@ -70,6 +88,7 @@ const fighter = page => page.evaluate(() => {
 (async () => {
   const browser = await chromium.launch({ executablePath: findChrome() });
   const errors = [];
+  let k;
   try {
     const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
     await quietOverlays(ctx);
@@ -133,7 +152,38 @@ const fighter = page => page.evaluate(() => {
     });
     check('a fork\'s watermark draws in the lower right, hidden from screen readers', mark && mark.hidden === 'true' && mark.lowerRight && mark.img, JSON.stringify(mark));
     check('and Create PDF is still the thing under it', mark && mark.clickThrough);
+    await ev(page, '[:toggle-theme]'); await page.waitForTimeout(300);
+    const lightMark = await page.evaluate(() => getComputedStyle(document.querySelector('.pdf-sheet-mark')).filter);
+    check('light: the watermark is darkened so it stays as faint as on dark', lightMark === 'brightness(0.35)', lightMark);
+    await ev(page, '[:toggle-theme]'); await page.waitForTimeout(300);
     await page.evaluate(() => { orcpub.fork.integrations.pdf_sheet_mark = () => null; });
+
+    // a fork's fold-away card: open the first time, closed after, the reader's toggle remembered
+    const publicSlot = await page.evaluate(() => { window.__slot = orcpub.fork.integrations.pdf_options_slot; return true; });
+    await ev(page, `[${C}hide-options]`); await forkCard(page); await openPanel(page);
+    k = await card(page);
+    check('card, first showing: open, with its items and its action', k && k.open && k.aria === 'true' && k.items === 3 && k.action, JSON.stringify(k));
+    await page.click('.disclosure-item:nth-child(2)'); await page.waitForTimeout(150);
+    k = await card(page);
+    const why = await page.evaluate(() => { const b = document.querySelector('.disclosure-item:nth-child(2)'), r = b.getBoundingClientRect(), h = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+      return { aria: b.getAttribute('aria-expanded'), cls: b.className, hit: h && (h.tagName + '.' + h.className), r: [Math.round(r.left), Math.round(r.top), Math.round(r.width), Math.round(r.height)] }; });
+    check('card: tapping an item opens its preview', k.pop && why.aria === 'true', JSON.stringify(why));
+    await page.click('.disclosure-item:nth-child(2)'); await page.waitForTimeout(150);
+    check('card: tapping it again closes the preview', !(await card(page)).pop);
+    await page.click('.disclosure-toggle'); await page.waitForTimeout(150);
+    k = await card(page);
+    check('card closed: heading and action on one short row, items gone', !k.open && k.aria === 'false' && k.items === 0 && k.action && k.sameRow && k.height <= 70, JSON.stringify(k));
+    await reopen(page); k = await card(page);
+    check('card: closed again on the next showing', k && !k.open, JSON.stringify(k));
+    await page.click('.disclosure-toggle'); await reopen(page); k = await card(page);
+    check('card: opened by the reader, it stays open on the next showing', k && k.open, JSON.stringify(k));
+    await page.evaluate(() => localStorage.removeItem('orcpub:card-open:e2e'));
+    await reopen(page); k = await card(page);
+    const firstOpen = k && k.open;
+    await reopen(page); k = await card(page);
+    check('card: never seen, open the first time and closed the next', firstOpen && k && !k.open, JSON.stringify(k));
+    await page.evaluate(() => { orcpub.fork.integrations.pdf_options_slot = window.__slot; });
+    await ev(page, `[${C}hide-options]`);
     await ev(page, `[${C}hide-options]`);
 
     // no spellbook (a fighter) at 1857: three columns, none left empty
@@ -142,6 +192,7 @@ const fighter = page => page.evaluate(() => {
     g = await groups(page);
     check('fighter 1857: three columns, File name last', columns(g) === 3 && !g.Spellbook && g['File name'].l > g.Cards.l, JSON.stringify(Object.keys(g)));
     check('no watermark unless a fork gives one', !(await shown(page, '.pdf-sheet-mark')));
+    check('no card unless a fork gives one', publicSlot && !(await shown(page, '.disclosure-card')));
     await ev(page, `[${C}hide-options]`);
     await ctx.close();
 
@@ -159,6 +210,12 @@ const fighter = page => page.evaluate(() => {
     const other = await p.evaluate(() => { const o = document.querySelector('.pdf-sheet-body .pdf-other'); const fn = [...document.querySelectorAll('.option-group-title')].find(t => t.textContent.trim() === 'File name');
       return !!o && o.getClientRects().length > 0 && o.getBoundingClientRect().top > fn.parentElement.getBoundingClientRect().bottom - 1; });
     check('390: Other PDFs ends the options, not in the footer', other && !(await shown(p, '.pdf-sheet-foot .pdf-other')));
+    await ev(p, `[${C}hide-options]`); await forkCard(p);
+    await p.evaluate(() => localStorage.setItem('orcpub:card-open:e2e', '0'));
+    await openPanel(p);
+    k = await card(p);
+    check('390: the closed card\'s action drops under its heading', k && !k.open && k.below && k.action, JSON.stringify(k));
+    check('390: still no sideways scroll with the card', await noOverflow(p));
     await pctx.close();
   } catch (e) { check('the run finished', false, String(e && e.stack || e).slice(0, 300)); }
   check('no page errors', errors.length === 0, errors.slice(0, 2).join(' | '));
