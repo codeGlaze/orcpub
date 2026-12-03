@@ -145,6 +145,12 @@ message id. Rows 5 and 6 moved here word for word from the folded expertise file
   branch), its path added to `~/.cline/orcpub-guard/task-roots`; the brief says "do not commit";
   Claude commits Cline's draft unchanged, then its own fixes separately, then removes the worktree
   and its task-root line.
+- **Checking an `agent-setup.sh` change before the push** (row 8, 2026-12-03): the script builds
+  `CLAUDE.md` from `origin/agents/develop`, so `--check` in a real worktree sees only pushed work.
+  Clone the main checkout into the scratchpad (`git clone --no-checkout`; its origin is then the
+  local repo, so `origin/agents/develop` is the local commit), check out a code branch the local repo
+  has (`integration` had no local branch; `feature/inventory-kits` did), run the script, then
+  `--check`. Delete the clone after.
 
 ## Running one task
 
