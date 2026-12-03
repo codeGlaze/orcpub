@@ -113,6 +113,12 @@ format plus its optional `answer` object).
   later lein ask. "Say what and why, then wait" turns doubts into dialogs: briefs should say "put
   doubts in `unsure` and finish". Auto-mode refused to kill the REPL; the owner must.
 
+- **A green self-test can still leak** (row 9, 2026-12-03): Cline's `kb-audit.sh` passed 7/7 while
+  its `trap 'rm -rf "$T"' EXIT` named a function-local `T`, gone when EXIT fired, so every run left a
+  temp repo (six in `/tmp`; the only sign was a `T: unbound variable` line after `7/7 passed`). When
+  reviewing a script that makes temp files, count them before and after a run. A case that passes
+  because the code ignores the rule (stop mode never read `KB: none`) is found only by a break.
+
 ## Running one task
 
 1. `bash docs/kb/benchmark/setup.sh docs/kb/benchmark/tasks/<task> ../orcpub-cline-bench-<task> <run-dir>`
