@@ -95,6 +95,14 @@
   [_user-tier]
   nil)
 
+(defn pdf-sheet-mark
+  "A faint watermark drawn behind PDF Options, in its lower right (.pdf-sheet-mark sizes and
+   places it), for `user-tier`. Returns hiccup, or nil for none, the default.
+   Fork overrides: return the art (an [:img] or inline SVG) already faint; a light-theme
+   treatment goes in the fork's own styles."
+  [_user-tier]
+  nil)
+
 ;; ─── Share Link ─────────────────────────────────────────────────
 ;; Every link the share controls show or copy passes through this hook.
 

@@ -95,8 +95,9 @@
 
 (defn sheet
   "PDF Options filling the window: a bar with the title and a close button, then `content`, which
-   brings its own scrolling body and footer (views/print-options). Escape closes it, the close
-   button takes focus on opening, and Tab stays inside it (keep-tab-inside!). Returns a component."
+   brings its own scrolling body and footer (views/print-options), over the fork's watermark when
+   integrations/pdf-sheet-mark gives one. Escape closes it, the close button takes focus on
+   opening, and Tab stays inside it (keep-tab-inside!). Returns a component."
   [_content]
   (let [root (atom nil)
         close (atom nil)
@@ -114,6 +115,8 @@
       (fn [content]
         [:div.pdf-sheet.main-text-color {:role "dialog" :aria-modal "true" :aria-labelledby "pdf-sheet-title"
                                           :ref #(reset! root %)}
+         (when-let [mark (integrations/pdf-sheet-mark @(subscribe [:user-tier]))]
+           [:div.pdf-sheet-mark {:aria-hidden "true"} mark])
          [:div.pdf-sheet-bar
           [:h2#pdf-sheet-title.pdf-sheet-title "PDF Options"]
           [:button.pdf-sheet-close {:type "button" :aria-label "Close PDF Options"
@@ -363,9 +366,55 @@
      :value (name value)
      :on-change (spellbook-option-handler k)}]])
 
+(defn spellbook-group
+  "The Spellbook group: Print Spellbook and, when it is on, the layout, class break, level tabs
+   and each casting class's emblem. `spellbook-options` are the stored choices, `casting-classes`
+   pdf-spec/casting-classes' list. Returns hiccup."
+  [spellbook-options casting-classes]
+  (let [print-spellbook? (:print-spellbook? spellbook-options)
+        opt (fn [k] (or (get spellbook-options k)
+                        (get pdf-spec/spellbook-defaults
+                             (keyword (s/replace (name k) #"^spellbook-" "")))))]
+    [option-group "Spellbook"
+     [option-checkbox
+      "Print Spellbook"
+      print-spellbook?
+      (make-event-handler ::char/toggle-spellbook-print)
+      (str "Adds pages listing every printed spell by class, with its save DC and "
+           "attack on every page. Fewer pages than cards and nothing to cut out.")]
+     (when print-spellbook?
+       [:div.option-nested
+        [spellbook-dropdown "Layout" :spellbook-layout spellbook-layouts (opt :spellbook-layout)]
+        (when (> (count casting-classes) 1)
+          [spellbook-dropdown "New class starts" :spellbook-class-break
+           [{:title "Straight after the last" :value "runon"}
+            {:title "On a new page" :value "page"}]
+           (opt :spellbook-class-break)])
+        [spellbook-dropdown "Level tabs" :spellbook-tabs
+         [{:title "In the page header" :value "head"}
+          {:title "Down the side (narrows the page)" :value "inset"}
+          {:title "Off" :value "off"}]
+         (opt :spellbook-tabs)]
+        [:div.f-w-b.m-b-5 "Class emblems"]
+        (for [{:keys [class]} casting-classes
+              :let [class-kw (common/name-to-kw (str class))]]
+          ^{:key class}
+          [emblem-picker class-kw (str class)
+           (get-in spellbook-options [:spellbook-emblems class-kw])])])]))
+
+(defn other-pdfs
+  "The Other PDFs line, with the class `cls` that places it: pdf-other-foot in the footer on wider
+   screens, pdf-other-body at the end of the options on phones. Returns hiccup."
+  [cls]
+  [:div.pdf-other {:class cls}
+   [:span "Other PDFs:"]
+   [:a.orange {:href "/dnld/5eActionsReferencePage.pdf" :target "_blank"} "5e Actions Reference"]])
+
 (defn print-options
-  "The PDF Options body and footer for `built-char` (character `id`): the option groups, scrolling
-   inside pdf-options/sheet, then Cancel and Create PDF. Returns hiccup."
+  "The PDF Options body and footer for `built-char` (character `id`): the option groups in fixed
+   columns, left to right (the sheet; spells, cards and appearance; spellbook and file name),
+   scrolling inside pdf-options/sheet, then a footer with Other PDFs, why Create PDF is off when it
+   is, Cancel and Create PDF. Returns hiccup."
   [id built-char]
   (let [print-character-sheet? @(subscribe [::char/print-character-sheet?])
         print-spell-cards? @(subscribe [::char/print-spell-cards?])
@@ -422,14 +471,15 @@
       [capture-images [image-url faction-image-url]]
       [bake-portrait (char/portrait built-char)]
 
-      [:div.pdf-options-grid
+      [:div.pdf-options-grid {:class (when has-spells? "has-spellbook")}
        ;; Grouped by what a setting changes: the sheet, the cards behind it, then
        ;; how either is inked. The known / prepared choice is a sheet setting.
-       [option-group "Character Sheet"
+       [:div.pdf-col
+        [option-group "Character Sheet"
         [:div.m-b-10
          [labeled-dropdown
           "Sheet style"
-          {:items (into [{:title "Select" :value " "}]
+          {:items (into [{:title "Choose a sheet style" :value " "}]
                         (integrations/sheet-styles @(subscribe [:user-tier])))
            :value print-character-sheet-style?
            :on-change (make-arg-event-handler ::char/set-print-character-sheet-style? js/parseInt)}]]
@@ -458,8 +508,9 @@
             (if (= :per-class spell-layout)
               (str (count casting-classes) " spell pages, one per class")
               (str "One page, a column each for "
-                   (s/join ", " (map :class casting-classes))))]])]
+                   (s/join ", " (map :class casting-classes))))]])]]
 
+       [:div.pdf-col
        ;; Which spells print, and in what order: the first for the sheet and the cards, the second
        ;; for the cards and the spellbook, so neither belongs to one of those groups.
        (when has-spells?
@@ -511,37 +562,6 @@
          (str "The same cards for the magic items the character carries, "
               "attunement and charges included.")]]
 
-       (when has-spells?
-         (let [opt (fn [k] (or (get spellbook-options k)
-                               (get pdf-spec/spellbook-defaults
-                                    (keyword (s/replace (name k) #"^spellbook-" "")))))]
-           [option-group "Spellbook"
-            [option-checkbox
-             "Print Spellbook"
-             print-spellbook?
-             (make-event-handler ::char/toggle-spellbook-print)
-             (str "Adds pages listing every printed spell by class, with its save DC and "
-                  "attack on every page. Fewer pages than cards and nothing to cut out.")]
-            (when print-spellbook?
-              [:div.option-nested
-               [spellbook-dropdown "Layout" :spellbook-layout spellbook-layouts (opt :spellbook-layout)]
-               (when (> (count casting-classes) 1)
-                 [spellbook-dropdown "New class starts" :spellbook-class-break
-                  [{:title "Straight after the last" :value "runon"}
-                   {:title "On a new page" :value "page"}]
-                  (opt :spellbook-class-break)])
-               [spellbook-dropdown "Level tabs" :spellbook-tabs
-                [{:title "In the page header" :value "head"}
-                 {:title "Down the side (narrows the page)" :value "inset"}
-                 {:title "Off" :value "off"}]
-                (opt :spellbook-tabs)]
-               [:div.f-w-b.m-b-5 "Class emblems"]
-               (for [{:keys [class]} casting-classes
-                     :let [class-kw (common/name-to-kw (str class))]]
-                 ^{:key class}
-                 [emblem-picker class-kw (str class)
-                  (get-in spellbook-options [:spellbook-emblems class-kw])])])]))
-
        ;; Both card kinds are inked the same way, so this group follows either --
        ;; gating it on spell cards alone hid it from anyone printing only items.
        (when (or print-spell-cards? print-magic-item-cards?)
@@ -578,16 +598,22 @@
               card-back-logo-faded?
               (make-event-handler ::char/toggle-card-back-logo-faded)
               (str "Prints the back logo as a pale colour wash rather than in "
-                   "solid black.")]])])
-       [file-name-group built-char]]
+                   "solid black.")]])])]
 
-      [:div.t-a-r.m-t-10
-       [:div.f-w-b.m-b-5 "Other PDFs"]
-       [:a.orange {:href "/dnld/5eActionsReferencePage.pdf" :target "_blank"} "5e Actions Reference"]]]
+       ;; Spellbook and File name: one column, side by side under 1160px, a column each from
+       ;; 1500px when there is a spellbook (styles: .pdf-col-final)
+       [:div.pdf-col.pdf-col-final
+        (when has-spells?
+          [:div.pdf-col-spellbook [spellbook-group spellbook-options casting-classes]])
+        [:div.pdf-col-file [file-name-group built-char]]]
+       [other-pdfs "pdf-other-body"]]]
      [:div.pdf-sheet-foot
-      (when reading-pictures?
-        [:div.f-s-12 "Reading the character's picture..."])
-      [:button.link-button.underline {:type "button" :on-click (make-event-handler ::char/hide-options)}
+      [other-pdfs "pdf-other-foot"]
+      [:div.pdf-actions
+       (cond
+         reading-pictures? [:div.pdf-status "Reading the character's picture..."]
+         (not print-button-enabled) [:div.pdf-status "Choose a sheet style to create your PDF."])
+       [:button.link-button.underline {:type "button" :on-click (make-event-handler ::char/hide-options)}
        "Cancel"]
       [:button.form-button.p-10
        {:type "button"
@@ -610,7 +636,7 @@
                                       spell-layout
                                       (assoc spellbook-options :file-name-format
                                              (file-name-format)))}
-       "Create PDF"]]]))
+       "Create PDF"]]]]))
 
 (defn live-print-options
   "print-options for the character as it is each time it draws: the builder's character when

@@ -728,23 +728,52 @@
                 :position "absolute"
                 :z-index "1"}]]
 
-   ;; The PDF options' groups, flowing down as many columns as the width holds (one on a phone),
-   ;; each group kept whole so a tall one leaves no gap beside the short ones. Columns run right to
-   ;; left, so the first group sits where the panel has always opened and wider screens add to its
-   ;; left; the text inside reads left to right.
+   ;; The PDF options' groups in fixed columns, left to right: the sheet (widest), then spells,
+   ;; cards and appearance, then spellbook and file name. Two columns under 1160px, the last
+   ;; column's pair side by side under them; one on a phone; from 1500px, with a spellbook,
+   ;; spellbook and file name take a column each (.pdf-col-final dissolves into the grid).
    [:.pdf-options-grid
-    {:column-width "280px"
-     :column-gap "32px"
-     :direction "rtl"}
-    [:>div {:break-inside "avoid"
-            :direction "ltr"}]]
+    {:display :grid
+     :grid-template-columns "minmax(0,1.35fr) repeat(2,minmax(0,1fr))"
+     :max-width "1200px" :margin "0 auto" :gap "24px" :align-items :start}
+    [:>.pdf-col {:min-width 0}]
+    [:.builder-option-dropdown {:max-width "100%" :min-width 0 :box-sizing :border-box}]]
+   [:.pdf-other {:display :flex :gap "6px" :align-items :center :font-size "13px"}]
+   [:.pdf-other-body {:display :none}]
+   [:.pdf-actions {:display :flex :gap "12px" :align-items :center :margin-left :auto}]
+   [:.pdf-status {:font-size "13px" :opacity 0.8}]
+   (at-media {:max-width "1159px"}
+             [:.pdf-options-grid {:grid-template-columns "repeat(2,minmax(0,1fr))"}
+              [:>.pdf-col-final {:grid-column "1/-1" :display :grid
+                                 :grid-template-columns "repeat(2,minmax(0,1fr))" :gap "24px"}
+               [:>.pdf-col-file {:grid-column 2}]]])
+   (at-media {:min-width "1500px"}
+             [:.pdf-options-grid.has-spellbook
+              {:max-width "1640px" :grid-template-columns "minmax(0,1.2fr) repeat(3,minmax(0,1fr))"}
+              [:>.pdf-col-final {:display :contents}]])
+   (at-media {:max-width "767px"}
+             [:.pdf-options-grid {:grid-template-columns "minmax(0,1fr)" :gap 0}
+              [:>.pdf-col-final {:display :block}
+               [:>.pdf-col-file {:grid-column :auto}]]]
+             [:.pdf-other-foot {:display :none}]
+             [:.pdf-other-body {:display :flex :margin "4px 0 8px" :padding-top "8px"
+                                :border-top "1px solid rgba(128,128,128,.35)"}]
+             [:.pdf-actions {:width "100%" :flex-wrap :wrap}]
+             [:.pdf-status {:flex "1 1 100%"}])
    ;; PDF Options, filling the window: a bar with its title and close, the options scrolling
    ;; between, and a footer holding Create PDF. The surface of the app's other sheets (.rest-fab-sheet)
-   ;; in each theme, text from .main-text-color, so the options keep their theme colours.
-   ;; z-index above the cookie notice (9999), which otherwise lies over Create PDF
-   [:.pdf-sheet {:position :fixed :top 0 :left 0 :right 0 :bottom 0 :z-index 10000
-                 :display :flex :flex-direction :column :background-color "#2c3445"}]
-   [".app.light-theme .pdf-sheet" {:background-color "#fff"}]
+   ;; in each theme under a soft top-to-bottom gradient, text from .main-text-color, so the options
+   ;; keep their theme colours. z-index above the cookie notice (9999), which otherwise lies over
+   ;; Create PDF
+   [:.pdf-sheet {:position :fixed :top 0 :left 0 :right 0 :bottom 0 :z-index 10000 :overflow :hidden
+                 :display :flex :flex-direction :column :background-color "#2c3445"
+                 :background-image "linear-gradient(180deg,#374153,#2c3445)"}
+    [:>* {:position :relative :z-index 1}]
+    [:>.pdf-sheet-mark {:position :absolute :right "-30px" :bottom "-60px" :width "420px"
+                        :height "420px" :pointer-events :none :z-index 0}
+     [:>* {:display :block :width "100%" :height "100%"}]]]
+   [".app.light-theme .pdf-sheet" {:background-color "#fff"
+                                   :background-image "linear-gradient(180deg,#ffffff,#eef1f5)"}]
    [:.pdf-sheet-bar {:flex "none" :display :flex :align-items :center :justify-content :space-between
                      :padding "4px 8px 4px 20px" :border-bottom "1px solid rgba(128,128,128,.35)"}]
    [:.pdf-sheet-title {:font-size "20px" :font-weight :bold :margin 0}]
@@ -752,7 +781,7 @@
                        :color :inherit :font-size "22px" :cursor :pointer}]
    [:.pdf-sheet-body {:flex "1 1 auto" :overflow-y :auto :overscroll-behavior :contain
                       :padding "16px 20px"}]
-   [:.pdf-sheet-foot {:flex "none" :display :flex :justify-content :flex-end :align-items :center
+   [:.pdf-sheet-foot {:flex "none" :display :flex :flex-wrap :wrap :align-items :center
                       :gap "12px" :padding "10px 20px"
                       :padding-bottom "max(10px, env(safe-area-inset-bottom, 0px))"
                       :border-top "1px solid rgba(128,128,128,.35)"}]
