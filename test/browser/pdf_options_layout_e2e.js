@@ -4,7 +4,8 @@
 // spellbook, two under 1160px, one on a phone; the footer says why Create PDF is off; Other PDFs
 // sits in the footer, or at the end of the options on a phone; the sheet has its gradient; and a
 // fork's watermark (integrations/pdf-sheet-mark) draws behind the options without blocking them, darker
-// on light; and a fork's fold-away card (pdf-options-slot as a map) opens once, then stays as left.
+// on light; and a fork's fold-away card (pdf-options-slot as a map) opens once, then stays as left,
+// its previews showing a focus ring when reached by keyboard.
 //
 // Run:  ./scripts/e2e/run.sh test/browser/pdf_options_layout_e2e.js   (~90 s; builds a caster)
 // Exit code 0 = all checks passed.
@@ -170,6 +171,10 @@ const fighter = page => page.evaluate(() => {
     check('card: tapping an item opens its preview', k.pop && why.aria === 'true', JSON.stringify(why));
     await page.click('.disclosure-item:nth-child(2)'); await page.waitForTimeout(150);
     check('card: tapping it again closes the preview', !(await card(page)).pop);
+    await page.focus('.disclosure-toggle'); await page.keyboard.press('Tab');
+    const ring = await page.evaluate(() => { const a = document.activeElement, s = getComputedStyle(a);
+      return { el: a.tagName + '.' + a.className, style: s.outlineStyle, width: s.outlineWidth }; });
+    check('card: a preview reached by Tab shows a focus ring', /^BUTTON\.disclosure-item/.test(ring.el) && ring.style === 'solid' && ring.width === '2px', JSON.stringify(ring));
     await page.click('.disclosure-toggle'); await page.waitForTimeout(150);
     k = await card(page);
     check('card closed: heading and action on one short row, items gone', !k.open && k.aria === 'false' && k.items === 0 && k.action && k.sameRow && k.height <= 70, JSON.stringify(k));
