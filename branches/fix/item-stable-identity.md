@@ -140,8 +140,12 @@ characters that have it. **Base:** `integration` (merged in at `f90868657`, thro
     the seal's 6.5% (red minus blue +7 dark, +2 light over A; the light filter mutes it further). Shown
     beside it: C+ (`seal-C-plus-ring18.svg`, a mockup copy, panels 6.5%, ring 18%: +19 dark, +6 light).
     Run, shots, builder `build43.py`, `check.js`: `/home/codeglaze/design-shots/pdfopt-v4.3/`
-    (`MARK_SVG_A`, `MARK_SVG_C`, `MARK_SVG_C2` select the seals). Waiting for the owner: the closing
-    card, C or C+, flat or gradient.
+    (`MARK_SVG_A`, `MARK_SVG_C`, `MARK_SVG_C2` select the seals).
+    **Owner on v4.3 (2026-12-03), decided:** the closing card as shown (open on the first visit,
+    closed after, heading toggles, remembered); seal C as drawn for patrons, **C+ rejected, never use
+    it**; gradient background (flat is only the fallback, being the default). Next: build it, on the
+    owner's go. The seals and the card are DMV branding and ship from DMV's repo; this PR carries the
+    layout, the gradient and a slot for the mark.
   - **Done 2026-12-02 (`2de89c278`):** skill `screenshots`, `.claude/hooks/image-read-guard.sh`, `scripts/design/look-thumb.js`.
   - **Before the re-run (owner, 2026-12-01): build a screenshots skill and an image-Read hook**
     (`.claude/` push to agents/develop approved). Why: the v2 to v4 rounds read shots back into the
