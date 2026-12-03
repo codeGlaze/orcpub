@@ -116,6 +116,14 @@ characters that have it. **Base:** `integration` (merged in at `f90868657`, thro
     hover and pop), republish artifact `HhtnuqZNm18YjzvitprTh1`. **Published 2026-12-02 as
     v4.1.0** (version `1796228708-b402`; v4.0 behind a tab; builder `rev41/build.py` in that session's
     scratchpad). Waiting for the owner's pick: background 1-4 and card 5.
+    **v4.2.0 published 2026-12-03** (version `1796274855-c0d5`): owner supplied DMV seal SVGs and
+    picked two for the faded watermark in place of the FA d20: A (`dmv-seal-solid-slate-panels.svg`)
+    and C (`dmv-seal-solid-panels-and-ring.svg`). Drawn as-is (their own 6.5% opacity), 420px lower
+    right; light theme darkens it with `filter:brightness(.35)` (the art is pale, made for slate).
+    `MARK_SVG=<file>` in `pdf-options-mockups.js` selects it. 108/0 per logo. Files, shots and the
+    page builders (`build.py`, `build42.py`, `check.js`): `/home/codeglaze/design-shots/pdfopt-v4.2/`.
+    The seal is DMV branding: if picked, it ships from DMV's repo, like the card. Waiting for the
+    owner: logo A or C, flat or gradient, card 5.
     Next: re-run for the watermark shots, then the owner picks background and card.
   - **Done 2026-12-02 (`2de89c278`):** skill `screenshots`, `.claude/hooks/image-read-guard.sh`, `scripts/design/look-thumb.js`.
   - **Before the re-run (owner, 2026-12-01): build a screenshots skill and an image-Read hook**

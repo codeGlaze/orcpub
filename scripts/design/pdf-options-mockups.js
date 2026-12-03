@@ -111,7 +111,11 @@ const GRAD_D = 'linear-gradient(180deg,#374153,#2c3445)', GRAD_L = 'linear-gradi
 const GRAIN_D = noise(1, 0.12), GRAIN_L = noise(0, 0.10);
 const bgRule = (d, l) => `.pdf-sheet{background-image:${d}} .app.light-theme .pdf-sheet{background-image:${l}}`;
 // a faint grey d20 watermark in the sheet's lower right, as card 2's dragon (Font Awesome 5's dice-d20)
-const MARK = `.pdf-sheet::after{content:"\\f6cf";font-family:"Font Awesome 5 Free";font-weight:900;position:absolute;right:-40px;bottom:-90px;font-size:460px;line-height:1;color:#8a93a6;opacity:.09;transform:rotate(-12deg);pointer-events:none;z-index:0} .app.light-theme .pdf-sheet::after{color:#5d6273;opacity:.07} .pdf-sheet>*{position:relative;z-index:1}`;
+const GLYPH_MARK = `.pdf-sheet::after{content:"\\f6cf";font-family:"Font Awesome 5 Free";font-weight:900;position:absolute;right:-40px;bottom:-90px;font-size:460px;line-height:1;color:#8a93a6;opacity:.09;transform:rotate(-12deg);pointer-events:none;z-index:0} .app.light-theme .pdf-sheet::after{color:#5d6273;opacity:.07} .pdf-sheet>*{position:relative;z-index:1}`;
+// MARK_SVG=<file.svg>: the watermark is that SVG (its own opacity), darkened in the light theme, where pale art on a pale panel vanishes.
+const MARK = process.env.MARK_SVG
+  ? `.pdf-sheet::after{content:"";position:absolute;right:-30px;bottom:-60px;width:420px;height:420px;background:url("data:image/svg+xml;base64,${require('fs').readFileSync(process.env.MARK_SVG).toString('base64')}") center/contain no-repeat;pointer-events:none;z-index:0} .app.light-theme .pdf-sheet::after{filter:brightness(.35)} .pdf-sheet>*{position:relative;z-index:1}`
+  : GLYPH_MARK;
 const BG = {
   flat: '',
   grad: bgRule(GRAD_D, GRAD_L),
