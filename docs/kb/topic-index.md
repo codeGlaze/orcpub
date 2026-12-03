@@ -3425,7 +3425,7 @@ _plan-homebrew-markdown-export · plan homebrew markdown export_
 
 _plan-inventory-kits · plan inventory kits_
 
-**topics:** 2026-10-22, backpack, bag, equipment, gear, inventory, items, kit, kits, owner, pack, packs, quantity, refill, restock, sheet, torches, undo
+**topics:** 2026-10-22, 2026-10-23, backpack, bag, equipment, gear, inventory, items, kit, kits, owner, pack, packs, quantity, refill, restock, torches, undo
 
 - The problems today
 - The model
