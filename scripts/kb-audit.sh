@@ -87,9 +87,9 @@ run_push() {
   return 1
 }
 
-# run_stop since dir...: today's Stop logic, moved unchanged from kb-audit-reminder.sh. For each
-# dir, code under src|test|dev|scripts changed since <epoch> (dirty files by mtime, else the
-# last commit if made since then) with no docs/ file is a gap; an agents/develop or
+# run_stop since dir...: today's Stop logic, moved from kb-audit-reminder.sh. For each
+# dir, code under src|test|dev|scripts changed since <epoch> (dirty files by mtime, always judged;
+# else the last commit if made since then and not exempt by KB: none) with no docs/ file is a gap; an agents/develop or
 # origin/agents/develop commit made since <epoch> silences that dir. Prints the stop reminder
 # and returns 1 on any gap, silent return 0 otherwise.
 run_stop() {
@@ -114,7 +114,7 @@ run_stop() {
         m=$(stat -c %Y "$d/$f" 2>/dev/null || echo "$now")   # a deleted file counts as just changed
         [ "$m" -ge "$since" ] && changed="$changed$f"$'\n'
       done <<< "$dirty"
-    elif [ "$(git log -1 --format=%ct 2>/dev/null || echo 0)" -ge "$since" ]; then
+    elif [ "$(git log -1 --format=%ct 2>/dev/null || echo 0)" -ge "$since" ] && ! commit_has_trailer HEAD; then
       changed=$(git diff --name-only HEAD~1 HEAD 2>/dev/null)
     fi
     code=$(printf '%s\n' "$changed" | grep -cE '^(src|test|dev|scripts)/' || true)
@@ -127,11 +127,12 @@ run_stop() {
   return 1
 }
 
-# new_repo path: create an empty git repo at $1 with a fixed test identity.
+# new_repo path: create an empty git repo at $1 with a fixed test identity and no commit signing.
 new_repo() {
   git init -q "$1" &&
     git -C "$1" config user.email kb-audit-test@example.com &&
-    git -C "$1" config user.name "kb-audit-test"
+    git -C "$1" config user.name "kb-audit-test" &&
+    git -C "$1" config commit.gpgsign false
 }
 
 # commit_with_date repo epoch [git-commit-args...]: commit with both author and committer date
@@ -149,7 +150,7 @@ setup_push_repo() {
   commit_with_date "$1" 1200000000 --allow-empty -m "base"
   git -C "$1" branch integration
   git -C "$1" checkout -q -b feature
-  git -C "$1" branch -u integration
+  git -C "$1" branch -q -u integration
 }
 
 # expect case desc want_remind needle command...: run the command; when want_remind is 1 pass
@@ -188,7 +189,7 @@ run_self_test() {
   case "$SELF" in /*) ;; *) SELF="$PWD/$SELF";; esac
 
   T=$(mktemp -d /tmp/kb-audit-self.XXXXXX) || return 1
-  trap 'rm -rf "$T"' EXIT
+  trap "rm -rf '$T'" EXIT   # expanded now: T is local and gone by the time EXIT fires
   pass=0
   fail=0
 
