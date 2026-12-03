@@ -171,7 +171,7 @@ branch without the file: `git show origin/integration:.github/workflows/docker-h
   Adding it: `gh api -X POST repos/codeGlaze/orcpub/issues/<PR>/labels -f 'labels[]=heavy-docker: later'`.
 - **By hand:** `gh workflow run docker-heavy.yml --ref <branch>` (the pre-push hook prints it); it
   needs the workflow on `develop`, the default branch, which it is.
-- **When to ask the owner:** `AGENTS.md`, "Tests".
+- **When to remove the label:** the `heavy-docker` skill (rule: `AGENTS.md`, "Tests").
 
 ## Agent tooling on a code branch
 

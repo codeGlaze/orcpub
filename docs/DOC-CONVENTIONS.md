@@ -25,7 +25,7 @@
 ### How Claude Code loads these files
 
 Claude Code auto-loads `CLAUDE.md` at session start. The `@path/to/file` syntax
-in CLAUDE.md triggers recursive imports (max 5 hops). On agents/develop, `@AGENTS.md` and
+in CLAUDE.md triggers recursive imports (max 4 hops). On agents/develop, `@AGENTS.md` and
 `@BRANCH.md` load directly. A code branch carries neither, so `agent-setup.sh` generates its
 `CLAUDE.md` with `AGENTS.md`, `BRANCH.md` and that branch's handoff (`branches/<branch>.md`) inlined.
 
