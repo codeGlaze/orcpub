@@ -1430,22 +1430,27 @@
 
 (defn- save-item-once
   "One try at saving `item` for `username` from a fresh read of `conn`: 400 for a new name over
-   `limit` characters, else the save with its identity freeze or mint and the owner's save-counter
-   compare-and-set in one transaction. Returns the response map; a lost race throws (`cas-failed?`)."
+   `limit` characters, 409 `{:error :item-name-exhausted}` when no free identity name is left for
+   it, else the save with its identity freeze or mint and the owner's save-counter compare-and-set
+   in one transaction. Returns the response map; a lost race throws (`cas-failed?`)."
   [conn username item limit]
   (let [db (d/db conn)]
     (if (items/name-refused? db item limit)
       {:status 400 :body {:error :item-name-too-long :limit limit}}
-      (let [{saved :item tx :tx} (items/identity-for-save db username item)]
+      (if-let [{saved :item tx :tx}
+               (try (items/identity-for-save db username item)
+                    (catch clojure.lang.ExceptionInfo e
+                      (when-not (= :item-name-exhausted (:error (ex-data e))) (throw e))))]
         {:status 200
-         :body (save-entity conn username saved ::mi5e/owner (conj (vec tx) (items/counter-cas db username)))}))))
+         :body (save-entity conn username saved ::mi5e/owner (conj (vec tx) (items/counter-cas db username)))}
+        {:status 409 :body {:error :item-name-exhausted}}))))
 
 (defn save-item
   "Saves the custom magic item in `transit-params` for the signed-in user, keeping its keys stable
    (`orcpub.routes.items`); a save that loses a race with another for the same owner, on any
    server, retries from a fresh read. Returns 200 with the saved item, 400 with the spec failure or
-   `{:error :item-name-too-long :limit n}`, or 409 `{:error :item-save-conflict}` after
-   `items/max-save-attempts` lost races."
+   `{:error :item-name-too-long :limit n}`, 409 `{:error :item-name-exhausted}`, or 409
+   `{:error :item-save-conflict}` after `items/max-save-attempts` lost races."
   [{:keys [transit-params conn identity]}]
   (if-let [data (spec/explain-data ::mi5e/magic-item transit-params)]
     {:status 400 :body data}

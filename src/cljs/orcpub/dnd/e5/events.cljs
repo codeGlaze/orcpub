@@ -1063,7 +1063,27 @@
              :headers (authorization-headers db)
              :url (url-for-route routes/dnd-e5-items-route)
              :transit-params strict-item
-             :on-success [:item-save-success]}})))
+             :on-success [:item-save-success]
+             :on-failure [::mi/item-save-refused]}})))
+
+(defn item-save-refusal
+  "What to tell the player when the server refuses an item save, from the `response` map's
+   `:status` and `:body`: a conflict with another tab, no free name left, or a name over the
+   limit. Returns a string, or nil for any other refusal (the generic error)."
+  [{:keys [status body]}]
+  (case [status (:error body)]
+    [409 :item-save-conflict] "This item was changed in another tab. Reload it and save again."
+    [409 :item-name-exhausted] "Too many of your items share this name. Choose a different name and save again."
+    [400 :item-name-too-long] (str "This name is too long. Keep it to " (:limit body) " characters.")
+    nil))
+
+(reg-event-fx
+ ::mi/item-save-refused
+ ;; The item stays in the builder, unsaved; loading was already cleared by :http.
+ (fn [_ [_ response]]
+   {:dispatch (if-let [msg (item-save-refusal response)]
+                [:show-error-message msg]
+                (event-utils/show-generic-error))}))
 
 (def ^:private homebrew-field-labels
   "User-facing labels for the spec keys that homebrew builders can leave unfilled.
