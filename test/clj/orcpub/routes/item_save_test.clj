@@ -227,3 +227,12 @@
       (is (= 200 status))
       (is (= #{"Twin Ring" "Twin Ring 2"} (set (map ::mi5e/identity-name [@other mine])))
           "the save that read before the other committed mints again from a fresh read"))))
+
+(deftest running-out-of-names-is-a-refusal-the-client-can-explain
+  (with-conn conn
+    (setup! conn)
+    (with-redefs [items/max-mint-candidates 1]
+      (let [ring {::mi5e/name "Lone Ring" ::mi5e/type :ring}]
+        (is (= 200 (first (save-status conn ring))))
+        (is (= [409 {:error :item-name-exhausted}] (save-status conn ring))
+            "a second new item with no free name left is refused, not thrown")))))
