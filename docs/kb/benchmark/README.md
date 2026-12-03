@@ -119,6 +119,31 @@ format plus its optional `answer` object).
   reviewing a script that makes temp files, count them before and after a run. A case that passes
   because the code ignores the rule (stop mode never read `KB: none`) is found only by a break.
 
+## Claude token log (per row)
+
+Harness-development overhead, not delegated-work cost (reviewer, 2026-12-01): keep fresh input,
+cache write, cache read and output apart. Counted from the chat transcript's `usage`, one entry per
+message id. Rows 5 and 6 moved here word for word from the folded expertise file
+(`~/.claude/expertise/folded-2026-12-02/agent-harness.md`), which the 2026-12-02 fold had dropped.
+
+- **Claude token log (per row):** row 5, 2026-12-01, Opus, build only: 18 calls, output 19.4k,
+  cache write 90.6k, cache read 1.78M, fresh input 38. Whole chat incl. review fixes, footer fix and
+  fetch-share.js: 80 calls, fresh input 194, cache write 253.1k, cache read 10.64M, output 61.3k. The long tail is why rows get fresh chats.
+- Row 6 (`BRANCH.md` rewrite), 2026-12-02. Tokens (Opus, one chat): 28 calls, output 27.6k, cache write 109.9k,
+  cache read 3.17M, fresh input 56.
+- Row 7 (the skills), 2026-12-02, Opus, build only: 33 calls, fresh input 66, cache write 87.2k,
+  cache read 2.88M, output 14.3k.
+- Row 9 (`kb-audit.sh`), 2026-12-03, same chat: Cline (Nemotron, free) drafted; Claude wrote the
+  brief, added the claim checker to Cline's guard, reviewed and fixed. Rest of the chat after row 7:
+  49 calls, fresh input 118, cache write 220.6k, cache read 6.95M, output 38.2k. Whole chat: 82
+  calls, fresh input 184, cache write 307.8k, cache read 9.83M, output 52.6k. Two rows in one chat
+  cost more cache read than two fresh chats would.
+
+- **A Cline task on agents/develop** (row 9): a detached worktree (`git worktree add --detach`, no
+  branch), its path added to `~/.cline/orcpub-guard/task-roots`; the brief says "do not commit";
+  Claude commits Cline's draft unchanged, then its own fixes separately, then removes the worktree
+  and its task-root line.
+
 ## Running one task
 
 1. `bash docs/kb/benchmark/setup.sh docs/kb/benchmark/tasks/<task> ../orcpub-cline-bench-<task> <run-dir>`
