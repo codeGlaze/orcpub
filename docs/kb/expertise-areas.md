@@ -22,6 +22,7 @@ only names them. These were six files in one machine's `~/.claude/expertise/` un
 - Install kits myself; UI toggles and the Cline prompt are the owner's. Never ask for a new VS Code window: Cline moves itself with `cd <wt> && `.
 - Cline alone is the floor: every row must work with Claude absent.
 - Row 6 (2026-12-02): never `git stash` in orcpub-agents to "check HEAD state" (it reverted my uncommitted rewrite; `stash pop` saved it). Use `git show HEAD:<path>` instead.
+- Row 8 (2026-12-03): orcpub-agents is shared with code-branch chats writing handoffs; one pushed at 02:54 and carried my unpushed protected commit (CLAUDE.md) live. Do protected-file work in a harness worktree of its own.
 
 Detail: [plan-agent-harness.md](plan-agent-harness.md), [benchmark/README.md](benchmark/README.md), [agent-harnesses.md](agent-harnesses.md), [expertise-chats.md](expertise-chats.md), [second-opinion-briefs.md](second-opinion-briefs.md)
 

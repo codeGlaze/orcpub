@@ -1889,7 +1889,7 @@ _error-handling-import-validation · error handling import validation_
 
 _expertise-areas · expertise areas_
 
-**topics:** 2026-12-02, agent-harnesses, art, client-ip-behind-proxies, cline, detail, dirs, dmv, docker-swarm-compat, expertise-chats, kit, kits, owner, pdf-form-techniques, release-deploy-traps, row, ux-guide, writing-browser-tests
+**topics:** 2026-12-02, agent-harnesses, art, cline, detail, dirs, dmv, docker-swarm-compat, expertise-chats, kit, kits, orcpub-agents, owner, pdf-form-techniques, release-deploy-traps, row, ux-guide, writing-browser-tests
 
 - Agent harnesses (Claude Code, Cline, Copilot)
 - Release, deployment and DMV merges
