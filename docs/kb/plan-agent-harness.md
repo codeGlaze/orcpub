@@ -1,4 +1,4 @@
-# Plan: shared agent core, thin harness layers (v4.27.0, 2026-12-03; versions are major.minor.revision, a revision only corrects or rewords)
+# Plan: shared agent core, thin harness layers (v4.28.0, 2026-12-03; versions are major.minor.revision, a revision only corrects or rewords)
 
 **Goal.** Claude Code and Cline (Copilot as an emergency hatch) work in codeGlaze/orcpub from one
 shared core: one rules file (`AGENTS.md`), one set of checks (`scripts/`, `.githooks/`, CI), one
@@ -26,6 +26,16 @@ blockers raised early). A row need not serve all three; it must not harm one wit
 after fact 10). Row 1 **done** (owner's go 2026-11-24; pushed as `492b5e800`..`0563c819f`,
 `agents/develop` now at `0563c819f`; `pedestal-0.8.md` had already been carried by `205948a06`;
 `topic-index.md` regenerated, not patched). Row 2 **done** (`ca54524a5`). No other row approved.
+v4.28.0 (owner, 2026-12-03): **Claude starting Cline, tested once**, recorded in "Several agents
+at once", item 4, with three guard proposals (item 6). **Row 10 (the Claude KB hook wrappers):
+Cline's patch reviewed, not applied.** Its replay matches (only the closing skill sentence
+differs), but the wrappers call `scripts/kb-audit.sh` from the checkout's root, and
+`agent-setup.sh` copies only `.claude/` into code checkouts, so on every code branch the hooks
+would go silent; the replay copied the script into its test repos and could not see it. How the
+wrappers reach the script is a spec gap, the owner's call. Also found: the Stop hook names a
+worktree whenever the transcript mentions its path, so a chat that only names another chat's
+worktree is told to document that chat's code, and each reply naming it re-arms the hook.
+
 v4.27.0 (owner, 2026-12-03): **a fourteenth skill, `capture-knowledge`**, for what the hourly Stop
 hook keeps asking ("anything worth keeping?") without saying how: where each kind of finding goes,
 search before adding, nothing only in `~/.claude`, check what a fold dropped (the 2026-12-02 fold
@@ -1523,8 +1533,34 @@ The upgrade over Cline alone: Claude architects and reviews, one to three cheap 
 4. **Starting Cline** is the bottleneck: today the owner opens a VS Code window on the folder and
    pastes the brief. Whether a Cline command-line tool can start a task without that is unchecked
    (Unchecked); read its docs and the installed code before designing around it.
+   **Checked 2026-12-03** (Cline 4.1.28, `dist/extension.js`; one smoke test):
+   - The extension's link handler starts a task: `vscode://saoudrizwan.claude-dev/task?prompt=...`;
+     `/lg-task?prompt-file=&webhook-url=&webhook-token=` also writes `Cline/webhook_config.json`
+     and global `TaskStart`, `PostToolUse` and `TaskComplete` hook scripts (untested: Cline 4.1.26
+     listed hook scripts without running them). It also exports `startNewTask`, `sendMessage`
+     and `pressPrimaryButton`/`pressSecondaryButton` to other extensions.
+   - A link task replaces the running task in that panel: `initTask` calls `clearTask()` first.
+     Check that Cline is idle (the guard's `capture.log`) before sending one.
+   - From WSL, `code --open-url` is refused ("not supported"); `xdg-open` reaches Windows after a
+     Windows "open this link?" prompt and opened a new VS Code window with no folder, so the task
+     ran in `~/.cline/data/workspaces/chat`, outside the guard's scope (every command went to the
+     dialog). `code --openExternal` exists in the WSL CLI and is untried.
+   - The guard plugin loaded in the new window (`beforeRun` and `beforeTool` in `capture.log`).
+   - A Cline task's edits stay in its window's folder and /tmp: briefed to `cd` into
+     orcpub-agents, the wrapper task (row 10) delivered a patch in /tmp instead of commits.
+   - Waiting costs Claude nothing: one background shell wait (file appears, or `capture.log`
+     quiet for 5 minutes, with a hard timeout) wakes Claude once.
 5. **Shared machine:** at most one `lein` process per worktree; dev servers in parallel worktrees
    need distinct ports (Later).
+6. **Unattended Cline needs asks to become runs or blocks** (owner, 2026-12-03): a stalled ask
+   waits for nobody, and waking Claude for each yes/no costs more than reviewing the result. A
+   block whose reason names the allowed form lets Cline correct itself. Proposals, each built only
+   with the owner's go: `rm -rf` on a literal path under /tmp (no variable, glob or `..`) runs, and
+   is blocked elsewhere (today `rm` is unlisted and always asks, which trains approving it); a
+   leading `# what this does` comment line is skipped by the parser (today it fails at
+   `orcpub-guard.js:102` and asks), and the global rule asks for one on every command, so each
+   dialog says why (whether the dialog shows it is unchecked); scratch folders come from
+   `mktemp -d`, so nothing needs clearing first.
 
 ## Making free models better
 
