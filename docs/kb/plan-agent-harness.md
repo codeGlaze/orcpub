@@ -32,6 +32,12 @@ draft it with Claude reviewing. Row 7: thirteen skills word for word, `second-op
 step, `check-docs.sh` section 4 (seen failing on three broken citations, then clean); its push waits
 for the owner's yes, and Cline's Skills tab and the `before-commit` task are the owner's to check.
 Cline works in a detached worktree, `orcpub-agents-kbaudit`; Claude reviews and commits.
+**Row 9 done** (2026-12-03): Cline's draft committed unchanged (`b5b6418dc`), self-test 7/7; Claude's
+review found three faults, fixed in `868425aa0`: the self-test's EXIT trap named a local already gone
+(six temp repos left in /tmp), stop mode ignored `KB: none` on a clean last commit, and test repos
+could sign. Each of the 7 cases then failed under its own break (seven breaks, each failing only
+its case; the exit-code break failed 1, 3 and 4). Cline also gained the claim checker's counting
+tools (`d18133a1c`, owner, built ahead of row 11).
 
 v4.25.0 (owner, 2026-12-02): **row 15, promote the project's hooks, approved to build now, ahead
 of row order.** Since 2026-11-08 three orcpub hooks ran from `~/.claude/` with only a copy in
