@@ -143,9 +143,24 @@ characters that have it. **Base:** `integration` (merged in at `f90868657`, thro
     (`MARK_SVG_A`, `MARK_SVG_C`, `MARK_SVG_C2` select the seals).
     **Owner on v4.3 (2026-12-03), decided:** the closing card as shown (open on the first visit,
     closed after, heading toggles, remembered); seal C as drawn for patrons, **C+ rejected, never use
-    it**; gradient background (flat is only the fallback, being the default). Next: build it, on the
-    owner's go. The seals and the card are DMV branding and ship from DMV's repo; this PR carries the
-    layout, the gradient and a slot for the mark.
+    it**; gradient background (flat is only the fallback, being the default).
+    **Built 2026-12-03, pushed** (`469969de2` code, `7191f1c81` fork contract and docs, `a15040f39`
+    test, then the changelog line): fixed columns (`.pdf-col`; `.pdf-col-final` dissolves at 1500px+
+    with `.has-spellbook`), footer reason line (`.pdf-status`), Other PDFs (`other-pdfs`,
+    `.pdf-other-foot` / `.pdf-other-body`), "Choose a sheet style", gradient, fork hook
+    `integrations/pdf-sheet-mark` (nil by default); `spellbook-group` is its own defn now. Test
+    `test/browser/pdf_options_layout_e2e.js` 21/21, failing under both breaks (styles back: 12 fail;
+    view and hook back: 10); its watermark check was weak once (an unsized SVG filled the panel) and
+    was tightened. Verified once: `lein test` 1729, its 2 failures from this change (a 5-line comment;
+    the hook missing from `fork_contract_test` `contract`) fixed and rerun narrowly; cljs 1063 passed;
+    lint of changed files clean; `spell_layout_pdf_e2e` 34 and `portrait_pdf_export_e2e` 11 pass.
+    PR #103 body updated (`gh pr edit` fails on Projects classic: PATCH with `gh api`). CodeRabbit
+    review 4 requested 2026-12-03.
+    **Next:** answer review 4. Then DMV's part in DMV's repo (a branch the owner names): seal A for
+    everyone, C for patrons, through `pdf-sheet-mark` (light theme: `filter:brightness(.35)`); card 6
+    in `pdf-options-slot` (open on the first visit, closed after, heading toggles with
+    `aria-expanded`, remembered; patrons never see it). Mockup code: `pdf-options-mockups.js` (`c6`,
+    `MARK_SVG_A` / `MARK_SVG_C`).
   - **Done 2026-12-02 (`2de89c278`):** skill `screenshots`, `.claude/hooks/image-read-guard.sh`, `scripts/design/look-thumb.js`.
   - **Before the re-run (owner, 2026-12-01): build a screenshots skill and an image-Read hook**
     (`.claude/` push to agents/develop approved). Why: the v2 to v4 rounds read shots back into the
