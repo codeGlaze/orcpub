@@ -11,6 +11,14 @@ read 740 KB of shots into a 3.5 MB transcript). The `screenshots` skill (`.claud
 steps; `.claude/hooks/image-read-guard.sh` refuses a Read of a shot or mockup image, and
 `scripts/design/look-thumb.js` makes the 600px thumbnail (into `look/`) that a deliberate look reads.
 
+**Reworking a published page that embeds its shots** (2026-12-03, PDF Options v4.1 and v4.2): never
+`read_artifact` it (1.4 MB of base64 into the chat). `read_file` with `paths: ["index.html"]` saves
+it to disk without showing it; strip the images (`sed -E 's#data:image/[a-z]+;base64,[A-Za-z0-9+/=]+#DATA#g'`)
+to read its structure, then build the new round in a script that keeps the older rounds' panels
+intact behind tabs. Measure the result in a browser (images decode, tabs switch, no sideways
+scroll at 390px) before `publish_files` to the same slug. Builders: `build.py`, `build42.py`, `check.js` in
+`/home/codeglaze/design-shots/pdfopt-v4.2/`.
+
 ## The three pieces (all in `scripts/design/` on this branch)
 
 | File | What it does |
