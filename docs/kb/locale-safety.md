@@ -259,3 +259,8 @@ but the two number their processes separately. Rarely a pid matches an unrelated
 other space: a false "still running", or in the worst case `taskkill` on the wrong process. It made
 one Windows CI run fail on 2026-10-04; later runs are green. Fix when picked up: record which space
 each pid came from and ask only that one. Not a regression.
+
+**CI trap (2026-12-03):** a `JVM suite under tr_TR` job cancelled at 20 minutes with no test output
+is a dependency download stall (Clojars `.pom` fetches of 5 and 10 minutes), not a locale bug.
+Read the `lein test` step of the job log (`gh api repos/<repo>/actions/jobs/<id>/logs`) before
+debugging code.

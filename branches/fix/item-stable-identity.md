@@ -156,11 +156,19 @@ characters that have it. **Base:** `integration` (merged in at `f90868657`, thro
     lint of changed files clean; `spell_layout_pdf_e2e` 34 and `portrait_pdf_export_e2e` 11 pass.
     PR #103 body updated (`gh pr edit` fails on Projects classic: PATCH with `gh api`). CodeRabbit
     review 4 requested 2026-12-03.
-    **Next:** answer review 4. Then DMV's part in DMV's repo (a branch the owner names): seal A for
-    everyone, C for patrons, through `pdf-sheet-mark` (light theme: `filter:brightness(.35)`); card 6
-    in `pdf-options-slot` (open on the first visit, closed after, heading toggles with
-    `aria-expanded`, remembered; patrons never see it). Mockup code: `pdf-options-mockups.js` (`c6`,
-    `MARK_SVG_A` / `MARK_SVG_C`).
+    Review 4 answered (`818ebb41a`, footer `7e4f64b38`). Outside review (ChatGPT, 2026-12-03): item
+    save refusals now say why, name exhaustion is a 409 (`c076d8a98`, test `98addf1f8`).
+    **The shared half of DMV's branding is on this branch** (owner, 2026-12-03: "it's suppose to be
+    part of this branch and PR"; it had been parked as DMV-repo work without asking him):
+    `pdf-options-slot` may return a map, drawn by `views/disclosure_card.cljs` (card 6: open the
+    first showing, closed after, toggle remembered in localStorage `orcpub:card-open:<id>`); the light
+    theme darkens `.pdf-sheet-mark` (`cf76d52ad`, test `4f9aa5621`, browser 32/32, `lein test` 1730/0,
+    cljs 1064). CodeRabbit review 5 requested on `4f9aa5621`. Locale CI jobs: ignore for now (owner,
+    2026-12-03); the tr_TR fail at `98addf1f8` was a Clojars download stall.
+    **Next:** answer review 5. Release order: #103 into `integration`, #98 into `develop`, then the
+    Gitea pre-merge, where DMV's `fork/integrations.cljs` gets seal A for everyone and C for
+    `patron-tier?` (`pdf-sheet-mark`; SVGs in `~/design-shots/pdfopt-v4.3/`) and the card map for
+    non-patrons (`pdf-options-slot`), tested there with a faked patron before any Gitea push.
   - **Done 2026-12-02 (`2de89c278`):** skill `screenshots`, `.claude/hooks/image-read-guard.sh`, `scripts/design/look-thumb.js`.
   - **Before the re-run (owner, 2026-12-01): build a screenshots skill and an image-Read hook**
     (`.claude/` push to agents/develop approved). Why: the v2 to v4 rounds read shots back into the

@@ -67,6 +67,8 @@ Detail: [release-deploy-traps.md](release-deploy-traps.md), [dmv-premerge.md](dm
   assets with measured boxes, never drawn ad hoc at render time.
 - **Owner-supplied assets are the answer, not a someday** (owner, 2026-11-12: "I provided the sigils
   as replacements instead of spinning in circles"). Use them now.
+- **Owner-picked fork work ships with its branch** (owner, 2026-12-03: "jfc man it's suppose to be
+  part of this branch and PR"). Shared half in the PR; DMV's half in the pre-merge, tested there.
 
 Detail: [pdf-generation-architecture.md](pdf-generation-architecture.md), [pdf-form-techniques.md](pdf-form-techniques.md), [portrait-and-image-picture.md](portrait-and-image-picture.md), [plan-spell-uses-by-source.md](plan-spell-uses-by-source.md), [ux-guide.md](ux-guide.md)
 

@@ -119,7 +119,8 @@ choke point), NOT from render bodies. Render bodies fire on every React re-rende
 | `content-slot` | `[user-tier]` | views.cljs content page (2 slots) | `nil` |
 | `supporter-link` | `[user-tier mobile? icon-fn]` | views.cljs app header | Patreon button when URL set |
 | `support-banner` | `[opts-map]` | views.cljs content page | `nil` |
-| `pdf-options-slot` | `[user-tier]` | views.cljs PDF options | `nil` |
+| `pdf-options-slot` | `[user-tier]` | views/pdf_options.cljs, under the sheet style | `nil`; a fork may return hiccup, or a map drawn as a fold-away card (`views/disclosure_card.cljs`) |
+| `pdf-sheet-mark` | `[user-tier]` | views/pdf_options.cljs, behind the panel, lower right | `nil`; a fork returns faint art, darkened on the light theme |
 | `share-links` | `[id character-name]` | views.cljs + character_builder.cljs | Single email link |
 | `share-link-www` | `[id]` | views.cljs character list | Basic www link |
 
