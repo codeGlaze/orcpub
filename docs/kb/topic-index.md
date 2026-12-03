@@ -1889,7 +1889,7 @@ _error-handling-import-validation · error handling import validation_
 
 _expertise-areas · expertise areas_
 
-**topics:** 2026-12-02, agent-harnesses, art, chat, cline, detail, dirs, dmv, docker-swarm-compat, expertise-chats, kit, kits, owner, pdf-form-techniques, release-deploy-traps, row, ux-guide, writing-browser-tests
+**topics:** 2026-12-02, agent-harnesses, chat, cline, detail, dirs, dmv, docker-swarm-compat, expertise-chats, kit, kits, owner, pdf-form-techniques, plan-agent-harness, release-deploy-traps, row, ux-guide, writing-browser-tests
 
 - Agent harnesses (Claude Code, Cline, Copilot)
 - Release, deployment and DMV merges
@@ -2735,7 +2735,7 @@ _modifier-vs-trait-slots · modifier vs trait slots_
 
 _monolith-decomposition-plan · monolith decomposition plan_
 
-**topics:** -------, builder, caret, checkbox-grid, cljc, cljs, components, domain, helpers, monolith, on-click, shared, sites, split, survivor, tier, views, wrappers
+**topics:** -------, builder, caret, checkbox-grid, cljc, cljs, components, domain, generic, helpers, monolith, on-click, shared, sites, split, survivor, tier, views
 
 - 1. Did the Builders Split Make Issues Easier to Find?
 - 2. What Files Can or Should Be Broken Down?

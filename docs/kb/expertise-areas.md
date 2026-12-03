@@ -23,6 +23,8 @@ only names them. These were six files in one machine's `~/.claude/expertise/` un
 - Cline alone is the floor: every row must work with Claude absent.
 - Row 6 (2026-12-02): never `git stash` in orcpub-agents to "check HEAD state" (it reverted my uncommitted rewrite; `stash pop` saved it). Use `git show HEAD:<path>` instead.
 - orcpub-agents belongs to the harness chat (owner, 2026-12-03). Code-branch chats use `orcpub-agents-for-<branch>` (GIT_WORKFLOW.md); one wrote here and its push carried an unapproved protected commit live. Before every push: `git log origin/agents/develop..HEAD`, only your commits.
+- Never send Cline a `vscode://` task link while it is working: a link task replaces the running task (`initTask` calls `clearTask()`). From WSL, `xdg-open` opens a new folder-less window outside the guard. Detail: plan-agent-harness.md, "Several agents at once".
+- A replay or self-test that copies the tool into its own test repo cannot show whether the tool reaches real checkouts: Cline's KB hook wrappers (row 10) passed theirs and would have gone silent on every code branch. Run one case from a real code checkout.
 
 Detail: [plan-agent-harness.md](plan-agent-harness.md), [benchmark/README.md](benchmark/README.md), [agent-harnesses.md](agent-harnesses.md), [expertise-chats.md](expertise-chats.md), [second-opinion-briefs.md](second-opinion-briefs.md)
 
