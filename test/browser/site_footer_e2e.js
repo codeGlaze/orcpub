@@ -37,12 +37,24 @@ const measure = page => page.evaluate(() => {
   // lines of links: tops within 4px count as one line
   const lines = g => [...g.querySelectorAll('a')].map(a => a.getBoundingClientRect().top).sort((x, y) => x - y)
     .reduce((acc, t) => (acc.length && t - acc[acc.length - 1] <= 4 ? acc : [...acc, t]), []).length;
+  // links whose own text runs to a second line (their top stays in line, so lines() cannot see them)
+  // (text nodes only: an icon's box sits at its own height and is not a second line)
+  const wrapped = g => [...g.querySelectorAll('a')].filter(a => {
+    const tops = new Set(), w = document.createTreeWalker(a, NodeFilter.SHOW_TEXT);
+    for (let n = w.nextNode(); n; n = w.nextNode()) {
+      if (!n.textContent.trim()) continue;
+      const rg = document.createRange(); rg.selectNodeContents(n);
+      [...rg.getClientRects()].filter(x => x.width > 0).forEach(x => tops.add(Math.round(x.top)));
+    }
+    return tops.size > 1;
+  }).map(a => a.textContent.trim());
   return {
     labels: groups.map(g => (g.querySelector('.site-footer-label') || {}).textContent),
     links: groups.map(g => [...g.querySelectorAll('a')].map(a => a.textContent.trim())),
     groups: groups.map(box),
     labelW: groups.map(g => box(g.querySelector('.site-footer-label')).w),
     linkLines: groups.map(lines),
+    wrappedLinks: groups.map(wrapped).flat(),
     // each label beside its first link: same line, link to the right of the label
     beside: groups.map(g => {
       const l = box(g.querySelector('.site-footer-label')), a = box(g.querySelector('a'));
@@ -97,6 +109,7 @@ const measure = page => page.evaluate(() => {
             first.r < last.l && Math.abs(first.l - m.band.l) <= 2 && Math.abs(last.r - m.band.r) <= 2,
             `groups ${Math.round(first.l)}..${Math.round(last.r)}, band ${Math.round(m.band.l)}..${Math.round(m.band.r)}`);
       if (w >= 1060) check(`${w}px: every column's links fit on one line`, m.linkLines.every(n => n === 1), m.linkLines.join());
+      if (w >= 1060) check(`${w}px: no link wraps inside its own box`, m.wrappedLinks.length === 0, m.wrappedLinks.join(', '));
     }
     await ctx.close();
   }
