@@ -124,6 +124,15 @@ characters that have it. **Base:** `integration` (merged in at `f90868657`, thro
     page builders (`build.py`, `build42.py`, `check.js`): `/home/codeglaze/design-shots/pdfopt-v4.2/`.
     The seal is DMV branding: if picked, it ships from DMV's repo, like the card. Waiting for the
     owner: logo A or C, flat or gradient, card 5.
+    **Owner on v4.2 (2026-12-03): "these look great".**
+    - Both seals stay: A (slate panels) for everyone; C (with the gold ring) swaps in when a
+      signed-in user is a patron, as a visible perk.
+    - The card is collapsible: collapsed it is only the header and the "Join on Patreon" button, so
+      it does not nag. Owner open to a better industry pattern. Proposed for the next mockup:
+      first view expanded, collapsed after that by default; a chevron expands it; the choice is
+      remembered; patrons never see the card (they get the gold ring instead).
+    - Next mockup round (v4.3): A vs C by patron state, the collapsed and expanded card. Background
+      flat vs gradient still unanswered.
     Next: re-run for the watermark shots, then the owner picks background and card.
   - **Done 2026-12-02 (`2de89c278`):** skill `screenshots`, `.claude/hooks/image-read-guard.sh`, `scripts/design/look-thumb.js`.
   - **Before the re-run (owner, 2026-12-01): build a screenshots skill and an image-Read hook**
