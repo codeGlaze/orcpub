@@ -138,6 +138,8 @@ message id. Rows 5 and 6 moved here word for word from the folded expertise file
   49 calls, fresh input 118, cache write 220.6k, cache read 6.95M, output 38.2k. Whole chat: 82
   calls, fresh input 184, cache write 307.8k, cache read 9.83M, output 52.6k. Two rows in one chat
   cost more cache read than two fresh chats would.
+- Row 8 (trim `AGENTS.md`), 2026-12-03, Opus, one fresh chat, build and coverage check: 27 calls,
+  fresh input 52, cache write 101.1k, cache read 2.46M, output 18.8k.
 
 - **A Cline task on agents/develop** (row 9): a detached worktree (`git worktree add --detach`, no
   branch), its path added to `~/.cline/orcpub-guard/task-roots`; the brief says "do not commit";
