@@ -19,5 +19,5 @@ last=$(cat "$mark" 2>/dev/null || echo 0)
 [ "$last" -eq 0 ] || [ "$tok" -ge $((last + step)) ] || exit 0
 echo "$tok" > "$mark"
 k=$((tok / 1000))
-echo "Tell the owner in one line: this chat is long (${k}k tokens of context) and every call re-sends it. Then finish the current unit of work, then ask for a handoff (verified findings, branch and commit state, open decisions, next step; link KB pages instead of repeating them) and continue in a new chat." >&2
+echo "Tell the owner in one line: this chat is long (${k}k tokens of context) and every call re-sends it. Then finish the current unit of work, capture what is worth keeping (the capture-knowledge skill), then ask for a handoff (verified findings, branch and commit state, open decisions, next step; link KB pages instead of repeating them) and continue in a new chat." >&2
 exit 2

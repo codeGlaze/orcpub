@@ -31,7 +31,7 @@ if [ -n "$tpath" ] && [ -f "$mem" ] && [ ! -e "$mstamp" ]; then
 fi
 covered=$(printf '%s' "$input" | bash "$here/expertise.sh" 2>/dev/null)
 if [ -n "$covered" ]; then
-  echo "Anything from the last hour worth keeping? Add owner corrections, failed approaches and traps to the KB on agents/develop: the area's section of docs/kb/expertise-areas.md if every session here must see it at start, otherwise the KB page the area points to. If nothing, carry on." >&2
+  echo "Anything from the last hour worth keeping? Add owner corrections, failed approaches and traps to the KB on agents/develop: the area's section of docs/kb/expertise-areas.md if every session here must see it at start, otherwise the KB page the area points to. How: the capture-knowledge skill. If nothing, carry on." >&2
   printf '%s' "$input" | EXPERTISE_PATHS=1 bash "$here/expertise.sh" 2>/dev/null | while read -r bytes area; do
     [ "${bytes:-0}" -gt "$LIMIT" ] 2>/dev/null || continue
     echo "The expertise area \"$area\" (docs/kb/expertise-areas.md) is $((bytes / 1024)) KB, over the 2.5 KB an area may use (several load together, and past ~9 KB they are only named, so new agents miss them). Graduate it before you finish: move closed or stable entries WORD FOR WORD into the KB page they belong to on agents/develop, leave a one-line pointer in their place, check every moved line with check-claims.py quote checks, and keep the match lines and live traps. Never summarise. Steps: docs/kb/expertise-chats.md, \"Graduating a file that has grown\"." >&2
