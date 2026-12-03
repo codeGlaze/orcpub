@@ -101,6 +101,16 @@ const CSS = `
 .mk-pc5 .mk-cell.mk-up .mk-pop{display:block}
 .mk-pc5 .mk-cell:hover,.mk-pc5 .mk-cell:focus{background:none}
 .mk-pc5 .mk-cell.mk-up{background:rgba(240,161,0,.12)}
+/* card 6: card 5 behind a disclosure header. Closed it is the heading, a chevron and the button; open it is card 5 */
+.mk-pc6 .mk-toggle{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;margin:-6px 0;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.mk-pc6 .mk-toggle:focus-visible{outline:2px solid #f0a100;outline-offset:2px;border-radius:4px}
+.mk-pc6 .mk-chev{font-size:13px;opacity:.75;transition:transform .15s}
+.mk-pc6 .mk-toggle[aria-expanded=true] .mk-chev{transform:rotate(180deg)}
+.mk-pc6.mk-closed{display:flex;flex-wrap:wrap;align-items:center;column-gap:12px;row-gap:8px;padding:8px 14px}
+.mk-pc6.mk-closed .mk-toggle{flex:1 1 auto;width:auto;margin:0}
+.mk-pc6.mk-closed .mk-pc-sub,.mk-pc6.mk-closed .mk-items{display:none}
+.mk-pc6.mk-closed .mk-cta{flex:none;width:auto;margin:0;padding:0 16px}
+@container (max-width:379px){ .mk-pc6.mk-closed .mk-cta{flex:1 1 100%} }
 `;
 // Neutral depth for the sheet: a vertical gradient, a fine grain (an inline SVG noise tile, no asset
 // file), or both. Painted on .pdf-sheet, so it stays put while the options scroll.
@@ -112,10 +122,14 @@ const GRAIN_D = noise(1, 0.12), GRAIN_L = noise(0, 0.10);
 const bgRule = (d, l) => `.pdf-sheet{background-image:${d}} .app.light-theme .pdf-sheet{background-image:${l}}`;
 // a faint grey d20 watermark in the sheet's lower right, as card 2's dragon (Font Awesome 5's dice-d20)
 const GLYPH_MARK = `.pdf-sheet::after{content:"\\f6cf";font-family:"Font Awesome 5 Free";font-weight:900;position:absolute;right:-40px;bottom:-90px;font-size:460px;line-height:1;color:#8a93a6;opacity:.09;transform:rotate(-12deg);pointer-events:none;z-index:0} .app.light-theme .pdf-sheet::after{color:#5d6273;opacity:.07} .pdf-sheet>*{position:relative;z-index:1}`;
-// MARK_SVG=<file.svg>: the watermark is that SVG (its own opacity), darkened in the light theme, where pale art on a pale panel vanishes.
-const MARK = process.env.MARK_SVG
-  ? `.pdf-sheet::after{content:"";position:absolute;right:-30px;bottom:-60px;width:420px;height:420px;background:url("data:image/svg+xml;base64,${require('fs').readFileSync(process.env.MARK_SVG).toString('base64')}") center/contain no-repeat;pointer-events:none;z-index:0} .app.light-theme .pdf-sheet::after{filter:brightness(.35)} .pdf-sheet>*{position:relative;z-index:1}`
+// MARK_SVG_A / MARK_SVG_C (or MARK_SVG for A): the watermark is that SVG (its own opacity), darkened in the light theme, where pale art on a pale panel vanishes.
+// A is everyone's seal; C (with the gold ring) is the patron's.
+const markRule = f => f
+  ? `.pdf-sheet::after{content:"";position:absolute;right:-30px;bottom:-60px;width:420px;height:420px;background:url("data:image/svg+xml;base64,${require('fs').readFileSync(f).toString('base64')}") center/contain no-repeat;pointer-events:none;z-index:0} .app.light-theme .pdf-sheet::after{filter:brightness(.35)} .pdf-sheet>*{position:relative;z-index:1}`
   : GLYPH_MARK;
+// MARK_SVG_C2: an optional second patron seal, shown beside C as a variant.
+const MARK_C2 = process.env.MARK_SVG_C2 ? markRule(process.env.MARK_SVG_C2) : null;
+const MARK = markRule(process.env.MARK_SVG_A || process.env.MARK_SVG), MARK_C = markRule(process.env.MARK_SVG_C || process.env.MARK_SVG_A || process.env.MARK_SVG);
 const BG = {
   flat: '',
   grad: bgRule(GRAD_D, GRAD_L),
@@ -123,6 +137,9 @@ const BG = {
   both: bgRule(`${GRAIN_D},${GRAD_D}`, `${GRAIN_L},${GRAD_L}`),
   mark: MARK,
   gradmark: bgRule(GRAD_D, GRAD_L) + MARK,
+  markC: MARK_C,
+  gradmarkC: bgRule(GRAD_D, GRAD_L) + MARK_C,
+  gradmarkC2: bgRule(GRAD_D, GRAD_L) + (MARK_C2 || MARK_C),
 };
 const fs = require('fs');
 const THUMBS = [2, 3, 4].map(n => 'data:image/png;base64,' + fs.readFileSync(path.join(process.env.SHEET_THUMBS || path.join(__dirname, 'sheets'), `style${n}.png`)).toString('base64'));
@@ -142,6 +159,9 @@ const INSTALL = ({ CSS, BG, THUMBS }) => {
     c4: `<div class="mk-card mk-pc mk-pc4 main-text-color"><div class="mk-head"><i class="fas fa-dragon mk-drg"></i><div class="mk-pc-title">3 more sheet styles</div></div><div class="mk-pc-sub">Unlocked with a Patreon membership.</div><div class="mk-items">${NAMES.map((n, i) => `<div class="mk-cell" tabindex="0">${W(n)}<i class="fa fa-eye mk-eye"></i><div class="mk-pop"><img alt="${n} sheet, page one" src="${THUMBS[i]}"></div></div>`).join('')}</div>${CTA}</div>`,
   };
   window.mkCards.c5 = `<div class="mk-card mk-pc mk-pc4 mk-pc5 main-text-color"><div class="mk-head"><i class="fas fa-dragon mk-drg"></i><div class="mk-pc-title">3 more sheet styles</div></div><div class="mk-pc-sub">Unlocked with a Patreon membership.</div><div class="mk-items">${NAMES.map((n, i) => `<div class="mk-cell" tabindex="0" onclick="var u=this.classList.contains('mk-up');this.parentNode.querySelectorAll('.mk-up').forEach(function(e){e.classList.remove('mk-up')});if(!u)this.classList.add('mk-up')"><div class="mk-peek"><img alt="" src="${THUMBS[i]}"></div>${W(n)}<div class="mk-pop"><img alt="${n} sheet, page one" src="${THUMBS[i]}"></div></div>`).join('')}</div>${CTA}</div>`;
+  // card 6: card 5 with a disclosure header; closed shows only the heading, the chevron and the button
+  const c6 = closed => `<div class="mk-card mk-pc mk-pc4 mk-pc5 mk-pc6${closed ? ' mk-closed' : ''} main-text-color"><button type="button" class="mk-toggle" aria-expanded="${!closed}" onclick="var c=this.closest('.mk-card'),o=c.classList.toggle('mk-closed');this.setAttribute('aria-expanded',String(!o));c.querySelectorAll('.mk-up').forEach(function(e){e.classList.remove('mk-up')})"><i class="fas fa-dragon mk-drg"></i><span class="mk-pc-title">3 more sheet styles</span><i class="fas fa-chevron-down mk-chev" aria-hidden="true"></i></button>` + window.mkCards.c5.replace(/^.*?<div class="mk-pc-sub">/, '<div class="mk-pc-sub">');
+  window.mkCards.c6 = c6(false); window.mkCards.c6c = c6(true);
   // the open preview: on screen, image loaded, and where it sits against the viewport
   window.mkPopStats = () => {
     const p = [...document.querySelectorAll('.mk-pop')].find(e => getComputedStyle(e).display !== 'none'); if (!p) return { shown: false };
@@ -374,10 +394,53 @@ async function popShot(page, n, tag, name, how) {
   log(`  ${closed ? 'PASS' : 'FAIL'}  ${tag}: a second ${how || 'click'} closes it`);
 }
 
+// card 6's disclosure: state, what shows, sizes and where the button sits against the heading
+const collapseStats = page => page.evaluate(() => {
+  const c = document.querySelector('.mk-pc6'); if (!c) return null;
+  const r = c.getBoundingClientRect(), t = c.querySelector('.mk-toggle').getBoundingClientRect(), a = c.querySelector('.mk-cta'), ar = a.getBoundingClientRect();
+  const shown = sel => [...c.querySelectorAll(sel)].some(e => e.getBoundingClientRect().height > 0);
+  const rg = document.createRange(); rg.selectNodeContents(c.querySelector('.mk-pc-title'));
+  return { closed: c.classList.contains('mk-closed'), aria: c.querySelector('.mk-toggle').getAttribute('aria-expanded'),
+    h: Math.round(r.height), w: Math.round(r.width), col: Math.round(c.parentElement.getBoundingClientRect().width), toggleH: Math.round(t.height),
+    items: shown('.mk-items'), sub: shown('.mk-pc-sub'), cta: ar.height >= 40 && ar.width > 0, ctaFits: a.scrollWidth <= a.clientWidth + 1,
+    inline: Math.abs((ar.top + ar.bottom) / 2 - (t.top + t.bottom) / 2) < 4, below: ar.top >= t.bottom - 1,
+    titleLines: new Set([...rg.getClientRects()].map(x => Math.round(x.top))).size, overflow: c.scrollWidth > c.clientWidth + 1 };
+});
+// closed: heading row and button only, button beside the heading when the card is 380px or wider, under it otherwise
+const collapseOk = (s, closed) => {
+  const res = [[s && s.closed === closed && s.aria === String(!closed), `state ${closed ? 'closed' : 'open'}, aria-expanded ${s && s.aria}`],
+    [s && s.items === !closed && s.sub === !closed, `styles strip ${closed ? 'hidden' : 'shown'} (strip ${s && s.items}, line ${s && s.sub})`],
+    [s && s.cta && s.ctaFits, 'Join on Patreon shown, fits'], [s && s.toggleH >= 44, `heading is a 44px tap target (${s && s.toggleH})`],
+    [s && s.titleLines === 1 && !s.overflow && s.w <= s.col + 1, `heading one line, no overflow, fits its column (${s && s.w} <= ${s && s.col})`]];
+  if (closed) res.push(s && s.w >= 380 ? [s.inline && s.h <= 64, `closed card ${s.w}px wide is one row, button beside the heading (height ${s.h})`]
+    : [s && s.below && s.h <= 120, `closed card ${s && s.w}px wide: button under the heading (height ${s && s.h})`]);
+  return res;
+};
+async function collapseCheck(page, closed, tag) {
+  const s = await collapseStats(page); log(`  card6 ${tag}: ${JSON.stringify(s)}`);
+  for (const [ok, m] of collapseOk(s, closed)) log(`  ${ok ? 'PASS' : 'FAIL'}  card6 ${tag}: ${m}`);
+  return s;
+}
+// the check can fail: the open card judged as closed, and the closed card as open, must both be rejected
+async function collapseSelfTest(page, closed) {
+  const s = await collapseStats(page), bad = collapseOk(s, !closed).filter(([ok]) => !ok).length;
+  log(`  ${bad > 0 ? 'PASS' : 'FAIL'}  self-test: the ${closed ? 'closed' : 'open'} card fails the ${closed ? 'open' : 'closed'} checks (${bad} rejected)`);
+}
+async function toggle(page, how) { if (how === 'tap') await page.tap('.mk-toggle'); else await page.click('.mk-toggle'); await page.waitForTimeout(250); }
+// warmth in the watermark's corner: the 99.5th percentile of red minus blue, for telling the gold ring (C) from slate (A)
+async function warmStats(page) {
+  const r = await page.evaluate(() => { const b = document.querySelector('.pdf-sheet-body'); b.style.visibility = 'hidden'; const q = b.getBoundingClientRect(); return { x: q.right - 420, y: q.bottom - 320 }; });
+  const buf = await page.screenshot({ clip: { x: Math.max(0, Math.round(r.x)), y: Math.max(0, Math.round(r.y)), width: 400, height: 300 } });
+  await page.evaluate(() => { document.querySelector('.pdf-sheet-body').style.visibility = ''; });
+  return page.evaluate(async b64 => { const im = new Image(); im.src = 'data:image/png;base64,' + b64; await im.decode(); const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const x = c.getContext('2d'); x.drawImage(im, 0, 0); const d = x.getImageData(0, 0, c.width, c.height).data; const v = []; for (let i = 0; i < d.length; i += 4) v.push(d[i] - d[i + 2]); v.sort((a, b) => a - b); return v[Math.floor(v.length * .995)]; }, buf.toString('base64'));
+}
+const noCard = page => page.evaluate(() => !document.querySelector('.mk-card')).then(ok => log(`  ${ok ? 'PASS' : 'FAIL'}  patron: no membership card`));
+
 (async () => {
   const browser = await chromium.launch({ executablePath: findChrome() });
   const mk = async (vp, dpr, mobile) => { const ctx = await browser.newContext({ viewport: vp, deviceScaleFactor: dpr, isMobile: !!mobile, hasTouch: !!mobile }); await quietOverlays(ctx); return ctx; };
   const W4 = { wide: true };
+  const markOk = async (page, tag, min) => { const m = await markStats(page); log(`  ${m.range >= min ? 'PASS' : 'FAIL'}  watermark ${tag} renders (lower-right luminance range ${m.range})`); };
   try {
     const dctx = await mk({ width: 1857, height: 958 }, 1);
     const page = await dctx.newPage();
@@ -388,23 +451,39 @@ async function popShot(page, n, tag, name, how) {
     await openPanel(page);
     for (const th of ['dark', 'light']) {
       await theme(page, th + '-theme');
-      // backgrounds: flat or gradient, each with and without the watermark
-      for (const v of ['flat', 'grad', 'mark', 'gradmark']) {
-        await apply(page, { ...W4, bg: v, card: 'c5' });
-        if (/mark/.test(v)) { const m = await markStats(page); log(`  ${m.range >= (v === "gradmark" ? 12 : 4) ? 'PASS' : 'FAIL'}  watermark ${v} ${th} renders (lower-right luminance range ${m.range})`); }
-        await shot(page, `bg4-${v}-desktop-${th}.png`);
+      // everyone: seal A, the card closed (its usual state after the first visit); patrons: seal C, no card
+      for (const [v, lab] of [['mark', 'flat'], ['gradmark', 'grad']]) {
+        await apply(page, { ...W4, bg: v, card: 'c6c' });
+        await markOk(page, `A ${lab} ${th}`, v === 'gradmark' ? 12 : 4); const wa = await warmStats(page);
+        await collapseCheck(page, true, `everyone ${lab} 1857 ${th}`);
+        await shot(page, `ev-${lab}-desktop-${th}.png`);
+        await apply(page, { ...W4, bg: v + 'C' });
+        await markOk(page, `C ${lab} ${th}`, v === 'gradmark' ? 12 : 4); const wc = await warmStats(page);
+        log(`  ${wc - wa >= 3 ? 'PASS' : 'FAIL'}  patron seal C shows its gold ring ${lab} ${th} (red minus blue ${wc} vs A's ${wa})`);
+        await noCard(page);
+        await shot(page, `pat-${lab}-desktop-${th}.png`);
+        if (MARK_C2 && v === 'gradmark') {
+          await apply(page, { ...W4, bg: 'gradmarkC2' }); const w2 = await warmStats(page);
+          log(`  ${w2 - wa >= 3 ? 'PASS' : 'FAIL'}  patron seal C2 shows its gold ring ${lab} ${th} (red minus blue ${w2} vs A's ${wa})`);
+          await shot(page, `pat2-${lab}-desktop-${th}.png`);
+        }
       }
-      await apply(page, { ...W4, card: 'c5' });
-      await peekCheck(page, `1857 ${th}`); await cardCheck(page, 'c5', `1857 ${th}`);
-      await cardShot(page, 'c5', `card-c5-1857-${th}.png`);
-      await page.hover('.mk-cell:nth-child(2)'); await page.waitForTimeout(250); await cardShot(page, 'c5', `card-c5-hover-1857-${th}.png`); await page.mouse.move(0, 0);
-      await popShot(page, 2, `click 1857 ${th}`, `pop5-1857-${th}.png`);
+      // the card itself: open (first visit), closed with the chevron, and open again
+      await apply(page, { ...W4, card: 'c6' });
+      await collapseCheck(page, false, `open 1857 ${th}`); await peekCheck(page, `card6 open 1857 ${th}`); await cardCheck(page, 'c6', `1857 ${th}`);
+      if (th === 'dark') await collapseSelfTest(page, false);
+      await cardShot(page, 'c6', `card6-open-1857-${th}.png`);
+      await popShot(page, 2, `card6 click 1857 ${th}`, th === 'dark' ? `card6-pop-1857-${th}.png` : null);
+      await toggle(page); await collapseCheck(page, true, `closed by click 1857 ${th}`);
+      if (th === 'dark') await collapseSelfTest(page, true);
+      await cardShot(page, 'c6', `card6-closed-1857-${th}.png`);
+      await toggle(page); await collapseCheck(page, false, `reopened 1857 ${th}`);
     }
     await theme(page, 'dark-theme');
     for (const w of [1440, 1024]) {
       await page.setViewportSize({ width: w, height: 800 });
-      await apply(page, { ...W4, card: 'c5' }); await peekCheck(page, `${w}`); await cardCheck(page, 'c5', w); await noOverflow(page, `c5 @${w}`);
-      for (const n of [1, 3]) await popShot(page, n, `click cell ${n} @${w}`, null);
+      await apply(page, { ...W4, card: 'c6c' }); await collapseCheck(page, true, `@${w}`); await noOverflow(page, `c6 closed @${w}`);
+      await toggle(page); await collapseCheck(page, false, `opened @${w}`); await peekCheck(page, `card6 @${w}`); await noOverflow(page, `c6 open @${w}`);
     }
     await restore(page); await ev(page, `[${C}hide-options]`);
     for (const [name, vp] of [['phone', { width: 390, height: 844 }], ['fold', { width: 344, height: 882 }]]) {
@@ -413,10 +492,14 @@ async function popShot(page, n, tag, name, how) {
       await loadBuilder(p); await setChar(p, casterEdn); await toggles(p); await openPanel(p);
       await theme(p, 'dark-theme');
       const pw = vp.width;
-      await apply(p, { card: 'c5' }); await peekCheck(p, `${pw}`); await cardCheck(p, 'c5', pw); await noOverflow(p, `c5 @${pw}`);
-      await cardShot(p, 'c5', `card-c5-${pw}-dark.png`);
-      for (const n of [1, 2, 3]) await popShot(p, n, `tap cell ${n} @${pw}`, n === 1 ? `pop5-${pw}-dark.png` : null, 'tap');
-      if (name === 'phone') { await apply(p, { card: 'c5', bg: 'gradmark' }); const m = await markStats(p); log(`  ${m.range >= 4 ? 'PASS' : 'FAIL'}  watermark on a phone renders (range ${m.range})`); await shot(p, 'bg4-gradmark-phone-dark.png'); }
+      await apply(p, { card: 'c6c', bg: 'gradmark' }); await collapseCheck(p, true, `@${pw}`); await noOverflow(p, `c6 closed @${pw}`);
+      if (name === 'phone') { await markOk(p, `A phone`, 4); await shot(p, `ev-grad-phone-dark.png`); }
+      await cardShot(p, 'c6', `card6-closed-${pw}-dark.png`);
+      await toggle(p, 'tap'); await collapseCheck(p, false, `tapped open @${pw}`); await peekCheck(p, `card6 @${pw}`); await cardCheck(p, 'c6', pw); await noOverflow(p, `c6 open @${pw}`);
+      if (name === 'phone') await cardShot(p, 'c6', `card6-open-${pw}-dark.png`);
+      await popShot(p, 1, `card6 tap @${pw}`, null, 'tap');
+      await toggle(p, 'tap'); await collapseCheck(p, true, `tapped closed @${pw}`);
+      if (name === 'phone') { await apply(p, { bg: 'gradmarkC' }); await markOk(p, `C phone`, 4); await noCard(p); await shot(p, `pat-grad-phone-dark.png`); if (MARK_C2) { await apply(p, { bg: 'gradmarkC2' }); await shot(p, `pat2-grad-phone-dark.png`); } }
       await ctx.close();
     }
   } catch (e) { log('FATAL', e && e.stack || e); process.exitCode = 1; }

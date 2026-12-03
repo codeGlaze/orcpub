@@ -133,7 +133,15 @@ characters that have it. **Base:** `integration` (merged in at `f90868657`, thro
       remembered; patrons never see the card (they get the gold ring instead).
     - Next mockup round (v4.3): A vs C by patron state, the collapsed and expanded card. Background
       flat vs gradient still unanswered.
-    Next: re-run for the watermark shots, then the owner picks background and card.
+    **v4.3.0 published 2026-12-03** (version `1796282835-ac82`, v4.2 to v4.0 behind tabs): seal A for
+    everyone with card 6 (card 5 behind a disclosure header: closed is one 62px row, heading, chevron
+    and "Join on Patreon"; under 380px the button drops under the heading; open is 223px); patrons get
+    seal C and no card. 224 checks, 1 failed on purpose-found trouble: **C's gold ring reads grey** at
+    the seal's 6.5% (red minus blue +7 dark, +2 light over A; the light filter mutes it further). Shown
+    beside it: C+ (`seal-C-plus-ring18.svg`, a mockup copy, panels 6.5%, ring 18%: +19 dark, +6 light).
+    Run, shots, builder `build43.py`, `check.js`: `/home/codeglaze/design-shots/pdfopt-v4.3/`
+    (`MARK_SVG_A`, `MARK_SVG_C`, `MARK_SVG_C2` select the seals). Waiting for the owner: the closing
+    card, C or C+, flat or gradient.
   - **Done 2026-12-02 (`2de89c278`):** skill `screenshots`, `.claude/hooks/image-read-guard.sh`, `scripts/design/look-thumb.js`.
   - **Before the re-run (owner, 2026-12-01): build a screenshots skill and an image-Read hook**
     (`.claude/` push to agents/develop approved). Why: the v2 to v4 rounds read shots back into the

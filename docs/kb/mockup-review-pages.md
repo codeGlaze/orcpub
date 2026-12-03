@@ -16,7 +16,13 @@ steps; `.claude/hooks/image-read-guard.sh` refuses a Read of a shot or mockup im
 it to disk without showing it; strip the images (`sed -E 's#data:image/[a-z]+;base64,[A-Za-z0-9+/=]+#DATA#g'`)
 to read its structure, then build the new round in a script that keeps the older rounds' panels
 intact behind tabs. Measure the result in a browser (images decode, tabs switch, no sideways
-scroll at 390px) before `publish_files` to the same slug. Builders: `build.py`, `build42.py`, `check.js` in
+scroll at 390px) before `publish_files` to the same slug.
+Build from a `path` read of the live page, not an old local copy. The first publish to the URL is
+still refused (a `path` read does not count as viewing) and saves the live source; if it `cmp`s
+identical to what you built from, Read a few lines of it and publish the same file again (v4.3).
+**A faint watermark keeps its shape, not its colour:** the DMV seal C's gold ring at the seal's 6.5%
+measured only +7 red-minus-blue over slate A (dark), +2 (light) and reads grey; colour needs its own
+higher opacity (`warmStats` in `pdf-options-mockups.js` measures it). Builders: `build.py`, `build42.py`, `check.js` in
 `/home/codeglaze/design-shots/pdfopt-v4.2/`.
 
 ## The three pieces (all in `scripts/design/` on this branch)
