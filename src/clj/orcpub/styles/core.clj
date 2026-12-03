@@ -760,11 +760,10 @@
                                 :border-top "1px solid rgba(128,128,128,.35)"}]
              [:.pdf-actions {:width "100%" :flex-wrap :wrap}]
              [:.pdf-status {:flex "1 1 100%"}])
-   ;; PDF Options, filling the window: a bar with its title and close, the options scrolling
-   ;; between, and a footer holding Create PDF. The surface of the app's other sheets (.rest-fab-sheet)
-   ;; in each theme under a soft top-to-bottom gradient, text from .main-text-color, so the options
-   ;; keep their theme colours. z-index above the cookie notice (9999), which otherwise lies over
-   ;; Create PDF
+   ;; PDF Options, filling the window: title bar, scrolling options, footer with Create PDF. The
+   ;; surface of the app's other sheets (.rest-fab-sheet) under a soft gradient, text from
+   ;; .main-text-color; a fork's watermark (.pdf-sheet-mark) lies under the rest. z-index above
+   ;; the cookie notice (9999), which otherwise lies over Create PDF.
    [:.pdf-sheet {:position :fixed :top 0 :left 0 :right 0 :bottom 0 :z-index 10000 :overflow :hidden
                  :display :flex :flex-direction :column :background-color "#2c3445"
                  :background-image "linear-gradient(180deg,#374153,#2c3445)"}

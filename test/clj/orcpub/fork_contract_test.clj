@@ -20,7 +20,7 @@
                              field-limits}
    "orcpub.fork.integrations" '#{head-tags csp-domains client-config track-page-view! on-app-mount!
                                  track-character-list! content-slot supporter-link support-banner
-                                 sheet-styles pdf-options-slot share-url}
+                                 sheet-styles pdf-options-slot pdf-sheet-mark share-url}
    "orcpub.fork.privacy-content" '#{privacy-policy-section}
    "orcpub.fork.splash" '#{edition-label generator-buttons header-generator-entries
                            legal-footer-links logo-width-class}
