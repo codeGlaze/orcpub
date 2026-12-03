@@ -1,4 +1,4 @@
-# Plan: shared agent core, thin harness layers (v4.26.0, 2026-12-02; versions are major.minor.revision, a revision only corrects or rewords)
+# Plan: shared agent core, thin harness layers (v4.27.0, 2026-12-03; versions are major.minor.revision, a revision only corrects or rewords)
 
 **Goal.** Claude Code and Cline (Copilot as an emergency hatch) work in codeGlaze/orcpub from one
 shared core: one rules file (`AGENTS.md`), one set of checks (`scripts/`, `.githooks/`, CI), one
@@ -26,6 +26,12 @@ blockers raised early). A row need not serve all three; it must not harm one wit
 after fact 10). Row 1 **done** (owner's go 2026-11-24; pushed as `492b5e800`..`0563c819f`,
 `agents/develop` now at `0563c819f`; `pedestal-0.8.md` had already been carried by `205948a06`;
 `topic-index.md` regenerated, not patched). Row 2 **done** (`ca54524a5`). No other row approved.
+v4.27.0 (owner, 2026-12-03): **a fourteenth skill, `capture-knowledge`**, for what the hourly Stop
+hook keeps asking ("anything worth keeping?") without saying how: where each kind of finding goes,
+search before adding, nothing only in `~/.claude`, check what a fold dropped (the 2026-12-02 fold
+dropped the per-row token log). Its trigger: the expertise and handoff Stop hooks name it. Row 8's
+skills index gains its row. Added after the reviewer's "no further amendments", on the owner's yes.
+
 v4.26.0 (owner, 2026-12-02): **row 7 (the skills) built; row 9 (`scripts/kb-audit.sh`) goes to Cline
 now, ahead of row 8 (trimming `AGENTS.md`).** Row 9 needs only row 7, and the plan already has Cline
 draft it with Claude reviewing. Row 7: thirteen skills word for word, `second-opinion-brief`'s fetch
@@ -326,7 +332,7 @@ sections it names to a file an earlier row wrote; none rewrites earlier text.
 | 4 | new | **Benchmark baseline**: the first run of "Making free models better" item 1, with Cline under row 3's guard (spec below) | row 3 | Claude Code drafts the tasks; Cline runs them | every task has a brief, acceptance criteria and a scoring script; raw outputs kept; model name and harness version recorded per run |
 | 5 | 3 | **Claim checker**: `scripts/check-claims.py`, the result format, the brief template, the log (spec below) | nothing | Claude Code | `check-claims.py --self-test` passes; one real Nemotron task's block parses and is checked |
 | 6 | 11 | **`BRANCH.md` rewrite** for brevity, losing nothing (spec below) | row 5, the benchmark baseline | Claude Code (absent: Cline drafts, the owner reviews with `check-claims.py`) | every item of the old file is in the new one or a named KB page (row 6's coverage list); startup loading unchanged; `check-docs.sh` passes |
-| 7 | 4 | **Skills**: thirteen `.claude/skills/<name>/SKILL.md` (texts below), and `second-opinion-brief`'s fetch step; new skill-citation check in `check-docs.sh` | rows 1, 2, 5 (they cite the inbox, the corrected heavy-Docker section and the checker) | Claude Code | Cline's Skills tab and Claude Code both list all thirteen; a Cline task naming `before-commit` loads it and picks the checks for a given file list; the citation check fails on a broken heading and passes on the thirteen |
+| 7 | 4 | **Skills**: fourteen `.claude/skills/<name>/SKILL.md` (texts below), and `second-opinion-brief`'s fetch step; new skill-citation check in `check-docs.sh` | rows 1, 2, 5 (they cite the inbox, the corrected heavy-Docker section and the checker) | Claude Code | Cline's Skills tab and Claude Code both list all fourteen; a Cline task naming `before-commit` loads it and picks the checks for a given file list; the citation check fails on a broken heading and passes on the thirteen |
 | 8 | 5 | **`AGENTS.md`**: the tenets, the two rules, the branch/worktree line, one agent per worktree, the skills index (texts below); the three Claude-only passages move to `CLAUDE.md` (list below); four sections trimmed to their rules, the detail now in row 7's skills (texts below); `DOC-CONVENTIONS.md` import depth 5 → 4 | row 7 | Claude Code | `agent-setup.sh --check` on a code branch shows the new `CLAUDE.md`; `check-docs.sh` passes; every instruction in the removed lines is in the kept text or the named skill (the coverage list below) |
 | 9 | 6 | **`scripts/kb-audit.sh`**, the one KB check (spec below) | row 7 (its reminder names a skill) | Cline drafts; Claude reviews (absent: the owner, with `check-claims.py`) | `scripts/kb-audit.sh --self-test` passes all 7 cases |
 | 10 | 7 | **`.claude/hooks/kb-*.sh` become wrappers** around row 9 (spec below); delete `.claude/config.json` (added in `3cb53584` as a pointer to the deleted `agents.md`; nothing reads it) | row 9 | Claude Code | replay test passes (spec below) |
@@ -853,7 +859,7 @@ On `agents/develop`. Shorter and easier to follow, losing nothing (owner, 2026-1
 
 ### Row 7: skills
 
-Thirteen skills. Each file is `.claude/skills/<name>/SKILL.md`, written exactly as below. A body reads its doc
+Fourteen skills. Each file is `.claude/skills/<name>/SKILL.md`, written exactly as below. A body reads its doc
 section with `git show origin/agents/develop:<path>` (code branches may hold older copies of docs).
 
 ```text
@@ -1103,6 +1109,30 @@ not a lock.
   to stay up; then check again that none of yours is left.
 ```
 
+```text
+---
+name: capture-knowledge
+description: Use before ending a chat or writing a handoff, and when a Stop hook asks what is worth keeping.
+---
+Steps: docs/kb/expertise-chats.md, "Where the knowledge goes" and "Auditing a chat for what the
+expertise file missed". Read them now.
+
+- Walk the chat since the last capture and list: the owner's corrections (his words, dated), traps
+  and failed approaches (what was tried, what happened), decisions and who made them, measurements
+  (a harness row's token use: docs/kb/benchmark/README.md, "Claude token log (per row)").
+- Give each one home: the area's section of docs/kb/expertise-areas.md if every session in that
+  area must see it before its first step (keep the section under 2.5 KB); otherwise the KB page the
+  area points to; a plan row's state to its plan; a branch's state to its handoff.
+- Search first (`git grep -n "<term>" origin/agents/develop -- docs/kb`): update an entry in place,
+  never add a second account of the same thing.
+- Nothing lives only in ~/.claude or in memory: copy a fact found there to its KB home.
+- A fold, move or rewrite made in this chat: compare the old text with the new for what it dropped
+  before calling it done.
+- Write and push with the write-agents-develop skill. Nothing new: say so in one line, carry on.
+- A handoff comes after the capture: verified findings, branch and commit state, open decisions,
+  the next step, KB pages linked rather than repeated; the prompt goes in the chat as one copy block.
+```
+
 `second-opinion-brief` (written ahead of row 7, v4.18.0) gains one step for the reply: a shared
 reply link (`chatgpt.com/s/...`) is fetched with headless Chromium by `scripts/fetch-share.js`
 (new, agent tooling on agents/develop), its text saved to the session's scratch folder and read
@@ -1193,6 +1223,7 @@ know the steps: it carries the decision points.
 | Starting lein, a REPL, a build or a server; finishing a task that started one | `one-at-a-time` |
 | Adding a feature; changing code in one of the big files | `move-big-file-code` |
 | An answer with a number, a total, a line number or two lists compared | `count-and-compare` |
+| Before ending a chat or writing a handoff; a Stop hook asks what is worth keeping | `capture-knowledge` |
 ```
 
 **Moved to `CLAUDE.md`, "Claude-specific", word for word** (line numbers at `6aeea4ab8`, unchanged since `f732010`):
