@@ -30,6 +30,8 @@
     {:font-family :inherit :font-size "13px" :font-weight 600 :line-height "17px"}]
    [".disclosure-item + .disclosure-item" {:border-left amber-line}]
    [:button.disclosure-item {:cursor :pointer}]
+   [:button.disclosure-item:focus-visible {:outline (str "2px solid " amber) :outline-offset "-2px"
+                                           :border-radius "4px"}]
    [:.disclosure-item.up {:background "rgba(240,161,0,.12)"}]
    [:.disclosure-peek {:position :absolute :left "14%" :right "14%" :bottom "100%" :height "40px"
                        :overflow :hidden :border-radius "4px 4px 0 0"}
