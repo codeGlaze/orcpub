@@ -44,6 +44,16 @@ review found three faults, fixed in `868425aa0`: the self-test's EXIT trap named
 could sign. Each of the 7 cases then failed under its own break (seven breaks, each failing only
 its case; the exit-code break failed 1, 3 and 4). Cline also gained the claim checker's counting
 tools (`d18133a1c`, owner, built ahead of row 11).
+**Row 8 done** (2026-12-03): `aea56348c`, word for word from the spec (all eleven texts checked);
+the three Claude Code passages are in `CLAUDE.md`, "Claude Code only". Done-when: `check-docs.sh`
+clean; `agent-setup.sh --check` on a code checkout reports `CLAUDE.md` current with the new
+sections; coverage checked with `check-claims.py` (54 cited removed lines at `173c1ef2a`, 53 homes
+at `aea56348c`, the 54th the stale file sizes the spec drops), then all 115 removed lines read
+against their homes. Review fixes (reviewer, 2026-12-03): the footer pointer in `CLAUDE.md`
+(`f9cf2afbf`); the fail-first break rule cut to its obligation; two dropped reasons back in
+`move-big-file-code`. Architectural: shared rules apart from Claude-only ones, procedure in skills.
+Efficiency: `AGENTS.md` 37,811 to 34,617 bytes (−8.4%); `AGENTS.md` + `CLAUDE.md`, what Claude
+loads, 39,914 to 38,520 (−3.5%); token savings not measured.
 
 v4.25.0 (owner, 2026-12-02): **row 15, promote the project's hooks, approved to build now, ahead
 of row order.** Since 2026-11-08 three orcpub hooks ran from `~/.claude/` with only a copy in
