@@ -50,7 +50,8 @@ clean; `agent-setup.sh --check` on a code checkout reports `CLAUDE.md` current w
 sections; coverage checked with `check-claims.py` (54 cited removed lines at `173c1ef2a`, 53 homes
 at `aea56348c`, the 54th the stale file sizes the spec drops), then all 115 removed lines read
 against their homes. Review fixes (reviewer, 2026-12-03): the footer pointer in `CLAUDE.md`
-(`f9cf2afbf`); the fail-first break rule cut to its obligation; two dropped reasons back in
+(`f9cf2afbf`: another chat's push carried it live before the owner's yes; the owner kept it); the
+fail-first break rule cut to its obligation; two dropped reasons back in
 `move-big-file-code`. Architectural: shared rules apart from Claude-only ones, procedure in skills.
 Efficiency: `AGENTS.md` 37,811 to 34,617 bytes (−8.4%); `AGENTS.md` + `CLAUDE.md`, what Claude
 loads, 39,914 to 38,520 (−3.5%); token savings not measured.

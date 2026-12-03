@@ -139,7 +139,9 @@ message id. Rows 5 and 6 moved here word for word from the folded expertise file
   calls, fresh input 184, cache write 307.8k, cache read 9.83M, output 52.6k. Two rows in one chat
   cost more cache read than two fresh chats would.
 - Row 8 (trim `AGENTS.md`), 2026-12-03, Opus, one fresh chat, build and coverage check: 27 calls,
-  fresh input 52, cache write 101.1k, cache read 2.46M, output 18.8k.
+  fresh input 52, cache write 101.1k, cache read 2.46M, output 18.8k. Whole chat incl. three review
+  rounds, the shared-worktree incident and the capture: 65 calls, fresh input 146, cache write
+  148.0k, cache read 8.23M, output 41.9k. The review tail cost more than twice the build.
 
 - **A Cline task on agents/develop** (row 9): a detached worktree (`git worktree add --detach`, no
   branch), its path added to `~/.cline/orcpub-guard/task-roots`; the brief says "do not commit";
@@ -151,6 +153,11 @@ message id. Rows 5 and 6 moved here word for word from the folded expertise file
   local repo, so `origin/agents/develop` is the local commit), check out a code branch the local repo
   has (`integration` had no local branch; `feature/inventory-kits` did), run the script, then
   `--check`. Delete the clone after.
+- **A coverage list cites every removed line, not one per instruction** (row 8, reviewer,
+  2026-12-03): citing one fragment per instruction checked 54 of 115 removed lines; the rest were
+  read by hand only after review. List the removed lines from `git diff -U0` and show each one
+  cited or covered by a whole-block check. Measure the saving in bytes for each file, not lines:
+  moving text between two files Claude loads saves Claude almost nothing.
 
 ## Running one task
 
