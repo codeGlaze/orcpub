@@ -282,7 +282,7 @@ _account-flows · account flows_
 
 _agent-harnesses · agent harnesses_
 
-**topics:** auto-approve, bot, claude, cline, com, command, configuration, copilot, customization, hook, hooks, https, plugins, sdk, skill, skills, task, taskcomplete
+**topics:** auto-approve, bot, claude, cline, com, command, configuration, copilot, customization, harness, hook, hooks, https, plugins, sdk, skill, skills, task
 
 - Rules files
 - Skills
@@ -294,6 +294,7 @@ _agent-harnesses · agent harnesses_
 - Corrections made on the way (2026-11-22)
 - Related
 - Notes folded from the PDF export and player-UI work (2026-11)
+- Harness traps
 
 ## agent-hooks.md
 
@@ -1889,7 +1890,7 @@ _error-handling-import-validation · error handling import validation_
 
 _expertise-areas · expertise areas_
 
-**topics:** 2026-12-02, agent-harnesses, chat, cline, detail, dirs, dmv, docker-swarm-compat, expertise-chats, kit, kits, owner, pdf-form-techniques, plan-agent-harness, release-deploy-traps, row, ux-guide, writing-browser-tests
+**topics:** 2026-12-02, 2026-12-03, agent-harnesses, chat, cline, detail, dirs, dmv, docker-swarm-compat, expertise-chats, kit, kits, owner, pdf-form-techniques, release-deploy-traps, row, ux-guide, writing-browser-tests
 
 - Agent harnesses (Claude Code, Cline, Copilot)
 - Release, deployment and DMV merges

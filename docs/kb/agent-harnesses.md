@@ -179,3 +179,11 @@ in AGENTS.md; nothing here loosens them.
 ## Notes folded from the PDF export and player-UI work (2026-11)
 
 - (2026-11-27) a session restart kills background subagents mid-step (step 5 left an unpushed code commit + uncommitted tests). Record the stopping point in the branch handoff before a long subagent step, and check git status/log in its worktree after any restart before assuming anything landed.
+
+## Harness traps
+
+Moved word for word from `expertise-areas.md` (2026-12-03).
+
+- Plan versions are major.minor.revision; a revision only corrects or rewords.
+- Row 6 (2026-12-02): never `git stash` in orcpub-agents to "check HEAD state" (it reverted my uncommitted rewrite; `stash pop` saved it). Use `git show HEAD:<path>` instead.
+- Never send Cline a `vscode://` task link while it is working: a link task replaces the running task (`initTask` calls `clearTask()`). From WSL, `xdg-open` opens a new folder-less window outside the guard. Detail: plan-agent-harness.md, "Several agents at once".

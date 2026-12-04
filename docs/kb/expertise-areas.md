@@ -17,13 +17,11 @@ only names them. These were six files in one machine's `~/.claude/expertise/` un
 - **Never say "row N" bare** (owner, 2026-12-02): give its meaning every time, e.g. "row 7 (write the 13 skill files)". Handoff prompts open with the row's plain summary.
 - Tooling agents need now (review-link fetching; again the same day, the claim checker in Cline's guard: "just add the py permissions needed now -_-") is not deferred to a later row just because the plan bundled it there: build it now and record it in the plan (owner, 2026-12-02).
 - New harness ideas go INTO the plan's rows, never beside them (owner + reviewer, 2026-11-30: I proposed three skills as a side project; srd-data was already row 7). Skills only work with row 8's index and row 11's reminders: Nemotron ignores a skill unless it is named.
-- Plan versions are major.minor.revision; a revision only corrects or rewords.
+- Moved word for word (2026-12-03): plan versions, the `git stash` trap, the Cline task-link trap: [agent-harnesses.md](agent-harnesses.md), "Harness traps".
 - **Harness work found in a code-branch chat gets its own chat, never that branch's next step** (owner, 2026-12-02: "did we just drive into the cline plan work? what happened to the roadmap?"). A PR #103 chat filed the hook promotion as a harness-plan row and handed it off ahead of the PDF Options work. Record it in the plan, give the owner a separate prompt for it, and keep the branch's handoff pointing at its own roadmap.
 - Install kits myself; UI toggles and the Cline prompt are the owner's. Never ask for a new VS Code window: Cline moves itself with `cd <wt> && `.
 - Cline alone is the floor: every row must work with Claude absent.
-- Row 6 (2026-12-02): never `git stash` in orcpub-agents to "check HEAD state" (it reverted my uncommitted rewrite; `stash pop` saved it). Use `git show HEAD:<path>` instead.
 - orcpub-agents belongs to the harness chat (owner, 2026-12-03). Code-branch chats use `orcpub-agents-for-<branch>` (GIT_WORKFLOW.md); one wrote here and its push carried an unapproved protected commit live. Before every push: `git log origin/agents/develop..HEAD`, only your commits.
-- Never send Cline a `vscode://` task link while it is working: a link task replaces the running task (`initTask` calls `clearTask()`). From WSL, `xdg-open` opens a new folder-less window outside the guard. Detail: plan-agent-harness.md, "Several agents at once".
 - A replay or self-test that copies the tool into its own test repo cannot show whether the tool reaches real checkouts: Cline's KB hook wrappers (row 10) passed theirs and would have gone silent on every code branch. Run one case from a real code checkout.
 
 Detail: [plan-agent-harness.md](plan-agent-harness.md), [benchmark/README.md](benchmark/README.md), [agent-harnesses.md](agent-harnesses.md), [expertise-chats.md](expertise-chats.md), [second-opinion-briefs.md](second-opinion-briefs.md)
