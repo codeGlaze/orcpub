@@ -468,7 +468,9 @@
      ::mi5e/charges-regain
      ::mi5e/text
      ::mi5e/toggle-name])
-   [(assoc (string-prop-no-history ::mi5e/owner) :db/index true)]
+   [(assoc (string-prop-no-history ::mi5e/owner) :db/index true)
+    ;; The name an item's keys come from, frozen by the server (plan-item-stable-identity.md).
+    (string-prop ::mi5e/identity-name)]
    (map
     many-ref-no-history
     [::mod/args
@@ -612,6 +614,15 @@
    {:db/ident :orcpub.outbox/last-error :db/valueType :db.type/string :db/cardinality :db.cardinality/one
     :db/noHistory true}])
 
+(def item-saves-schema
+  "A per-owner counter every custom item save bumps with a compare-and-set, so concurrent saves for
+   one owner, on any server, cannot both commit from the same read (orcpub.routes.items)."
+  [{:db/ident :orcpub.item-saves/owner
+    :db/valueType :db.type/string
+    :db/cardinality :db.cardinality/one
+    :db/unique :db.unique/identity}
+   (assoc (long-prop :orcpub.item-saves/count) :db/noHistory true)])
+
 (def all-schemas
   (concat
    db-functions
@@ -624,6 +635,7 @@
    party-schema
    folder-schema
    magic-item-schema
+   item-saves-schema
    weapon-schema
    share-schema
    outbox-schema

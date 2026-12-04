@@ -3321,9 +3321,17 @@ The boots regain 2 hours of flying capability for every 12 hours they aren’t i
    weapons5e/weapons
    weapons5e/ammunition))
 
-(defn add-key [item]
+(defn key-name
+  "The name `item`'s keys are worked out from: its server-frozen `::identity-name` when present,
+   else its display name. Returns a string."
+  [item]
+  (or (::identity-name item) (name-key item)))
+
+(defn add-key
+  "`item` with `:key` from its `key-name` and `:name` its display name."
+  [item]
   (assoc item
-         :key (common/name-to-kw (name-key item))
+         :key (common/name-to-kw (key-name item))
          :name (name-key item)))
 
 (def weapon-subtypes
@@ -3360,7 +3368,11 @@ The boots regain 2 hours of flying capability for every 12 hours they aren’t i
          (seq type-intersection) (conj (subtypes-fn type-intersection))
          (seq diff) (conj (keys-fn diff)))))))
 
-(defn expand-weapon [{:keys [::item-subtype name-fn ::subtypes] :as item}]
+(defn expand-weapon
+  "Seq of `item` merged onto each base weapon its subtypes match, with `:name` from the display name
+   and `:key` from `key-name` (\"<name>, <Base>\" when several match); `item` with `add-key` when it
+   names no subtype. Throws on the JVM when subtypes match no base weapon."
+  [{:keys [::item-subtype name-fn ::subtypes] :as item}]
   (if (or name-fn
           item-subtype
           (and (seq subtypes)
@@ -3372,12 +3384,14 @@ The boots regain 2 hours of flying capability for every 12 hours they aren’t i
                  (throw (IllegalArgumentException. (str "No base types matched for weapon item!: " (::name item))))))
       (map
        (fn [weapon]
-         (let [name (if name-fn
-                      (name-fn weapon)
-                      (if (> (count of-type) 1)
-                        (str (name-key item) ", " (:name weapon))
-                        (name-key item)))
-               item-key (common/name-to-kw name)]
+         (let [variant-name (fn [n]
+                              (if name-fn
+                                (name-fn weapon)
+                                (if (> (count of-type) 1)
+                                  (str n ", " (:name weapon))
+                                  n)))
+               name (variant-name (name-key item))
+               item-key (common/name-to-kw (variant-name (key-name item)))]
            (merge
             weapon
             item
@@ -3407,7 +3421,11 @@ The boots regain 2 hours of flying capability for every 12 hours they aren’t i
          (seq type-intersection) (conj (types-fn type-intersection))
          (seq diff) (conj (keys-fn diff)))))))
 
-(defn expand-armor [{:keys [::item-subtype name-fn ::subtypes] :as item}]
+(defn expand-armor
+  "Seq of `item` merged onto each base armour its subtypes match, with `:name` from the display name
+   and `:key` from `key-name` (\"<name>, <Base>\" when several match); `item` with `add-key` when it
+   names no subtype. Throws on the JVM when subtypes match no base armour."
+  [{:keys [::item-subtype name-fn ::subtypes] :as item}]
   (if (or name-fn
           item-subtype
           (seq subtypes))
@@ -3419,12 +3437,14 @@ The boots regain 2 hours of flying capability for every 12 hours they aren’t i
                  (throw (IllegalArgumentException. "No base types matched for armor item!"))))
       (map
        (fn [armor]
-         (let [name (if (> (count of-type) 1)
-                      (if name-fn
-                        (name-fn armor)
-                        (str (name-key item) ", " (:name armor)))
-                      (name-key item))
-               item-key (common/name-to-kw name)]
+         (let [variant-name (fn [n]
+                              (if (> (count of-type) 1)
+                                (if name-fn
+                                  (name-fn armor)
+                                  (str n ", " (:name armor)))
+                                n))
+               name (variant-name (name-key item))
+               item-key (common/name-to-kw (variant-name (key-name item)))]
            (merge
             armor
             item

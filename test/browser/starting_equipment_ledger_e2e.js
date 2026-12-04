@@ -89,12 +89,12 @@ const check = (name, ok, detail='') => { results.push({ok}); console.log(`${ok?'
       const C = window.cljs.core, rd = (s) => window.cljs.reader.read_string.call(null, s), pr = (x) => C.pr_str.call(null, x);
       const gi = (m, p) => C.get_in.call(null, m, rd(p));
       const ev = window.orcpub.dnd.e5.events, led = window.orcpub.dnd.e5.starting_equipment_ledger,
-            val = window.orcpub.dnd.e5.orcbrew_validation;
+            val = window.orcpub.dnd.e5.orcbrew_validation, fmt = window.orcpub.dnd.e5.orcbrew_format;
       const cls = gi(C.deref.call(null, window.re_frame.db.app_db), '[:orcpub.dnd.e5.classes/builder-item]');
       const data = C.assoc_in.call(null, rd('{"E2E Source" {:orcpub.dnd.e5/classes {}}}'),
                                    rd('["E2E Source" :orcpub.dnd.e5/classes :battle-sage]'), cls);
       const collapsed = ev.map_plugin_classes.call(null, led.collapse_class, data);
-      const text = ev.serialize_orcbrew.call(null, collapsed);
+      const text = fmt.serialize_orcbrew.call(null, collapsed);
       const result = val.validate_import.call(null, text,
         rd('{:strategy :progressive :auto-clean true :import-source-name "E2E Source"}'));
       // expand the collapsed class back and compare equipment to the original

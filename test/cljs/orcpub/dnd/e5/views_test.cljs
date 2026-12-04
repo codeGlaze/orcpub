@@ -237,9 +237,12 @@
       (is (= [[1 :str]] @stored) "choosing one ability brings the count down to one"))))
 
 (defn- on-click-of
-  "The :on-click of the button labelled `label` in hiccup `form`."
+  "The :on-click of the button labelled `label` in hiccup `form`, whatever classes its tag carries
+   (`:button`, `:button.form-button`...)."
   [form label]
-  (some #(when (and (vector? %) (= :button (first %)) (= label (last %))) (:on-click (second %)))
+  (some #(when (and (vector? %) (keyword? (first %)) (re-matches #"button(\..*)?" (name (first %)))
+                    (= label (last %)))
+           (:on-click (second %)))
         (tree-seq coll? seq form)))
 
 (deftest two-adds-before-a-redraw-keep-both-rows

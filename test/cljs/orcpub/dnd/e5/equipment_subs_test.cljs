@@ -18,6 +18,7 @@
   (:require [cljs.test :refer-macros [deftest testing is use-fixtures]]
             [re-frame.core :as rf]
             [re-frame.db :refer [app-db]]
+            [orcpub.dnd.e5 :as e5]
             [orcpub.dnd.e5.character :as char5e]
             [orcpub.dnd.e5.magic-items :as mi]
             ;; Side effect: registers subscriptions + events
@@ -196,3 +197,9 @@
   (reset! app-db (on-character-page {:shared-custom-items [(assoc cloak ::mi/rarity :common)]} 42))
   (rf/dispatch-sync [::mi/set-character-custom-items 42 [cloak] "kaylee"])
   (is (= [:common :rare] (map ::mi/rarity @(rf/subscribe [::mi/shared-custom-items])))))
+
+(deftest a-shared-item-left-out-is-named-in-the-banner
+  (reset! app-db {})
+  (rf/dispatch-sync [::e5/apply-shared-content {:plugins {} :custom-items [] :left-out-items ["Very Long Blade"]}])
+  (is (= #{{:name "Very Long Blade"}} (:left-out @(rf/subscribe [::e5/shared-content-info])))
+      "the banner's left-out line names it, even when nothing else arrived"))

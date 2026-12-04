@@ -326,6 +326,29 @@
 ;; name lives under this namespaced key (mi5e/name).
 (def ^:private raw-item-name-key :orcpub.dnd.e5.magic-items/name)
 (def ^:private raw-item-owner-key :orcpub.dnd.e5.magic-items/owner)
+(def ^:private raw-item-identity-key :orcpub.dnd.e5.magic-items/identity-name)
+(def ^:private max-identity-name-length
+  "Longest identity name a shared item may carry. Fixed, not the configurable field limit: a frozen
+   identity name is whatever name the item had when first saved, which no limit bounded, and it must
+   stay valid if the limit is later lowered (plan-item-stable-identity.md)."
+  1024)
+
+(defn- checked-identity
+  "`raw` with its identity name (the name its keys come from) dropped unless it is a string
+   starting with a letter. Length is checked by `over-cap-identity?`."
+  [raw]
+  (let [n (get raw raw-item-identity-key)]
+    (if (or (not (contains? raw raw-item-identity-key))
+            (and (string? n) (common/starts-with-letter? (str/trim n))))
+      raw
+      (dissoc raw raw-item-identity-key))))
+
+(defn- over-cap-identity?
+  "True when `raw` carries a string identity name longer than `max-identity-name-length`. Such an
+   item is left out whole: without its identity name its keys would not match the character."
+  [raw]
+  (let [n (get raw raw-item-identity-key)]
+    (and (string? n) (> (count n) max-identity-name-length))))
 
 (defn- shareable-item
   "A raw item as it may leave its owner's account: no :db/id at any depth and no owner.
@@ -348,12 +371,11 @@
           raw-items)))
 
 (defn whitelist-shared
-  "Fail-closed structural gate for an UNTRUSTED shared payload. Accepts either the
-   container {:plugins {...} :custom-items [...]} or (legacy) a bare plugins map.
-   Returns {:plugins <whitelisted> :custom-items <vec of well-formed raw items>
-   :dropped n}. A custom item is kept only if it's a map with a letter-leading
-   name; its remaining fields are data the builder interprets defensively
-   (safe-read already forbids code; decode caps size)."
+  "Fail-closed structural gate for an UNTRUSTED shared payload: the container {:plugins {...}
+   :custom-items [...]} or (legacy) a bare plugins map. Returns {:plugins m :custom-items
+   <well-formed raw items> :left-out-items <names of items whose identity name is over the cap>
+   :dropped n}. A kept item has a letter-leading name and loses a malformed identity name; the
+   builder reads its other fields defensively (safe-read forbids code; decode caps size)."
   [data]
   (let [container? (and (map? data)
                         (or (contains? data :plugins) (contains? data :custom-items)))
@@ -361,17 +383,20 @@
         items-in   (when container? (:custom-items data))
         {pb :bundle pd :dropped} (whitelist-bundle plugins-in)
         ;; A link made before ids were stripped still carries them; drop them on the way in.
-        items (if (sequential? items-in)
-                (mapv shareable-item
-                 (filterv (fn [it]
+        named (if (sequential? items-in)
+                (filterv (fn [it]
                            (and (map? it)
                                 (let [nm (get it raw-item-name-key)]
                                   (and (string? nm)
                                        (common/starts-with-letter? (str/trim nm))))))
-                         items-in))
+                         items-in)
                 [])
+        over-cap (filterv over-cap-identity? named)
+        items (into [] (comp (remove over-cap-identity?) (map (comp checked-identity shareable-item))) named)
         idropped (if (sequential? items-in) (- (count items-in) (count items)) 0)]
-    {:plugins (without-embedded-media pb) :custom-items items :dropped (+ pd idropped)}))
+    {:plugins (without-embedded-media pb) :custom-items items
+     :left-out-items (mapv #(get % raw-item-name-key) over-cap)
+     :dropped (+ pd idropped)}))
 
 (defn share-base
   "The address a share token or payload is appended to (`#s=` / `#c=`): the character link `url`

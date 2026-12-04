@@ -23,6 +23,23 @@ const sectionCheckbox = (page, section, name) => page
   .locator('div.m-b-20', { has: page.locator(':scope > div.f-w-b', { hasText: new RegExp(`^${escapeRegExp(section)}$`) }) })
   .getByRole('checkbox', { name, exact: true }).first();
 
+/**
+ * The item builder's Item Name text field. It has no accessible name (its label is a loose div
+ * shared by every builder text field), so it is found by that label's text.
+ * @param {import('playwright').Page} page
+ * @returns {import('playwright').Locator}
+ */
+const itemName = page => page
+  .locator('div.field', { has: page.locator(':scope > div.personality-label', { hasText: /^Item Name$/ }) })
+  .locator('input').first();
+
+/**
+ * The item builder's Save Item button, which saves the item to the signed-in account.
+ * @param {import('playwright').Page} page
+ * @returns {import('playwright').Locator}
+ */
+const saveItem = page => page.getByRole('button', { name: /Save Item/ }).first();
+
 /** Census descriptors: one checkbox row of the item builder. */
 const census = {
   'itemBuilder.checkbox(Acid)': {
@@ -30,4 +47,4 @@ const census = {
     preconditions: { viewport: 'desktop' }, expectedCount: 1 },
 };
 
-module.exports = { checkbox, sectionCheckbox, census };
+module.exports = { checkbox, sectionCheckbox, itemName, saveItem, census };

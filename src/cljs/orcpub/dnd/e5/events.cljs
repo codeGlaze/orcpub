@@ -1063,7 +1063,27 @@
              :headers (authorization-headers db)
              :url (url-for-route routes/dnd-e5-items-route)
              :transit-params strict-item
-             :on-success [:item-save-success]}})))
+             :on-success [:item-save-success]
+             :on-failure [::mi/item-save-refused]}})))
+
+(defn item-save-refusal
+  "What to tell the player when the server refuses an item save, from the `response` map's
+   `:status` and `:body`: a conflict with another tab, no free name left, or a name over the
+   limit. Returns a string, or nil for any other refusal (the generic error)."
+  [{:keys [status body]}]
+  (case [status (:error body)]
+    [409 :item-save-conflict] "This item was changed in another tab. Reload it and save again."
+    [409 :item-name-exhausted] "Too many of your items share this name. Choose a different name and save again."
+    [400 :item-name-too-long] (str "This name is too long. Keep it to " (:limit body) " characters.")
+    nil))
+
+(reg-event-fx
+ ::mi/item-save-refused
+ ;; The item stays in the builder, unsaved; loading was already cleared by :http.
+ (fn [_ [_ response]]
+   {:dispatch (if-let [msg (item-save-refusal response)]
+                [:show-error-message msg]
+                (event-utils/show-generic-error))}))
 
 (def ^:private homebrew-field-labels
   "User-facing labels for the spec keys that homebrew builders can leave unfilled.
@@ -7195,7 +7215,7 @@
                 (cond
                   (:error result)
                   (js/console.warn "Shared content not loaded:" (name (:error result)))
-                  (or (seq (:plugins result)) (seq (:custom-items result)))
+                  (or (seq (:plugins result)) (seq (:custom-items result)) (seq (:left-out-items result)))
                   (dispatch [::e5/apply-shared-content result])))))))
 
 ;; A short share link carries a token for the homebrew the server keeps for the character. Load it
@@ -7214,7 +7234,7 @@
                   (:error result)
                   (do (js/console.warn "Shared content not loaded:" (name (:error result)))
                       (dispatch [:show-message failure-message]))
-                  (or (seq (:plugins result)) (seq (:custom-items result)))
+                  (or (seq (:plugins result)) (seq (:custom-items result)) (seq (:left-out-items result)))
                   (dispatch (conj on-loaded result)))))
        (.catch (fn [e] (js/console.warn "Shared content not loaded:" e))))))
 
@@ -7255,7 +7275,7 @@
 
 (reg-event-fx
  ::e5/apply-shared-content
- (fn [{:keys [db]} [_ {:keys [plugins custom-items]}]]
+ (fn [{:keys [db]} [_ {:keys [plugins custom-items left-out-items]}]]
    ;; Layer 6. Homebrew: run through the same per-item load-floor spec gate a file
    ;; import uses. Custom items: keep only those that EXPAND cleanly (a malformed
    ;; item would otherwise throw in expand-magic-items and blank the sheet) — this
@@ -7266,7 +7286,7 @@
                           (try (boolean (seq (mi/expand-magic-items [it])))
                                (catch :default _ false)))
                         (or custom-items []))]
-     (if (or (seq kept) (seq items))
+     (if (or (seq kept) (seq items) (seq left-out-items))
        ;; Store overlays + a summary the banner reads (counts + any homebrew keys
        ;; that clash with the recipient's own library and differ). No toast — the
        ;; banner is the persistent, actionable surface (view-only vs Keep).
@@ -7275,7 +7295,9 @@
                            :shared-custom-items items
                            :shared-content-info {:count (count-plugin-items kept)
                                                  :item-count (count items)
-                                                 :collisions (vec (share-bundle/collisions kept (:plugins db)))})
+                                                 :collisions (vec (share-bundle/collisions kept (:plugins db)))
+                                                 ;; items whose identity name is over the share cap (share-bundle/whitelist-shared)
+                                                 :left-out (set (map (fn [n] {:name n}) left-out-items))})
               ;; The overlays arrive after the first character build has run without
               ;; them. Bumping a rev changes :character's identity, so
               ;; debounced-build-sub rebuilds with them. No-op with no character loaded.

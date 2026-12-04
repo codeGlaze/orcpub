@@ -2446,3 +2446,16 @@
           "the latest choice is sent once the first write returns"))
     (is (nil? (:http (effects-of [::char5e/file-name-format-saved] [:http])))
         "nothing waiting: nothing more is sent")))
+
+(deftest an-item-save-refusal-says-what-went-wrong
+  (reset! app-db {::mi/builder-item {::mi/name "Lone Ring" ::mi/type :ring}})
+  (is (= [::mi/item-save-refused] (get-in (effects-of [::mi/save-item] [:http]) [:http :on-failure]))
+      "the save sends its refusals to the item handler")
+  (let [said (fn [status body] (:dispatch (effects-of [::mi/item-save-refused {:status status :body body}] [:dispatch])))]
+    (is (= [:show-error-message "This item was changed in another tab. Reload it and save again."]
+           (said 409 {:error :item-save-conflict})))
+    (is (= [:show-error-message "Too many of your items share this name. Choose a different name and save again."]
+           (said 409 {:error :item-name-exhausted})))
+    (is (= [:show-error-message "This name is too long. Keep it to 255 characters."]
+           (said 400 {:error :item-name-too-long :limit 255})))
+    (is (= (events/show-generic-error) (said 500 nil)) "anything else is the generic error")))

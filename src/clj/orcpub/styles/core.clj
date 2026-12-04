@@ -4,7 +4,8 @@
                [orcpub.constants :as const]
                [orcpub.styles.weapons :as weapons]
                [garden.selectors :as s]
-               [orcpub.styles.portrait :as portrait]))
+               [orcpub.styles.portrait :as portrait]
+               [orcpub.styles.disclosure-card :as disclosure-card]))
 
 ;; Color palette — used across UI for consistent theming
 (def orange "#f0a100")
@@ -502,6 +503,8 @@
 
    [:.w-auto
     {:width :auto}]
+   [:.gap-10
+    {:gap "10px"}]
    [:.w-10-p
     {:width "10%"}]
    [:.w-20-p
@@ -726,23 +729,53 @@
                 :position "absolute"
                 :z-index "1"}]]
 
-   ;; The PDF options' groups, flowing down as many columns as the width holds (one on a phone),
-   ;; each group kept whole so a tall one leaves no gap beside the short ones. Columns run right to
-   ;; left, so the first group sits where the panel has always opened and wider screens add to its
-   ;; left; the text inside reads left to right.
+   ;; The PDF options' groups in fixed columns, left to right: the sheet (widest), then spells,
+   ;; cards and appearance, then spellbook and file name. Two columns under 1160px, the last
+   ;; column's pair side by side under them; one on a phone; from 1500px, with a spellbook,
+   ;; spellbook and file name take a column each (.pdf-col-final dissolves into the grid).
    [:.pdf-options-grid
-    {:column-width "280px"
-     :column-gap "32px"
-     :direction "rtl"}
-    [:>div {:break-inside "avoid"
-            :direction "ltr"}]]
-   ;; PDF Options, filling the window: a bar with its title and close, the options scrolling
-   ;; between, and a footer holding Create PDF. The surface of the app's other sheets (.rest-fab-sheet)
-   ;; in each theme, text from .main-text-color, so the options keep their theme colours.
-   ;; z-index above the cookie notice (9999), which otherwise lies over Create PDF
-   [:.pdf-sheet {:position :fixed :top 0 :left 0 :right 0 :bottom 0 :z-index 10000
-                 :display :flex :flex-direction :column :background-color "#2c3445"}]
-   [".app.light-theme .pdf-sheet" {:background-color "#fff"}]
+    {:display :grid
+     :grid-template-columns "minmax(0,1.35fr) repeat(2,minmax(0,1fr))"
+     :max-width "1200px" :margin "0 auto" :gap "24px" :align-items :start}
+    [:>.pdf-col {:min-width 0}]
+    [:.builder-option-dropdown {:max-width "100%" :min-width 0 :box-sizing :border-box}]]
+   [:.pdf-other {:display :flex :gap "6px" :align-items :center :font-size "13px"}]
+   [:.pdf-other-body {:display :none}]
+   [:.pdf-actions {:display :flex :gap "12px" :align-items :center :margin-left :auto}]
+   [:.pdf-status {:font-size "13px" :opacity 0.8}]
+   (at-media {:max-width "1159px"}
+             [:.pdf-options-grid {:grid-template-columns "repeat(2,minmax(0,1fr))"}
+              [:>.pdf-col-final {:grid-column "1/-1" :display :grid
+                                 :grid-template-columns "repeat(2,minmax(0,1fr))" :gap "24px"}
+               [:>.pdf-col-file {:grid-column 2}]]])
+   (at-media {:min-width "1500px"}
+             [:.pdf-options-grid.has-spellbook
+              {:max-width "1640px" :grid-template-columns "minmax(0,1.2fr) repeat(3,minmax(0,1fr))"}
+              [:>.pdf-col-final {:display :contents}]])
+   (at-media {:max-width "767px"}
+             [:.pdf-options-grid {:grid-template-columns "minmax(0,1fr)" :gap 0}
+              [:>.pdf-col-final {:display :block}
+               [:>.pdf-col-file {:grid-column :auto}]]]
+             [:.pdf-other-foot {:display :none}]
+             [:.pdf-other-body {:display :flex :margin "4px 0 8px" :padding-top "8px"
+                                :border-top "1px solid rgba(128,128,128,.35)"}]
+             [:.pdf-actions {:width "100%" :flex-wrap :wrap}]
+             [:.pdf-status {:flex "1 1 100%"}])
+   ;; PDF Options, filling the window: title bar, scrolling options, footer with Create PDF. The
+   ;; surface of the app's other sheets (.rest-fab-sheet) under a soft gradient, text from
+   ;; .main-text-color; a fork's watermark (.pdf-sheet-mark) lies under the rest. z-index above
+   ;; the cookie notice (9999), which otherwise lies over Create PDF.
+   [:.pdf-sheet {:position :fixed :top 0 :left 0 :right 0 :bottom 0 :z-index 10000 :overflow :hidden
+                 :display :flex :flex-direction :column :background-color "#2c3445"
+                 :background-image "linear-gradient(180deg,#374153,#2c3445)"}
+    [:>* {:position :relative :z-index 1}]
+    [:>.pdf-sheet-mark {:position :absolute :right "-30px" :bottom "-60px" :width "420px"
+                        :height "420px" :pointer-events :none :z-index 0}
+     [:>* {:display :block :width "100%" :height "100%"}]]]
+   [".app.light-theme .pdf-sheet" {:background-color "#fff"
+                                   :background-image "linear-gradient(180deg,#ffffff,#eef1f5)"}]
+   ;; A fork's faint art reads too pale on light; darkening it keeps it as faint as on dark.
+   [".app.light-theme .pdf-sheet-mark" {:filter "brightness(.35)"}]
    [:.pdf-sheet-bar {:flex "none" :display :flex :align-items :center :justify-content :space-between
                      :padding "4px 8px 4px 20px" :border-bottom "1px solid rgba(128,128,128,.35)"}]
    [:.pdf-sheet-title {:font-size "20px" :font-weight :bold :margin 0}]
@@ -750,7 +783,7 @@
                        :color :inherit :font-size "22px" :cursor :pointer}]
    [:.pdf-sheet-body {:flex "1 1 auto" :overflow-y :auto :overscroll-behavior :contain
                       :padding "16px 20px"}]
-   [:.pdf-sheet-foot {:flex "none" :display :flex :justify-content :flex-end :align-items :center
+   [:.pdf-sheet-foot {:flex "none" :display :flex :flex-wrap :wrap :align-items :center
                       :gap "12px" :padding "10px 20px"
                       :padding-bottom "max(10px, env(safe-area-inset-bottom, 0px))"
                       :border-top "1px solid rgba(128,128,128,.35)"}]
@@ -2156,21 +2189,18 @@
     [:p
      {:margin "10px 0"}]
 
-    #_["input::-webkit-outer-spin-button"
-       "input::-webkit-inner-spin-button"
-       {:-webkit-appearance :none
-        :margin 0}]
-
-    #_["input[type=number]"
-       {:-moz-appearance :textfield}]
-
     [:a :a:visited
      {:color orange}]
+
+    ;; Native widgets the app does not draw itself (scrollbars, spinners, checkboxes) follow the theme.
+    ;; Number inputs keep the browser's spinner arrows on purpose; this rule themes them.
+    [:html {:color-scheme :dark}]
+    ["html:has(.app.light-theme)" {:color-scheme :light}]
 
     ;; Opt-in dark text on the amber buttons: white on this amber is 2.1:1, dark
     ;; is 7.8:1. Dark theme only; the light theme's slate buttons pass in white.
     [".app.dark-button-text:not(.light-theme)"
-     [:.form-button :.mc-btn :.roll-button
+     [:.form-button "input[type=file]::file-selector-button" :.mc-btn :.roll-button
       {:color button-ink
        :text-shadow text-lift-light}]
      ;; the ability buttons are short numbers: a stronger glow and a yellow rim to
@@ -2186,7 +2216,7 @@
      {:font-family font-family}]
 
     ;; Amber everywhere except .form-button in the light theme, which is slate.
-    [".app:not(.light-theme) .form-button" :.mc-btn :.roll-button
+    [".app:not(.light-theme) .form-button" ".app:not(.light-theme) input[type=file]::file-selector-button" :.mc-btn :.roll-button
      {:text-shadow text-lift-dark}]
 
     ;; The header tabs sit on the banner art, and the active one on amber.
@@ -2451,6 +2481,8 @@
      {:font-size (px 18)
       :font-weight :normal}]
 
+    ;; .w-auto beside it keeps a dropdown at its natural width (comps/selection)
+    [:.builder-option-dropdown.w-auto {:width :auto}]
     [:.builder-option-dropdown
      (merge
       {:background-color :transparent
@@ -2511,7 +2543,8 @@
      {:font-size "12px"
       :margin-left "5px"}]
 
-    [:.form-button
+    ;; A file input's own button is drawn as a .form-button: same colours, size and themes.
+    [:.form-button "input[type=file]::file-selector-button"
      {:color :white
       :font-weight 700
       :font-size "12px"
@@ -2521,6 +2554,8 @@
       :padding "10px 15px"
       :cursor :pointer
       :background-image "linear-gradient(to bottom, #f1a20f, #dbab50)"}]
+    ["input[type=file]" {:color :inherit :font-family font-family :font-size "14px"}]
+    ["input[type=file]::file-selector-button" {:margin-right "10px"}]
 
     ;; ── Library-header "disabled" badges ─────────────────────────────────────
     ;; A pill on a collapsed library row counting items that are OFF, coloured by reason:
@@ -2626,7 +2661,7 @@
       :cursor :pointer
       :background-image "linear-gradient(to bottom, #f1a20f, #dbab50)"}]
 
-    [:.form-button:hover
+    [:.form-button:hover "input[type=file]::file-selector-button:hover"
      {:box-shadow "0 2px 6px 0 rgba(0, 0, 0, 0.5)"}]
 
     [:.form-button.disabled
@@ -3012,7 +3047,7 @@
        :box-sizing :border-box
        :font-size "14px"}]
 
-     [:.form-button
+     [:.form-button "input[type=file]::file-selector-button"
       {:background-image "linear-gradient(to bottom, #33658A, #33658A)"}]
 
      [:.orange
@@ -3732,27 +3767,29 @@
      [:i {:position :absolute :left 0 :top 0 :bottom 0 :width "40px" :display :flex
           :align-items :center :justify-content :center :background-color orange :color button-ink}]
      [:&:hover {:box-shadow "0 0 14px 2px rgba(240,161,0,0.7)"}]]
-    ;; Site footer (views/footer.cljs): labelled rows of links; on wide screens one row spread edge to edge, then a muted band.
+    ;; Site footer (views/footer.cljs): columns spread across, each label over its links, which run across
+    ;; and wrap only when the column runs out of room; stacked rows with lined-up labels on phones; then a
+    ;; muted band. No width switch tied to how long the links are.
     [:.site-footer {:padding "10px"}]
-    [:.site-footer-groups {:display :flex :flex-direction :column :gap "4px"}]
+    [:.site-footer-groups {:display :flex :flex-direction :row :column-gap "40px" :row-gap "4px"
+                           :justify-content :space-between}]
     [:.site-footer-group
-     {:display :flex :flex-wrap :wrap :align-items :center :column-gap "14px" :row-gap "2px"}
+     {:display :flex :flex "0 1 auto" :flex-wrap :wrap :align-items :center :column-gap "14px" :row-gap "2px"}
      [:a {:font-size "13px" :padding "4px 0" :margin 0 :text-decoration :underline}]
      [:.support-pill {:font-size "13px" :padding "4px 0"}]
      ;; The support links wrap one by one beside their label, not as one block under it.
      [:.support-pills {:display :contents}]]
     [:.site-footer-label
-     {:width "72px" :flex :none :font-size "11px" :font-weight 600 :text-transform :uppercase
+     {:flex-basis "100%" :font-size "11px" :font-weight 600 :text-transform :uppercase
       :letter-spacing "0.06em" :opacity 0.6}]
     [:.site-footer
      [:.legal-footer
       {:margin-top "18px" :padding-top "12px" :border-top "1px solid rgba(255,255,255,0.15)"
        :font-size "11px" :opacity 0.75}
       [:p {:margin "0 0 6px"}]]]
-    (at-media {:min-width "1100px"}
-     [:.site-footer-groups {:flex-direction :row :flex-wrap :wrap :column-gap "40px"
-                            :justify-content :space-between}]
-     [:.site-footer-label {:width :auto}])
+    (at-media {:max-width "600px"}
+     [:.site-footer-groups {:flex-direction :column}]
+     [:.site-footer-label {:flex "none" :width "72px"}])
     ;; Compact pills (the site footer): plain icon-and-word links, one text line tall.
     [:.support-pills.support-pills-compact
      {:justify-content :flex-start :gap "12px" :margin "0"}
@@ -4315,6 +4352,7 @@
    font-sizes
    props
    weapons/weapons
+   disclosure-card/styles
    media-queries
    ;; last: the portrait rules win ties with the rules above
    portrait/styles) ;concat

@@ -13,6 +13,7 @@
 // Known-benign console noise in this headless, backend-less harness is filtered out:
 //   - "Subscribe … outside of a reactive context" (induced by driving subs via dispatch_sync)
 //   - connection-refused / "fetch character" (no backend running)
+//   - "overwriting :error handler" (re-frame registers its default; core.cljs replaces it)
 //
 // Prereqs (not part of `lein test`): lein fig:build; lein garden once; playwright installed.
 // Run:  node test/browser/notifications_acceptance_e2e.js       Exit 0 = all checks passed.
@@ -127,7 +128,7 @@ const check = (n, ok, d='') => { results.push({ok}); console.log(`${ok?'PASS':'F
     // throwaway origin with no backend of its own, so an XHR to the real backend either is
     // refused (nothing listening) or is CORS-blocked (an e2e-server happens to be up). Same
     // condition, and whether some other server is running must not decide this probe.
-    const benign = /reactive context|ERR_CONNECTION_REFUSED|Unhandled HTTP status|fetch character|Failed to load resource|blocked by CORS policy|Access to XMLHttpRequest/i;
+    const benign = /reactive context|ERR_CONNECTION_REFUSED|Unhandled HTTP status|fetch character|Failed to load resource|blocked by CORS policy|Access to XMLHttpRequest|overwriting :error handler/i;
     const unexpected = consoleMsgs.filter(m => !benign.test(m));
     if (unexpected.length) { console.log('UNEXPECTED console messages:'); unexpected.forEach(m => console.log('  ' + m)); }
     if (pageErrs.length)   { console.log('PAGE ERRORS:'); pageErrs.forEach(m => console.log('  ' + m)); }

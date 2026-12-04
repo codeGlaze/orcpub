@@ -188,3 +188,22 @@
 (deftest share-base-drops-a-fragment-and-keeps-the-query
   (is (= "https://x.test/char/1?frame=true" (sb/share-base "https://x.test/char/1?frame=true#notes")))
   (is (= "https://x.test/char/1" (sb/share-base "https://x.test/char/1"))))
+
+(deftest whitelist-shared-checks-identity-names
+  (let [item (fn [idn] (cond-> {:orcpub.dnd.e5.magic-items/name "Ember Edge"}
+                         idn (assoc :orcpub.dnd.e5.magic-items/identity-name idn)))
+        kept (fn [idn] (first (:custom-items (sb/whitelist-shared {:custom-items [(item idn)]}))))]
+    (testing "a well-formed identity name rides along, so the viewer gets the owner's keys"
+      (is (= (item "Flame Blade") (kept "Flame Blade"))))
+    (testing "a malformed one is dropped and the item kept"
+      (is (= (item nil) (kept 42)))
+      (is (= (item nil) (kept "-junk")))
+      (is (= (item nil) (kept :orcpub.dnd.e5.share-bundle/absent)) "even the check's own absent marker"))
+    (testing "a long one rides along up to the fixed cap, whatever the field limit"
+      (is (= (item (apply str "A" (repeat 299 "a"))) (kept (apply str "A" (repeat 299 "a")))))
+      (is (= (item (apply str "A" (repeat 1023 "a"))) (kept (apply str "A" (repeat 1023 "a"))))))
+    (testing "an item whose identity name is over the cap is left out whole, and named"
+      (let [over (item (apply str "A" (repeat 1024 "a")))
+            result (sb/whitelist-shared {:custom-items [over (item "Flame Blade")]})]
+        (is (= [(item "Flame Blade")] (:custom-items result)))
+        (is (= ["Ember Edge"] (:left-out-items result)))))))

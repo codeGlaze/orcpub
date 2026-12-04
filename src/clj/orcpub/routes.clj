@@ -62,6 +62,7 @@
             [orcpub.routes.auth :as auth]
             [orcpub.routes.party :as party]
             [orcpub.routes.folder :as folder]
+            [orcpub.routes.items :as items]
             [orcpub.routes.share :as share]
             [orcpub.ledger-page :as ledger-page]
             [orcpub.dnd.e5.ledger :as ledger]
@@ -1171,14 +1172,18 @@
 (defn get-new-id [temp-id result]
   (-> result :tempids (get temp-id)))
 
-(defn create-entity [conn username entity owner-prop]
+(defn create-entity
+  "Creates `entity` for `username`, owned through `owner-prop`, with `extra-tx` (optional tx data)
+   in the same transaction. Returns the new entity pulled afresh. Throws ex-info
+   `:entity-creation-failed` on a database error."
+  [conn username entity owner-prop & [extra-tx]]
   (try
     (as-> entity $
       (entity/remove-ids $)
       (assoc $
              :db/id "tempid"
              owner-prop username)
-      @(d/transact conn [$])
+      @(d/transact conn (cons $ extra-tx))
       (get-new-id "tempid" $)
       (d/pull (d/db conn) '[*] $))
     (catch Exception e
@@ -1197,7 +1202,12 @@
        db
        username))
 
-(defn update-entity [conn username entity owner-prop]
+(defn update-entity
+  "Saves `entity` over the stored one with its `:db/id`, if `username` (or their email) owns it:
+   nested entities the save left out are retracted, and `extra-tx` (optional tx data) joins the
+   same transaction. Returns the entity pulled afresh. Throws ex-info `:not-user-entity` when
+   not owned, `:entity-update-failed` on a database error."
+  [conn username entity owner-prop & [extra-tx]]
   (try
     (let [id (:db/id entity)
           current (d/pull (d/db conn) '[*] id)
@@ -1214,7 +1224,7 @@
               remove-ids (sets/difference new-ids current-ids)
               with-ids-removed (entity/remove-specific-ids entity remove-ids)
               new-entity (assoc with-ids-removed owner-prop username)
-              result @(d/transact conn (concat retractions [new-entity]))]
+              result @(d/transact conn (concat retractions [new-entity] extra-tx))]
           (d/pull (d/db conn) '[*] id))
         (throw (ex-info "Not user entity"
                         {:error :not-user-entity}))))
@@ -1228,11 +1238,15 @@
                        :entity-id (:db/id entity)}
                       e)))))
 
-(defn save-entity [conn username e owner-prop]
+(defn save-entity
+  "Saves entity `e` for `username`, owned through `owner-prop`, dropping empty fields: an update
+   when it has a `:db/id`, else a create; either way with optional `extra-tx` in the same transaction.
+   Returns the saved entity pulled afresh."
+  [conn username e owner-prop & [extra-tx]]
   (let [without-empty-fields (entity/remove-empty-fields e)]
     (if (:db/id without-empty-fields)
-      (update-entity conn username without-empty-fields owner-prop)
-      (create-entity conn username without-empty-fields owner-prop))))
+      (update-entity conn username without-empty-fields owner-prop extra-tx)
+      (create-entity conn username without-empty-fields owner-prop extra-tx))))
 
 (defn owns-entity? [db username entity-id]
   (let [user (auth/find-user-by-username db username)
@@ -1414,13 +1428,43 @@
   (let [item (d/pull db '[::mi5e/owner] item-id)]
     (= username (::mi5e/owner item))))
 
-(defn save-item [{:keys [db transit-params body conn identity] :as request}]
+(defn- save-item-once
+  "One try at saving `item` for `username` from a fresh read of `conn`: 400 for a new name over
+   `limit` characters, 409 `{:error :item-name-exhausted}` when no free identity name is left for
+   it, else the save with its identity freeze or mint and the owner's save-counter compare-and-set
+   in one transaction. Returns the response map; a lost race throws (`cas-failed?`)."
+  [conn username item limit]
+  (let [db (d/db conn)]
+    (if (items/name-refused? db item limit)
+      {:status 400 :body {:error :item-name-too-long :limit limit}}
+      (if-let [{saved :item tx :tx}
+               (try (items/identity-for-save db username item)
+                    (catch clojure.lang.ExceptionInfo e
+                      (when-not (= :item-name-exhausted (:error (ex-data e))) (throw e))))]
+        {:status 200
+         :body (save-entity conn username saved ::mi5e/owner (conj (vec tx) (items/counter-cas db username)))}
+        {:status 409 :body {:error :item-name-exhausted}}))))
+
+(defn save-item
+  "Saves the custom magic item in `transit-params` for the signed-in user, keeping its keys stable
+   (`orcpub.routes.items`); a save that loses a race with another for the same owner, on any
+   server, retries from a fresh read. Returns 200 with the saved item, 400 with the spec failure or
+   `{:error :item-name-too-long :limit n}`, 409 `{:error :item-name-exhausted}`, or 409
+   `{:error :item-save-conflict}` after `items/max-save-attempts` lost races."
+  [{:keys [transit-params conn identity]}]
   (if-let [data (spec/explain-data ::mi5e/magic-item transit-params)]
     {:status 400 :body data}
     (let [username (:user identity)
-          result (save-entity conn username transit-params ::mi5e/owner)]
-      {:status 200
-       :body result})))
+          limit (:text branding/field-limits)]
+      (items/ensure-save-counter! conn username)
+      (loop [attempt 1]
+        (let [outcome (try (save-item-once conn username transit-params limit)
+                           (catch Exception e
+                             (if (cas-failed? e) ::lost-race (throw e))))]
+          (cond
+            (not= ::lost-race outcome) outcome
+            (< attempt items/max-save-attempts) (recur (inc attempt))
+            :else {:status 409 :body {:error :item-save-conflict}}))))))
 
 (defn get-item
   "A custom item, for its owner only. Anyone else gets the 404 a missing item gets, so an id

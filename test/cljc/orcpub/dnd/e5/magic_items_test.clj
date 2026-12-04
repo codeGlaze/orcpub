@@ -370,3 +370,43 @@
   (doseq [{::mi/keys [name description] :as item} mi/magic-items
           :when (and (not (uncharged-on-purpose name)) (re-find #"(?i)\b(?:has|have|starts with) (?:\d+d\d+|\d+)[^.]{0,6} (?:magic )?(?:charges|beads)" (str description)))]
     (is (or (::mi/charges item) (::mi/charges-start item)) name)))
+
+;; -- custom item keys (plan-item-stable-identity.md) --
+
+(defn- expanded-keys
+  "Set of `:key`s that `mi/expand-magic-items` gives `item`, a custom magic item map."
+  [item]
+  (set (map :key (mi/expand-magic-items [item]))))
+
+(deftest custom-item-keys-are-pinned
+  (testing "a plain item's key is its name, keyworded"
+    (is (= #{:ring-of-odd-things}
+           (expanded-keys {mi/name-key "Ring of Odd Things!" ::mi/type :ring}))))
+  (testing "a weapon matching one base weapon keeps the bare name"
+    (is (= #{:flame-blade}
+           (expanded-keys {mi/name-key "Flame Blade" ::mi/type :weapon
+                           ::mi/subtypes [:longsword]}))))
+  (testing "a weapon matching several base weapons gets one key per base"
+    (is (= #{:flame-blade-longsword :flame-blade-shortsword}
+           (expanded-keys {mi/name-key "Flame Blade" ::mi/type :weapon
+                           ::mi/subtypes [:longsword :shortsword]}))))
+  (testing "armour matching several base armours gets one key per base"
+    (is (= #{:warded-plate :warded-chain-mail}
+           (expanded-keys {mi/name-key "Warded" ::mi/type :armor
+                           ::mi/subtypes [:plate :chain-mail]})))))
+
+(deftest identity-name-sets-the-keys
+  (testing "keys follow the identity name while names follow the display name"
+    (let [item {mi/name-key "Ember Edge" ::mi/identity-name "Flame Blade" ::mi/type :weapon
+                ::mi/subtypes [:longsword :shortsword]}
+          expanded (mi/expand-magic-items [item])]
+      (is (= #{:flame-blade-longsword :flame-blade-shortsword} (set (map :key expanded))))
+      (is (= #{"Ember Edge, Longsword" "Ember Edge, Shortsword"} (set (map :name expanded))))))
+  (testing "single-variant weapons, armour and plain items"
+    (is (= #{:flame-blade} (expanded-keys {mi/name-key "Ember Edge" ::mi/identity-name "Flame Blade"
+                                           ::mi/type :weapon ::mi/subtypes [:longsword]})))
+    (is (= #{:warded-plate :warded-chain-mail}
+           (expanded-keys {mi/name-key "Guarded" ::mi/identity-name "Warded" ::mi/type :armor
+                           ::mi/subtypes [:plate :chain-mail]})))
+    (is (= #{:old-ring} (expanded-keys {mi/name-key "New Ring" ::mi/identity-name "Old Ring"
+                                        ::mi/type :ring})))))

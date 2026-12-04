@@ -149,7 +149,9 @@
       [callout
        {:icon "fa-info-circle orange"
         :text [:div
-               [:div.f-w-b.f-s-16 (str "Shared with " (s/join " and " parts) ".")]
+               [:div.f-w-b.f-s-16 (if (seq parts)
+                                    (str "Shared with " (s/join " and " parts) ".")
+                                    "Shared content could not be shown.")]
                [:div.f-s-12.m-t-5 {:style {:opacity 0.8}}
                 "Loaded for viewing only — not saved to your library."]
                (when (pos? n-coll)
