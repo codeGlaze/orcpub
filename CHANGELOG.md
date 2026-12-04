@@ -71,6 +71,7 @@ Homebrew is repaired instead of lost, a character that used to blank the page no
 - **Printing:** when part of an export cannot be produced, or it holds more spells or magic items than the limit allows, the PDF opens with a page naming what was left out and why. (#719)
 - **Printing:** a busy server answers a PDF export with a page that retries by itself instead of timing out. (#710)
 - **Printing:** PDF Options lets players choose what the file name shows (player, character, class, subclass, level), where the level goes and how it is written (5, 05, L5); kept on the account. (#726)
+- **Printing:** a fork can draw a faint watermark behind PDF Options, and show a fold-away card there that is open the first time and stays as the reader left it.
 - **Accounts:** new sign-up, sign-in and account-recovery pages. (#708)
 - **Accounts:** password rules based on length, a live strength meter, and screening against known-breached passwords. (#708)
 - **Accounts:** "Sign out everywhere", and an email when a password or email address changes. (#708)
@@ -100,6 +101,7 @@ Homebrew is repaired instead of lost, a character that used to blank the page no
 - **Character sheet:** the spell table's Attack column is gone; on a spell that makes a spell attack, its Mod. is the roll button, so the table is narrower and long names wrap less on phones.
 - **Character sheet:** the sheet's section tabs and the builder's tabs have names screen readers announce, and work from the keyboard (Tab, the arrow keys, Home, End, Enter, Space).
 - **Spells:** choosing spells is quicker in a large spell library.
+- **Magic items:** a custom magic item's name is limited to the site's text field length (255 characters unless the site changes it); an item saved earlier with a longer name keeps it until renamed.
 - **Homebrew:** opening the app, importing and restoring are faster with a large library. (#723)
 - **Homebrew:** a value in the wrong form whose meaning is plain (`"25"` for a speed, one trait where a list belongs) is corrected once, and the import report lists each field it fixed and each entry it sets aside for repair. (#723)
 - **Homebrew:** content imported without a source lands in the real "Default Option Source".
@@ -112,12 +114,14 @@ Homebrew is repaired instead of lost, a character that used to blank the page no
 - **Printing:** each weapon is named once on the PDF, with its two-handed damage and extras as bullets beneath it. (#722)
 - **Printing:** PDF exports are smaller and faster, card icons print sharp, and the site name prints on each page and card back. (#710)
 - **Printing:** exported PDFs use one built-in font, so they look the same in every viewer and print names such as Łukasz. (#719, #726)
+- **Printing:** PDF Options sits in fixed columns that read left to right, four on wide screens; the footer says why Create PDF is off until a sheet style is chosen; Other PDFs moves into the footer (to the end of the options on phones); the panel has a soft gradient.
 - **Accounts:** warnings about sign-in attempts on your account now follow up while attempts continue (at most every 6 hours, with a count), instead of once a day.
 - **Site:** on phones the header, its seven tabs and menus, the builder's tab bar and the ability buttons fit the screen. (#711)
 - **Site:** tick boxes are rounded and fill with the theme's accent when ticked, and the sign-up page's updates box matches the rest.
 - **Site:** the site footer groups its links into labelled Help, Support and Legal rows, with the copyright, SRD notice, credits and version in a quieter band below. (#729)
 - **Site:** returning visitors download the app again only when it has changed, and see a new release straight away.
 - **Site:** What's New lists the release as New, Improved and Fixed, in plain player terms, and links to the portrait artist's page.
+- **Site:** above phone widths the footer's Help, Support and Legal links are three columns side by side, each label above its links, instead of one group per line below 1100px.
 - **Server:** a deployed server will not start without a mail server unless `EMAIL_REQUIRED=false` says that is intended; `./run` sets it for installs that run without email. (#716)
 - **Server:** admin alerts and artist notices fall back to `APP_SUPPORT_EMAIL` when `EMAIL_ERRORS_TO` and `EMAIL_ADMIN_TO` are unset. (#716)
 - **Server:** the log no longer lists every web request, and Docker logs are capped so they cannot fill the disk. (#716)
@@ -157,6 +161,7 @@ Homebrew is repaired instead of lost, a character that used to blank the page no
 - **Spells:** a spell can no longer be prepared once every preparation is used. (#728)
 - **Warlock:** Mire the Mind's Slow is cast once per long rest using a warlock spell slot, not at will, and a Warlock's at-will and Mystic Arcanum spells stay at their own level on a packed PDF spell sheet.
 - **Magic items:** the Rod of the Pact Keeper raises the spell save DC and spell attack of warlock spells only, not a multiclass character's other spells or a race's.
+- **Magic items:** renaming a custom magic item no longer removes it from the characters that have it.
 - **Items:** built-in items no longer show Edit and Delete to visitors who are not logged in.
 - **Homebrew:** a custom element with a blank or symbol-only name no longer breaks the character. (#675)
 - **Homebrew:** older spell names (Leomund's, Tasha's, Bigby's) match in imported packs. (#676)
