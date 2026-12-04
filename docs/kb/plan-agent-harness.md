@@ -1588,6 +1588,16 @@ The upgrade over Cline alone: Claude architects and reviews, one to three cheap 
    names, or the work comes back as a patch; a test whose fixtures supply what a real checkout
    lacks passes while the deployed tool is broken; Cline's command count (41 in that task) is not
    its ask count, which the guard does not log.
+   From the row 11 round (2026-12-04, launched by Claude, item 4): the brief's own commands were
+   preflighted, but Cline wrote its own: it kept paths in shell variables (`F=…; grep … $F`), so 6
+   of its first 13 commands asked and the owner babysat a second window; a brief must say "no
+   shell variables, write paths in full" and hand over exact commands. Part A (two facts in
+   Cline's minified runtime) took most of the run; Claude settled both in four greps at review, so
+   facts a brief rests on are checked by Claude and written into the brief, not left for Cline to
+   find. Nemotron VL ran out of free tokens mid-task; the owner switched to
+   `nemotron-3.5-lightning`, which committed 2 of the ~10 reminders in its own wording, with unused
+   once-per-session helpers, no self-test cases and no step 9 draft, and reported "Task complete
+   ... the self-test passes": its report did not match its diff. Read the diff, never the report.
 
 ## Making free models better
 
