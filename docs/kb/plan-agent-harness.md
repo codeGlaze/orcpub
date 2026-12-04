@@ -1569,6 +1569,15 @@ The upgrade over Cline alone: Claude architects and reviews, one to three cheap 
    `orcpub-guard.js:102` and asks), and the global rule asks for one on every command, so each
    dialog says why (whether the dialog shows it is unchecked); scratch folders come from
    `mktemp -d`, so nothing needs clearing first.
+7. **Harness rows are built by Cline, reviewed by Claude** (owner, 2026-12-03): to cut Claude
+   use and to find where the two harnesses fail to work together. The Claude chat writes a closed
+   Cline brief from the row's spec and gives it to the owner; Cline builds; the Claude chat reviews
+   the diff, reruns the done-when itself, fixes small faults and asks for the push. Each round
+   records what went wrong between the two in this section. From the row 10 round: Cline's edits
+   stay in its window's folder and /tmp, so the window must be open on the worktree the brief
+   names, or the work comes back as a patch; a test whose fixtures supply what a real checkout
+   lacks passes while the deployed tool is broken; Cline's command count (41 in that task) is not
+   its ask count, which the guard does not log.
 
 ## Making free models better
 
