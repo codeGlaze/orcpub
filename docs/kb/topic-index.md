@@ -3977,7 +3977,7 @@ _share-links · share links_
 
 _someday-roadmap · someday roadmap_
 
-**topics:** 2026-11-09, 2026-11-21, 2026-11-25, 2026-11-26, auth-library-assessment, ci-signal-plan, compressed, crit, decree, owner, patent, roadmap, roll, sheet, spell-rolls, uncompressed, viewer, weapons
+**topics:** 2026-11-09, 2026-11-25, 2026-12-03, auth-library-assessment, character-naming, ci-signal-plan, compressed, crit, decree, eventual, maybe, owner, patent, roadmap, roll, sheet, spell, weapons
 
 - Items
 - Notes folded from the PDF export and player-UI work (2026-11)

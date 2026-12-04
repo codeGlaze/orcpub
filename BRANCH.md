@@ -154,6 +154,10 @@ One line each; the full text, word for word, is in [`someday-roadmap.md`](docs/k
 - **Copy a built-in item into the custom item builder** (owner, 2026-11-10: set aside; its own
   branch when picked up).
 
+- **Eventual (owner, 2026-12-03), not measured or mocked:** the loading spinner between pages,
+  most after signing in; a random pick in the builder (spells first); the spell counter stays on
+  screen while choosing, maybe per level; the Rest button can be hidden or held back when not needed.
+
 ### Deferred to the refactor — known, not yet owned
 
 - **Multi-tab character contamination** (#704) —

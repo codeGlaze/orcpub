@@ -129,3 +129,17 @@ Only change: links made relative to this folder. When an item starts, its branch
 
 - (2026-11-25) Where a roll's result shows: every sheet roll button (`roll-button`, views.cljs ~2078; spells, weapons, skills, saves) reports through the site-wide `:show-message` banner (events.cljs ~4216, 5 s TTL, ONE slot so a second roll replaces the first), drawn in the sticky page header (`header`, views.cljs ~656), left-aligned, `fit-content`. On desktop a spell's Mod. button at the far right puts the result ~1,400 px away in the top-left. The owner flagged it (screenshot, Guiding Bolt). The existing fixed, trigger-anchored building block is `.srd-preview` (styles/core.clj ~315). BUT weapons already route through `:on-roll` to `weapon-roll-result` (views.cljs ~3192: bottom sheet on phone, a 380px card bottom-right on desktop, attack, damage, crit, turn total; styles/weapons.clj ~253). Only roll-buttons without `:on-roll` (spells, skills, saves) fall back to the header banner. The fix is to reuse that sheet (spell-rolls.edn has each spell's dice), not a new popup. A design choice: mockup first.
 - (2026-11-25) Before calling a roadmap step new, check `feature/srd-pipeline` and `srd52/develop`: integration already fetches rules, conditions and spell-rolls as static EDN on first use; srd-pipeline's only unmerged commit is weapons and armor from generated data (`96925ceeb`). `git cherry origin/integration <branch>` shows what really remains.
+
+- **Eventual: the loading spinner between pages** (owner, 2026-12-03): "i'm still seeing the loading
+  spinner a lot between pages, especially after clicking login. Just weird after all the work we did
+  for efficiency." Not measured yet. The spinner counts per page generation (`event-utils/loading-gen`,
+  bumped by `:route`): [test-suite-state.md](test-suite-state.md).
+- **Eventual: a random pick in the builder** (owner, 2026-12-03): "a random button for picking
+  spells... maybe anything in the character builder, really". The builder already has one for the
+  name (the dice button, `::char5e/set-random-name`): [character-naming.md](character-naming.md).
+- **Eventual: the spell counter stays on screen** (owner, 2026-12-03): "the spell counter while
+  choosing spells should stay on screen somehow as you scroll so you know how many you have left.
+  maybe a way to show how many of each level you've picked".
+- **Eventual: the Rest button can be hidden** (owner, 2026-12-03): "maybe tweak the \"rest\" button so
+  it can be hidden or not show in certain circumstances." Its build:
+  [handoff-rest-controls.md](handoff-rest-controls.md).
