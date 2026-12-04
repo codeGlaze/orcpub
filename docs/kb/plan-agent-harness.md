@@ -54,6 +54,14 @@ review found three faults, fixed in `868425aa0`: the self-test's EXIT trap named
 could sign. Each of the 7 cases then failed under its own break (seven breaks, each failing only
 its case; the exit-code break failed 1, 3 and 4). Cline also gained the claim checker's counting
 tools (`d18133a1c`, owner, built ahead of row 11).
+**Row 10 done** (2026-12-03): the Claude KB hook wrappers, `b2615bc82`, pushed with the owner's
+yes (merge `281f28918`). Spec gap settled (owner, option A): the wrappers run `kb-audit.sh` from
+`origin/agents/develop` through `git show`, never fetching; a missing script or failed run is said
+(systemMessage, additionalContext), never silent. `scripts/kb-hooks-test.sh`: `--record` replay of
+old and new hooks identical except the closing skill sentence; `--check` 7/7, and 5 of 7 fail
+against Cline's first patch, which ran the checkout's own copy (absent on code branches).
+`.claude/config.json` deleted. Built by Cline, fixed and finished by Claude Code.
+
 **Row 8 done** (2026-12-03): `aea56348c`, word for word from the spec (all eleven texts checked);
 the three Claude Code passages are in `CLAUDE.md`, "Claude Code only". Done-when: `check-docs.sh`
 clean; `agent-setup.sh --check` on a code checkout reports `CLAUDE.md` current with the new
