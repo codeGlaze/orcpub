@@ -114,7 +114,9 @@ Homebrew is repaired instead of lost, a character that used to blank the page no
 - **Printing:** each weapon is named once on the PDF, with its two-handed damage and extras as bullets beneath it. (#722)
 - **Printing:** PDF exports are smaller and faster, card icons print sharp, and the site name prints on each page and card back. (#710)
 - **Printing:** exported PDFs use one built-in font, so they look the same in every viewer and print names such as Łukasz. (#719, #726)
-- **Printing:** PDF Options sits in fixed columns that read left to right, four on wide screens; the footer says why Create PDF is off until a sheet style is chosen; Other PDFs moves into the footer (to the end of the options on phones); the panel has a soft gradient.
+- **Printing:** PDF Options sits in fixed columns that read left to right, four on wide screens, with a soft gradient behind them.
+- **Printing:** PDF Options' footer says why Create PDF is off until a sheet style is chosen.
+- **Printing:** Other PDFs moves into PDF Options' footer, or to the end of the options on phones.
 - **Accounts:** warnings about sign-in attempts on your account now follow up while attempts continue (at most every 6 hours, with a count), instead of once a day.
 - **Site:** on phones the header, its seven tabs and menus, the builder's tab bar and the ability buttons fit the screen. (#711)
 - **Site:** tick boxes are rounded and fill with the theme's accent when ticked, and the sign-up page's updates box matches the rest.
