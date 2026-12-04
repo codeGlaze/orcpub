@@ -172,8 +172,8 @@ characters that have it. **Base:** `integration` (merged in at `f90868657`, thro
     Long Rest Update (`1210eb90e`, a semicolon bullet split in `c47b77a5d`), merged as `858aa5c61`
     (es_ES locale job cancelled on a Clojars stall; locale jobs ignored per owner).
     **DMV pre-merge done, pushed to Gitea at `6dce9766b`:** DMV's hooks, art and tests; notes in
-    `docs/ops/dmv-premerge.md` there, "2026-12-03 update". Gitea PR #10's description does not yet
-    list #103. This branch is finished. Release order: #103 into `integration`, #98 into `develop`, then the
+    `docs/ops/dmv-premerge.md` there, "2026-12-03 update". Gitea PR #10's description lists #103
+    (edited through the API, 2026-12-03). This branch is finished. Release order: #103 into `integration`, #98 into `develop`, then the
     Gitea pre-merge, where DMV's `fork/integrations.cljs` gets seal A for everyone and C for
     `patron-tier?` (`pdf-sheet-mark`; SVGs in `~/design-shots/pdfopt-v4.3/`) and the card map for
     non-patrons (`pdf-options-slot`), tested there with a faked patron before any Gitea push.
