@@ -30,7 +30,7 @@ Detail: [plan-agent-harness.md](plan-agent-harness.md), [benchmark/README.md](be
 - branches: `^(premerge/|fix/release|hotfix/|release/)`
 - dirs: `^orcpub-dmv$`
 
-- **Nothing on the DMV pre-merge branch reaches GitHub**: it carries DMV branding and private portrait art. Agents push with plain `git push gitea <branch>`; git reads the token itself. Never read, print or pass the token.
+- **Nothing on the DMV pre-merge branch reaches GitHub**: it carries DMV branding and private portrait art. Agents push with plain `git push gitea <branch>`; git reads the token itself. The token (`~/.config/dmv/gitea-token`) is there for agents to do Gitea transactions, the API included (owner, 2026-12-03: editing PR #10 was mine to do, not his). Use it without printing it or writing it into a command: `curl -H @<(printf 'Authorization: token %s\n' "$(cat ~/.config/dmv/gitea-token)") https://code.dungeonmastersvault.com/api/v1/...`.
 - **"Our remote branch" with branding means the DMV Gitea**, base `dmv`. The pattern is a pre-merged PR from `premerge/integration-to-dmv`. Update that branch; do not make a new one.
 - **DMV's `fork/` files are real implementations; `integration` has stubs and new hooks.** Merge by taking integration's structure and new functions with DMV's values re-applied. Branding, wording and defaults: DMV wins. Logic, validation, accessibility: integration wins. `orcpub.env/value` treats blank as unset, which is wrong for DMV's integrations, where empty means off.
 - **DMV has no robots.txt on purpose**: it wants search engines. `integration` disallows nearly all.
