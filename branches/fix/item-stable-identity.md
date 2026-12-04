@@ -165,7 +165,10 @@ characters that have it. **Base:** `integration` (merged in at `f90868657`, thro
     theme darkens `.pdf-sheet-mark` (`cf76d52ad`, test `4f9aa5621`, browser 32/32, `lein test` 1730/0,
     cljs 1064). CodeRabbit review 5 requested on `4f9aa5621`. Locale CI jobs: ignore for now (owner,
     2026-12-03); the tr_TR fail at `98addf1f8` was a Clojars download stall.
-    **Next:** answer review 5. Release order: #103 into `integration`, #98 into `develop`, then the
+    Review 5 on `4f9aa5621` (2026-12-03): one finding, card previews had no keyboard focus ring;
+    fixed `adbe75121`, test `88592b3d5` (browser 33/33, fails 32/33 with the style back), `lein test`
+    1730/0; answered on its thread, no new review needed (the push only fixes the finding).
+    **Next:** the merge gate is met once CI is green; the owner merges. Release order: #103 into `integration`, #98 into `develop`, then the
     Gitea pre-merge, where DMV's `fork/integrations.cljs` gets seal A for everyone and C for
     `patron-tier?` (`pdf-sheet-mark`; SVGs in `~/design-shots/pdfopt-v4.3/`) and the card map for
     non-patrons (`pdf-options-slot`), tested there with a faked patron before any Gitea push.
