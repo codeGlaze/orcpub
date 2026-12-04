@@ -168,7 +168,12 @@ characters that have it. **Base:** `integration` (merged in at `f90868657`, thro
     Review 5 on `4f9aa5621` (2026-12-03): one finding, card previews had no keyboard focus ring;
     fixed `adbe75121`, test `88592b3d5` (browser 33/33, fails 32/33 with the style back), `lein test`
     1730/0; answered on its thread, no new review needed (the push only fixes the finding).
-    **Next:** the merge gate is met once CI is green; the owner merges. Release order: #103 into `integration`, #98 into `develop`, then the
+    **Merged 2026-12-03** (owner: "if it's ready, do the merge then the premerge"): folded into the
+    Long Rest Update (`1210eb90e`, a semicolon bullet split in `c47b77a5d`), merged as `858aa5c61`
+    (es_ES locale job cancelled on a Clojars stall; locale jobs ignored per owner).
+    **DMV pre-merge done, pushed to Gitea at `6dce9766b`:** DMV's hooks, art and tests; notes in
+    `docs/ops/dmv-premerge.md` there, "2026-12-03 update". Gitea PR #10's description does not yet
+    list #103. This branch is finished. Release order: #103 into `integration`, #98 into `develop`, then the
     Gitea pre-merge, where DMV's `fork/integrations.cljs` gets seal A for everyone and C for
     `patron-tier?` (`pdf-sheet-mark`; SVGs in `~/design-shots/pdfopt-v4.3/`) and the card map for
     non-patrons (`pdf-options-slot`), tested there with a faked patron before any Gitea push.

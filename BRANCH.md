@@ -60,7 +60,7 @@ and the open PRs. Merged PRs: [branch-md-2026-12-02.md](docs/kb/branch-md-2026-1
 
 - Open PRs: #35 (`hotfix/locale-safety`, targets `mirror/upstream-develop`).
 - Merged into `integration`, not on the dev site until #98 merges: #99 `feature/character-rescue`,
-  #100 `test/browser-toolbox`, #101 `hotfix/image-link-requests`, #102 `fix/pre-release-cleanup`.
+  #100 `test/browser-toolbox`, #101 `hotfix/image-link-requests`, #102 `fix/pre-release-cleanup`, #103 `fix/item-stable-identity` (2026-12-03; in the DMV pre-merge at `6dce9766b`).
 - Active, no PR yet: `feature/inventory-kits` (the `inventory` namespace and the Kits panel,
   [`plan-inventory-kits.md`](docs/kb/plan-inventory-kits.md)), `feature/srd-pipeline`.
   (`feature/guarded-homebrew` is fully in `integration`; its remote branch was deleted 2026-11-09.)
