@@ -1571,7 +1571,9 @@ The upgrade over Cline alone: Claude architects and reviews, one to three cheap 
    `mktemp -d`, so nothing needs clearing first.
 7. **Harness rows are built by Cline, reviewed by Claude** (owner, 2026-12-03): to cut Claude
    use and to find where the two harnesses fail to work together. The Claude chat writes a closed
-   Cline brief from the row's spec and gives it to the owner; Cline builds; the Claude chat reviews
+   Cline brief from the row's spec and starts Cline itself (the goal: Claude hands out work and
+   waits for one "done"; item 4 has the launch route and its open checks), falling back to the
+   owner pasting it only when the launch fails; Cline builds; the Claude chat reviews
    the diff, reruns the done-when itself, fixes small faults and asks for the push. Each round
    records what went wrong between the two in this section. From the row 10 round: Cline's edits
    stay in its window's folder and /tmp, so the window must be open on the worktree the brief
