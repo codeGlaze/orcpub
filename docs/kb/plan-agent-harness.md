@@ -1558,6 +1558,14 @@ The upgrade over Cline alone: Claude architects and reviews, one to three cheap 
      orcpub-agents, the wrapper task (row 10) delivered a patch in /tmp instead of commits.
    - Waiting costs Claude nothing: one background shell wait (file appears, or `capture.log`
      quiet for 5 minutes, with a hard timeout) wakes Claude once.
+   **Launched by Claude, 2026-12-04** (row 11 round, owner's six steps, one try): (1) idle:
+   `capture.log` quiet 8.4 h; (2) `code ~/projects/orcpub-cline-row11` from WSL opened a window on
+   the worktree; (3) brief saved as `cline-brief-row11.md` in the worktree (untracked), link
+   `vscode://saoudrizwan.claude-dev/task?prompt=<url-encoded "Read <path> and follow it">` sent with
+   `code --openExternal`: no Windows prompt, `xdg-open` not needed; (4) `/lg-task` not used;
+   (5) within a minute `capture.log` showed a new `conversationId` (`conv_1796352731151_ey5oisy`)
+   with root `orcpub-cline-row11`, its first tool `read_files`: it landed in the new window;
+   (6) one background wait (quiet 5 min, hard timeout 60 min).
 5. **Shared machine:** at most one `lein` process per worktree; dev servers in parallel worktrees
    need distinct ports (Later).
 6. **Unattended Cline needs asks to become runs or blocks** (owner, 2026-12-03): a stalled ask
