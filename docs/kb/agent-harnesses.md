@@ -104,6 +104,17 @@ Read from Cline 4.1.28's installed code (`dist/plugin-runtime/node_modules/@clin
 the approval and blocking results were run on 4.1.26 the same day. The guard
 (`scripts/cline/orcpub-guard.js`) is built on these; re-read them after a Cline update.
 
+**Read the types, not the bundle.** The extension ships `@cline/*` minified with no `.d.ts` or
+source maps, but the npm release of the same version keeps them, with doc comments: take the
+version from the bundled `package.json`, then
+`curl -sSL https://registry.npmjs.org/@cline/agents/-/agents-<v>.tgz | tar xz` into an empty
+scratch folder (read only; nothing is run) and read `package/dist/*.d.ts` (hook result types are
+in `@cline/shared`). Source: github.com/cline/cline. Checked 2026-12-05 on 0.2.2: the npm
+`index.js` is not byte-identical to the bundled one (170.0k vs 170.3k), so confirm a behaviour in
+the bundle with one grep. `agent-runtime.d.ts` documents `appendContext`: beforeRun fills it
+before the run's first model request; beforeTool and afterTool during tool execution, flushed as
+one user message after the tool results. Grepping the bundle for this took a Cline run 80 minutes.
+
 - **Approval is per command.** `beforeTool` returning `{policy: {autoApprove: true}}` runs that
   call with no dialog; returning nothing shows Cline's Approve dialog, for that call only. Cline
   approves when `policy.autoApprove === true` or the global auto-approve setting covers the tool

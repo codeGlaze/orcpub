@@ -282,7 +282,7 @@ _account-flows · account flows_
 
 _agent-harnesses · agent harnesses_
 
-**topics:** auto-approve, bot, claude, cline, com, command, configuration, copilot, customization, harness, hook, hooks, https, plugins, sdk, skill, skills, task
+**topics:** auto-approve, bot, claude, cline, com, command, configuration, copilot, folder, harness, hook, hooks, https, plugins, sdk, skill, skills, task
 
 - Rules files
 - Skills
@@ -867,7 +867,7 @@ _character-naming · character naming_
 
 _character-rescue-console · character rescue console_
 
-**topics:** backup, bundle, colons, defences, delimiter, depth-aware, empty-keyword-corruption, healer, minified, parties, repair, tool, transit, unpatched, unscoped, urls, user, xhr
+**topics:** backup, bundle, colons, corruption, defences, delimiter, depth-aware, empty-keyword-corruption, healer, parties, repair, tool, transit, unpatched, unscoped, urls, user, xhr
 
 - 1. When a console tool is the right answer
 - 2. Triage: what the user actually reports
