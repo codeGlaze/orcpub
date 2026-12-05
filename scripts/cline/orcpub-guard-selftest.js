@@ -243,6 +243,43 @@ function reminderWiringChecks(t) {
 }
 
 /**
+ * Checks the canary (step 3): writeAlive writes, overwrites by rename (a new inode, so a reader
+ * never sees half a line), makes the folder and leaves no temp file; and the guard's beforeTool
+ * and beforeRun each write a fresh canary, run in a child process under a throwaway HOME.
+ * Returns the number of failures.
+ */
+function aliveChecks() {
+  const os = require("os"); const cp = require("child_process")
+  let fail = 0
+  const check = (name, got, want) => { if (JSON.stringify(got) !== JSON.stringify(want)) { fail++; console.log(`FAIL alive ${name}: want ${JSON.stringify(want)}, got ${JSON.stringify(got)}`) } }
+  const base = fs.mkdtempSync(path.join(os.tmpdir(), "orcpub-guard-alive-"))
+  const read = (f) => { try { return fs.readFileSync(f, "utf8") } catch (e) { return null } }
+  try {
+    const A = require("./orcpub-guard-alive.js")
+    const f = path.join(base, "sub", "alive")
+    try { A.writeAlive(f, "1 a\n") } catch (e) { check("first write throws", e.message, null) }
+    check("writes the text, making the folder", read(f), "1 a\n")
+    const ino = fs.existsSync(f) ? fs.statSync(f).ino : -1
+    try { A.writeAlive(f, "2 b\n") } catch (e) { check("second write throws", e.message, null) }
+    check("overwrites", read(f), "2 b\n")
+    check("replaced by a rename (new inode)", fs.existsSync(f) && fs.statSync(f).ino !== ino, true)
+    check("no temp file left", fs.existsSync(path.dirname(f)) ? fs.readdirSync(path.dirname(f)) : [], ["alive"])
+    const guard = path.join(__dirname, "orcpub-guard.js")
+    for (const hook of ["beforeTool", "beforeRun"]) {
+      const home = path.join(base, "home-" + hook); fs.mkdirSync(home)
+      try {
+        cp.execFileSync(process.execPath, ["-e", `require(${JSON.stringify(guard)}).hooks.${hook}({tool: {name: "read_files"}, input: {}})`],
+          { cwd: base, env: Object.assign({}, process.env, { HOME: home }), stdio: "ignore", timeout: 20000 })
+      } catch (e) { check(hook + " ran", e.message, null) }
+      const line = read(path.join(home, ".cline", "orcpub-guard", "alive")) || ""
+      const m = line.match(/^(\d+) [0-9a-f]{64} commands-auto-approve-(on|off|unknown)\n$/)
+      check(hook + " writes a fresh canary", !!m && Math.abs(Date.now() / 1000 - Number(m[1])) < 60, true)
+    }
+  } catch (e) { check("module loads", e.message, null) } finally { fs.rmSync(base, { recursive: true, force: true }) }
+  return fail
+}
+
+/**
  * Checks the real environment (makeEnv) against a throwaway git repo: the tripwire, the git config
  * check, folder lookups, the current branch and the folder claim. Args: t. Returns the number of
  * failures.
@@ -317,6 +354,9 @@ module.exports = function selfTest(t) {
   const rf0 = reminderChecks() + reminderWiringChecks(t)
   console.log(`reminders: ${REMINDERS.length} cases + wiring and real-checkout checks, failures: ${rf0}`)
   fail += rf0
+  const af = aliveChecks()
+  console.log(`canary: writeAlive and the two hooks, failures: ${af}`)
+  fail += af
   const f = path.join(__dirname, "replay-commands.json")
   if (fs.existsSync(f)) {
     const rows = JSON.parse(fs.readFileSync(f, "utf8"))

@@ -8,19 +8,21 @@ const os = require("os")
 const path = require("path")
 const cp = require("child_process")
 
-let remindersModule
+const parts = new Map()
 /**
- * Loads the step 6 reminders module: beside this file (the repo), else the installed copy in
- * ~/.cline/orcpub-guard/ (not in plugins/, where Cline would load it as a plugin). Returns the
- * module, or null when neither loads: the guard then judges calls without reminders.
+ * Loads one of the guard's part modules (orcpub-guard-reminders.js, orcpub-guard-alive.js): beside
+ * this file (the repo), else the installed copy in ~/.cline/orcpub-guard/ (not in plugins/, where
+ * Cline would load it as a plugin). Args: name (file name). Returns the module, or null when
+ * neither loads: the guard then works without that part.
  */
-function loadReminders() {
-  if (remindersModule !== undefined) return remindersModule
-  remindersModule = null
-  for (const f of [path.join(__dirname, "orcpub-guard-reminders.js"), path.join(os.homedir(), ".cline", "orcpub-guard", "orcpub-guard-reminders.js")]) {
-    try { if (fs.existsSync(f)) { remindersModule = require(f); break } } catch (e) {}
+function loadPart(name) {
+  if (parts.has(name)) return parts.get(name)
+  let m = null
+  for (const f of [path.join(__dirname, name), path.join(os.homedir(), ".cline", "orcpub-guard", name)]) {
+    try { if (fs.existsSync(f)) { m = require(f); break } } catch (e) {}
   }
-  return remindersModule
+  parts.set(name, m)
+  return m
 }
 
 const PROTECTED = ["AGENTS.md", "CLAUDE.md", "BRANCH.md", ".claude/", ".githooks/", "scripts/agent-setup.sh"]
@@ -624,7 +626,11 @@ function inScope(root) {
   try { return /codeglaze\/orcpub(\.git)?$/i.test(cp.execFileSync("git", ["remote", "get-url", "origin"], { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"], timeout: 5000 }).trim()) } catch (e) { return false }
 }
 
-/** Writes the canary: epoch, the plugin's own hash, and whether Cline's command auto-approve is on. */
+/**
+ * Writes the canary ~/.cline/orcpub-guard/alive (step 3): epoch, the plugin's own hash, and whether
+ * Cline's command auto-approve is on. Atomic through orcpub-guard-alive.js; a plain write when that
+ * part is missing. Called on every run and every tool call. Returns nothing; may throw.
+ */
 function canary() {
   const dir = path.join(os.homedir(), ".cline", "orcpub-guard")
   let auto = "unknown"
@@ -634,8 +640,11 @@ function canary() {
     auto = act.executeSafeCommands ? "on" : "off"
   } catch (e) {}
   const hash = require("crypto").createHash("sha256").update(fs.readFileSync(__filename)).digest("hex")
+  const line = `${Math.floor(Date.now() / 1000)} ${hash} commands-auto-approve-${auto}\n`
+  const alive = loadPart("orcpub-guard-alive.js")
+  if (alive) return alive.writeAlive(path.join(dir, "alive"), line)
   fs.mkdirSync(dir, { recursive: true })
-  fs.writeFileSync(path.join(dir, "alive"), `${Math.floor(Date.now() / 1000)} ${hash} commands-auto-approve-${auto}\n`)
+  fs.writeFileSync(path.join(dir, "alive"), line)
 }
 
 let workspaceRoot = null
@@ -702,6 +711,7 @@ function extract(tool, input) {
 function beforeTool(ctx) {
   const tool = (ctx && ((ctx.tool && ctx.tool.name) || (ctx.toolCall && ctx.toolCall.name))) || ""
   const input = inputOf(ctx)
+  try { canary() } catch (e) {}
   try {
     capture(ctx, "beforeTool")
     const { root } = sessionRoot(ctx)
@@ -710,7 +720,7 @@ function beforeTool(ctx) {
     const x = extract(tool, input)
     let leinAsk = false
     /** The step 6 reminder for this call, or null; a failure here never changes the decision. */
-    const remind = () => { try { const m = loadReminders(); return m && m.reminderFor(tool, x, Object.assign({}, env, { leinAsk }), sessionFor(ctx)) } catch (e) { return null } }
+    const remind = () => { try { const m = loadPart("orcpub-guard-reminders.js"); return m && m.reminderFor(tool, x, Object.assign({}, env, { leinAsk }), sessionFor(ctx)) } catch (e) { return null } }
     if (x.commands) {
       if (!x.commands.length) return undefined
       let allRun = true
