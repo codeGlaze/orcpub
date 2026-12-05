@@ -269,3 +269,19 @@ single search keystroke).
 
 - [keyword-trap-name-repair.md](keyword-trap-name-repair.md) — the adjacent case
   where a name derives an *invalid* key and the item is quarantined for repair.
+
+## "Use suggested" and "Rename All" seem to do nothing (checked 2026-12-05)
+
+Reported by the owner from Review / change in the import's conflict modal, with a patch
+(`.claude/261205-rc2.patch` in the main checkout; corrupt at its last line, so `git apply` refuses it).
+On `integration` (`858aa5c61`) both buttons change the decisions: real clicks in
+`fixes_persist_e2e.js`'s one-spell conflict moved the radios each time. What looks broken:
+
+- Use suggested, right after opening Review / change, re-selects what is already selected, since an
+  import opens with the suggestions applied.
+- Rename All changes only radios scrolled into view, and nothing says it happened.
+
+The patch adds a status line (`:bulk-action` in `:conflict-resolution`, cleared by
+`:set-conflict-decision`). Before it lands, its inline white text needs a Garden class with a
+light-theme colour. Open for the owner: the branch (`fix/conflict-bulk-feedback` proposed), and
+whether Rename All failed for him too, and at what width.

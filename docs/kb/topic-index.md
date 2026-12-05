@@ -1686,7 +1686,7 @@ _e2e-logged-in-sessions · e2e logged in sessions_
 
 _e2e-runner · e2e runner_
 
-**topics:** 8890, 8891, batch, bundle, busy, checkout, min, port, probe, probes, production, profile, run, server, servers, suite, suites, worktree
+**topics:** 8890, 8891, batch, bundle, busy, min, port, probe, probes, production, profile, run, runner, server, servers, suite, suites, worktree
 
 - The rule
 - Production is the default
@@ -2634,6 +2634,7 @@ _library-management-and-conflicts · library management and conflicts_
 - Health status — surfacing problems without a screen of red
 - Where the code lives
 - Related
+- "Use suggested" and "Rename All" seem to do nothing (checked 2026-12-05)
 
 ## lifting-mechanics-from-prose.md
 
@@ -3505,7 +3506,7 @@ _plan-npc-statblock-customizer · plan npc statblock customizer_
 
 _plan-pdf-page-sizes · plan pdf page sizes_
 
-**topics:** 2-arity, 36pt, 419, 595, acroform, appearance, artwork, binding, height, inches, ink, letter, primitives, rect, spellbook, translate, widget, width
+**topics:** 2-arity, 36pt, 419, 595, acroform, appearance, artwork, binding, height, inches, ink, letter, primitives, rect, scaling, spellbook, translate, widget
 
 - The problem in one paragraph
 - Order, and why this order
