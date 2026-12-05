@@ -282,6 +282,8 @@ On `integration` (`858aa5c61`) both buttons change the decisions: real clicks in
 - Rename All changes only radios scrolled into view, and nothing says it happened.
 
 The patch adds a status line (`:bulk-action` in `:conflict-resolution`, cleared by
-`:set-conflict-decision`). Before it lands, its inline white text needs a Garden class with a
-light-theme colour. Open for the owner: the branch (`fix/conflict-bulk-feedback` proposed), and
-whether Rename All failed for him too, and at what width.
+`:set-conflict-decision`). Its white text suits both themes: the modal is dark in both
+(`styles/core.clj`, `.conflict-modal-body`). Applied uncommitted in the main checkout for the
+owner to try (2026-12-05); with it, `fixes_persist_e2e.js` plus the patch's click checks passed
+38/38 (`E2E_PORT=8893`, since the owner's site holds :8890). Open for the owner: the branch
+(`fix/conflict-bulk-feedback` proposed); moving the inline style into a Garden class goes with it.
