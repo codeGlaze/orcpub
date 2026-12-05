@@ -480,7 +480,10 @@ hand while building this row).
    every `git` command that writes there (`add`, `commit`, `merge`, `push`, `rebase`, `switch`): that
    folder is another harness's task. Any other folder, the main checkout included, is open to it,
    so Cline alone works anywhere.
-3. **Canary.** `beforeRun` writes `~/.cline/orcpub-guard/alive`: `<epoch> <sha256 of the plugin file>
+3. **Canary.** `beforeRun` and every `beforeTool` write `~/.cline/orcpub-guard/alive` (atomically:
+   a temp file in the same folder, then rename; owner, 2026-12-05, so a long unattended task's own
+   push passes step 9: `beforeRun` fires once per run, not per turn). It proves only that the guard
+   is loaded and judging calls, never grants anything: `<epoch> <sha256 of the plugin file>
    <commands-auto-approve on|off>`, the last read from `autoApprovalSettings` in
    `~/.cline/data/globalState.json`. With it on, nothing asks (fact 12): the guard still blocks, but
    every other command runs; row 12 reports it.

@@ -79,6 +79,21 @@ format plus its optional `answer` object).
    shape was not. Lint alone cannot prove meaning; the audit's tests do. The audit deletes
    listed scratch files and checks no task process is left.
 
+5. **A bounded build task** (owner, 2026-12-05, after the row 11 round in
+   `plan-agent-harness.md`, "Several agents at once", item 7; two reviewers agreed):
+   - Claude writes the failing tests first; Cline makes them pass, so "done" is checkable.
+   - Cline fills a small new file (a stub with one docstringed function), never edits a big one;
+     Claude wires it in.
+   - No research in a build brief: Claude checks the facts first and writes them in (for Cline's
+     API, read the npm package's `.d.ts`: `agent-harnesses.md`, "Cline plugin payloads").
+   - One part per task, one commit per part, so a token run-out or model swap loses nothing.
+   - Every command written out in full and preflighted: no shell variables, here-docs or `sed -i`;
+     edits through the editor tool.
+   - On resume or a model swap: re-read the brief, run `git status` and `git log`, account for any
+     uncommitted change (never discard it), continue from committed work.
+   - One bounded attempt per task; if it fails, Claude finishes it. Log Claude's preparation and
+     audit tokens against the build, to show whether delegating saved anything.
+
 ### More rules that cost a round
 
 - Lint: `lein trampoline with-profile lint run -m clj-kondo.main --lint <files> --fail-level error`
