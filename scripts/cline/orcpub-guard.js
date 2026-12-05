@@ -8,6 +8,21 @@ const os = require("os")
 const path = require("path")
 const cp = require("child_process")
 
+let remindersModule
+/**
+ * Loads the step 6 reminders module: beside this file (the repo), else the installed copy in
+ * ~/.cline/orcpub-guard/ (not in plugins/, where Cline would load it as a plugin). Returns the
+ * module, or null when neither loads: the guard then judges calls without reminders.
+ */
+function loadReminders() {
+  if (remindersModule !== undefined) return remindersModule
+  remindersModule = null
+  for (const f of [path.join(__dirname, "orcpub-guard-reminders.js"), path.join(os.homedir(), ".cline", "orcpub-guard", "orcpub-guard-reminders.js")]) {
+    try { if (fs.existsSync(f)) { remindersModule = require(f); break } } catch (e) {}
+  }
+  return remindersModule
+}
+
 const PROTECTED = ["AGENTS.md", "CLAUDE.md", "BRANCH.md", ".claude/", ".githooks/", "scripts/agent-setup.sh"]
 const PROTECTED_BRANCHES = ["develop", "integration", "main"]
 const GUARD_PATHS = [".cline/plugins", ".cline/orcpub-guard"]
@@ -565,7 +580,43 @@ function makeEnv(root, opts) {
       } catch (e) { return false }
     },
     riskyConfig: (dir) => git(["config", "--list", "--name-only"], dir).split("\n").map((k) => k.trim().toLowerCase()).filter((k) => RISKY_GIT_CONFIG.some((r) => r.test(k))),
+    staged: () => git(["diff", "--cached", "--name-only"]).split("\n").filter(Boolean),
+    pushAudit: () => pushAudit(root),
   }
+}
+
+/**
+ * Runs the KB audit's push check in a folder (step 6's push reminder). Args: root. Returns its
+ * output trimmed ("" when silent), or "kb-audit could not run: <why>" when the script could not be
+ * read or run, so a broken audit is never mistaken for a silent one.
+ */
+function pushAudit(root) {
+  try {
+    return cp.execFileSync("bash", ["-c", "set -o pipefail; git show origin/agents/develop:scripts/kb-audit.sh | bash -s -- --push"],
+      { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], timeout: 20000 }).trim()
+  } catch (e) {
+    if (e.status === 1 && String(e.stdout || "").trim()) return String(e.stdout).trim()
+    return "kb-audit could not run: " + (String(e.stderr || "").trim().split("\n")[0] || e.message)
+  }
+}
+
+/**
+ * Adds a reminder to a guard result without changing its decision: a block stays as it is, with
+ * no reminder; a run keeps its approval; an ask (no result) becomes a result with only the text.
+ * Args: result (beforeTool's result or undefined), text (string or null). Returns the result.
+ */
+function withReminder(result, text) {
+  if (!text || (result && result.skip)) return result
+  return Object.assign({}, result || {}, { appendContext: text })
+}
+
+const sessions = new Map()
+
+/** The reminder state for a hook context's Cline conversation ({seen: Set}), made on first use. Args: ctx. */
+function sessionFor(ctx) {
+  const id = (ctx && ctx.snapshot && ctx.snapshot.conversationId) || "none"
+  if (!sessions.has(id)) sessions.set(id, { seen: new Set() })
+  return sessions.get(id)
 }
 
 /** True when the folder is a checkout whose origin is codeGlaze/orcpub. */
@@ -657,6 +708,9 @@ function beforeTool(ctx) {
     if (!inScope(root)) return undefined
     const env = makeEnv(root)
     const x = extract(tool, input)
+    let leinAsk = false
+    /** The step 6 reminder for this call, or null; a failure here never changes the decision. */
+    const remind = () => { try { const m = loadReminders(); return m && m.reminderFor(tool, x, Object.assign({}, env, { leinAsk }), sessionFor(ctx)) } catch (e) { return null } }
     if (x.commands) {
       if (!x.commands.length) return undefined
       let allRun = true
@@ -664,12 +718,13 @@ function beforeTool(ctx) {
         const r = decide(String(c), env)
         if (r.decision === "block") return { skip: true, reason: `orcpub guard: ${r.reason}` }
         if (r.decision !== "run") allRun = false
+        if (r.reason.startsWith("ask:another lein is running")) leinAsk = true
       }
-      return allRun ? { policy: { autoApprove: true } } : undefined
+      return withReminder(allRun ? { policy: { autoApprove: true } } : undefined, remind())
     }
     if (x.paths.length) { const r = decideEdit(x.paths, env); if (r) return { skip: true, reason: `orcpub guard: ${r.reason}` } }
     if (WRITE_TOOLS.has(tool) && !x.paths.length) return { skip: true, reason: "orcpub guard: could not read which file this write targets; tell the owner" }
-    return undefined
+    return withReminder(undefined, remind())
   } catch (e) {
     const text = JSON.stringify(input) || ""
     if (WRITE_TOOLS.has(tool) || (COMMAND_TOOLS.has(tool) && /\b(git|gh)\b/.test(text))) return { skip: true, reason: `orcpub guard error: ${e.message}; tell the owner` }
@@ -683,7 +738,7 @@ module.exports = {
   /** Optional setup Cline calls with {workspaceInfo}; keeps the workspace folder as a fallback root. */
   setup(api, info) { try { const w = info && info.workspaceInfo; workspaceRoot = (w && (w.rootPath || w.workspacePath || w.cwd)) || null } catch (e) {} },
   hooks: { beforeRun(ctx) { try { canary(); capture(ctx, "beforeRun") } catch (e) {} }, beforeTool },
-  _test: { parse, decide, decideEdit, makeEnv, extract },
+  _test: { parse, decide, decideEdit, makeEnv, extract, withReminder },
 }
 
 if (require.main === module && process.argv.includes("--self-test")) {

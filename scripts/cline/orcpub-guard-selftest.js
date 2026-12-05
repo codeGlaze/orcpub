@@ -154,6 +154,94 @@ const EXTRACTS = [
   ["read_files", { paths: ["AGENTS.md"] }, { commands: null, paths: [] }],
 ]
 
+// Step 6 reminders. Each case: [name, env overrides, calls]; a call is [tool, extracted input, expected text or null],
+// all made in one session, in order.
+const R = require("./orcpub-guard-reminders.js")
+const C = (...cmds) => ({ commands: cmds, paths: [] })
+const E = (...paths) => ({ commands: null, paths })
+const HEAVY = "If this push touches deployment files: the heavy-docker skill."
+const REMINDERS = [
+  ["merge, once", {}, [["run_commands", C("git merge --no-commit --no-ff origin/integration"), "Use the merge-integration skill."],
+    ["run_commands", C("git merge origin/integration"), null]]],
+  ["commit, no test file", {}, [["run_commands", C("git commit -m x"), "Use the before-commit skill."], ["run_commands", C("git commit -m y"), null]]],
+  ["commit with a staged test file", { staged: () => ["src/a.clj", "test/clj/a_test.clj"] },
+    [["run_commands", C("git commit -m x"), "Use the before-commit skill.\nUse the fail-first-test skill."]]],
+  ["fail-first fires on the first commit that stages a test", { staged: (() => { let n = 0; return () => (n++ ? ["test/a_test.clj"] : ["src/a.clj"]) })() },
+    [["run_commands", C("git commit -m x"), "Use the before-commit skill."], ["run_commands", C("git commit -m y"), "Use the fail-first-test skill."]]],
+  ["push with the KB audit's output", { pushAudit: () => "KB REMINDER: this push changes 2 file(s)" },
+    [["run_commands", C("git push -u origin fix/x"), "KB REMINDER: this push changes 2 file(s)\n" + HEAVY], ["run_commands", C("git push"), null]]],
+  ["push, audit silent", {}, [["bash", { commands: ["git -C /repo push origin HEAD:agents/develop"], paths: [] }, HEAVY]]],
+  ["big file", {}, [["editor", E("src/cljs/orcpub/dnd/e5/views.cljs"), "Use the move-big-file-code skill."], ["editor", E("/repo/src/clj/orcpub/routes.clj"), null]]],
+  ["big file, absolute path", {}, [["edit", E("/repo/src/clj/orcpub/styles/core.clj"), "Use the move-big-file-code skill."]]],
+  ["not a big file", {}, [["editor", E("src/cljs/orcpub/dnd/e5/views/kits.cljs"), null], ["editor", E("src/cljs/orcpub/dnd/e5/old_views.cljs"), null]]],
+  ["srd scripts", {}, [["editor", E("scripts/srd/open5e_records.py"), "Use the srd-data skill."]]],
+  ["srd data", {}, [["write", E("resources/public/srd/2014/rules.edn"), "Use the srd-data skill."]]],
+  ["srd cljc", {}, [["editor", E("src/cljc/orcpub/dnd/e5/srd_rules.cljc"), "Use the srd-data skill."]]],
+  ["design command", {}, [["run_commands", C("node scripts/design/shoot.js --theme dark"), "Use the mockup-review skill."], ["editor", E("scripts/design/x.js"), null]]],
+  ["design edit", {}, [["editor", E("scripts/design/x.js"), "Use the mockup-review skill."]]],
+  ["browser runner", {}, [["run_commands", C("./scripts/e2e/run.sh"), "Use the browser-check skill.\nUse the one-at-a-time skill."]]],
+  ["browser probes", {}, [["run_commands", C("node scripts/test/run-browser-probes.js"), "Use the browser-check skill."]]],
+  ["browser test edit", {}, [["editor", E("test/browser/kits.spec.js"), "Use the browser-check skill."]]],
+  ["grep over clojure", {}, [["run_commands", C("grep -rn defn src --include=*.cljc"), "Use `scripts/clj-grep.py`: plain grep counts `#_`-discarded code as live."],
+    ["run_commands", C("rg foo src/a.clj"), null]]],
+  ["rg over clojure", {}, [["run_commands", C("rg -n foo src/x.cljs"), "Use `scripts/clj-grep.py`: plain grep counts `#_`-discarded code as live."]]],
+  ["rg by type", {}, [["run_commands", C("rg -t clojure foo src"), "Use `scripts/clj-grep.py`: plain grep counts `#_`-discarded code as live."]]],
+  ["grep, not clojure", {}, [["run_commands", C("grep -rn foo docs/kb/README.md"), null], ["run_commands", C("git log --oneline -- src/a.clj"), null]]],
+  ["first lein, once", {}, [["run_commands", C("lein test orcpub.env-test"), "Use the one-at-a-time skill."], ["run_commands", C("lein lint"), null]]],
+  ["repl and figwheel", {}, [["run_commands", C("lein fig:build"), "Use the one-at-a-time skill."]]],
+  ["server start", {}, [["run_commands", C("scripts/start.sh"), "Use the one-at-a-time skill."]]],
+  ["clojure REPL", {}, [["run_commands", C("clj -M:repl"), "Use the one-at-a-time skill."]]],
+  ["an ask from a running lein repeats", { leinAsk: true }, [["run_commands", C("lein test"), "Use the one-at-a-time skill."],
+    ["run_commands", C("lein test"), "Use the one-at-a-time skill."], ["run_commands", C("cd /repo && lein lint"), "Use the one-at-a-time skill."]]],
+  ["a chain, in order", {}, [["run_commands", C("git add a.txt && git commit -m x && git push -u origin fix/x"), "Use the before-commit skill.\n" + HEAVY]]],
+  ["two commands in one call", {}, [["run_commands", C("lein test", "git merge origin/integration"), "Use the merge-integration skill.\nUse the one-at-a-time skill."]]],
+  ["timeout and -C", {}, [["run_commands", C("timeout 60 git -C /repo merge origin/integration"), "Use the merge-integration skill."]]],
+  ["quiet calls", {}, [["run_commands", C("git status"), null], ["read_files", { commands: null, paths: [] }, null], ["run_commands", C("echo git merge"), null]]],
+]
+
+/** Runs the REMINDERS table against reminderFor with a fake env (root /repo). Returns the number of failures. */
+function reminderChecks() {
+  let fail = 0
+  for (const [name, opts, calls] of REMINDERS) {
+    const env = Object.assign({ root: "/repo", leinAsk: false, staged: () => [], pushAudit: () => "" }, opts)
+    const session = { seen: new Set() }
+    calls.forEach(([tool, input, want], i) => {
+      const before = JSON.stringify(input)
+      let got; try { got = R.reminderFor(tool, input, env, session) } catch (e) { got = "THREW " + e.message }
+      if (got !== want) { fail++; console.log(`FAIL reminder ${name} #${i + 1}: want ${JSON.stringify(want)}, got ${JSON.stringify(got)}`) }
+      if (JSON.stringify(input) !== before) { fail++; console.log(`FAIL reminder ${name} #${i + 1}: input changed`) }
+    })
+  }
+  return fail
+}
+
+/**
+ * Checks that adding a reminder leaves the guard's decision as it was (t.withReminder), and runs one
+ * push reminder through the real makeEnv in the real checkout ~/projects/orcpub (row 10's lesson: a
+ * test repo cannot show the tool reaches real checkouts). Args: t. Returns the number of failures.
+ */
+function reminderWiringChecks(t) {
+  const os = require("os")
+  let fail = 0
+  const check = (name, got, want) => { if (JSON.stringify(got) !== JSON.stringify(want)) { fail++; console.log(`FAIL ${name}: want ${JSON.stringify(want)}, got ${JSON.stringify(got)}`) } }
+  if (typeof t.withReminder !== "function") { console.log("FAIL withReminder: not exported by the guard"); fail++ } else {
+    check("run keeps its approval", t.withReminder({ policy: { autoApprove: true } }, "x"), { policy: { autoApprove: true }, appendContext: "x" })
+    check("ask stays an ask", t.withReminder(undefined, "x"), { appendContext: "x" })
+    check("block stays a block, no reminder", t.withReminder({ skip: true, reason: "orcpub guard: block:x" }, "x"), { skip: true, reason: "orcpub guard: block:x" })
+    check("no reminder, run", t.withReminder({ policy: { autoApprove: true } }, null), { policy: { autoApprove: true } })
+    check("no reminder, ask", t.withReminder(undefined, null), undefined)
+  }
+  const real = path.join(os.homedir(), "projects", "orcpub")
+  if (!fs.existsSync(path.join(real, ".git"))) { console.log(`SKIP real-checkout push reminder: no checkout at ${real}`); return fail }
+  const env = t.makeEnv(real)
+  const audit = typeof env.pushAudit === "function" ? env.pushAudit() : "no pushAudit in makeEnv"
+  if (typeof audit !== "string" || /^kb-audit could not run|^no pushAudit/.test(audit)) { fail++; console.log(`FAIL real-checkout kb-audit: ${audit}`) }
+  check("real-checkout staged() is a list", Array.isArray(env.staged && env.staged()), true)
+  const got = R.reminderFor("run_commands", { commands: ["git push origin HEAD:fix/x"], paths: [] }, Object.assign({}, env, { leinAsk: false }), { seen: new Set() })
+  check("real-checkout push reminder", got, audit ? audit + "\n" + HEAVY : HEAVY)
+  return fail
+}
+
 /**
  * Checks the real environment (makeEnv) against a throwaway git repo: the tripwire, the git config
  * check, folder lookups, the current branch and the folder claim. Args: t. Returns the number of
@@ -226,6 +314,9 @@ module.exports = function selfTest(t) {
   }
   fail += realEnvChecks(t)
   console.log(`cases: ${CASES.length + EDITS.length} + real-repo checks, failures: ${fail}`)
+  const rf0 = reminderChecks() + reminderWiringChecks(t)
+  console.log(`reminders: ${REMINDERS.length} cases + wiring and real-checkout checks, failures: ${rf0}`)
+  fail += rf0
   const f = path.join(__dirname, "replay-commands.json")
   if (fs.existsSync(f)) {
     const rows = JSON.parse(fs.readFileSync(f, "utf8"))
