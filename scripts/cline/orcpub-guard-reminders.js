@@ -58,10 +58,123 @@ function rel(root, p) {
  * Returns the skill reminders for one tool call, each at most once per Cline session.
  * Args: tool (Cline tool name); input (the guard's extract result: {commands: [strings] | null, paths: [strings]});
  * env ({root, leinAsk, staged() -> [paths], pushAudit() -> string}); session ({seen: Set}, keys recorded here).
- * Returns the new lines in ORDER joined by "\n", or null when none.
+ * Returns the new lines in ORDER joined by "\n", or null when none. Never changes input, never throws.
  */
 function reminderFor(tool, input, env, session) {
-  return null
+  try {
+    return buildReminders(tool, input, env, session)
+  } catch (e) {
+    // A reminder failure must never change or block the call it annotates.
+    return null
+  }
+}
+
+/**
+ * Collects the skill keys this call matches, then emits their lines in ORDER.
+ * A key matched twice in one call gives one line; a key already in session.seen
+ * adds nothing, except oneAtATime, which repeats on every matching call while
+ * a lein run is pending (env.leinAsk). pushAudit and staged are called only
+ * when their line will be emitted, staged at most once per call.
+ * Args: as reminderFor. Returns the lines joined by "\n", or null when none.
+ */
+function buildReminders(tool, input, env, session) {
+  const seen = (session && session.seen) || new Set()
+  const matched = {}
+  let staged
+
+  const commands = input && input.commands
+  if (Array.isArray(commands)) {
+    for (const cmd of commands) {
+      for (const w of parts(cmd)) {
+        const first = w[0] === "timeout" ? w[2] : w[0]
+        if (!matched.merge && gitSub(w) === "merge") matched.merge = true
+        if (!matched.commit && gitSub(w) === "commit") {
+          matched.commit = true
+          if (!staged) staged = (env && env.staged && env.staged()) || []
+        }
+        if (!matched.push && gitSub(w) === "push") matched.push = true
+        if (!matched.design && w.some((x) => x.includes("scripts/design/"))) matched.design = true
+        if (!matched.browser && w.some((x) => x.includes("scripts/e2e/run.sh") || x.includes("scripts/test/run-browser-probes.js"))) matched.browser = true
+        if (!matched.cljGrep && (first === "grep" || first === "rg") && clojureGrepWords(w)) matched.cljGrep = true
+        if (!matched.oneAtATime && oneAtATimeWords(first, w)) matched.oneAtATime = true
+      }
+    }
+  }
+  if (matched.commit && staged && staged.some((p) => String(p).startsWith("test/"))) matched.failFirst = true
+
+  const paths = input && input.paths
+  if (Array.isArray(paths)) {
+    for (const p of paths) {
+      const r = rel(env.root, p)
+      if (!matched.bigFile && BIG_FILES.some((e) => r.endsWith(e))) matched.bigFile = true
+      if (!matched.srd && srdPath(r)) matched.srd = true
+      if (!matched.design && r.startsWith("scripts/design/")) matched.design = true
+      if (!matched.browser && r.startsWith("test/browser/")) matched.browser = true
+    }
+  }
+
+  const lines = []
+  const emit = (key, line) => {
+    if (seen.has(key)) return
+    seen.add(key)
+    lines.push(line)
+  }
+  for (const key of ORDER) {
+    if (!matched[key]) continue
+    if (key === "push") {
+      if (seen.has(key)) continue
+      const audit = env && typeof env.pushAudit === "function" ? env.pushAudit() : ""
+      seen.add(key)
+      lines.push(audit ? audit + "\n" + TEXT.push : TEXT.push)
+    } else if (key === "failFirst") {
+      emit(key, TEXT.failFirst)
+    } else if (key === "oneAtATime") {
+      if (env && env.leinAsk) {
+        seen.add(key)
+        lines.push(TEXT.oneAtATime)
+      } else {
+        emit(key, TEXT.oneAtATime)
+      }
+    } else {
+      emit(key, TEXT[key])
+    }
+  }
+  return lines.length ? lines.join("\n") : null
+}
+
+/**
+ * True when a grep or rg word list targets Clojure code: a word contains .clj,
+ * a word is --type=clojure, or clojure comes right after -t or --type.
+ * Args: words (string[]). Returns a boolean.
+ */
+function clojureGrepWords(words) {
+  if (words.some((w) => w.includes(".clj"))) return true
+  if (words.some((w) => w === "--type=clojure")) return true
+  for (let i = 0; i < words.length - 1; i++) {
+    if ((words[i] === "-t" || words[i] === "--type") && words[i + 1] === "clojure") return true
+  }
+  return false
+}
+
+/**
+ * True when a command needs the one-at-a-time guard: it starts with lein, clj or
+ * clojure, or a word ends with scripts/start.sh or scripts/e2e/run.sh, or a word
+ * is ./menu. Args: first word, all words. Returns a boolean.
+ */
+function oneAtATimeWords(first, words) {
+  if (first === "lein" || first === "clj" || first === "clojure") return true
+  if (words.some((w) => w.endsWith("scripts/start.sh") || w.endsWith("scripts/e2e/run.sh"))) return true
+  if (words.some((w) => w === "./menu")) return true
+  return false
+}
+
+/**
+ * True when a path (relative to the session root) is SRD data or a script that
+ * handles it: under scripts/srd/, resources/public/srd/ or resources/srd/, or
+ * named srd_*.clj / *.cljs / *.cljc. Args: r (string). Returns a boolean.
+ */
+function srdPath(r) {
+  return r.startsWith("scripts/srd/") || r.startsWith("resources/public/srd/") || r.startsWith("resources/srd/") || /^srd_.*\.clj[cs]?$/.test(path.basename(r))
 }
 
 module.exports = { reminderFor, parts, gitSub, rel, TEXT, ORDER, BIG_FILES }
