@@ -36,6 +36,25 @@ function loadPlaywright() {
   throw new Error("Playwright not found here or in any worktree of this repo; run npm ci in a code worktree")
 }
 
+/**
+ * Reads the chat from the page's "conversation-state" signal (seen 2026-12-06 on a /s/t_ link, with
+ * no #octane-conversation-transcript): typed pairs ["content",["string","..."]] each followed by
+ * ["role",["string","..."]]; the state appears twice, so repeats are dropped. Args: html (the page's
+ * HTML). Returns [{role, text}], empty when the signal is absent.
+ */
+function stateMessages(html) {
+  const i = html.indexOf('"key":"conversation-state"')
+  if (i < 0) return []
+  const out = []; let text = null
+  for (const m of html.slice(i).matchAll(/\["(content|role)",\["string",("(?:[^"\\]|\\.)*")\]\]/g)) {
+    const v = JSON.parse(m[2])
+    if (m[1] === "content") { text = v; continue }
+    if (text !== null && !out.some((o) => o.text === text)) out.push({ role: v, text: text.trim() })
+    text = null
+  }
+  return out.filter((o) => o.text)
+}
+
 /** Opens `url` and returns its conversation text (role sections, or the body text as a fallback). */
 async function fetchText(chromium, url) {
   const browser = await chromium.launch()
@@ -52,6 +71,7 @@ async function fetchText(chromium, url) {
     const s = (r) => r.source || {}
     const msgs = rows.map((r) => ({ role: (r.frame || {}).role || "message", text: (s(r).markdown || (s(r).dil || {}).fallbackMarkdown || "").trim() }))
       .filter((m) => m.text)
+    if (!msgs.length) msgs.push(...stateMessages(await page.content()))
     if (!msgs.length)
       msgs.push(...await page.$$eval("[data-message-author-role]", (els) =>
         els.map((e) => ({ role: e.getAttribute("data-message-author-role"), text: e.innerText.trim() }))))

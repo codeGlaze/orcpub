@@ -60,8 +60,10 @@ it into the other model. Open the reply with the audience line.
   `node scripts/fetch-share.js <url> <scratch-dir>/review.md` (agents/develop; Playwright is
   borrowed from any worktree that has it, nothing to install), then read the file. It runs from
   this PC in about 4 seconds. The chat is not visible page text: it is JSON in
-  `#octane-conversation-transcript` (the reply in `source.dil.fallbackMarkdown`), so reading the
-  page's text gets only the frame, and WebFetch gets a stub. A page under 1000 characters is refused,
+  `#octane-conversation-transcript` (the reply in `source.dil.fallbackMarkdown`), or, on a
+  `/s/t_` link seen 2026-12-06, typed `["content",["string",…]]` pairs in the page's
+  `conversation-state` signal; the script reads both. Reading the page's text gets only the frame,
+  and WebFetch gets a stub. A first run that day hung past 120 s with no output; the rerun took 6 s. A page under 1000 characters is refused,
   not saved. When ChatGPT changes the page, fix the script, not the workflow.
 - **Before calling a site blocked,** grep `page.content()` for a phrase you expect. A frame-only
   text read looked like bot blocking, but the chat was in the HTML all along (the owner had to push
