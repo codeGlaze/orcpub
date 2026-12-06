@@ -249,10 +249,12 @@
      "Import with default fixes"]]])
 
 (defn- conflict-resolution-advanced
-  "The full per-conflict panel — every option exposed for power users and mods.
-   Reached via 'Review / change' from the summary, or opened directly for library/
-   export resolutions."
-  [import-name conflicts decisions library? simple-available?]
+  "The full per-conflict panel for `conflicts` and their `decisions` in import `import-name`;
+   `library?` labels it as a library check, `simple-available?` offers Back to summary, and
+   `bulk-action` (:suggested, :rename-all or nil) picks the status line saying what the last bulk
+   button selected. Reached via 'Review / change', or opened directly for library resolutions.
+   Returns hiccup."
+  [import-name conflicts decisions library? simple-available? bulk-action]
   (let [all-decided? (every? #(contains? decisions (:id %)) conflicts)]
     [:div.conflict-modal
      [:div.conflict-modal-header
@@ -266,7 +268,7 @@
        ;; problem. The library flow really does start empty.
        (if all-decided?
          (str (count conflicts) " conflict" (when (not= 1 (count conflicts)) "s")
-              " — each already has a default fix applied. Change any you disagree with.")
+              " — all choices are set. You can change them before applying.")
          (str (count conflicts) " conflict(s) need resolution"
               (if library? "." " before import can continue.")))]]
 
@@ -274,6 +276,16 @@
       (for [conflict conflicts]
         ^{:key (:id conflict)}
         [conflict-resolution-item conflict (get decisions (:id conflict))])]
+
+     [:div {:role "status"
+            :style (when bulk-action
+                     {:padding "8px 20px"
+                      :flex-shrink 0
+                      :color "rgba(255,255,255,0.85)"})}
+      (case bulk-action
+        :suggested "Suggested choices selected. Apply to confirm."
+        :rename-all "Rename selected for every conflict. Apply to confirm."
+        nil)]
 
      [:div.conflict-modal-footer
       ;; Back to the plain summary — only when we came from it (a real import).
@@ -303,14 +315,14 @@
 
 (defn conflict-resolution-modal []
   (let [resolution @(subscribe [:conflict-resolution])
-        {:keys [active? import-name conflicts decisions mode view]} resolution
+        {:keys [active? import-name conflicts decisions mode view bulk-action]} resolution
         library? (= mode :library)   ; resolving already-loaded content, not an import
         import?  (= mode :import)]
     (when active?
       [:div.conflict-backdrop
        (if (= :simple view)
          [conflict-resolution-simple import-name conflicts decisions]
-         [conflict-resolution-advanced import-name conflicts decisions library? import?])])))
+         [conflict-resolution-advanced import-name conflicts decisions library? import? bulk-action])])))
 
 ;; ============================================================================
 ;; Export Warning Modal — inline editing for missing required fields

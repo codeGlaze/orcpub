@@ -7794,7 +7794,10 @@
  :set-conflict-decision
  (fn [db [_ conflict-id decision]]
    ;; decision is {:action :rename-import | :skip | :keep-both, :new-key :foo, :source "..."}
-   (assoc-in db [:conflict-resolution :decisions conflict-id] decision)))
+   (update db :conflict-resolution
+           #(-> %
+                (assoc-in [:decisions conflict-id] decision)
+                (dissoc :bulk-action)))))
 
 (reg-event-db
  :use-suggested-conflict-decisions
@@ -7803,8 +7806,9 @@
    ;; modal opens on for an import. A way out of an edit you regret, and the only
    ;; bulk action in the library flow that does not make a harmless duplicate worse.
    (let [conflicts (get-in db [:conflict-resolution :conflicts])]
-     (assoc-in db [:conflict-resolution :decisions]
-               (into {} (map (juxt :id opinionated-default-decision) conflicts))))))
+     (update db :conflict-resolution assoc
+             :decisions (into {} (map (juxt :id opinionated-default-decision) conflicts))
+             :bulk-action :suggested))))
 
 (reg-event-db
  :rename-all-conflicts
@@ -7828,7 +7832,9 @@
                                        :new-key suggested-new-key
                                        :new-name suggested-new-name})])
                               conflicts))]
-     (assoc-in db [:conflict-resolution :decisions] decisions))))
+     (update db :conflict-resolution assoc
+             :decisions decisions
+             :bulk-action :rename-all))))
 
 (reg-event-db
  :cancel-conflict-resolution
