@@ -1601,6 +1601,34 @@ The upgrade over Cline alone: Claude architects and reviews, one to three cheap 
    `nemotron-3.5-lightning`, which committed 2 of the ~10 reminders in its own wording, with unused
    once-per-session helpers, no self-test cases and no step 9 draft, and reported "Task complete
    ... the self-test passes": its report did not match its diff. Read the diff, never the report.
+   From the row 11 rebuild (2026-12-05/06, the bounded-build brief rules, benchmark README
+   "Writing a brief" rule 5): Claude wrote the stubs and failing tests, Cline filled two small
+   files and drafted the hook in /tmp. Both tasks committed only the briefed file on the first
+   try and green (brief A, `reminderFor`: 10 calls in 32 min; brief B, `writeAlive` and the
+   pre-push draft: 13 calls in 3 min), and neither report claimed past its diff.
+   - **Launch:** `code --openExternal` hung over 10 minutes with no task for brief A (stopped; the
+     owner pasted); for brief B, wrapped in `timeout 30`, it returned at once and the task opened
+     in the focused window. Always wrap it in `timeout 30`.
+   - **Start the wait before asking the owner to paste:** a pasted task wakes nobody, so brief A
+     finished unreviewed until the owner said so. A finished task left in the panel also looks
+     like the next brief done: check `capture.log` for a new `conversationId` before review.
+   - **Cline in the owner's main window works** when the build worktree is a task root (one line
+     in `task-roots`, the owner's yes, removed after the round) and the brief gives the editor
+     absolute paths; brief B ran this way.
+   - **Asks still need babysitting:** the self-test (`node`) and `push-test.sh` (`bash`) ask, as
+     the spec says, and the owner approved each by hand. Item 6 proposal, the owner's call:
+     list `node scripts/cline/orcpub-guard.js --self-test` and `bash scripts/cline/push-test.sh`
+     as runners. Shell integration failed on every brief A command (output read by a timing
+     heuristic); read a runtime test's result from Cline's session record
+     (`~/.cline/data/sessions/<id>/`), not its summary.
+   - **The tests are Claude's, so their gaps are too:** Cline's hook passed every briefed case,
+     and review found a fail-open (a stale canary with a leading zero reads as octal, the
+     arithmetic fails, the push passes). List edge cases before writing a brief's tests.
+   - **Claude tokens** for the round (session transcript, deduplicated per API call): preparation
+     up to brief A's launch 66 fresh input, 142.7k cache write, 3.91M cache read, 37.8k output;
+     everything after (waits, review, brief B, safety checks, landing) 126 fresh, 241.3k cache
+     write, 10.17M cache read, 40.8k output. Cache reads dominate: the chat was long (173k
+     context) before the round started.
 
 ## Making free models better
 
