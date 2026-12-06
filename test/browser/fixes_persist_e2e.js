@@ -194,8 +194,28 @@ const letterFirst = k => /^[a-z]/.test(k);
     await dispatch(s, '[:orcpub.dnd.e5/import-plugin "Pack B"]', `{"Pack B" {:orcpub.dnd.e5/spells ${bolt('Pack B')}}}`);
     await settle(s);
     check('conflict: the import stops to ask', (await dbAt(s, '[:conflict-resolution :active?]')) === 'true');
-    await dispatch(s, '[:rename-all-conflicts]');
-    await dispatch(s, '[:apply-conflict-resolutions]');
+    // Through the real buttons: each bulk action changes the choices and says so.
+    await s.page.getByRole('button', { name: 'Review / change' }).click();
+    const modal = s.page.locator('.conflict-modal');
+    const selected = modal.locator('.conflict-radio.selected');
+    const status = modal.getByRole('status');
+    const useSuggested = modal.getByRole('button', { name: 'Use suggested' });
+    const renameAll = modal.getByRole('button', { name: 'Rename All' });
+    const says = async text => status.filter({ hasText: text }).waitFor({ timeout: 5000 }).then(() => true, () => false);
+
+    await useSuggested.click();
+    check('conflict: Use suggested says what it selected', await says('Suggested choices selected.'));
+    check('conflict: suggestions keep the imported spell disabled',
+          (await selected.innerText()).includes('leave it disabled in My Content'));
+    await renameAll.click();
+    check('conflict: Rename All says what it selected', await says('Rename selected for every conflict.'));
+    check('conflict: Rename All selects the imported copy for renaming',
+          (await selected.innerText()).includes('Rename imported copy to:'));
+    await useSuggested.click(); await says('Suggested choices selected.');
+    check('conflict: Use suggested restores the default choice after Rename All',
+          (await selected.innerText()).includes('leave it disabled in My Content'));
+    await renameAll.click();
+    await modal.getByRole('button', { name: 'Apply & Import' }).click();
     await settle(s);
     const renamed = keysOf((await storedAt(s, 'plugins', '["Pack B" :orcpub.dnd.e5/spells]')) || '').filter(k => k !== 'bolt');
     check('conflict: the renamed copy is saved', renamed.length === 1 && letterFirst(renamed[0]), renamed.join(','));
