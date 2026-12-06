@@ -1189,7 +1189,7 @@ _content-extensibility · content extensibility_
 
 _content-naming-style · content naming style_
 
-**topics:** 2026-10-09, blowgun, capitalise, crossbow, gear, hammer, healing, light, lord, mistletoe, needle, nouns, open5e, open5e-upstream-notes, potion, re-capitalised, title, word
+**topics:** 2026-10-09, blowgun, capitalise, crossbow, gear, hammer, healing, light, lord, mistletoe, needle, nouns, open5e, open5e-upstream-notes, potion, re-capitalised, sprig, title
 
 - The rule
 - Where it stands (measured 2026-10-09)
@@ -2621,7 +2621,7 @@ _lein-uberjar-hang · lein uberjar hang_
 
 _library-management-and-conflicts · library management and conflicts_
 
-**topics:** already-loaded, conflict, conflicts, content, disable, dismissal, enabled, global, import, item, library, modal, nondeterministic, off, same-key, source, twin, winner
+**topics:** already-loaded, conflict, conflicts, content, disable, dismissal, enabled, import, item, library, modal, nondeterministic, off, radios, same-key, source, twin, winner
 
 - Data model
 - Why a duplicate key is a problem
