@@ -6,6 +6,26 @@
 #   scripts/fold-branch-changelog.sh "<release>"    (then commit, then push)
 #
 # Armed for every worktree by scripts/agent-setup.sh on agents/develop (docs/kb/agent-hooks.md).
+# Cline hard stop (docs/kb/plan-agent-harness.md, "Rows 3 and 11", step 9): a push from Cline's
+# terminal needs the guard's canary, written on every tool call, to be under 10 minutes old.
+if [ -n "${CLINE_ACTIVE+x}" ]; then
+  alive="$HOME/.cline/orcpub-guard/alive"
+  if [ -f "$alive" ]; then
+    read -r epoch _ < "$alive"
+  else
+    epoch=
+  fi
+  now="$(date +%s)"
+  case "$epoch" in
+    ''|*[!0-9]*)
+      echo "  pre-push blocked: Cline's guard is not running; tell the owner" >&2
+      exit 1 ;;
+  esac
+  if [ "$((now - 10#$epoch))" -gt 600 ]; then
+    echo "  pre-push blocked: Cline's guard is not running; tell the owner" >&2
+    exit 1
+  fi
+fi
 
 status=0
 zero="0000000000000000000000000000000000000000"
