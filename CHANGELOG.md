@@ -150,6 +150,13 @@ Homebrew is repaired instead of lost, a character that used to blank the page no
 - **Characters:** a monk with a low Strength no longer attacks at +0 with a weapon Martial Arts does not cover; the attack uses the real modifier. (#713)
 - **Characters:** the loading spinner no longer stays up after a failed Random character; moving to another page always clears it.
 - **Characters:** Bards regain Bardic Inspiration on a short rest from level 5 (Font of Inspiration). (#310)
+- **Characters:** a character draft this browser can no longer read, in the old slot or a character's own draft, is kept aside instead of deleted, and Data View's draft page offers it for download.
+- **Characters:** two saves of the same character at once no longer store a choice twice, and a Data View save no longer overwrites changes made elsewhere since it opened; it offers a reload.
+- **Characters:** saving a character whose stored copy was damaged no longer moves it to a new address: it stays in its folders and parties, its share link keeps working, and other open tabs can still save it.
+- **Characters:** HP restored by a long rest, a cleared XP box and an unticked spell slot now stay that way after a reload, instead of the old value coming back (#295).
+- **Characters:** an HP box left blank puts back the character's HP instead of saving as full HP; 0 has to be typed.
+- **Characters:** a copy of the app from before save versions can no longer overwrite a newer save of the same character.
+- **Characters:** typing or pasting text that is not a web address into a picture or faction image link no longer sends a request to the server with every keystroke, which could get a player blocked; the picture shows once the address is a real http or https link. (#737)
 - **Builder:** a pasted portrait picture fills its frame instead of being squashed.
 - **Builder:** the class drop-down no longer disappears when the character's class isn't applied (for example, its homebrew source is turned off or couldn't load); the row stays and says why.
 - **Character sheet:** magic armor is listed with the other magic items.
@@ -188,6 +195,7 @@ Homebrew is repaired instead of lost, a character that used to blank the page no
 - **Homebrew:** a library section stored as `true`, a shared monster with a broken name, size or type, a feat whose ability score increases were stored as a list, and a grant of a skill that does not exist no longer break the app, the monster list, the feat builder or the character builder.
 - **Homebrew:** a homebrew source no longer shows as "couldn't load" with a blank count and "No entries to repair" after all its entries have loaded again.
 - **Homebrew:** retrying a restore after one that could not be saved no longer adds the restored entry to the library twice.
+- **Homebrew:** in an import's conflict review, Use suggested and Rename All now say what they selected, instead of seeming to do nothing.
 - **Sharing:** link previews of shared characters work on Discord, Mastodon, Slack, Telegram and X, with the character's title and image; `robots.txt` blocked the crawlers and every preview was empty. (#727)
 - **Reference:** spells and monsters that share a name (common across homebrew packs) each show as their own row; clearing a search no longer leaves duplicate rows, and opening one no longer opens the others.
 - **Reference:** the Spells, Monsters and Items lists come back at once when a search is cleared, even with large homebrew libraries.
@@ -219,13 +227,6 @@ Homebrew is repaired instead of lost, a character that used to blank the page no
 - **Server:** `./run --check` run without a terminal (CI, cron) only reports; it no longer starts setup or `--upgrade` by default. (#724)
 - **Server:** the Windows start scripts find their ports. (#701)
 - **Server:** uptime monitors and link previews that check a page with a HEAD request get its headers instead of "not found".
-- **Characters:** a character draft this browser can no longer read, in the old slot or a character's own draft, is kept aside instead of deleted, and Data View's draft page offers it for download.
-- **Characters:** two saves of the same character at once no longer store a choice twice, and a Data View save no longer overwrites changes made elsewhere since it opened; it offers a reload.
-- **Characters:** saving a character whose stored copy was damaged no longer moves it to a new address: it stays in its folders and parties, its share link keeps working, and other open tabs can still save it.
-- **Characters:** HP restored by a long rest, a cleared XP box and an unticked spell slot now stay that way after a reload, instead of the old value coming back (#295).
-- **Characters:** an HP box left blank puts back the character's HP instead of saving as full HP; 0 has to be typed.
-- **Characters:** a copy of the app from before save versions can no longer overwrite a newer save of the same character.
-- **Characters:** typing or pasting text that is not a web address into a picture or faction image link no longer sends a request to the server with every keystroke, which could get a player blocked; the picture shows once the address is a real http or https link. (#737)
 
 ### Security
 - **Accounts:** sign-up no longer says when an email is already in use; it answers as for a new address and emails the account's owner instead. (#725)
