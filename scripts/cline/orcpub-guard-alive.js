@@ -12,6 +12,16 @@ const path = require("path")
  * (string). Returns nothing; throws on failure (the guard catches it).
  */
 function writeAlive(file, text) {
+  const dir = path.dirname(file)
+  fs.mkdirSync(dir, { recursive: true })
+  const temp = path.join(dir, ".alive." + process.pid + "." + Date.now() + ".tmp")
+  try {
+    fs.writeFileSync(temp, text)
+    fs.renameSync(temp, file)
+  } catch (e) {
+    try { fs.unlinkSync(temp) } catch (_) {}
+    throw e
+  }
 }
 
 module.exports = { writeAlive }
