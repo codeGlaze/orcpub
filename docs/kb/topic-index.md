@@ -171,7 +171,7 @@ _SESSION-SUMMARY · SESSION SUMMARY_
 
 _UPGRADE_DEPENDENCIES · UPGRADE_DEPENDENCIES_
 
-**topics:** allows, clojurescript, closure, csp, dev, development, ecosystem, figwheel-main, java, loader, nonce, nonce-based, nonces, pedestal, protection, scripts, support, xss
+**topics:** allows, clojurescript, closure, csp, dev, development, doesn, ecosystem, figwheel-main, loader, nonce, nonce-based, nonces, pedestal, protection, scripts, support, xss
 
 - Java 9+/21 & Servlet API
 - Datomic Pro
@@ -185,7 +185,7 @@ _UPGRADE_DEPENDENCIES · UPGRADE_DEPENDENCIES_
 
 _UPGRADE_PLAN · UPGRADE_PLAN_
 
-**topics:** -------------, 5697, cljsjs, clojure, datomic, figwheel-main, guava, jdk, jetty, lein-figwheel, npm, org, pedestal, pro, react, reagent, shadow-cljs, upgrade
+**topics:** -------------, 5697, cljsjs, clojure, datomic, figwheel-main, guava, jackson, jdk, jetty, lein-figwheel, org, pedestal, pro, react, reagent, shadow-cljs, upgrade
 
 - Overview
 - 🚨 Major Changes (January 2026)
@@ -317,7 +317,7 @@ _agent-hooks · agent hooks_
 
 _already-held-grants · already held grants_
 
-**topics:** builder-disposition-audit, choose, content-extensibility-framework, duplicate, expertise, grant, implements, option-prereq, pool, pool-grant-map, proficiencies, proficiency, race, replacement, skill, srd, tools, wasted
+**topics:** builder-disposition-audit, choose, content-extensibility-framework, duplicate, expertise, fixture, grant, implements, option-prereq, pool, pool-grant-map, proficiencies, proficiency, race, replacement, skill, srd, wasted
 
 - The rule being modelled
 - The four paths
@@ -498,7 +498,7 @@ _benchmark/tasks/T2-env-trim-fix/brief · benchmark/tasks/T2 env trim fix/brief_
 
 _benchmark/tasks/T3-review-flag/brief · benchmark/tasks/T3 review flag/brief_
 
-**topics:** acceptance, answer, apply, change, citing, claim, criteria, diff, fields, gets, hunk, hunks, object, problem, report, rests, review, verdict
+**topics:** acceptance, answer, apply, change, citing, claim, criteria, diff, fields, hunk, hunks, object, order, problem, report, rests, review, verdict
 
 
 
@@ -687,7 +687,7 @@ _builder-and-sheet-copies · builder and sheet copies_
 
 _builder-conversion-gallery · builder conversion gallery_
 
-**topics:** ---, add-bar, assets, bespoke, builder-comparison, chip, chips, controls, conversion, form, gallery, height, jpg, metric, mockup, row, rows, toggle
+**topics:** ---, add-bar, assets, bespoke, builder-comparison, chip, chips, controls, conversion, field, form, gallery, height, jpg, mockup, row, rows, toggle
 
 - Pair 1 — Language builder (tier 1): 21 lines → 1
 - The code
@@ -757,7 +757,7 @@ _builder-disposition-audit · builder disposition audit_
 
 _builder-form-schemas · builder form schemas_
 
-**topics:** ---, 2026-06-15, bespoke, builders, compiler, creatures, feat, form, fragment, framework, june, node, schema, tier, titled, traits, type, widgets
+**topics:** ---, bespoke, builders, compiler, creatures, feat, field, form, fragment, framework, june, node, schema, tier, titled, traits, type, widgets
 
 - 0. Three tiers of content type
 - 1–2a. The model and the field node
@@ -907,7 +907,7 @@ _character-rescue · character rescue_
 
 _character-validation · character validation_
 
-**topics:** built-character-representation, charter, computed, entity-val-aware, falsifiable, guard, installment, intent, malformed, modern, modernization, own-branch, realized, representation, retired, spec, test-suite-state, validation
+**topics:** built-character-representation, character, charter, computed, entity-val-aware, falsifiable, guard, intent, malformed, modern, modernization, own-branch, realized, representation, retired, spec, test-suite-state, validation
 
 - The intent worth keeping (do not lose this)
 - History (verified)
@@ -1413,7 +1413,7 @@ _demo-content-tier · demo content tier_
 
 _dependency-alerts · dependency alerts_
 
-**topics:** 2026-11-18, 2026-11-20, alert, alerts, critical, dependabot, high, jars, jetty, jline, jsoup, low, netty, rebel-readline, repl, rewrite-clj, scan, smuggling
+**topics:** 2026-11-18, 2026-11-20, alert, alerts, critical, dependabot, high, jars, jetty, jline, jsoup, libraries, low, netty, rebel-readline, repl, rewrite-clj, scan
 
 - Where the alerts come from
 - Triage, 2026-11-18
@@ -1550,7 +1550,7 @@ _docker-swarm-compat · docker swarm compat_
 
 _docker-testing-guide · docker testing guide_
 
-**topics:** admin, backup, codespaces, compose, daemon, docker, env, healthy, output, password, pipe, piped, prompt, script, secrets, smoke, swarm, wipe
+**topics:** admin, backup, codespaces, compose, daemon, deploy, docker, env, output, password, pipe, piped, prompt, script, secrets, smoke, swarm, wipe
 
 - Automated Tests (No Docker Daemon)
 - Fixtures (test/docker/fixtures/)
@@ -1716,7 +1716,7 @@ _edition-drift · edition drift_
 
 _email-preferences-implementation · email preferences implementation_
 
-**topics:** 4-arg, can-spam, datomic, echoing, email, emails, endpoint, jwt, jwt-signed, marketing, preferences, re-read, response, token, transact, transaction, transactional, unsubscribe
+**topics:** 4-arg, can-spam, datomic, echoing, email, emails, endpoint, function, jwt, marketing, preferences, re-read, response, token, transact, transaction, transactional, unsubscribe
 
 - Architecture
 - Datomic Schema
@@ -1838,7 +1838,7 @@ _equipment-parity · equipment parity_
 
 _error-email-improvements · error email improvements_
 
-**topics:** crash, datomic, email, emails, error, example, exception, feb, fingerprint, frames, java, log, pedestal, pprint, request, scrubbed, throttle, trace
+**topics:** crash, datomic, email, emails, error, example, exception, feb, fingerprint, frames, java, pedestal, pprint, request, scrubbed, stack, throttle, trace
 
 - How error emails work today
 - Known problems (from codebase review, before example analysis)
@@ -2042,7 +2042,7 @@ _filtered-list-staleness · filtered list staleness_
 
 _folder-hardening · folder hardening_
 
-**topics:** clause, client, error, evolution, folders, handler, hardening, http, optimistic, pre-mutation, problem, re-fetch, re-fetches, rollback, server, solution, tempid, tempids
+**topics:** clause, client, error, evolution, folders, handler, hardening, http, optimistic, pattern, pre-mutation, problem, re-fetch, re-fetches, rollback, server, solution, tempid
 
 - Context
 - Pattern: On-Failure Rollback via Server Re-Fetch
@@ -2253,7 +2253,7 @@ _handoff-weapons-table · handoff weapons table_
 
 _heartbeat · heartbeat_
 
-**topics:** beat, beats, clock, database, expires, hour, job, jobs, jumped, monitor, outage, outages, pruning, running, server, three-day, tick, unrecorded
+**topics:** beat, beats, clock, database, expires, hour, job, jobs, jumped, monitor, outage, pruning, running, server, three-day, tick, time, unrecorded
 
 - What it records
 - Using it
@@ -2558,7 +2558,7 @@ _key-collision-behavior · key collision behavior_
 
 _keyword-trap-name-repair · keyword trap name repair_
 
-**topics:** -asdml, 2020, auto-coerce, auto-heal, digits, intent, invalid, junk, leading, least-destructive, mangled, quarantined, repair, restore, suggestion, translator, unnamed, wind
+**topics:** -asdml, 2020, auto-coerce, auto-heal, intent, invalid, junk, leading, least-destructive, mangled, number, quarantined, repair, restore, suggestion, translator, unnamed, wind
 
 - Principle (why this exists)
 - The repair chain (least-destructive first)
@@ -2569,7 +2569,7 @@ _keyword-trap-name-repair · keyword trap name repair_
 
 _language-selection-fix · language selection fix_
 
-**topics:** aquan, corrections, enemy, exotic, fallback, favored, fey, language, language-map, languages, non-nil, option, plugin, plugin-defined, primordial, ranger, shim, typo
+**topics:** aquan, characters, corrections, enemy, exotic, fallback, favored, fey, language, language-map, languages, non-nil, option, plugin, plugin-defined, primordial, shim, typo
 
 - Overview
 - The Corruption Chain (Before Fix)
@@ -3574,7 +3574,7 @@ _portrait-and-image-picture · portrait and image picture_
 
 _proposal-indexeddb-storage · proposal indexeddb storage_
 
-**topics:** asynchronous, capacity, chunking, cross-tab, drawbacks, goal, indexeddb, library, localstorage, long-term, on-demand, per-key, perf-homebrew-builder-loop, plan-chunked-library-storage, quota, risks, safari, storage
+**topics:** asynchronous, capacity, chunking, cross-tab, drawbacks, goal, indexeddb, library, localstorage, long-term, on-demand, per-key, perf-homebrew-builder-loop, plan-chunked-library-storage, quota, recorded, safari, storage
 
 - The idea
 - Why it is worth looking at
@@ -3677,7 +3677,7 @@ _registry-before-after · registry before after_
 
 _release-deploy-traps · release deploy traps_
 
-**topics:** 2026-11-27, art, bash, changelog, coderabbit, dmv, flaky, fold, folder, gitea, graphql, insert, orcpub, push, rate, release, reply, review
+**topics:** 2026-11-27, art, bash, changelog, coderabbit, dmv, fold, folder, gitea, graphql, insert, orcpub, push, rate, release, reply, review, wait
 
 - DMV merges and release mechanics
 - Open and unchecked
@@ -4060,7 +4060,7 @@ _spell-slot-progression · spell slot progression_
 
 _spellbook-print · spellbook print_
 
-**topics:** cards, chapter, column, columns, crest, emblems, figures, head, heading, level, opentype, packed, pact, prep, re-split, spell, spellbook, taller
+**topics:** cards, chapter, column, columns, crest, figures, head, heading, level, opentype, packed, pact, prep, re-split, slots, spell, spellbook, taller
 
 - What it prints
 - Why the layout works the way it does
@@ -4369,7 +4369,7 @@ _testing-infrastructure · testing infrastructure_
 
 _tracked-issues · tracked issues_
 
-**topics:** 128, 2026-09-05, canvas, ceiling, combobox, datomic, desktop, layout, native, phone, pinterest, postgres, pro, severity, sniff, transactor, viewport, width
+**topics:** 128, 2026-09-05, 767px, canvas, ceiling, combobox, desktop, layout, native, phone, pinterest, postgres, pro, severity, sniff, transactor, viewport, width
 
 - Datomic transactor crashes — investigate Postgres migration
 - Summary
@@ -4604,6 +4604,15 @@ _weapons-table-spec · weapons table spec_
 - Wanted, not yet scoped
 - Rejected: do not bring back
 - How mockups are made
+
+## worktree-tools.md
+
+_worktree-tools · worktree tools_
+
+**topics:** 2026-12-07, checkout, dangling, e2e-runner, install, installs, lein, link, links, lockfile, npm, pin, playwright, reports, root, worktree, worktrees, writing-browser-tests
+
+- Inventory
+- How the shared install works
 
 ## writing-browser-tests.md
 
