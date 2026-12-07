@@ -282,7 +282,7 @@ _account-flows · account flows_
 
 _agent-harnesses · agent harnesses_
 
-**topics:** auto-approve, bot, claude, cline, com, command, commands, configuration, copilot, hook, hooks, https, plugins, sdk, skill, skills, task, tool
+**topics:** auto-approve, bot, claude, cline, com, command, commands, configuration, copilot, folder, hook, hooks, https, plugins, sdk, skills, task, window
 
 - Rules files
 - Skills
