@@ -330,8 +330,8 @@ link_nm() {  # <path in worktree> <link target>   links a missing node_modules; 
   fi
 }
 tool_line() {  # <name> <0 ready|1 missing> <detail>
-  if [ "$2" -eq 0 ]; then say "  $(printf '%-17s' "tool $1:")ready${3:+ ($3)}"
-  else say "  $(printf '%-17s' "tool $1:")MISSING${3:+ -- $3}"; fi
+  if [ "$2" -eq 0 ]; then say "  $(printf '%-17s' "tool $1:") ready${3:+ ($3)}"
+  else say "  $(printf '%-17s' "tool $1:") MISSING${3:+ -- $3}"; fi
 }
 if [ -n "$pw_dir" ]; then
   if [ $CHECK_ONLY -eq 0 ] && ! pw_ok "$pw_dir/node_modules"; then
@@ -395,13 +395,13 @@ cline_current() {
   done <<<"$CL_FILES"
 }
 cline_last_ran() {  # prints the canary's time, or "never"
-  local t
-  read -r t _ < "$CL_PARTS/alive" 2>/dev/null
+  local t="" _r=""
+  [ -f "$CL_PARTS/alive" ] && read -r t _r < "$CL_PARTS/alive"
   if [[ "$t" =~ ^[0-9]+$ ]]; then date -d "@$t" '+%Y-%m-%d %H:%M:%S %Z'; else echo never; fi
 }
 cline_canary() {  # the canary lines for an installed, current plugin
-  local t h a now want
-  read -r t h a < "$CL_PARTS/alive" 2>/dev/null
+  local t="" h="" a="" now want
+  [ -f "$CL_PARTS/alive" ] && read -r t h a < "$CL_PARTS/alive"
   now=$(date +%s)
   want=$(sha256sum "$CL_PLUGIN" | cut -d' ' -f1)
   if [[ "$t" =~ ^[0-9]+$ ]] && [ "$h" = "$want" ] && [ $((now - t)) -le 600 ] && [ $((t - now)) -le 60 ]; then
