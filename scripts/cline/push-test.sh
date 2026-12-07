@@ -25,8 +25,9 @@ alive="$tmp/home/.cline/orcpub-guard/alive"
 if [ -n "${CLINE_ACTIVE+x}" ]; then active=set; else active=unset; fi
 pass=0; fail=0
 
-# try name canary-state want: sets the canary (fresh|missing|stale|stale0|9min|garbage; stale0 is
-# stale with a leading zero, which bash arithmetic would read as octal), commits, pushes
+# try name canary-state want: sets the canary (fresh|missing|stale|stale0|future|9min|garbage; stale0
+# is stale with a leading zero, which bash arithmetic would read as octal; future is an hour ahead,
+# which a bare age check reads as fresh), commits, pushes
 # with HOME=$tmp/home, and checks the push passed (want=pass) or was refused with the hard stop's
 # message (want=refuse). Prints one line; counts into pass/fail.
 try() {
@@ -36,6 +37,7 @@ try() {
     9min) printf '%s testhash commands-auto-approve-off\n' "$((now - 540))" > "$alive" ;;
     stale) printf '%s testhash commands-auto-approve-off\n' "$((now - 660))" > "$alive" ;;
     stale0) printf '0%s testhash commands-auto-approve-off\n' "$((now - 660))" > "$alive" ;;
+    future) printf '%s testhash commands-auto-approve-off\n' "$((now + 3600))" > "$alive" ;;
     garbage) printf 'not-a-time testhash\n' > "$alive" ;;
     missing) rm -f "$alive" ;;
   esac
@@ -57,6 +59,7 @@ try missing missing "$w"
 try stale stale "$w"
 try stale-leading-zero stale0 "$w"
 try unreadable garbage "$w"
+try future-dated future "$w"
 try fresh-again fresh pass
 echo "push-test: CLINE_ACTIVE $active; $pass passed, $fail failed"
 [ "$fail" -eq 0 ]
