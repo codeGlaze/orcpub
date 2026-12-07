@@ -157,6 +157,9 @@ message id. Rows 5 and 6 moved here word for word from the folded expertise file
   fresh input 52, cache write 101.1k, cache read 2.46M, output 18.8k. Whole chat incl. three review
   rounds, the shared-worktree incident and the capture: 65 calls, fresh input 146, cache write
   148.0k, cache read 8.23M, output 41.9k. The review tail cost more than twice the build.
+- Row 12 (`agent-setup.sh`: Cline install, tools), 2026-12-07, Opus, one fresh chat, build and
+  checks on a fresh worktree, no Cline launch: context 153k at the end (the handoff hook's count);
+  per-call token counts were not available in the chat.
 
 - **A Cline task on agents/develop** (row 9): a detached worktree (`git worktree add --detach`, no
   branch), its path added to `~/.cline/orcpub-guard/task-roots`; the brief says "do not commit";

@@ -282,7 +282,7 @@ _account-flows · account flows_
 
 _agent-harnesses · agent harnesses_
 
-**topics:** auto-approve, bot, claude, cline, com, command, commands, configuration, copilot, folder, hook, hooks, https, plugins, sdk, skills, task, window
+**topics:** 2026-12-07, auto-approve, bot, claude, cline, com, command, commands, configuration, copilot, hook, hooks, https, plugins, skills, task, tool, window
 
 - Rules files
 - Skills
@@ -2042,7 +2042,7 @@ _filtered-list-staleness · filtered list staleness_
 
 _folder-hardening · folder hardening_
 
-**topics:** clause, client, error, evolution, folders, handler, hardening, http, optimistic, pattern, pre-mutation, problem, re-fetch, re-fetches, rollback, server, solution, tempid
+**topics:** clause, client, error, evolution, folders, handler, hardening, http, optimistic, pre-mutation, problem, re-fetch, re-fetches, rollback, server, solution, tempid, tempids
 
 - Context
 - Pattern: On-Failure Rollback via Server Re-Fetch
