@@ -285,5 +285,9 @@ The patch adds a status line (`:bulk-action` in `:conflict-resolution`, cleared 
 `:set-conflict-decision`). Its white text suits both themes: the modal is dark in both
 (`styles/core.clj`, `.conflict-modal-body`). Applied uncommitted in the main checkout for the
 owner to try (2026-12-05); with it, `fixes_persist_e2e.js` plus the patch's click checks passed
-38/38 (`E2E_PORT=8893`, since the owner's site holds :8890). Open for the owner: the branch
-(`fix/conflict-bulk-feedback` proposed); moving the inline style into a Garden class goes with it.
+38/38 (`E2E_PORT=8893`, since the owner's site holds :8890). Now #104
+(`fix/conflict-bulk-feedback`, 2026-12-06): fix `b06085263`, test `08f58e74a` (fails only its two
+status checks without the fix; 40/40 with it); CodeRabbit: no actionable comments. Merged into the
+DMV pre-merge ahead of `integration` on the owner's word (`6d16b66fb`). Left for later: the status
+line's inline style as a Garden class. A test that clicks a bulk button must wait for the status
+text before reading the radios: reading at once raced the re-render.
