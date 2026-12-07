@@ -78,7 +78,10 @@ printed its message in a throwaway HOME, plus a renamed plugin (the off switch) 
 reinstalled; `--check` reported every tool ready; `cljs-harness.js` launched Chromium and
 `run.sh` reached its bundle build, both with no `NODE_PATH` and no manual install. Left for after
 the push: one live Cline task running the global rule's command, which the guard runs unattended
-only from `origin` (a local copy asks).
+only from `origin` (a local copy asks). The owner said yes to all three open decisions
+(push, both `--check` exit conditions, the two extra messages) on 2026-12-07, after a reviewer
+agreed. The live task installs the global rule but cannot show that Cline loaded it: a task loads
+its rules at start, so that proof is row 13's.
 
 **Row 8 done** (2026-12-03): `aea56348c`, word for word from the spec (all eleven texts checked);
 the three Claude Code passages are in `CLAUDE.md`, "Claude Code only". Done-when: `check-docs.sh`
@@ -1428,12 +1431,17 @@ relied on removed detail. Row 8 changes it to: "When to remove the label: the `h
   - plugin current, `alive` missing, older, or another hash: "CLINE GUARD DID NOT RUN THIS TASK (last
     ran: <time or never>). Make no commit or push. Tell the owner first: plugins may be off, Cline
     may have updated, or the plugin failed (Cline output log)."
+  - plugin switched off (renamed by the owner, row 3's off switch) or a source file unreadable: a
+    line starting "CLINE GUARD DID NOT RUN THIS TASK" that names the cause, so the global rule's
+    stop phrase catches it; nothing is reinstalled (owner, 2026-12-07).
 - **`--check`** changes nothing and prints two lines, exactly one form each:
   - `Claude entry point: current.` or `Claude entry point: missing or out of date; run scripts/agent-setup.sh.`
   - `Cline guard: not installed (run agent-setup.sh --cline if you use Cline).`, `Cline guard: out of
     date; run agent-setup.sh --cline.`, `Cline guard: installed, last ran <time>.` or `Cline guard:
     installed, never ran.`
-  - Exit code 1 only when the Claude line is the second form; the Cline line never fails it.
+  - Exit code 1 when the Claude line is the second form, or when row 15's check finds a hook in
+    `~/.claude/settings.json` that runs this repo's tooling (owner, 2026-12-07: keep both); the
+    Cline line never fails it.
 
 - **Dependencies and tools.** A worktree can run every check its work needs before an agent
   starts. Step one is an inventory, written to the KB: what is already shared (the Maven cache in
