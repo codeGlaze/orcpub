@@ -108,7 +108,8 @@ rf.dispatch_sync(rd(`[:orcpub.dnd.e5.magic-items/set-custom-items
 `./scripts/e2e/run.sh` serves on 8890. Another worktree's server there makes yours refuse to
 start, or worse, a test you run by hand checks someone else's code. Use
 `E2E_PORT=8897 ./scripts/e2e/run.sh test/browser/<name>.js`. A script outside `scripts/e2e/`
-needs that folder's Playwright: `NODE_PATH=$PWD/scripts/e2e/node_modules`.
+finds that folder's Playwright through the root `node_modules` link `agent-setup.sh` makes
+([worktree-tools.md](worktree-tools.md)).
 
 ## 8. Prove each check can fail, and keep it affordable
 
@@ -146,8 +147,9 @@ outcome the dice allow, or set the result first.
 ## More traps
 
 - **Playwright symlink.** A worktree's `scripts/e2e/node_modules` can be a symlink into another
-  worktree. When that worktree is removed, "playwright is not installed" appears: re-link it to a
-  live worktree's copy (for example orcpub-integration's).
+  worktree. When that worktree is removed, "playwright is not installed" appears: run
+  `scripts/agent-setup.sh`, which replaces a dangling link with the shared install
+  ([worktree-tools.md](worktree-tools.md)).
 - **Dump app-db before guessing.** Before guessing at a browser failure, dump app-db from a copy of
   the suite run against the dev bundle (`// Needs: dev bundle` header, in a scratchpad copy).
 - **Renaming a button breaks suites that click it by name.** Grep `test/browser/` and `scripts/e2e/`

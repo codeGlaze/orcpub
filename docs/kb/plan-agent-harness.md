@@ -70,6 +70,16 @@ and fail-first are covered by the self-test only. The guard reloads without a VS
 The round showed more reliable delegation, not cheaper delegation (reviewer, 2026-12-07; recorded,
 not re-evaluated). Launch traps: [agent-harnesses.md](agent-harnesses.md), "Harness traps".
 
+**Row 12 built, not pushed** (2026-12-07): `--cline`, the two `--check` lines, the AGENTS.md copy
+with `BRANCH.md` and the handoff, `scripts/cline/global-rule.md`, and the shared Playwright install
+([worktree-tools.md](worktree-tools.md), the inventory). Done-when, on a fresh `feature/grant-rows`
+worktree against the local ref: the copy's three parts each match their source; every canary case
+printed its message in a throwaway HOME, plus a renamed plugin (the off switch) reported and not
+reinstalled; `--check` reported every tool ready; `cljs-harness.js` launched Chromium and
+`run.sh` reached its bundle build, both with no `NODE_PATH` and no manual install. Left for after
+the push: one live Cline task running the global rule's command, which the guard runs unattended
+only from `origin` (a local copy asks).
+
 **Row 8 done** (2026-12-03): `aea56348c`, word for word from the spec (all eleven texts checked);
 the three Claude Code passages are in `CLAUDE.md`, "Claude Code only". Done-when: `check-docs.sh`
 clean; `agent-setup.sh --check` on a code checkout reports `CLAUDE.md` current with the new

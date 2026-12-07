@@ -168,9 +168,9 @@ tested the other worktree's server (fixed on `fix/pdf-export`). Write new suites
   Windows cannot reach. Give both `http://<hostname -I>:8890` and `localhost:8890`, and say which
   worktree runs it. If another worktree holds 8890, use `E2E_PORT=8897 E2E_MAIL_PORT=2537 run.sh`;
   suites must read `E2E_BASE`.
-- **`NODE_PATH` for the cljs suite.** `node test/e2e/cljs-harness.js` in a worktree fails "Cannot
-  find module playwright": run it with `NODE_PATH=$PWD/scripts/e2e/node_modules`. This is the
-  environment, not a test failure; `run.sh` has the same trap.
+- **"Cannot find module playwright"** from `node test/e2e/cljs-harness.js` means the worktree has
+  no root `node_modules`: run `scripts/agent-setup.sh`, which links it to the shared install
+  ([worktree-tools.md](worktree-tools.md)). This is the environment, not a test failure.
 - **My Content** is `/dnd/5e/my-content` (no `/pages/`), and its sections start collapsed.
 - **Two playwright copies, one patched** (found 2026-11-30 on the DMV pre-merge). Suites load
   playwright either by path (`scripts/e2e/node_modules/playwright`) or with a bare `require`. A

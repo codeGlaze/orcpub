@@ -817,7 +817,7 @@ _built-character-representation · built character representation_
 
 _character-heals · character heals_
 
-**topics:** binding, character, characters, class, former, former-key, heal, healed, heals, indexes, key, misfiled, pick, plan-item-stable-identity, renamed, saved, spell-selection, toast
+**topics:** binding, character, characters, class, former, former-key, heal, healed, heals, indexes, key, misfiled, pick, plan-item-stable-identity, report, saved, spell-selection, toast
 
 - The three things that happen when a character loads
 - Where heals run
@@ -4618,7 +4618,7 @@ _worktree-tools · worktree tools_
 
 _writing-browser-tests · writing browser tests_
 
-**topics:** break, click, desktop, disposes, e2e, e2e-runner, fast-browser-probes, guessing, phone, pidfile, probe, pulse, run, suites, unseen, view, wait, worktree
+**topics:** break, click, desktop, disposes, e2e, fast-browser-probes, guessing, phone, pidfile, probe, pulse, run, suites, unseen, view, wait, worktree, worktree-tools
 
 - Start from a working test
 - 1. Load the character with the app's own event, not by clicking the builder
