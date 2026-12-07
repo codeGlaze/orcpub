@@ -294,10 +294,10 @@ PW_LOCK=scripts/e2e/package-lock.json
 pw_dir=""
 [ -f "$PW_PKG" ] && pw_dir="$TOOLS_CACHE/playwright/$(cat "$PW_PKG" "$PW_LOCK" 2>/dev/null | sha256sum | cut -c1-16)"
 pw_ok() {  # <node_modules dir>   0 when playwright loads from it
-  node -e 'require(process.argv[1])' "$1/playwright" >/dev/null 2>&1
+  node -e 'require(require("path").resolve(process.argv[1]))' "$1/playwright" >/dev/null 2>&1
 }
 pw_chromium() {  # <node_modules dir>   prints the Chromium that Playwright launches, when it exists
-  node -e 'const p=require(process.argv[1]).chromium.executablePath();if(require("fs").existsSync(p))process.stdout.write(p)' "$1/playwright" 2>/dev/null
+  node -e 'const p=require(require("path").resolve(process.argv[1])).chromium.executablePath();if(require("fs").existsSync(p))process.stdout.write(p)' "$1/playwright" 2>/dev/null
 }
 pw_install() {  # installs the shared copy for this pin into $pw_dir; 0 on success
   local tmp="$pw_dir.tmp.$$" log="$pw_dir.log" cmd=install rc
@@ -318,15 +318,15 @@ pw_install() {  # installs the shared copy for this pin into $pw_dir; 0 on succe
 link_nm() {  # <path in worktree> <link target>   links a missing node_modules; reports the state
   local p="$1" t="$2"
   if [ -L "$p" ] && [ "$(readlink "$p")" = "$t" ] && [ -e "$p" ]; then
-    say "  $(printf '%-17s' "$p:")linked"
+    say "  $(printf '%-17s' "$p:") linked"
   elif [ -e "$p" ]; then
-    say "  $(printf '%-17s' "$p:")the worktree's own, left alone"
+    say "  $(printf '%-17s' "$p:") the worktree's own, left alone"
   elif [ $CHECK_ONLY -eq 1 ]; then
-    say "  $(printf '%-17s' "$p:")MISSING -- run scripts/agent-setup.sh"
+    say "  $(printf '%-17s' "$p:") MISSING -- run scripts/agent-setup.sh"
   elif ! local_ignore "/$p" "$p"; then
-    say "  $(printf '%-17s' "$p:")not linked: this branch tracks or cannot ignore it"
+    say "  $(printf '%-17s' "$p:") not linked: this branch tracks or cannot ignore it"
   else
-    rm -f "$p" && ln -s "$t" "$p" && say "  $(printf '%-17s' "$p:")linked$([ -e "$p" ] || echo ', but its target is missing')"
+    rm -f "$p" && ln -s "$t" "$p" && say "  $(printf '%-17s' "$p:") linked$([ -e "$p" ] || echo ', but its target is missing')"
   fi
 }
 tool_line() {  # <name> <0 ready|1 missing> <detail>
@@ -361,7 +361,7 @@ if [ $CHECK_ONLY -eq 1 ]; then
   [ -d "$HOME/.m2/repository" ]; tool_line "maven cache" $? "$HOME/.m2, shared; lein fetches what a run lacks"
   if [ -n "$pw_dir" ]; then
     if pw_ok scripts/e2e/node_modules; then
-      tool_line playwright 0 "$(node -p 'require(process.argv[1]+"/package.json").version' scripts/e2e/node_modules/playwright 2>/dev/null)"
+      tool_line playwright 0 "$(node -p 'require(require("path").resolve(process.argv[1], "package.json")).version' scripts/e2e/node_modules/playwright 2>/dev/null)"
       c="$(pw_chromium scripts/e2e/node_modules)"
       [ -n "$c" ]; tool_line chromium $? "${c:-run scripts/agent-setup.sh}"
     else
