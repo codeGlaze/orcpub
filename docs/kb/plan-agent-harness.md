@@ -61,6 +61,14 @@ yes (merge `281f28918`). Spec gap settled (owner, option A): the wrappers run `k
 old and new hooks identical except the closing skill sentence; `--check` 7/7, and 5 of 7 fail
 against Cline's first patch, which ran the checkout's own copy (absent on code branches).
 `.claude/config.json` deleted. Built by Cline, fixed and finished by Claude Code.
+**Row 11 done** (2026-12-07): the Cline guard's skill reminders (step 6) and the `pre-push` hard
+stop (step 9), pushed with the owner's yes (merge `0add0335c`). Cline filled both stubs on the first
+attempt; Claude's review added the leading-zero (`fa43f34af`) and future-dated (`d8b915d7b`) canary
+refusals, each seen failing first. Done-when (step 8): a live Cline task, launched unattended into
+the WSL window, got six reminders word for word as `<hook_context>`, none repeated; the lein repeat
+and fail-first are covered by the self-test only. The guard reloads without a VS Code restart.
+The round showed more reliable delegation, not cheaper delegation (reviewer, 2026-12-07; recorded,
+not re-evaluated). Launch traps: [agent-harnesses.md](agent-harnesses.md), "Harness traps".
 
 **Row 8 done** (2026-12-03): `aea56348c`, word for word from the spec (all eleven texts checked);
 the three Claude Code passages are in `CLAUDE.md`, "Claude Code only". Done-when: `check-docs.sh`
