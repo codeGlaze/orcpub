@@ -117,3 +117,15 @@ calls; `budget --refresh` refreshes in the foreground through the same lock and 
 first smoke refresh returned 200 with Tidemark's headers: `5h 53% reset 2h39m | 7d 21% reset
 3d21h | 7d pace 0.5x | sample 0m`. Machines without the dotfiles (Codespaces until install.sh
 runs there) have no `budget`, hence "where installed" in AGENTS.md.
+
+**Phase 2 built (2026-12-09):** `budget --analyze` (dotfiles `9f73d4a`) prints API-equivalent USD
+per percentage point for the 5h and 7d windows, as a range. It joins the history samples with
+this machine's transcripts (subagents included, deduplicated by session and message id) and splits
+at resets, with 10 minutes' tolerance: `resets_at` jitters by fractions of a second between
+samples. Each figure is a floor, since other devices and claude.ai also move the percentage. Prices
+and cache multipliers (writes 1.25x for 5m, 2x for 1h; reads 0.1x, 0.05x on Opus 5.5 and Sonnet
+5.5) come from Claude Code's claude-api skill, 2.1.337, cached 2026-11-03: update the table in the
+script when prices change. Per-type weights (cache-read dollars against all others) show only after
+6 runs over 3 reset windows, and only when a leave-one-window-out fit stays within 30%. Checked
+on synthetic data with known answers ($0.0377 per point, weight 2.00x); on 2026-12-09 the real data
+held one sample, so the first real estimate is still to be read.

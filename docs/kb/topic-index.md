@@ -2253,7 +2253,7 @@ _handoff-weapons-table · handoff weapons table_
 
 _harness-research-2026-12 · harness research 2026 12_
 
-**topics:** 2026-12-09, anthropic, benchmark, budget, claude, cline, delegation, dotfiles, feed, freehand, minutes, owner, points, refresh, tidemark, token, tokens, transcripts
+**topics:** 2026-12-09, anthropic, benchmark, claude, deduplicated, delegation, dotfiles, feed, freehand, minutes, owner, percentage, samples, skill, tidemark, token, tokens, transcripts
 
 - Sources
 - Verdict against plan-agent-harness.md
