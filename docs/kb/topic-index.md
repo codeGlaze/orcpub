@@ -1608,7 +1608,7 @@ _documentation-discipline · documentation discipline_
 
 _documentation-tenets · documentation tenets_
 
-**topics:** agentic, chose, commit, conclusion, dense, docs-only, instrument, investigation, narrate, per-change, readme, rediscovering, reminder, tenets, tradeoff, unioning, verification-discipline, window
+**topics:** agentic, chose, commit, conclusion, cost, dense, docs-only, instrument, investigation, narrate, per-change, readme, rediscovering, reminder, tenets, tradeoff, unioning, verification-discipline
 
 - The tenets
 - What belongs here
@@ -2253,7 +2253,7 @@ _handoff-weapons-table · handoff weapons table_
 
 _harness-research-2026-12 · harness research 2026 12_
 
-**topics:** 2026-12-09, 5-hour, 7-day, anthropic, benchmark, blog, claude, cline, delegation, first-party, freehand, https, microsoft, owner, percentages, prompt, scraper, stop-rules
+**topics:** 2026-12-09, 5-hour, 7-day, anthropic, benchmark, blog, claude, cline, delegation, first-party, freehand, microsoft, owner, percentages, prompt, scraper, stop-rules, tidemark
 
 - Sources
 - Verdict against plan-agent-harness.md

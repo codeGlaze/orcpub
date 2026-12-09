@@ -61,3 +61,10 @@ prompt cut, and Microsoft's Freehand paper. Read 2026-12-09; numbers are each so
   its age and the headroom at decision points; the tooling is shared through the dotfiles repo.
   Two review rounds pulled away from this (an owner-facing report, the cap estimate dropped); the
   owner overruled both.
+- **The feed is the owner's Tidemark** (`codeGlaze/tidemark`, private; read 2026-12-09 at `ab1db0f`,
+  `windows/src/usage.rs`): GET `https://api.anthropic.com/api/oauth/usage` with Claude Code's OAuth
+  token from `~/.claude/.credentials.json` returns `five_hour`, `seven_day`, `seven_day_opus`,
+  `seven_day_sonnet`, each `utilization` and `resets_at`. WSL has its own credentials file. The
+  endpoint is rate limited (Tidemark's `DECISIONS.md`): one shared, cached reading, polled about
+  every 15 minutes, never a fetch per agent call. Tidemark's "pace" (used against elapsed window)
+  is the decision signal. Not yet called from here: it needs the owner's yes to use the token.
