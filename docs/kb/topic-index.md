@@ -2253,11 +2253,12 @@ _handoff-weapons-table · handoff weapons table_
 
 _harness-research-2026-12 · harness research 2026 12_
 
-**topics:** 2026-12-09, 5-hour, 7-day, anthropic, benchmark, blog, claude, cline, delegation, first-party, freehand, microsoft, owner, percentages, prompt, scraper, stop-rules, tidemark
+**topics:** 2026-12-09, 5-hour, benchmark, blog, budget, claude, cline, delegation, feed, first-party, freehand, owner, per-call, percentages, stop-rules, tidemark, token, transcripts
 
 - Sources
 - Verdict against plan-agent-harness.md
 - Token and budget watching (2026-12-09)
+- The budget tool: fixed points (owner, 2026-12-09)
 
 ## heartbeat.md
 

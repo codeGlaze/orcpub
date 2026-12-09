@@ -68,3 +68,18 @@ prompt cut, and Microsoft's Freehand paper. Read 2026-12-09; numbers are each so
   endpoint is rate limited (Tidemark's `DECISIONS.md`): one shared, cached reading, polled about
   every 15 minutes, never a fetch per agent call. Tidemark's "pace" (used against elapsed window)
   is the decision signal. Not yet called from here: it needs the owner's yes to use the token.
+
+### The budget tool: fixed points (owner, 2026-12-09)
+
+A review may argue how to meet these, never replace them.
+
+1. **Purpose:** agents read the budget at decision points and choose the cheaper path; the owner's
+   view is a by-product.
+2. **Constraint:** the owner's $20/month Pro plan: small build, no benchmark runs, no per-call fetch.
+3. **Limit feed:** Tidemark's endpoint with the Claude Code login token (owner's yes, 2026-12-09),
+   one cached reading shared by every agent and repo, refreshed at most every ~15 minutes.
+4. **Token data:** the transcripts, deduplicated by session and message id.
+5. **The limit line:** learned from percentage changes against tokens spent, resets included.
+6. **Shape:** one script in the dotfiles repo, installed per machine; a `budget` command any repo
+   calls; a skill (or one instruction line) naming the decision points. Feed and `budget` first,
+   the analysis second. This moves part of row 14 ahead of its turn.
