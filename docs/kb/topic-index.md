@@ -2253,7 +2253,7 @@ _handoff-weapons-table · handoff weapons table_
 
 _harness-research-2026-12 · harness research 2026 12_
 
-**topics:** 2026-12-09, anthropic, benchmark, claude, deduplicated, delegation, dotfiles, feed, freehand, minutes, owner, percentage, samples, skill, tidemark, token, tokens, transcripts
+**topics:** 2026-12-09, anthropic, claude, delegation, dotfiles, estimate, freehand, minutes, owner, percentage, points, sample, samples, tidemark, token, tokens, transcripts, window
 
 - Sources
 - Verdict against plan-agent-harness.md
@@ -2651,7 +2651,7 @@ _library-management-and-conflicts · library management and conflicts_
 
 _lifting-mechanics-from-prose · lifting mechanics from prose_
 
-**topics:** became, bound, conjure, creature, decision-cr-representation, describe, dodged, exclusion, mechanic, objects, prose, reincarnate, second-class, sentence, speed, stayed, table-like, unaligned
+**topics:** became, conjure, creature, decision-cr-representation, describe, dodged, exclusion, mechanic, objects, prose, query, reincarnate, second-class, sentence, speed, stayed, table-like, unaligned
 
 - The pattern
 - Instances found so far
@@ -4101,7 +4101,7 @@ _srd-2024-coverage · srd 2024 coverage_
 
 _srd-2024-implementation-notes · srd 2024 implementation notes_
 
-**topics:** 2014, 2024, 339, damage, dial, edition, editions, exhaustion, expressed, feat, goblin, grappled, idea, lineage, mechanical, open5e, prose, species
+**topics:** 2014, 2024, condition, damage, dial, edition, editions, exhaustion, expressed, feat, goblin, grappled, idea, lineage, mechanical, open5e, prose, species
 
 - The structural shifts, measured
 - 1. Subraces became lineages

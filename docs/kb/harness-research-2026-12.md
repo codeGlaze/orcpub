@@ -129,3 +129,19 @@ script when prices change. Per-type weights (cache-read dollars against all othe
 6 runs over 3 reset windows, and only when a leave-one-window-out fit stays within 30%. Checked
 on synthetic data with known answers ($0.0377 per point, weight 2.00x); on 2026-12-09 the real data
 held one sample, so the first real estimate is still to be read.
+
+**First real estimate (2026-12-09, 3 samples, one usable run per window):** 1 point of the 5h
+window = $0.150 to $0.163 API-equivalent (a 24-point rise); 1 point of the 7d window = $0.339 to
+$0.407 (an 11-point rise; an earlier 3-point read gave $0.94 to $1.87, so a few points is noise).
+Observations only, floors, and not to be scaled up to a whole window yet. No per-type weight line
+(needs 6 runs over 3 resets); an output-token weight waits until that fit qualifies.
+Since then `--analyze` prints what it has instead of "not enough data": spend since
+the last sample, and a rough figure for windows under 2 points, where n flat runs bound a point at
+more than spend/n (each run rose under 1 shown point). A sample with a lapsed 5h window carries
+`resets_at: null`; `runs()` ends the run there.
+
+**Trap: a hook change takes effect one session late in each worktree.** `session-start.sh` runs the
+worktree's own copy, then `agent-setup.sh` overwrites that copy from agents/develop. The `--kick`
+line landed at 05:38 (`2782c2a83`); sessions at 05:54 and 06:01 ran the old copy and added no
+sample, and a manual `budget --kick` worked at once. To check a hook change, start a second session
+in that worktree. Still unchecked: that a session-launched kick survives the hook's exit.
