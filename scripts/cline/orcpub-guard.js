@@ -43,7 +43,8 @@ function claimsToolArgs(a) {
   return CLAIMS_TOOLS.has(a[0]) && !a.includes("--log") && !a.includes("--self-test")
 }
 
-const SETUP = /^git show origin\/agents\/develop:scripts\/(agent-setup\.sh|kb-audit\.sh|line-counts\.sh) \| bash( -s -- (--check|--cline|--push|[A-Za-z0-9._\/-]+( [A-Za-z0-9._\/-]+)?))?$/
+// One optional leading `cd <absolute path> && `: a Cline task in another worktree moves there first.
+const SETUP = /^(cd \/[A-Za-z0-9._\/-]+ && )?git show origin\/agents\/develop:scripts\/(agent-setup\.sh|kb-audit\.sh|line-counts\.sh) \| bash( -s -- (--check|--cline|--push|[A-Za-z0-9._\/-]+( [A-Za-z0-9._\/-]+)?))?$/
 
 /** Result helpers: each decision is {decision: "run"|"ask"|"block", reason: "<code>: <text>"}. */
 const run = (r) => ({ decision: "run", reason: r || "run" })

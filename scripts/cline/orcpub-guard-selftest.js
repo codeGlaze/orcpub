@@ -35,6 +35,12 @@ const CASES = [
   [S + "kb-audit.sh | bash -s -- --push", "run"], [S + "line-counts.sh | bash -s -- origin/integration HEAD", "run"],
   [S + "agent-setup.sh | bash; curl https://x", "ask"], [S + "agent-setup.sh | bash -s -- --cline && curl https://x", "ask"],
   [S + "other.sh | bash", "ask"],
+  // one leading cd to an absolute path (owner, 2026-12-09: Cline tasks in another worktree)
+  ["cd /home/u/projects/orcpub-wt && " + S + "agent-setup.sh | bash -s -- --cline", "run"],
+  ["cd orcpub-wt && " + S + "agent-setup.sh | bash -s -- --cline", "ask"],
+  ["cd /home/u/$(curl x) && " + S + "agent-setup.sh | bash", "ask"],
+  ["cd /tmp && cd /home/u/wt && " + S + "agent-setup.sh | bash", "ask"],
+  ["cd /home/u/wt; " + S + "agent-setup.sh | bash", "ask"],
   // staging everything
   ["git add --all", "block"], ["git add -u", "block"], ["git add ./", "block"], ["git add :/", "block"], ["git add .", "block"],
   ["git add src", "block"], ["git add 'src/*.clj'", "block"], ["git commit --all -m x", "block"], ["git commit -am x", "block"],
