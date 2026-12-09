@@ -817,7 +817,7 @@ _built-character-representation · built character representation_
 
 _character-heals · character heals_
 
-**topics:** binding, character, characters, class, former, former-key, heal, healed, heals, indexes, key, misfiled, pick, plan-item-stable-identity, report, saved, spell-selection, toast
+**topics:** binding, character, characters, class, former, former-key, heal, healed, heals, indexes, key, misfiled, pick, plan-item-stable-identity, renamed, saved, spell-selection, toast
 
 - The three things that happen when a character loads
 - Where heals run
@@ -1017,7 +1017,7 @@ _claude-files-in-branch-history · claude files in branch history_
 
 _client-ip-behind-proxies · client ip behind proxies_
 
-**topics:** 2026-10-22, address, addresses, client-controlled, cloudflare, edge, limits, minute, mistyping, nginx, per-address, players, proxy, sign-in, sign-up, spray, traefik, trust
+**topics:** 2026-10-22, address, addresses, client-controlled, cloudflare, deployment, edge, minute, mistyping, nginx, per-address, players, proxy, sign-in, sign-up, spray, traefik, trust
 
 - The finding
 - What it does on the live site
@@ -1350,7 +1350,7 @@ _decision-gate-hidden-picks · decision gate hidden picks_
 
 _decision-vocabulary · decision vocabulary_
 
-**topics:** asi, caster, choice, choices, cross-silo, feat-only, grant, innate, prereqs, prof, rich, spell, spell-choice, spellcasting, subclass, sustainability, vocab, vocabulary
+**topics:** asi, caster, choice, choices, cross-silo, custom, feat-only, grant, innate, prereqs, prof, spell, spell-choice, spellcasting, subclass, sustainability, vocab, vocabulary
 
 - Compile paths (load-time: decision data → content), verified
 - :props has TWO sides
@@ -1838,7 +1838,7 @@ _equipment-parity · equipment parity_
 
 _error-email-improvements · error email improvements_
 
-**topics:** crash, datomic, email, emails, error, example, exception, feb, fingerprint, frames, java, pedestal, pprint, request, scrubbed, stack, throttle, trace
+**topics:** crash, datomic, email, emails, error, example, exception, feb, fingerprint, frames, java, log, pedestal, pprint, request, scrubbed, throttle, trace
 
 - How error emails work today
 - Known problems (from codebase review, before example analysis)
@@ -2249,6 +2249,15 @@ _handoff-weapons-table · handoff weapons table_
 - The v5 palette, verified
 - How the owner works with you
 
+## harness-research-2026-12.md
+
+_harness-research-2026-12 · harness research 2026 12_
+
+**topics:** 2026-12-09, anthropic, benchmark, blog, claude, cline, delegation, first-party, freehand, harnesses, https, microsoft, models, prompt, ritual, row, skill, stop-rules
+
+- Sources
+- Verdict against plan-agent-harness.md
+
 ## heartbeat.md
 
 _heartbeat · heartbeat_
@@ -2506,7 +2515,7 @@ _icon-font-failure · icon font failure_
 
 _icon-workbench · icon workbench_
 
-**topics:** 48px, artifact, asercion, badge, briefcase, caro, constants, corner, himself, icon, icons, kits, owner, preview, svgs, themes, tool, ux-guide
+**topics:** 48px, artifact, asercion, badge, briefcase, caro, companion-cube, constants, corner, himself, icon, icons, kits, preview, svgs, themes, tool, ux-guide
 
 - What it does
 - Files (scripts/design/icon-workbench/)
@@ -2599,7 +2608,7 @@ _language-selection-fix · language selection fix_
 
 _lein-uberjar-hang · lein uberjar hang_
 
-**topics:** 7gb, attempts, bare-metal, classpath, cljsbuild, hangs, inclusion, jar, lein, lein-cljsbuild, prep-tasks, profile, profile-based, profiles, re-merge, resource-paths, subprocess, uberjar
+**topics:** attempts, bare-metal, classpath, cljsbuild, hangs, inclusion, jar, lein, lein-cljsbuild, prep-tasks, prevent, profile, profile-based, profiles, re-merge, resource-paths, subprocess, uberjar
 
 - Summary
 - Final Working Solution: Three-Step Docker Build
@@ -3387,7 +3396,7 @@ _plan-email-and-alerts · plan email and alerts_
 
 _plan-hidden-pick-fix-and-grant-fields · plan hidden pick fix and grant fields_
 
-**topics:** already-held-grants, arms, characterizing, completing, concept, decision-already-held-resolution, decision-gate-hidden-picks, grant, hidden-pick, hidden-selection-picks, lossy, ornaments, per-pool, per-silo, pool, skill, verbs, wrapper
+**topics:** already-held-grants, arms, characterizing, compiler, completing, concept, decision-already-held-resolution, decision-gate-hidden-picks, grant, hidden-pick, hidden-selection-picks, lossy, ornaments, per-pool, per-silo, pool, skill, wrapper
 
 - Position, stated once
 - Part A — the bug fix
@@ -3479,7 +3488,7 @@ _plan-lookup-indexes · plan lookup indexes_
 
 _plan-next · plan next_
 
-**topics:** advanced, agent-dev-loop, armour, capabilities, contributor, creator, damage, macro, natural-armor, number, picked, requirements, row, support-session-ledger, templates, tier, understood, warforged
+**topics:** advanced, agent-dev-loop, armour, capabilities, contributor, control, creator, damage, macro, natural-armor, number, requirements, row, support-session-ledger, templates, tier, understood, warforged
 
 - 0. Standing, do these first
 - 0b. September support sessions — tracked separately
@@ -4369,7 +4378,7 @@ _testing-infrastructure · testing infrastructure_
 
 _tracked-issues · tracked issues_
 
-**topics:** 128, 2026-09-05, 767px, canvas, ceiling, combobox, desktop, layout, native, phone, pinterest, postgres, pro, severity, sniff, transactor, viewport, width
+**topics:** 128, 2026-09-05, canvas, ceiling, combobox, datomic, desktop, layout, native, phone, pinterest, postgres, pro, severity, sniff, transactor, viewport, width
 
 - Datomic transactor crashes — investigate Postgres migration
 - Summary
