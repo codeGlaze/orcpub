@@ -70,7 +70,7 @@ and fail-first are covered by the self-test only. The guard reloads without a VS
 The round showed more reliable delegation, not cheaper delegation (reviewer, 2026-12-07; recorded,
 not re-evaluated). Launch traps: [agent-harnesses.md](agent-harnesses.md), "Harness traps".
 
-**Row 12 built, not pushed** (2026-12-07): `--cline`, the two `--check` lines, the AGENTS.md copy
+**Row 12 pushed, live check open** (2026-12-07; pushed `5c8b17b90` with the owner's yes): `--cline`, the two `--check` lines, the AGENTS.md copy
 with `BRANCH.md` and the handoff, `scripts/cline/global-rule.md`, and the shared Playwright install
 ([worktree-tools.md](worktree-tools.md), the inventory). Done-when, on a fresh `feature/grant-rows`
 worktree against the local ref: the copy's three parts each match their source; every canary case
@@ -391,6 +391,7 @@ sections it names to a file an earlier row wrote; none rewrites earlier text.
 | 14 | new | **The generic layer moves to dotfiles** (`codeGlaze/dotfiles`), only after rows 1-13 are done (spec below) | rows 1-13 | Claude Code | a second repo, with only its own policy file, gets the guard, the claim checker, the generic skills and the global rules from one dotfiles install; orcpub works as before |
 | 13 | 10 | **Bootstrap.** `START-HERE.md` first paragraph; `agent-harnesses.md` gains "Starting a session" (texts below); the owner copies the global rule once per machine (row 12 keeps it current after) | row 12 | Claude Code drafts; owner installs | a new Cline task in an orcpub worktree, with only the global rule, runs `agent-setup.sh --cline` and reads `BRANCH.md` before other work (owner watches once) |
 | 15 | new | **Promote the project's hooks and expertise into `agents/develop`** (spec below). Approved 2026-12-02, builds before row 5 | nothing | Claude Code | the spec's checks pass from a fresh code-branch worktree |
+| 16 | new | **Agent budget tool**: agents read the subscription budget at decision points and choose the cheaper path. Phase 1: a `budget` command in `codeGlaze/dotfiles` reading a shared, cached usage reading (Tidemark's endpoint), refreshed detached at most every ~15 minutes; the SessionStart refresh and one `AGENTS.md` line as drafts. Phase 2: the limit line from readings against deduplicated transcript tokens. Settled 2026-12-09: [harness-research-2026-12.md](harness-research-2026-12.md), "The budget tool". Builds ahead of row 14 and is absorbed by it (owner, 2026-12-09) | nothing | Claude Code | phase 1: `budget` resolves from an unrelated directory and one smoke reading prints the line; the two orcpub drafts shown as diffs |
 
 Dropped from v3.7: row 6 (the Cline test: done, "Tested" above); row 8 (`.clinerules` guard in
 pre-commit: no `.clinerules/` folder).
