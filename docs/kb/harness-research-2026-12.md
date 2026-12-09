@@ -83,3 +83,29 @@ A review may argue how to meet these, never replace them.
 6. **Shape:** one script in the dotfiles repo, installed per machine; a `budget` command any repo
    calls; a skill (or one instruction line) naming the decision points. Feed and `budget` first,
    the analysis second. This moves part of row 14 ahead of its turn.
+
+**Terms (owner, 2026-12-09): personal, non-commercial use, accepted.** Anthropic's "Authentication
+and credential use" section (code.claude.com/docs/en/legal-and-compliance) bars developers from
+storing or routing other users' subscription tokens; it does not say whether a subscriber's own
+local script may call their own usage endpoint, and reserves enforcement without notice. The
+script stores no token and serves only the owner.
+
+**The settled design** (from review round 3, judged against the fixed points; settled 2026-12-09):
+- `budget` reads the cached reading locally and never waits. When the reading is over 15 minutes
+  old it starts one detached refresh; the SessionStart hook does the same silently. No scheduler
+  (the reviewer proposed one; dropped as extra calls and a process running while nobody works).
+- The refresh takes a nonblocking lock, records the attempt first, uses a short timeout, validates
+  the response, writes the snapshot atomically, and appends one sample per success (kept for the
+  analysis). Separate last-attempt and last-success times.
+- On 401: "quota unknown (auth)", with no refresh of the token itself. On a rate limit: honour
+  Retry-After, at least 15 minutes, 30 when the header is absent. Offline: keep the last reading;
+  stale after 20 minutes, unknown after 30 or once its reset passes.
+- Output, for example: `5h 42% reset 1h40m | 7d 61% reset 2d06h | 7d pace 0.9x | sample 6m`.
+- Token: read into memory only; sent only over HTTPS to the fixed Anthropic host and path, with no
+  redirects; never in arguments, environment, logs, cache, history or model context. Pin the
+  `anthropic-beta` value from Tidemark's source.
+- Trigger: one instruction line naming four decision points (optional delegation; extending a long
+  chat; widening checks past the required ones; an optional review round).
+- Phase 2 (later): join samples with deduplicated transcript tokens, split at resets, show a pooled
+  "observed local estimate" range first, per-type weights only once they hold across windows.
+- Estimates: phase 1, 9 to 13 tool calls; phase 2, 11 to 17.

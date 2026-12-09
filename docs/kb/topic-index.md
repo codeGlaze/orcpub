@@ -282,7 +282,7 @@ _account-flows · account flows_
 
 _agent-harnesses · agent harnesses_
 
-**topics:** 2026-12-07, auto-approve, bot, claude, cline, com, command, commands, configuration, copilot, folder, hook, hooks, https, skills, task, tool, window
+**topics:** 2026-12-07, auto-approve, bot, claude, cline, com, command, commands, configuration, copilot, folder, hooks, https, plugins, skills, task, tool, window
 
 - Rules files
 - Skills
@@ -1827,7 +1827,7 @@ _equipment-option-picker · equipment option picker_
 
 _equipment-parity · equipment parity_
 
-**topics:** ammunition, app, armor, damage, dash, die, equipment, gear, leather, longbow, net, open5e, rations, spiked, srd, studded, weapons, weights
+**topics:** ammunition, app, armor, climber, damage, dash, die, equipment, gear, leather, longbow, net, open5e, rations, spiked, srd, studded, weapons
 
 - How a difference is classified
 - Findings (2026-10-15, against integration b8035afe4)
@@ -2253,7 +2253,7 @@ _handoff-weapons-table · handoff weapons table_
 
 _harness-research-2026-12 · harness research 2026 12_
 
-**topics:** 2026-12-09, 5-hour, benchmark, blog, budget, claude, cline, delegation, feed, first-party, freehand, owner, per-call, percentages, stop-rules, tidemark, token, transcripts
+**topics:** 2026-12-09, 5-hour, anthropic, benchmark, budget, claude, cline, delegation, feed, freehand, https, minutes, owner, points, tidemark, token, tokens, transcripts
 
 - Sources
 - Verdict against plan-agent-harness.md
@@ -3585,7 +3585,7 @@ _portrait-and-image-picture · portrait and image picture_
 
 _proposal-indexeddb-storage · proposal indexeddb storage_
 
-**topics:** asynchronous, capacity, chunking, cross-tab, drawbacks, goal, indexeddb, library, localstorage, long-term, on-demand, per-key, perf-homebrew-builder-loop, plan-chunked-library-storage, quota, recorded, safari, storage
+**topics:** asynchronous, capacity, chunking, cross-tab, drawbacks, goal, indexeddb, library, localstorage, long-term, on-demand, per-key, perf-homebrew-builder-loop, plan-chunked-library-storage, recorded, risks, safari, storage
 
 - The idea
 - Why it is worth looking at
