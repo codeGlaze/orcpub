@@ -29,6 +29,9 @@ root="$(git rev-parse --show-toplevel 2>/dev/null)" || {
 }
 cd "$root" || exit 0
 
+# Starts one detached usage refresh if the shared reading is over 15 minutes old; silent, never waits.
+[ -x "$HOME/.local/bin/budget" ] && "$HOME/.local/bin/budget" --kick >/dev/null 2>&1
+
 # A session loaded after a gap gets the current rules and hooks; offline it carries on with the local copy.
 stamp="$(git rev-parse --git-common-dir)/agents-develop-fetched"
 if [ -z "$(find "$stamp" -mmin -1440 2>/dev/null)" ]; then

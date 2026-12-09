@@ -205,6 +205,10 @@ stops. Every tool call re-sends the whole conversation, so a long chat makes eac
 - **Write long output to a file and read the summary lines** (`Ran`, `failures`, `checks passed`).
 - **Reuse and extend saved scripts and tests**; do not write a throwaway one that redoes their setup.
 - **Batch the breaks** that prove tests fail: several per build and run, one break per claim.
+- **Run `budget`, where installed, at four decision points:** before optional delegation to a
+  subagent, before extending a long chat, before widening checks past the required ones, and
+  before an optional review round. It prints the cached plan usage and never waits; quote its line
+  where you choose.
 - **Run the narrowest check that answers the question.** Every `lein` run pays ~40 s of JVM
   start before a test runs, and a full `lein test` is minutes; one agent spent 42 of 56 minutes
   waiting on 15 runs. While iterating and for fail-first breaks, run only the affected namespaces

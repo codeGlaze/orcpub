@@ -109,3 +109,11 @@ script stores no token and serves only the owner.
 - Phase 2 (later): join samples with deduplicated transcript tokens, split at resets, show a pooled
   "observed local estimate" range first, per-type weights only once they hold across windows.
 - Estimates: phase 1, 9 to 13 tool calls; phase 2, 11 to 17.
+
+**Phase 1 built (2026-12-09, 7 tool calls):** `bin/budget` in `codeGlaze/dotfiles` (`e60eb9b`),
+Python standard library only. The dotfiles repo had no `bin/` convention; `install.sh` now links
+each `bin/` script into `~/.local/bin`. `budget --kick` is the silent form the SessionStart hook
+calls; `budget --refresh` refreshes in the foreground through the same lock and cooldown. The
+first smoke refresh returned 200 with Tidemark's headers: `5h 53% reset 2h39m | 7d 21% reset
+3d21h | 7d pace 0.5x | sample 0m`. Machines without the dotfiles (Codespaces until install.sh
+runs there) have no `budget`, hence "where installed" in AGENTS.md.
