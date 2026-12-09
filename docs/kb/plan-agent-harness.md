@@ -78,7 +78,11 @@ printed its message in a throwaway HOME, plus a renamed plugin (the off switch) 
 reinstalled; `--check` reported every tool ready; `cljs-harness.js` launched Chromium and
 `run.sh` reached its bundle build, both with no `NODE_PATH` and no manual install. Left for after
 the push: one live Cline task running the global rule's command, which the guard runs unattended
-only from `origin` (a local copy asks). The owner said yes to all three open decisions
+only from `origin` (a local copy asks). 2026-12-09: the guard runs setup unasked after one leading
+`cd <absolute path> &&` (owner's yes; `5cdfa566c`, self-test case seen failing first), and
+`--cline` installed it and the global rule `~/Documents/Cline/Rules/orcpub.md` on this machine.
+Still open: the live Cline task, then removing the test worktree `orcpub-claude-row12` and its local
+`feature/grant-rows` branch. The owner said yes to all three open decisions
 (push, both `--check` exit conditions, the two extra messages) on 2026-12-07, after a reviewer
 agreed. The live task installs the global rule but cannot show that Cline loaded it: a task loads
 its rules at start, so that proof is row 13's.
