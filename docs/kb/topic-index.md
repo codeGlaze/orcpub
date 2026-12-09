@@ -687,7 +687,7 @@ _builder-and-sheet-copies · builder and sheet copies_
 
 _builder-conversion-gallery · builder conversion gallery_
 
-**topics:** ---, add-bar, assets, bespoke, builder-comparison, chip, chips, controls, conversion, field, form, gallery, height, jpg, mockup, row, rows, toggle
+**topics:** ---, add-bar, assets, bespoke, builder-comparison, chip, chips, controls, conversion, form, gallery, height, jpg, metric, mockup, row, rows, toggle
 
 - Pair 1 — Language builder (tier 1): 21 lines → 1
 - The code
@@ -757,7 +757,7 @@ _builder-disposition-audit · builder disposition audit_
 
 _builder-form-schemas · builder form schemas_
 
-**topics:** ---, bespoke, builders, compiler, creatures, feat, field, form, fragment, framework, june, node, schema, tier, titled, traits, type, widgets
+**topics:** ---, 2026-06-15, bespoke, builders, compiler, creatures, feat, form, fragment, framework, june, node, schema, tier, titled, traits, type, widgets
 
 - 0. Three tiers of content type
 - 1–2a. The model and the field node
@@ -1550,7 +1550,7 @@ _docker-swarm-compat · docker swarm compat_
 
 _docker-testing-guide · docker testing guide_
 
-**topics:** admin, backup, codespaces, compose, daemon, deploy, docker, env, output, password, pipe, piped, prompt, script, secrets, smoke, swarm, wipe
+**topics:** admin, backup, codespaces, compose, daemon, deploy, docker, env, healthy, output, password, pipe, piped, script, secrets, smoke, swarm, wipe
 
 - Automated Tests (No Docker Daemon)
 - Fixtures (test/docker/fixtures/)
@@ -2632,7 +2632,7 @@ _lein-uberjar-hang · lein uberjar hang_
 
 _library-management-and-conflicts · library management and conflicts_
 
-**topics:** already-loaded, conflict, conflicts, content, disable, dismissal, enabled, import, item, library, modal, nondeterministic, off, radios, same-key, source, twin, winner
+**topics:** already-loaded, conflict, conflicts, content, disable, dismissal, enabled, global, import, item, library, modal, nondeterministic, radios, same-key, source, twin, winner
 
 - Data model
 - Why a duplicate key is a problem
@@ -3902,7 +3902,7 @@ _save-dc-sources · save dc sources_
 
 _second-opinion-briefs · second opinion briefs_
 
-**topics:** 2026-12-02, brief, character-heals, chat, chatgpt, designs, fenced, github, json, link, owner, pasted, reply, review, reviewer, reviewers, second-opinion, unpushed
+**topics:** 2026-12-09, blindly, brief, character-heals, chat, chatgpt, fenced, json, link, owner, pasted, reply, reviewer, reviewers, round, rounds, second-opinion, unpushed
 
 - When to write one
 - Before writing
