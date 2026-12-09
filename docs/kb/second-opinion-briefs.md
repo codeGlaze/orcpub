@@ -34,6 +34,10 @@ Not for: a contained fix, a question the code answers, or anything the owner has
   404; the file is `src/clj/orcpub/db/schema.clj`.
 
 ## What the brief contains, in order
+0. **The purpose and the cost constraint come first** when either is easy to miss. A 2026-12-09 round,
+   told only the design, cut the plan to something serving the owner when its users were agents,
+   and an earlier round had padded it with rigour the owner's Pro plan could not afford. State who
+   the tool is for, ask for build-call estimates per item, and say additions must pay for themselves.
 
 1. **One paragraph of context:** what the app is, the stack, the repo link, and that the reviewer
    cannot run code, so it must check each claim against the linked source and say when a link did

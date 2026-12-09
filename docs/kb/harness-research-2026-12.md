@@ -34,3 +34,25 @@ prompt cut, and Microsoft's Freehand paper. Read 2026-12-09; numbers are each so
   Claude-only fixed delegation table; the per-turn stop-rules ritual.
 - **Proposed, owner's call (2026-12-09):** one new row to measure, trim and re-measure the Claude
   entry point with row 4's benchmark, Cline side unchanged; whether the stop-rules ritual stays.
+
+## Token and budget watching (2026-12-09)
+
+- **Purpose (owner, 2026-12-09): agents, not the owner, need the budget,** to choose by cost
+  mid-task (inline or subagent, keep a chat or start fresh, narrow or full check, another review
+  round or stop). The owner is on a $20/month Pro plan, so the tooling itself must be cheap to
+  build and run. A design serving only the owner (the `/usage` screen, a terminal display) misses it.
+- **Transcripts carry per-call usage** (`~/.claude/projects/<project>/<session>.jsonl`, `message.usage`):
+  fresh input, cache read, cache write split 1h/5m, output, thinking tokens, web search/fetch
+  counts, plus `sessionId`, `cwd`, `gitBranch`, `isSidechain`, `effort`, `speed`, `version`.
+  One reply can repeat in several records: dedupe by session and message id (a reviewer counted 19
+  records, 12 unique). No limit percentages. Retention: Claude Code's `cleanupPeriodDays` default;
+  the oldest left here on 2026-12-09 was from 2026-11-13. Account and organization ids are in the
+  records too: never log them.
+- **The VS Code panel runs the extension's own binary** (2.1.337 on 2026-12-09), not the CLI
+  (2.1.311): check `ps` for `anthropic.claude-code-*/resources/native-binary/claude` before naming
+  a version. No `statusLine` was configured. A reviewer cites upstream reports that the panel never
+  runs a status line (unchecked here), and the status line is the only documented script feed of
+  the 5-hour and 7-day `used_percentage` and `resets_at`. So agents in the panel likely cannot read
+  the limits; transcript-only numbers add little to the context-size nudge that already exists.
+- **Proposed, owner's call:** an owner-set budget word (`tight`/`normal`/`plenty`) that agents read
+  at decision points, and a one-reply test of whether the panel runs a status line.

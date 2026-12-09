@@ -2253,10 +2253,11 @@ _handoff-weapons-table · handoff weapons table_
 
 _harness-research-2026-12 · harness research 2026 12_
 
-**topics:** 2026-12-09, anthropic, benchmark, blog, claude, cline, delegation, first-party, freehand, harnesses, https, microsoft, models, prompt, ritual, row, skill, stop-rules
+**topics:** 2026-12-09, anthropic, benchmark, blog, budget, claude, cline, delegation, first-party, freehand, harnesses, https, microsoft, models, prompt, reviewer, skill, stop-rules
 
 - Sources
 - Verdict against plan-agent-harness.md
+- Token and budget watching (2026-12-09)
 
 ## heartbeat.md
 
@@ -2515,7 +2516,7 @@ _icon-font-failure · icon font failure_
 
 _icon-workbench · icon workbench_
 
-**topics:** 48px, artifact, asercion, badge, briefcase, caro, companion-cube, constants, corner, himself, icon, icons, kits, preview, svgs, themes, tool, ux-guide
+**topics:** 48px, artifact, asercion, badge, briefcase, caro, companion-cube, composer, constants, corner, himself, icon, icons, kits, preview, svgs, themes, ux-guide
 
 - What it does
 - Files (scripts/design/icon-workbench/)
@@ -2540,7 +2541,7 @@ _input-field-debounce · input field debounce_
 
 _key-collision-behavior · key collision behavior_
 
-**topics:** address, author, coexist, consent, entry, item, key, library, minted, move, origin, pak, refusal, rename, replace, round, save, source
+**topics:** address, author, coexist, consent, entry, item, key, library, minted, move, origin, override, pak, refusal, rename, replace, save, source
 
 - TL;DR
 - The map (VERIFIED)
