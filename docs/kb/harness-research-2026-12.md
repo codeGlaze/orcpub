@@ -156,3 +156,12 @@ cached), against about $0.017 saved per call at 150k. An idle gap that expires t
 about $1.20 at 150k (a full 1-hour rewrite). A resume keeps the session's transcript, so a
 resumed chat counts from its original start and can be nudged on its first reply. Whether the Pro
 meter weighs cache reads that way is the open per-type weight check.
+
+**Sample check, 2026-12-10:** 6 samples over 1d13h (12-09 05:30 to 12-10 18:30). The gaps (39 min
+to 22 h) follow the owner's prompts, which came hours apart, not a broken kick. The prompt hook
+(`161dc21c1`) went live only in sessions started after it was pushed, so no 15-min cadence has
+been seen yet. Kicks fire only on a prompt or a session start, so one long agentic turn yields at
+most one sample. `--analyze`: 5h point $0.087 to $0.096 (2 runs, 2 windows), 7d point $0.40 to
+$0.43 (1 run): lower than the first single-run estimates. Per-type weights: not yet (need 6 runs
+over 3 windows; 5h has 2 over 2, 7d 1 over 1), so the handoff-nudge and output-weight questions
+wait.

@@ -1608,7 +1608,7 @@ _documentation-discipline · documentation discipline_
 
 _documentation-tenets · documentation tenets_
 
-**topics:** agentic, chose, commit, conclusion, cost, dense, docs-only, instrument, investigation, narrate, per-change, readme, rediscovering, reminder, tenets, tradeoff, unioning, verification-discipline
+**topics:** chose, commit, conclusion, cost, dense, docs-only, instrument, investigation, narrate, per-change, readme, rediscovering, reminder, standing, tenets, tradeoff, unioning, verification-discipline
 
 - The tenets
 - What belongs here
@@ -2253,7 +2253,7 @@ _handoff-weapons-table · handoff weapons table_
 
 _harness-research-2026-12 · harness research 2026 12_
 
-**topics:** 2026-12-09, anthropic, cache, claude, delegation, dotfiles, estimate, freehand, owner, percentage, points, sample, samples, skill, tidemark, token, tokens, transcripts
+**topics:** 2026-12-09, 2026-12-10, anthropic, cache, claude, delegation, dotfiles, estimate, freehand, owner, percentage, sample, samples, tidemark, token, tokens, transcripts, windows
 
 - Sources
 - Verdict against plan-agent-harness.md
@@ -3688,7 +3688,7 @@ _registry-before-after · registry before after_
 
 _release-deploy-traps · release deploy traps_
 
-**topics:** 2026-11-27, art, bash, changelog, coderabbit, dmv, fold, folder, gitea, graphql, insert, orcpub, push, rate, release, reply, review, wait
+**topics:** 2026-11-27, art, bash, changelog, coderabbit, dmv, flaky, fold, folder, gitea, graphql, insert, orcpub, push, rate, release, reply, review
 
 - DMV merges and release mechanics
 - Open and unchecked
