@@ -150,6 +150,9 @@ in that worktree. Still unchecked: that a session-launched kick survives the hoo
 chats here, 2026-12-10): the generated `CLAUDE.md` is 55 KB, the memory index 16 KB, plus the
 skill and tool lists. A flat 150k nudge so fired after about 85k of work, so `handoff-nudge.sh`
 now counts from the first reply's context (owner, 2026-12-10). At API prices a restart pays off
-only after about 19 more calls (a fresh 64k cache write, about $0.32, against about $0.017 saved
-per call at 150k); an idle gap that expires the cache costs about $0.75 at 150k. Whether the Pro
+only after about 20 to 23 more calls: a chat's first call costs $0.35 to $0.39 (measured on the
+same six; Claude Code writes the 1-hour cache, 2x input, and reuses about 17k to 23k already
+cached), against about $0.017 saved per call at 150k. An idle gap that expires the cache costs
+about $1.20 at 150k (a full 1-hour rewrite). A resume keeps the session's transcript, so a
+resumed chat counts from its original start and can be nudged on its first reply. Whether the Pro
 meter weighs cache reads that way is the open per-type weight check.
