@@ -80,8 +80,8 @@ Graduated knowledge is also seen by every agent and harness; the expertise file 
 - `expertise.sh` (above) and `expertise-nudge.sh` (Stop, at most once an hour per session). The
   nudge runs `expertise.sh` to decide, so "covered" means the same in both: a covered session is
   asked to add to its file, an uncovered one to start a file for its area. Both live in
-  `.claude/hooks/` on agents/develop with `handoff-nudge.sh` (Stop: past 150k tokens of context,
-  asks for a handoff and a fresh chat), registered in `.claude/settings.json`, so `agent-setup.sh`
+  `.claude/hooks/` on agents/develop with `handoff-nudge.sh` (Stop: past 150k tokens added since the
+  chat's first reply, asks for a handoff and a fresh chat), registered in `.claude/settings.json`, so `agent-setup.sh`
   puts them in every worktree. No agent has to choose to use them, and none installs them by hand.
 - Transcript size is not context size (2026-12-01): a 3.6 MB transcript carried 97k tokens after a
   summary; the file never shrinks, so a byte nudge nags forever. Measure the last reply's

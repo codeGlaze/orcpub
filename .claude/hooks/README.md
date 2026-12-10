@@ -12,7 +12,7 @@ installed into `~/.claude/`.
 | `kb-doc-reminder.sh` | PreToolUse, `git push` | Code changed and no docs: a nudge (below) |
 | `kb-audit-reminder.sh` | Stop | The same nudge at the end of a turn (below) |
 | `expertise-nudge.sh` | Stop | At most hourly: record what was learned; names an area over 2.5 KB; once per session, warns when the memory index passes 22 KB or 180 lines |
-| `handoff-nudge.sh` | Stop | Past 150k tokens of context: finish the unit of work, hand off, start fresh |
+| `handoff-nudge.sh` | Stop | Past 150k tokens of context added since the chat's first reply: finish the unit of work, hand off, start fresh |
 
 The Stop hooks that answer with exit 2 stay silent when `stop_hook_active` is set, so they cannot loop.
 

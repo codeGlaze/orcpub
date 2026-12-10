@@ -145,3 +145,11 @@ worktree's own copy, then `agent-setup.sh` overwrites that copy from agents/deve
 line landed at 05:38 (`2782c2a83`); sessions at 05:54 and 06:01 ran the old copy and added no
 sample, and a manual `budget --kick` worked at once. To check a hook change, start a second session
 in that worktree. Still unchecked: that a session-launched kick survives the hook's exit.
+
+**Every chat starts at 63k to 65k tokens of context before any work** (first reply of the six latest
+chats here, 2026-12-10): the generated `CLAUDE.md` is 55 KB, the memory index 16 KB, plus the
+skill and tool lists. A flat 150k nudge so fired after about 85k of work, so `handoff-nudge.sh`
+now counts from the first reply's context (owner, 2026-12-10). At API prices a restart pays off
+only after about 19 more calls (a fresh 64k cache write, about $0.32, against about $0.017 saved
+per call at 150k); an idle gap that expires the cache costs about $0.75 at 150k. Whether the Pro
+meter weighs cache reads that way is the open per-type weight check.

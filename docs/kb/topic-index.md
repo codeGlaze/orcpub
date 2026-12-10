@@ -2172,7 +2172,7 @@ _growable-option-menus · growable option menus_
 
 _handoff-669-final-pass · handoff 669 final pass_
 
-**topics:** 401, accounts, api, cljs-headless-harness, defect, e2e-logged-in-sessions, end, items, link-embedded, login, loop, merge, parents, plan-669-merge-verification, resolving, union, unit, units
+**topics:** 401, accounts, cljs-headless-harness, defect, e2e-logged-in-sessions, end, items, link-embedded, login, loop, merge, parents, plan-669-merge-verification, resolving, suite, union, unit, units
 
 - What the change is
 - Already verified — do not spend time re-running
@@ -2253,7 +2253,7 @@ _handoff-weapons-table · handoff weapons table_
 
 _harness-research-2026-12 · harness research 2026 12_
 
-**topics:** 2026-12-09, anthropic, claude, delegation, dotfiles, estimate, freehand, minutes, owner, percentage, points, sample, samples, tidemark, token, tokens, transcripts, window
+**topics:** 2026-12-09, anthropic, cache, claude, delegation, dotfiles, estimate, freehand, owner, percentage, points, sample, samples, skill, tidemark, token, tokens, transcripts
 
 - Sources
 - Verdict against plan-agent-harness.md
@@ -2264,7 +2264,7 @@ _harness-research-2026-12 · harness research 2026 12_
 
 _heartbeat · heartbeat_
 
-**topics:** beat, beats, clock, database, expires, hour, job, jobs, jumped, monitor, outage, pruning, running, server, three-day, tick, time, unrecorded
+**topics:** beat, beats, clock, database, hour, job, jobs, jumped, monitor, outage, outages, pruning, running, server, three-day, tick, time, unrecorded
 
 - What it records
 - Using it
