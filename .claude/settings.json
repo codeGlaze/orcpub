@@ -65,6 +65,17 @@
           }
         ]
       }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -x \"$HOME/.local/bin/budget\" ] && \"$HOME/.local/bin/budget\" --kick >/dev/null 2>&1; exit 0",
+            "timeout": 5
+          }
+        ]
+      }
     ]
   }
 }
