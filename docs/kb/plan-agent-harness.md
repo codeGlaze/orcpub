@@ -46,7 +46,7 @@ Every row assumed a free model would always be there; none planned the supply. T
 
 **Harness for paid models** (owner, 2026-12-11): "don't obsess about routing through cline. as long as there's a (safe) official harness to use through vsc, i think we're good". A plan's official client in VS Code is enough; the Cline floor rule above is unchanged for the free tier until the owner says otherwise.
 
-**Field scan and pick, 2026-12-11:** [model-supply-2026-12.md](model-supply-2026-12.md). The rehearsal hit both a daily cap of unpublished size and its own token use (median 279k input tokens a call). Ranked there, none ruled out: OpenCode Go ($10, published allowances; needs a harness pivot) and Synthetic Go ($9, weekly-only limit; Cline fit unchecked) lead; Copilot Pro ($10) is the Claude-quality reserve; DeepSeek direct is cheapest in cash. Awaiting the owner's go; nothing bought or switched.
+**Field scan and pick, 2026-12-11:** [model-supply-2026-12.md](model-supply-2026-12.md). The rehearsal hit both a daily cap of unpublished size and its own token use (median 279k input tokens a call). Ranked there, none ruled out: OpenCode Go ($10, published allowances; needs a harness pivot) and Synthetic Go ($9, weekly-only limit; Cline fit unchecked) lead; Copilot Pro is out (owner: its credit is gone in a few requests); DeepSeek direct is cheapest in cash. Awaiting the owner's go; nothing bought or switched.
 
 ## Still in force, read in the archive
 

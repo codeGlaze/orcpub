@@ -154,14 +154,14 @@ them before buying either, given Alibaba's ban.
 2. **Synthetic Go, $9.** The same strong models, a softer limit (weekly only, refilling every 3.4
    hours) and unlimited DeepSeek Flash for background work. The allowance is unpublished, and
    whether Cline can use it is unchecked; if it can, there is no pivot. Its closest rival.
-3. **GitHub Copilot Pro, $10.** The only one with real Claude models, but only $15 of usage a
-   month; best as a Claude-quality reserve, not a workhorse.
-4. **DeepSeek V4.1 Flash direct, about $5.** Cheapest in cash, no pivot, but a Flash model, not near
+3. **DeepSeek V4.1 Flash direct, about $5.** Cheapest in cash, no pivot, but a Flash model, not near
    Opus.
-5. **ClinePass, $9.99.** No pivot, Kimi K3 and GLM 5.3 included; allowance unpublished.
-6. **Alibaba Token Plan, $6 to $10.** Qwen3.8-Max cheaply; what the credits buy and the client
+4. **ClinePass, $9.99.** No pivot, Kimi K3 and GLM 5.3 included; allowance unpublished.
+5. **Alibaba Token Plan, $6 to $10.** Qwen3.8-Max cheaply; what the credits buy and the client
    rules are unchecked.
-7. **OpenRouter, $10 once;** then **Cline free, $0**, as fallbacks.
+6. **OpenRouter, $10 once;** then **Cline free, $0**, as fallbacks.
+
+Not ranked: **GitHub Copilot Pro** (owner, 2026-12-11, from use: "copilot pro is a waste of time. you blow the whole load in a few requests and it's gone for the month"; it carries $15 of credit a month).
 
 Over the ceiling but worth knowing: Z.ai's GLM plan ($18) supports Cline officially.
 
