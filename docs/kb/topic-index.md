@@ -3280,6 +3280,7 @@ _plan-agent-harness · plan agent harness_
 **topics:** 2026-12-11, archive, brief, claude, cline, dotfiles, fact, finish, global, harness-plan-review-2026-12-10, owner, plan-agent-harness-archive, review, row, skills, task, tasks, window
 
 - Finish line
+- Model supply (owner, 2026-12-11)
 - Remaining work, in build order
 - Open decisions
 - Later (not this version)
