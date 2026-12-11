@@ -175,6 +175,40 @@ pass or fail. The archive's working rules
 name DeepSeek among models not to use. That came from earlier trials of older free versions and
 stands until a benchmark run says otherwise.
 
+## 5. Why this pick, and what was not measured (2026-12-11)
+
+**Why OpenCode Go.** It meets the owner's four terms: $5 to $10 a month, models closer to Opus than
+Haiku, a safe official harness in VS Code, and a human in the loop without permission
+babysitting. It is the only plan found that also publishes what it buys: $60 of Kimi K3.1 Pro,
+$200 of GLM-5.3 and $100 of DeepSeek Flash a month for $10 (vendor page). Claude Code is a
+validated client, so the existing `.claude/` hooks are the guard.
+
+**Not measured, and should be before the pick is trusted:**
+
+1. Quality of any candidate on our benchmark: no runs. Every strength figure is a third-party
+   leaderboard, and the harness swings open models 14 to 18 points (section 3b).
+2. Demand: "ten tasks a day, about 15 calls each" is the plan's target; only the rehearsal was
+   measured.
+3. What Go's allowance buys in our token mix: the task counts use third-party direct prices, not
+   Go's own accounting; Go's request estimates assume "typical usage".
+4. Approval prompts per task (the owner's real goal): measured only for Cline review tasks.
+5. Whether Claude Code runs Go models and our hooks cleanly: Go's setup page returned 404.
+6. Cline's free tier on a well-shaped task: never run, so whether its cap suffices is unknown.
+7. Capacity already paid for: Claude Pro's Claude Code allowance, and ChatGPT Plus's last one to two
+   weeks, which could run benchmark tasks free now.
+8. Speed, outages and data retention per model (Go: Haiku retained 30 days, Kimi 0).
+
+**The weak-model frame leaked into the estimates.** The plan was built for a free Nemotron, and
+this page carried over its assumptions unstated: the cost per task assumes tasks shaped for a weak
+model (about 15 calls, closed briefs, scripted assembly), and the task counts per allowance use
+that same shape. A strong model given real tasks will use more tokens each, so the monthly figures
+are likely low. The archive's "not Kimi, Qwen or DeepSeek" rule came from older free versions and
+is unretested. Whether the working rules for free models help or hinder a strong model is
+unmeasured.
+
+**What closes most of these:** one benchmark round on the candidates in the harness we would use,
+logging tokens, cost, approval prompts and pass or fail. Items 6 and 7 cost nothing and can run first.
+
 ## Sources (read 2026-12-11 unless marked)
 
 - Cline free models: https://docs.cline.bot/getting-started/free-models

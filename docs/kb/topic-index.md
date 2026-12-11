@@ -2284,7 +2284,7 @@ _harness-research-2026-12 · harness research 2026 12_
 
 _heartbeat · heartbeat_
 
-**topics:** beat, beats, clock, database, hour, job, jobs, jumped, monitor, outage, outages, pruning, running, server, three-day, tick, time, unrecorded
+**topics:** beat, beats, clock, database, expires, hour, job, jobs, jumped, monitor, outage, pruning, running, server, three-day, tick, time, unrecorded
 
 - What it records
 - Using it
@@ -2757,7 +2757,7 @@ _mockup-review-pages · mockup review pages_
 
 _model-supply-2026-12 · model supply 2026 12_
 
-**topics:** 2026-12-11, allowance, cline, deepseek, flash, glm, glm-5, hours, kimi, minimax, models, month, opencode, openrouter, opus, task, third-party, unchecked
+**topics:** 2026-12-11, allowance, claude, cline, deepseek, flash, glm, glm-5, kimi, models, month, opencode, openrouter, opus, task, tasks, third-party, unchecked
 
 - 1. Why the rehearsal stopped: the limit and the task's shape, both
 - 2. The field
@@ -2768,6 +2768,7 @@ _model-supply-2026-12 · model supply 2026 12_
 - 3b. Stronger models: what is near Opus (owner, 2026-12-11: "if i'm paying money, i want something closer to opus than haiku")
 - 3c. Competing subscriptions (owner, 2026-12-11: "are there competing subs?")
 - 4. Ranking (best value first, none ruled out)
+- 5. Why this pick, and what was not measured (2026-12-11)
 - Sources (read 2026-12-11 unless marked)
 
 ## modifier-vs-trait-slots.md
@@ -3650,7 +3651,7 @@ _proposal-indexeddb-storage · proposal indexeddb storage_
 
 _re-frame-subscribe-refactor · re frame subscribe refactor_
 
-**topics:** apis, cached, chain, component, direct, event-utils, extract, handler, low, methods, re-frame, reactive, reagent, subscribe, subscription, subscriptions, verify, verify-user-session
+**topics:** apis, cached, chain, component, computation, direct, event-utils, extract, handler, methods, re-frame, reactive, reagent, subscribe, subscription, subscriptions, verify, verify-user-session
 
 - The Problem
 - What actually happens when you subscribe in a handler
