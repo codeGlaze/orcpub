@@ -127,20 +127,41 @@ Ten shaped tasks a day on GLM-5.3 would cost about $80 a month direct. Go's $200
 about 740 such tasks a month, roughly 24 a day, for $10. ClinePass also carries GLM 5.3 and Kimi K3, but
 what it allows is unpublished.
 
+## 3c. Competing subscriptions (owner, 2026-12-11: "are there competing subs?")
+
+Each read on the vendor's own page on 2026-12-11 unless marked.
+
+| Plan | Price | Limits | Strong models | Clients and terms |
+|---|---|---|---|---|
+| **Synthetic Go** (synthetic.new/pricing, /rate-limits) | $9/month | **Weekly only**: no 5-hour or monthly cap; 2% of the weekly credit comes back every 202 minutes, so it never locks out for a day. Credit per plan unpublished. "Infinite mode" (DeepSeek V4.1 Flash only) "never count[s] against your rate limit". Extra use at API prices | Kimi K3.1 Pro, GLM 5.3, GLM 5.3 Flash, DeepSeek V4.1 Flash, Qwen 3.8 27B (a token table on the page, plan unlabelled) | Clients not stated on the pages read; whether Cline works is unchecked |
+| **OpenCode Go** (above) | $10/month | Published per-model dollar allowances; 5-hour 20%, weekly 50% | Kimi K3.1 Pro ($60), GLM-5.3 ($200), Qwen3.8 Max ($15), DeepSeek V4.1 Flash ($100) | Session-ID clients only (Claude Code, Kilo Code CLI, Codex...); Cline unchecked |
+| **GitHub Copilot Pro** (github.com/features/copilot/plans, docs.github.com plans page) | $10/month | 1,500 credits a month, 1 credit = $0.01, so $15 of usage: 1.5 times the price | Real Claude models (Sonnet 5.5; whether Opus 5.5 is in Pro conflicts between the two pages) and Kimi K3 | Copilot CLI and agent mode included; Copilot is already the plan's emergency hatch |
+| **Alibaba Token Plan** (alibabacloud.com/en/campaign/ai-coding-plan) | Lite $6, Essential $10 (discounted) | 11,500 / 25,500 credits; what a credit buys is unchecked | Qwen3.8-Max, DeepSeek-V4.1-Flash, GLM-5.2 | Client rules unchecked (the Supported Models page was not read) |
+| Alibaba Coding Plan (alibabacloud.com/help/en/model-studio/coding-plan, updated 2026-12-04) | $50/month (Lite closed) | 6,000 requests per 5 hours | Qwen 3.7 Plus, Kimi K2.5, GLM-5 | Over the ceiling; **bans "non-interactive batch call scenarios"**, which unattended agent launches may break |
+| Z.ai GLM Coding Plan (docs.z.ai/devpack) | From $18/month | Lite 2,000 credits per 5 hours, 10,000 a week; off-peak at half rate | GLM-5.4, GLM-5.3 | Over the ceiling; **Cline officially supported**; only in supported tools |
+| Kimi Code, MiniMax M Plan | $19, $22 (third-party, benchlm.ai/coding-plans, unchecked) | — | Kimi, MiniMax | Over the ceiling |
+
+The usage terms of OpenCode Go and Synthetic for unattended agent runs are **unchecked**. Read
+them before buying either, given Alibaba's ban.
+
 ## 4. Ranking (best value first, none ruled out)
 
-1. **OpenCode Go, $10/month, with GLM-5.3 as the workhorse and Kimi K3 for the hardest steps.** It has the most published usage per dollar, including on the strongest open models (3b): $100 of DeepSeek Flash a
-   month, about 700 tasks as wasteful as the rehearsal or thousands of shaped ones, plus Haiku,
-   GLM and Qwen from the same pool. It is the only option with a published, Claude-style allowance.
-   Cost: a harness pivot (above); at the limit it falls back to free models, not a lockout.
-2. **DeepSeek V4.1 Flash direct, about $5 prepaid.** Cheapest in cash at our current volume (about
-   $5 a month for ten shaped tasks a day), no stated cap, works in Cline today with no pivot. Pay
-   per token, so wasteful tasks cost money directly.
-3. **ClinePass, $9.99/month.** Same harness, no pivot, 15 models including DeepSeek Flash; what it
-   buys is unpublished. Worth one measured month if the pivot stalls.
-4. **OpenRouter, $10 once.** 1,000 free requests a day across its free models, plus credit for its
-   paid ones. A third supplier rather than a primary.
-5. **Cline free, $0.** Daily cap of unknown size. Fallback only.
+1. **OpenCode Go, $10.** The most published value: per-model dollar allowances, including Kimi
+   K3.1 Pro ($60) and GLM-5.3 ($200). Cost: a harness pivot (section 3) unless Cline turns out to
+   send a session ID.
+2. **Synthetic Go, $9.** The same strong models, a softer limit (weekly only, refilling every 3.4
+   hours) and unlimited DeepSeek Flash for background work. The allowance is unpublished, and
+   whether Cline can use it is unchecked; if it can, there is no pivot. Its closest rival.
+3. **GitHub Copilot Pro, $10.** The only one with real Claude models, but only $15 of usage a
+   month; best as a Claude-quality reserve, not a workhorse.
+4. **DeepSeek V4.1 Flash direct, about $5.** Cheapest in cash, no pivot, but a Flash model, not near
+   Opus.
+5. **ClinePass, $9.99.** No pivot, Kimi K3 and GLM 5.3 included; allowance unpublished.
+6. **Alibaba Token Plan, $6 to $10.** Qwen3.8-Max cheaply; what the credits buy and the client
+   rules are unchecked.
+7. **OpenRouter, $10 once;** then **Cline free, $0**, as fallbacks.
+
+Over the ceiling but worth knowing: Z.ai's GLM plan ($18) supports Cline officially.
 
 Ruled out on the facts, not on preference: the Gemini free tier (about 20 requests a day, too few
 to finish one task) and Ollama Cloud (no free allowance; per token). A local model stays possible

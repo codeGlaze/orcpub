@@ -2757,7 +2757,7 @@ _mockup-review-pages · mockup review pages_
 
 _model-supply-2026-12 · model supply 2026 12_
 
-**topics:** 2026-12-11, about, allowance, cline, deepseek, flash, glm-5, https, model, models, month, opencode, openrouter, task, tasks, third-party, unchecked, vals
+**topics:** 2026-12-11, allowance, cline, deepseek, flash, glm, glm-5, hours, kimi, minimax, models, month, opencode, openrouter, opus, task, third-party, unchecked
 
 - 1. Why the rehearsal stopped: the limit and the task's shape, both
 - 2. The field
@@ -2766,6 +2766,7 @@ _model-supply-2026-12 · model supply 2026 12_
 - What a month costs at the plan's target
 - 3. Pivot paths for OpenCode Go
 - 3b. Stronger models: what is near Opus (owner, 2026-12-11: "if i'm paying money, i want something closer to opus than haiku")
+- 3c. Competing subscriptions (owner, 2026-12-11: "are there competing subs?")
 - 4. Ranking (best value first, none ruled out)
 - Sources (read 2026-12-11 unless marked)
 
@@ -3293,7 +3294,7 @@ _plan-agent-harness-archive · plan agent harness archive_
 
 _plan-agent-harness · plan agent harness_
 
-**topics:** 2026-12-11, archive, claude, cline, deepseek, dotfiles, finish, free, harness-plan-review-2026-12-10, model, models, owner, plan-agent-harness-archive, rehearsal, row, supply, task, tasks
+**topics:** 2026-12-11, archive, brief, claude, cline, dotfiles, finish, free, harness-plan-review-2026-12-10, model, models, owner, plan-agent-harness-archive, rehearsal, row, supply, task, tasks
 
 - Finish line
 - Model supply (owner, 2026-12-11)

@@ -44,7 +44,7 @@ Every row assumed a free model would always be there; none planned the supply. T
 5. **Log every run:** model, calls, minutes, cost, limit hits, in the benchmark log.
 6. **Done when:** ten briefed tasks in a day run with no limit stop, inside the monthly ceiling.
 
-**Field scan and pick, 2026-12-11:** [model-supply-2026-12.md](model-supply-2026-12.md). The rehearsal hit both a daily cap of unpublished size and its own token use (median 279k input tokens a call). Ranked there, none ruled out: OpenCode Go ($10, a published $100 a month of DeepSeek Flash; needs a harness pivot) first, DeepSeek direct (about $5, no pivot) second, ClinePass (limits unpublished) third. Awaiting the owner's go; nothing bought or switched.
+**Field scan and pick, 2026-12-11:** [model-supply-2026-12.md](model-supply-2026-12.md). The rehearsal hit both a daily cap of unpublished size and its own token use (median 279k input tokens a call). Ranked there, none ruled out: OpenCode Go ($10, published allowances; needs a harness pivot) and Synthetic Go ($9, weekly-only limit; Cline fit unchecked) lead; Copilot Pro ($10) is the Claude-quality reserve; DeepSeek direct is cheapest in cash. Awaiting the owner's go; nothing bought or switched.
 
 ## Still in force, read in the archive
 
