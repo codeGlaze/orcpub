@@ -104,9 +104,25 @@ harness. Every path below keeps the git hooks and CI.
 - **Cline with Go's API** (`https://opencode.ai/inference/go`). Needs Cline to send
   `x-opencode-session`; unchecked, so test before relying on it.
 
+## 3b. Stronger models: what is near Opus (owner, 2026-12-11: "if i'm paying money, i want something closer to opus than haiku")
+
+No cheap model equals Opus. The closest, by the evidence found on 2026-12-11:
+
+| Model | Evidence of strength | On OpenCode Go ($10) | Direct price, shaped task (~0.6M in) |
+|---|---|---|---|
+| **Kimi K3** | Vals Terminal-Bench 2.1: 80.90% against Opus 5.5's 87.64%, ninth overall (vals.ai/benchmarks/terminal-bench-2-1, third-party, unchecked); most-cited open model on Arena's code and agent boards (morphllm.com, unchecked) | $15 a month, about 98 requests per 5 hours: about one rehearsal-sized task per window | About $0.35 ($3 in / $0.30 cached / $15 out, third-party, unchecked) |
+| **GLM-5.3** | Vals SWE-bench Verified 95.40% (vals.ai, unchecked; far above the others, so treat as doubtful); a December roundup's top open pick for long agentic coding (geotoolbox.ai, unchecked) | **$200 a month, about 2,640 requests per 5 hours**: the largest allowance of any strong model on Go | About $0.27 ($1.40 / $0.26 / $4.40, third-party, unchecked) |
+| **Kimi K3.1 Pro** | Tops one vendor's DeepSWE chart (gumloop.com, unchecked) | $60, about 588 per 5 hours | Unchecked |
+| **DeepSeek V4 Pro** | Listed on llm-stats Terminal-Bench 2.1 (score unchecked) | $15, about 1,040 per 5 hours | About $0.06 off-peak (official page) |
+| GLM-5.4, Qwen4 Max, MiniMax M4 | New; no independent score found | $15 each, 198 / 463 / 790 per 5 hours | Unchecked |
+
+Ten shaped tasks a day on GLM-5.3 would cost about $80 a month direct. Go's $200 allowance covers
+about 740 such tasks a month, roughly 24 a day, for $10. ClinePass also carries GLM 5.3 and Kimi K3, but
+what it allows is unpublished.
+
 ## 4. Ranking (best value first, none ruled out)
 
-1. **OpenCode Go, $10/month.** It has the most published usage per dollar: $100 of DeepSeek Flash a
+1. **OpenCode Go, $10/month, with GLM-5.3 as the workhorse and Kimi K3 for the hardest steps.** It has the most published usage per dollar, including on the strongest open models (3b): $100 of DeepSeek Flash a
    month, about 700 tasks as wasteful as the rehearsal or thousands of shaped ones, plus Haiku,
    GLM and Qwen from the same pool. It is the only option with a published, Claude-style allowance.
    Cost: a harness pivot (above); at the limit it falls back to free models, not a lockout.

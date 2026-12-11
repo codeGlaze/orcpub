@@ -2757,7 +2757,7 @@ _mockup-review-pages · mockup review pages_
 
 _model-supply-2026-12 · model supply 2026 12_
 
-**topics:** 2026-12-11, cline, clinepass, deepseek, flash, free, https, models, month, opencode, openrouter, pivot, provider, task, tasks, third-party, tokens, unchecked
+**topics:** 2026-12-11, cline, clinepass, deepseek, flash, free, glm-5, https, models, month, opencode, openrouter, pivot, provider, task, tasks, third-party, unchecked
 
 - 1. Why the rehearsal stopped: the limit and the task's shape, both
 - 2. The field
@@ -2765,6 +2765,7 @@ _model-supply-2026-12 · model supply 2026 12_
 - Bundled plans and other harnesses
 - What a month costs at the plan's target
 - 3. Pivot paths for OpenCode Go
+- 3b. Stronger models: what is near Opus (owner, 2026-12-11: "if i'm paying money, i want something closer to opus than haiku")
 - 4. Ranking (best value first, none ruled out)
 - Sources (read 2026-12-11 unless marked)
 
@@ -4430,7 +4431,7 @@ _testing-infrastructure · testing infrastructure_
 
 _tracked-issues · tracked issues_
 
-**topics:** 128, 2026-09-05, canvas, ceiling, combobox, datomic, desktop, layout, native, phone, pinterest, postgres, pro, severity, sniff, transactor, viewport, width
+**topics:** 128, 2026-09-05, 767px, canvas, ceiling, combobox, datomic, desktop, layout, native, phone, pinterest, postgres, severity, sniff, transactor, viewport, width
 
 - Datomic transactor crashes — investigate Postgres migration
 - Summary
