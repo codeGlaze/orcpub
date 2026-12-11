@@ -2757,7 +2757,7 @@ _mockup-review-pages · mockup review pages_
 
 _model-supply-2026-12 · model supply 2026 12_
 
-**topics:** 2026-12-11, about, cline, deepseek, flash, free, glm-5, https, models, month, opencode, openrouter, opus, task, tasks, third-party, unchecked, vals
+**topics:** 2026-12-11, about, allowance, cline, deepseek, flash, glm-5, https, model, models, month, opencode, openrouter, task, tasks, third-party, unchecked, vals
 
 - 1. Why the rehearsal stopped: the limit and the task's shape, both
 - 2. The field
@@ -4647,7 +4647,7 @@ _weapons-extra-damage-handoff · weapons extra damage handoff_
 
 _weapons-table-follow-ups · weapons table follow ups_
 
-**topics:** 2024, 713, attacks, band, branding, cast, fighting-style-vocabulary-gap, fmy7pe4i1k8noalgwxgcf3, low-strength, mastery, monks, plumbing, roll-result, smite, srd-improvements, summaries, weapon-mastery-plan, weapons-table
+**topics:** 2024, 713, band, branding, cast, fighting-style-vocabulary-gap, fmy7pe4i1k8noalgwxgcf3, low-strength, mastery, monks, plumbing, roll-result, smite, srd-improvements, summaries, upstream, weapon-mastery-plan, weapons-table
 
 - Waiting on 2024 data (the owner keeps 2024 content off this branch)
 - For the refactor's homebrew vocabulary
