@@ -141,8 +141,7 @@ Each read on the vendor's own page on 2026-12-11 unless marked.
 | Z.ai GLM Coding Plan (docs.z.ai/devpack) | From $18/month | Lite 2,000 credits per 5 hours, 10,000 a week; off-peak at half rate | GLM-5.4, GLM-5.3 | Over the ceiling; **Cline officially supported**; only in supported tools |
 | Kimi Code, MiniMax M Plan | $19, $22 (third-party, benchlm.ai/coding-plans, unchecked) | — | Kimi, MiniMax | Over the ceiling |
 
-The usage terms of OpenCode Go and Synthetic for unattended agent runs are **unchecked**. Read
-them before buying either, given Alibaba's ban.
+**Not unattended: human in the loop** (owner, 2026-12-11: "unattended is a bit of a misnomer in this planning. Human in the Loop is the dev model here. This here human just doesn't want to be babysitting permission modals - i want to get real work done while tasks run"). Our runs are interactive coding-tool sessions with the owner present; the guard exists so routine commands need no click. Terms that ban non-interactive batch use (Alibaba's Coding Plan) do not describe us, so no plan is ruled out on that ground.
 
 ## 4. Ranking (best value first, none ruled out)
 
