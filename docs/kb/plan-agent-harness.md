@@ -1,6 +1,6 @@
 # Plan: shared agent core, thin harness layers (v4.28.0, 2026-12-03; versions are major.minor.revision, a revision only corrects or rewords)
 
-**Review, 2026-12-10:** [harness-plan-review-2026-12-10.md](harness-plan-review-2026-12-10.md): run the finish line (rows 12 and 13) first, freeze side work, cut this plan, one routing table for every tool. Not yet adopted.
+**Review, 2026-12-10:** [harness-plan-review-2026-12-10.md](harness-plan-review-2026-12-10.md): run the finish line (rows 12 and 13) first, freeze side work, cut this plan, one routing table for every tool. **Changes 1 to 3 adopted** (owner, 2026-12-11: "go"): **side work is frozen until the finish line passes**; new ideas go under "Later" as one line each, never a row. Next: cut this plan (change 3), then run the finish line (change 1).
 
 **Goal.** Claude Code and Cline (Copilot as an emergency hatch) work in codeGlaze/orcpub from one
 shared core: one rules file (`AGENTS.md`), one set of checks (`scripts/`, `.githooks/`, CI), one
