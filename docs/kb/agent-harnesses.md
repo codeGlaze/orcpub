@@ -14,6 +14,11 @@ A harness's docs describe its latest release: check your installed version when 
 | Cline | `.cline/rules/` and the older `.clinerules/`, root `AGENTS.md`, `~/.agents/AGENTS.md`, global rules under `~/.cline/` ([rules](https://docs.cline.bot/customization/cline-rules), [configuration](https://docs.cline.bot/cline-cli/configuration)) | `CLAUDE.md` (not in any listed location); nested `AGENTS.md` files (not on either page, checked 2026-11-25) |
 | Copilot | `.github/copilot-instructions.md` or root `AGENTS.md`, plus nested `AGENTS.md` files ([VS Code reference](https://code.visualstudio.com/docs/agents/reference/custom-instructions-reference)); VS Code's deprecated Local harness (removed February 2027) also reads `CLAUDE.md`, with `chat.useAgentsMdFile` (on by default) and `chat.useClaudeMdFile` among its settings | `CLAUDE.md` (Copilot harness) |
 
+- **Claude Code rules folders** ([memory](https://code.claude.com/docs/en/memory), checked
+  2026-12-10): every `.md` in `~/.claude/rules/` or `.claude/rules/` loads, recursively; a `paths:`
+  frontmatter list loads it only when a matching file is touched. User rules load before project
+  rules with no precedence: on a conflict Claude may follow either. A project symlink to outside
+  the repo needs a one-time approval and then loads only its rules without `paths`.
 - **`AGENTS.md` loads in Cline even when `.clinerules/` exists**, and each rule can be toggled in
   the Rules panel. Unconditional rules load on every request.
 - **On a code branch, Claude gets everything; from the repo, the others get only `AGENTS.md`** (Cline also loads its global rules). `agent-setup.sh`
