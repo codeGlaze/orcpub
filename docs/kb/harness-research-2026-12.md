@@ -165,3 +165,11 @@ most one sample. `--analyze`: 5h point $0.087 to $0.096 (2 runs, 2 windows), 7d 
 $0.43 (1 run): lower than the first single-run estimates. Per-type weights: not yet (need 6 runs
 over 3 windows; 5h has 2 over 2, 7d 1 over 1), so the handoff-nudge and output-weight questions
 wait.
+
+**Dotfiles install, 2026-12-10 (read in `install.sh`, not run in a Codespace):** it links every
+`bin/*` into `~/.local/bin`, so `budget` arrives wherever the install runs. It copies
+`claude/CLAUDE.md` only when `~/.claude/CLAUDE.md` is missing, so a later edit in dotfiles never
+reaches a machine that already has a copy. That file (55 lines, last changed 2026-02-28) still
+carries orcpub and Codespace rules that another repo reported as noise; trimming it is row 14's
+ground, waiting on the owner. The 7d per-type weights need three weekly windows: earliest about
+2026-12-20 (the window open now resets 2026-12-13).
