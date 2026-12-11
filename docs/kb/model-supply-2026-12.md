@@ -146,9 +146,11 @@ them before buying either, given Alibaba's ban.
 
 ## 4. Ranking (best value first, none ruled out)
 
+**Harness constraint relaxed** (owner, 2026-12-11: "don't obsess about routing through cline. as long as there's a (safe) official harness to use through vsc, i think we're good"). A plan's own validated client counts, so OpenCode Go through Claude Code in VS Code needs no pivot beyond setup: our `.claude/` hooks are its guard.
+
+
 1. **OpenCode Go, $10.** The most published value: per-model dollar allowances, including Kimi
-   K3.1 Pro ($60) and GLM-5.3 ($200). Cost: a harness pivot (section 3) unless Cline turns out to
-   send a session ID.
+   K3.1 Pro ($60) and GLM-5.3 ($200). Through Claude Code in VS Code (validated by Go), guarded by our `.claude/` hooks.
 2. **Synthetic Go, $9.** The same strong models, a softer limit (weekly only, refilling every 3.4
    hours) and unlimited DeepSeek Flash for background work. The allowance is unpublished, and
    whether Cline can use it is unchecked; if it can, there is no pivot. Its closest rival.
