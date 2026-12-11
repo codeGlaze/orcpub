@@ -885,7 +885,7 @@ _character-rescue-console · character rescue console_
 
 _character-rescue · character rescue_
 
-**topics:** 100, 2026-10-16, browser-only, character, draft, invalid, ledger, opened, owner, pick, r10, remove, repair, rescue, retracts, save, stored, view
+**topics:** 100, 2026-10-16, browser-only, character, draft, invalid, ledger, owner, pick, r10, remove, repair, rescue, retracts, save, selection, stored, view
 
 - The ledger: the Character data page (decided 2026-10-06; commits 1 and 2 built)
 - Save replaces an invalid character (fixed 2026-10-08: same id)
@@ -1350,7 +1350,7 @@ _decision-gate-hidden-picks · decision gate hidden picks_
 
 _decision-vocabulary · decision vocabulary_
 
-**topics:** asi, caster, choice, choices, cross-silo, custom, feat-only, grant, innate, prereqs, prof, spell, spell-choice, spellcasting, subclass, sustainability, vocab, vocabulary
+**topics:** asi, caster, choices, cross-silo, custom, feat-only, grant, innate, prereqs, prof, rich, spell, spell-choice, spellcasting, subclass, sustainability, vocab, vocabulary
 
 - Compile paths (load-time: decision data → content), verified
 - :props has TWO sides
@@ -1550,7 +1550,7 @@ _docker-swarm-compat · docker swarm compat_
 
 _docker-testing-guide · docker testing guide_
 
-**topics:** admin, backup, codespaces, compose, daemon, deploy, docker, env, healthy, output, password, pipe, piped, script, secrets, smoke, swarm, wipe
+**topics:** 443, admin, backup, codespaces, compose, daemon, deploy, docker, env, healthy, password, pipe, piped, script, secrets, smoke, swarm, wipe
 
 - Automated Tests (No Docker Daemon)
 - Fixtures (test/docker/fixtures/)
@@ -1580,7 +1580,7 @@ _docker-testing-guide · docker testing guide_
 
 _documentation-discipline · documentation discipline_
 
-**topics:** about, agent, audit, before-you-start, claim, comments, confident, docstring, docstrings, generator, history, irreducible, ledger, narrative, say, session, topic, wrong
+**topics:** about, agent, audit, before-you-start, claim, comment, comments, confident, docstring, docstrings, generator, history, irreducible, ledger, narrative, say, topic, wrong
 
 - What earns a doc
 - Verify, don't remember
@@ -2122,7 +2122,7 @@ _garden-calc-plus · garden calc plus_
 
 _garden-declaration-order · garden declaration order_
 
-**topics:** 2026-11-23, 3px, big, composite, firefox, garden, hash, hiding, longhand, mask, notice, order, painted, properties, reset, resets, shorthand, tester
+**topics:** 2026-11-23, 3px, big, composite, firefox, garden, hash, hiding, longhand, mask, notice, order, painted, properties, resets, shorthand, tester, writes
 
 - The trap
 - The fix and the guard
@@ -2223,7 +2223,7 @@ _handoff-integration-branches · handoff integration branches_
 
 _handoff-rest-controls · handoff rest controls_
 
-**topics:** 2026-10-23, charge, charges, dawn, dismissible, drawing, dusk, item, lasts, powers, regain, regained, regains, rest, rests, rolled, undo, wand
+**topics:** 2026-10-23, charge, charges, dawn, dismissible, drawing, dusk, item, lasts, powers, regain, regained, regains, rest, rolled, stealer, undo, wand
 
 - Where it is
 - The design in one paragraph
@@ -2652,7 +2652,7 @@ _lein-uberjar-hang · lein uberjar hang_
 
 _library-management-and-conflicts · library management and conflicts_
 
-**topics:** already-loaded, card, conflict, conflicts, content, disable, dismissal, enabled, import, item, library, modal, nondeterministic, radios, same-key, source, twin, winner
+**topics:** already-loaded, conflict, conflicts, content, disable, dismissal, enabled, import, item, library, modal, nondeterministic, off, radios, same-key, source, twin, winner
 
 - Data model
 - Why a duplicate key is a problem
@@ -2742,7 +2742,7 @@ _merging-across-a-refactor · merging across a refactor_
 
 _mockup-review-pages · mockup review pages_
 
-**topics:** 2026-10-22, 2026-11-11, artifact, box, drawn, look, mock, mockup, owner, page, phone, printed, publish, seal, shot, shots, shrunk, theme-aware
+**topics:** 2026-10-22, 2026-11-11, artifact, box, drawn, look, mock, mockup, page, phone, printed, publish, seal, sheet, shot, shots, shrunk, theme-aware
 
 - The three pieces (all in scripts/design/ on this branch)
 - Steps
@@ -2753,11 +2753,25 @@ _mockup-review-pages · mockup review pages_
 - Checking shots without looking at them (2026-12-01, PDF Options v2 to v4)
 - Notes folded from the PDF export and player-UI work (2026-11)
 
+## model-supply-2026-12.md
+
+_model-supply-2026-12 · model supply 2026 12_
+
+**topics:** 2026-12-11, cline, clinepass, deepseek, flash, free, https, limits, model, models, month, opencode, openrouter, provider, task, third-party, tokens, unchecked
+
+- 1. Why the rehearsal stopped: the limit and the task's shape, both
+- 2. The field
+- Model providers
+- Bundled plans and other harnesses
+- What a month costs at the plan's target
+- 3. Recommendation
+- Sources (read 2026-12-11 unless marked)
+
 ## modifier-vs-trait-slots.md
 
 _modifier-vs-trait-slots · modifier vs trait slots_
 
-**topics:** 1342, 1925, black-screen, breath, dragon, entity-options-architecture, evasion, evasions, features-tab, fiery, hunter, inert, modifier, monk, plain, rogue, trait, vector
+**topics:** 1342, 1925, black-screen, breath, dragon, entity-options-architecture, evasion, features-tab, fiery, hunter, inert, map, modifier, monk, plain, rogue, trait, vector
 
 - The mechanism
 - Worked example: opt5e/evasion and the three Evasions
@@ -3277,7 +3291,7 @@ _plan-agent-harness-archive · plan agent harness archive_
 
 _plan-agent-harness · plan agent harness_
 
-**topics:** 2026-12-11, archive, benchmark, brief, briefed, claude, cline, dotfiles, finish, harness-plan-review-2026-12-10, model, models, owner, rehearsal, row, supply, task, tasks
+**topics:** 2026-12-11, archive, benchmark, brief, claude, cline, dotfiles, finish, free, harness-plan-review-2026-12-10, model, models, owner, rehearsal, row, supply, task, tasks
 
 - Finish line
 - Model supply (owner, 2026-12-11)
@@ -3361,7 +3375,7 @@ _plan-chunked-library-storage · plan chunked library storage_
 
 _plan-companions-and-wild-shape · plan companions and wild shape_
 
-**topics:** 2026-09-10, beast, card, cards, companion, creature, discarded, druid, familiar, foundry, machinery, master, moon, per-form, shape, sidekicks, taxonomy, wild
+**topics:** 2026-09-10, beast, card, cards, companion, creature, discarded, druid, familiar, foundry, machinery, master, monster, moon, per-form, shape, taxonomy, wild
 
 - The domain map: seven kinds
 - What this reveals
@@ -4155,7 +4169,7 @@ _srd-2024-implementation-notes · srd 2024 implementation notes_
 
 _srd-2024-integration · srd 2024 integration_
 
-**topics:** 2014, 2024, approaches, builtin, extraction, fireball, granularity, introduce, logic, modifier, precedence, reorder, revised, shells, srd, srd-vs-plugin-content, tier, versions
+**topics:** 2014, 2024, approaches, builtin, content, extraction, fireball, granularity, introduce, logic, modifier, precedence, reorder, revised, shells, srd, srd-vs-plugin-content, tier
 
 - Key Constraint: Mix-and-Match
 - How Data Extraction Helps
@@ -4312,7 +4326,7 @@ _style-and-branding-audit-prompt · style and branding audit prompt_
 
 _subscribe-diagnosis-techniques · subscribe diagnosis techniques_
 
-**topics:** app-code, approach, atom, cljs, culprits, dispatch, function, infinite, inner, namespace, patching, preload, property, recursion, stack, subscribe, trace, warnings
+**topics:** app-code, approach, atom, cljs, dispatch, function, infinite, inner, loading, namespace, patching, preload, property, recursion, stack, subscribe, trace, warnings
 
 - The Problem
 - What Doesn't Work

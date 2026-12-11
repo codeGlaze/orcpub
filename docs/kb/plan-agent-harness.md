@@ -44,6 +44,8 @@ Every row assumed a free model would always be there; none planned the supply. T
 5. **Log every run:** model, calls, minutes, cost, limit hits, in the benchmark log.
 6. **Done when:** ten briefed tasks in a day run with no limit stop, inside the monthly ceiling.
 
+**Field scan and pick, 2026-12-11:** [model-supply-2026-12.md](model-supply-2026-12.md). The rehearsal hit both a daily cap of unpublished size and its own token use (median 279k input tokens a call). Proposed: DeepSeek V4.1 Flash by direct API, about $5 prepaid, primary; Cline free as the fallback. Awaiting the owner's go; nothing bought or switched.
+
 ## Remaining work, in build order
 
 1. **Model supply**: the section above; blocks the finish line.
