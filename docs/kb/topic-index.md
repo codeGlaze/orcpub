@@ -3281,6 +3281,7 @@ _plan-agent-harness · plan agent harness_
 
 - Finish line
 - Model supply (owner, 2026-12-11)
+- Still in force, read in the archive
 - Remaining work, in build order
 - Open decisions
 - Later (not this version)

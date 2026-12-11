@@ -37,6 +37,16 @@ A fresh Cline task, launched unattended by Claude in its own worktree with only 
 
 Kept in the private repo `codeGlaze/orcpub-private` (owner, 2026-12-12): `kb/plan-model-supply.md` (this section) and `kb/model-supply-2026-12.md` (field scan, demand, the pick).
 
+## Still in force, read in the archive
+
+These sections of [plan-agent-harness-archive.md](plan-agent-harness-archive.md) still bind; read them there:
+
+- Closed decisions
+- Rejected, with reasons (do not re-propose without new evidence)
+- Several agents at once
+- Making free models better
+- Working rules for free models
+
 ## Remaining work, in build order
 
 1. **Model supply**: the section above; blocks the finish line.
