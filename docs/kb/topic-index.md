@@ -171,7 +171,7 @@ _SESSION-SUMMARY · SESSION SUMMARY_
 
 _UPGRADE_DEPENDENCIES · UPGRADE_DEPENDENCIES_
 
-**topics:** allows, clojurescript, closure, csp, dev, development, doesn, ecosystem, figwheel-main, loader, nonce, nonce-based, nonces, pedestal, protection, scripts, support, xss
+**topics:** allows, clojurescript, closure, csp, dev, development, ecosystem, figwheel-main, java, loader, nonce, nonce-based, nonces, pedestal, protection, scripts, support, xss
 
 - Java 9+/21 & Servlet API
 - Datomic Pro
@@ -3277,7 +3277,7 @@ _plan-agent-harness-archive · plan agent harness archive_
 
 _plan-agent-harness · plan agent harness_
 
-**topics:** 2026-12-11, archive, brief, claude, cline, dotfiles, fact, finish, global, harness-plan-review-2026-12-10, owner, plan-agent-harness-archive, review, row, skills, task, tasks, window
+**topics:** 2026-12-11, archive, brief, claude, cline, dotfiles, fact, finish, harness-plan-review-2026-12-10, launched, owner, plan-agent-harness-archive, review, row, skills, task, tasks, unattended
 
 - Finish line
 - Model supply (owner, 2026-12-11)
