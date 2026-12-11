@@ -317,7 +317,7 @@ _agent-hooks · agent hooks_
 
 _already-held-grants · already held grants_
 
-**topics:** builder-disposition-audit, content-extensibility-framework, duplicate, expertise, fixture, grant, implements, option-prereq, pool, pool-grant-map, proficiencies, proficiency, race, replacement, skill, srd, tools, wasted
+**topics:** builder-disposition-audit, choose, content-extensibility-framework, duplicate, expertise, fixture, grant, implements, option-prereq, pool, pool-grant-map, proficiencies, proficiency, race, replacement, skill, srd, wasted
 
 - The rule being modelled
 - The four paths
@@ -1115,7 +1115,7 @@ _content-extensibility-direction · content extensibility direction_
 
 _content-extensibility-e2e · content extensibility e2e_
 
-**topics:** appears, backend, behaviors, boon, catalog, checklist, confirm, console, errors, f12, gate, homebrew, name-keyword, pact, phase, phases, read-seams, spell-selection
+**topics:** appears, backend, behaviors, boon, catalog, checklist, confirm, console, errors, f12, homebrew, name-keyword, pact, phase, phases, positional-threading, read-seams, spell-selection
 
 - Setup (use the project's standard dev flow)
 - Checks
@@ -1397,7 +1397,7 @@ _declarative-grant-vocabulary · declarative grant vocabulary_
 
 _demo-content-tier · demo content tier_
 
-**topics:** content, content-lookup, copy, copy-on-edit, demo, diff, emitter, example, floor, frozen, golden, graduation, pack, per-device, recipe, tier, variant, viable
+**topics:** base, content, content-lookup, copy, copy-on-edit, demo, diff, emitter, floor, frozen, golden, graduation, pack, per-device, recipe, tier, variant, viable
 
 - Goal
 - Builds on the current content model
@@ -1838,7 +1838,7 @@ _equipment-parity · equipment parity_
 
 _error-email-improvements · error email improvements_
 
-**topics:** crash, datomic, email, emails, error, example, exception, feb, fingerprint, frames, java, log, pedestal, pprint, request, scrubbed, throttle, trace
+**topics:** crash, datomic, email, emails, error, example, exception, feb, fingerprint, frames, java, pedestal, pprint, request, scrubbed, stack, throttle, trace
 
 - How error emails work today
 - Known problems (from codebase review, before example analysis)
@@ -2238,7 +2238,7 @@ _handoff-rest-controls · handoff rest controls_
 
 _handoff-weapons-table · handoff weapons table_
 
-**topics:** 2026-10-17, 2d6, about, bullets, crit, damage, desktop, graze, mastery, no-roll, owner, phone, shield, sun, vex, weapon, weapons, weapons-extra-damage-design
+**topics:** 2026-10-17, 2d6, bullets, crit, damage, desktop, graze, mastery, no-roll, owner, pdf, phone, shield, sun, vex, weapon, weapons, weapons-extra-damage-design
 
 - Where things are
 - Decisions the v5 handoff does not carry
@@ -2248,6 +2248,26 @@ _handoff-weapons-table · handoff weapons table_
 - Rules data, checked against SRD 5.2
 - The v5 palette, verified
 - How the owner works with you
+
+## harness-plan-review-2026-12-10.md
+
+_harness-plan-review-2026-12-10 · harness plan review 2026 12 10_
+
+**topics:** 239, 780, benchmark, chat, claude, claude-only, cline, dotfiles, harness, laptop, plan, protected, routing, session, start-up, task, tool, unchecked
+
+- Verdict
+- The changes
+- 1. Run the finish line
+- 2. Freeze side work until change 1 passes
+- 3. Cut the plan to a working document
+- 4. One routing table for every tool
+- 5. Spend the owner's time last
+- 6. Measure before trimming what every session loads
+- 7. One home for the owner's preferences
+- 8. Make the instruments decide
+- 9. Check the two multipliers
+- Order
+- Facts and sources (checked 2026-12-10)
 
 ## harness-research-2026-12.md
 
@@ -2379,7 +2399,7 @@ _homebrew-guard · homebrew guard_
 
 _homebrew-key-map · homebrew key map_
 
-**topics:** auto-name, dedup, int, item, key, kinds, library, link, minting, move, overwrite, p34, read-stamp, readers, rename, restore, salvage, save-anyway
+**topics:** auto-name, dedup, int, key, kinds, library, link, minting, move, overwrite, p34, probes, read-stamp, readers, rename, restore, salvage, save-anyway
 
 - 0. The model in one paragraph
 - 1. Branch baseline — what differs
@@ -3215,7 +3235,7 @@ _plan-669-merge-verification · plan 669 merge verification_
 
 _plan-agent-harness · plan agent harness_
 
-**topics:** 6aeea4ab8d46c167855e7e96e0b3c80347437c1e, brief, claude, cline, codeglaze, command, folder, githubusercontent, guard, owner, protected, push, row, self-test, skill, task, tasks, worktree
+**topics:** 6aeea4ab8d46c167855e7e96e0b3c80347437c1e, brief, claude, cline, codeglaze, command, commands, folder, githubusercontent, guard, owner, push, row, self-test, skill, task, tasks, worktree
 
 - Tested (2026-11-23, Cline 4.1.26 in WSL, model cline-free/nemotron-3.5-super-vl)
 - Sources for reviewers
@@ -4141,7 +4161,7 @@ _srd-2024-integration · srd 2024 integration_
 
 _srd-2024-roadmap · srd 2024 roadmap_
 
-**topics:** 2014, 2024, 2024-only, 2026-10-07, 5etools, content, data, edition, editions, monsters, open5e, owner, served, spells, srd, srd-2024-coverage, text, trunk
+**topics:** 2014, 2024, 2024-only, 2026-10-07, 5etools, content, edition, editions, monsters, open5e, owner, pdf, served, spells, srd, srd-2024-coverage, text, trunk
 
 - Long-term goal: a pure SPA
 - How SRD data is loaded
@@ -4421,7 +4441,7 @@ _typed-keys · typed keys_
 
 _unsaved-knowledge-on-prunable-branches · unsaved knowledge on prunable branches_
 
-**topics:** 2026-07-04, 2026-09-12, 204, absent, auth-state-in-app-db, blob, branches, conclusions, knowledge, nine, non-, prunable, ranked, searching, stringification, tip, triage, unique
+**topics:** 2026-07-04, 2026-09-12, 204, absent, auth-state-in-app-db, blob, branches, claude-branch-triage, conclusions, knowledge, nine, non-, prunable, ranked, stringification, tip, triage, unique
 
 - The headline: agents/develop holds 70 of the repo's 128 KB docs
 - Why the guard did not catch this
@@ -4629,7 +4649,7 @@ _worktree-tools · worktree tools_
 
 _writing-browser-tests · writing browser tests_
 
-**topics:** break, click, desktop, disposes, e2e, fast-browser-probes, guessing, phone, pidfile, probe, pulse, run, suites, unseen, view, wait, worktree, worktree-tools
+**topics:** break, click, desktop, disposes, e2e, e2e-runner, fast-browser-probes, guessing, phone, pidfile, probe, pulse, run, suites, unseen, view, wait, worktree-tools
 
 - Start from a working test
 - 1. Load the character with the app's own event, not by clicking the builder
