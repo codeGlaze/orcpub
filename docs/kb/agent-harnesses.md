@@ -199,6 +199,10 @@ in AGENTS.md; nothing here loosens them.
 ## Harness traps
 
 Moved word for word from `expertise-areas.md` (2026-12-03).
+- Moved word for word from `expertise-areas.md` (2026-12-11):
+  - **Never say "row N" bare** (owner, 2026-12-02): give its meaning every time, e.g. "row 7 (write the 13 skill files)". Handoff prompts open with the row's plain summary.
+  - New harness ideas go INTO the plan's rows, never beside them (owner + reviewer, 2026-11-30: I proposed three skills as a side project; srd-data was already row 7). Skills only work with row 8's index and row 11's reminders: Nemotron ignores a skill unless it is named.
+  - Install kits myself; UI toggles are the owner's. Claude launches Cline tasks itself, unattended (owner, 2026-12-07: "the point of these tests is to work out the kinks in claude launching and handling cline - you do it"); how: "Harness traps" in agent-harnesses.md. Never ask for a new VS Code window: Cline moves itself with `cd <wt> && `.
 
 - Plan versions are major.minor.revision; a revision only corrects or rewords.
 - Row 6 (2026-12-02): never `git stash` in orcpub-agents to "check HEAD state" (it reverted my uncommitted rewrite; `stash pop` saved it). Use `git show HEAD:<path>` instead.

@@ -282,7 +282,7 @@ _account-flows · account flows_
 
 _agent-harnesses · agent harnesses_
 
-**topics:** 2026-12-07, auto-approve, bot, claude, cline, com, command, commands, configuration, copilot, folder, hooks, https, plugins, skills, task, tool, window
+**topics:** 2026-12-07, auto-approve, bot, claude, cline, com, command, commands, configuration, copilot, folder, hooks, https, skill, skills, task, tool, window
 
 - Rules files
 - Skills
@@ -1890,7 +1890,7 @@ _error-handling-import-validation · error handling import validation_
 
 _expertise-areas · expertise areas_
 
-**topics:** 2026-12-02, 2026-12-03, agent-harnesses, chat, cline, detail, dirs, dmv, expertise-chats, harness, kit, kits, owner, pdf-form-techniques, release-deploy-traps, row, ux-guide, writing-browser-tests
+**topics:** 2026-12-02, 2026-12-03, agent-harnesses, chat, client-ip-behind-proxies, cline, detail, dirs, dmv, docker-swarm-compat, expertise-chats, kit, kits, owner, pdf-form-techniques, release-deploy-traps, ux-guide, writing-browser-tests
 
 - Agent harnesses (Claude Code, Cline, Copilot)
 - Release, deployment and DMV merges
@@ -2253,7 +2253,7 @@ _handoff-weapons-table · handoff weapons table_
 
 _harness-plan-review-2026-12-10 · harness plan review 2026 12 10_
 
-**topics:** 239, benchmark, claude, claude-only, cline, dotfiles, harness, laptop, plan, protected, routing, rows, session, start-up, task, tool, unattended, unchecked
+**topics:** 239, 780, benchmark, claude, claude-only, cline, dotfiles, harness, laptop, plan, protected, routing, session, start-up, task, tool, unattended, unchecked
 
 - Verdict
 - The changes
