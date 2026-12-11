@@ -39,12 +39,12 @@ A fresh Cline task, launched unattended by Claude in its own worktree with only 
 
 Every row assumed a free model would always be there; none planned the supply. The rehearsal's model (`cline-free/nemotron-3.5-super-vl`) ran out of quota after 34 minutes, and the owner reports a 24-hour cooldown. Goal: Claude hands grunt work to cheap models all day without hitting a limit, within **$5 to $10 a month** (owner). Subscriptions: Claude Pro ($20); ChatGPT Plus free for one to two more weeks, so nothing permanent rests on it.
 
-1. **Demand:** calls and tokens per briefed task (rehearsal, benchmark log); tasks per day.
+1. **Demand:** measured 2026-12-11 from the local session logs: a median day of 328 model calls and 67M input tokens; busiest days 450 to 860 calls and 200M to 470M ([model-supply-2026-12.md](model-supply-2026-12.md), 4b). At the busiest the owner ran four to six chats for most of the working day (owner, 2026-12-11).
 2. **Supply, each checked, none assumed:** Cline's free models (current terms); OpenRouter free (daily caps) and cheap paid models; direct provider APIs (DeepSeek); Claude Haiku by API key; a local model through Ollama within WSL's memory. For each: rate limit, cooldown, price per rehearsal-sized task (~70 calls), works in Cline, quality on two or three benchmark tasks.
 3. **Primary and fallback:** one cheap paid model and a second provider; how a run switches when limited (by hand in Cline's settings, or automatically: unchecked).
 4. **Tasks shaped for cheap models:** every step a command the guard runs or a small edit, about 15 calls at most, any assembly a script in Claude's brief.
 5. **Log every run:** model, calls, minutes, cost, limit hits, in the benchmark log.
-6. **Done when:** ten briefed tasks in a day run with no limit stop, inside the monthly ceiling.
+6. **Done when:** a month of real work at the owner's pace runs inside the ceiling with no lockout that stops work, measured by the plan's usage meter and the local session logs.
 
 **Harness for paid models** (owner, 2026-12-11): "don't obsess about routing through cline. as long as there's a (safe) official harness to use through vsc, i think we're good". A plan's official client in VS Code is enough; the Cline floor rule above is unchanged for the free tier until the owner says otherwise.
 

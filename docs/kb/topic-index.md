@@ -1427,7 +1427,7 @@ _dependency-alerts · dependency alerts_
 
 _dev-tooling-decisions · dev tooling decisions_
 
-**topics:** 2026-stack-modernization, 3449, 9500, best-practice, cli, config, consolidation, csp, datomic, dev-setup, fast, figwheel, init, java, organizational, port, profile, repl
+**topics:** 2026-stack-modernization, 3449, 9500, best-practice, cli, config, consolidation, csp, datomic, dev-setup, figwheel, init, java, organizational, port, profile, repl, responsibilities
 
 - user.clj Consolidation Pattern
 - Current State (as of breaking/2026-stack-modernization)
@@ -2757,7 +2757,7 @@ _mockup-review-pages · mockup review pages_
 
 _model-supply-2026-12 · model supply 2026 12_
 
-**topics:** 2026-12-11, allowance, claude, cline, deepseek, flash, glm, glm-5, kimi, model, models, month, opencode, openrouter, opus, task, third-party, unchecked
+**topics:** 2026-12-11, allowance, claude, cline, deepseek, flash, glm, glm-5, kimi, model, models, month, opencode, openrouter, task, tasks, third-party, unchecked
 
 - 1. Why the rehearsal stopped: the limit and the task's shape, both
 - 2. The field
@@ -2768,6 +2768,7 @@ _model-supply-2026-12 · model supply 2026 12_
 - 3b. Stronger models: what is near Opus (owner, 2026-12-11: "if i'm paying money, i want something closer to opus than haiku")
 - 3c. Competing subscriptions (owner, 2026-12-11: "are there competing subs?")
 - 4. Ranking (best value first, none ruled out)
+- 4b. Measured demand, and what it does to the pick (2026-12-11)
 - 5. Why this pick, and what was not measured (2026-12-11)
 - Sources (read 2026-12-11 unless marked)
 
@@ -3295,7 +3296,7 @@ _plan-agent-harness-archive · plan agent harness archive_
 
 _plan-agent-harness · plan agent harness_
 
-**topics:** 2026-12-11, archive, claude, cline, dotfiles, finish, free, harness-plan-review-2026-12-10, launched, model, models, owner, plan-agent-harness-archive, rehearsal, row, supply, task, tasks
+**topics:** 2026-12-11, archive, claude, cline, dotfiles, finish, free, harness-plan-review-2026-12-10, launched, model, model-supply-2026-12, models, owner, plan-agent-harness-archive, row, supply, task, tasks
 
 - Finish line
 - Model supply (owner, 2026-12-11)

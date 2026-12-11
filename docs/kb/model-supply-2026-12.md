@@ -175,6 +175,41 @@ pass or fail. The archive's working rules
 name DeepSeek among models not to use. That came from earlier trials of older free versions and
 stands until a benchmark run says otherwise.
 
+## 4b. Measured demand, and what it does to the pick (2026-12-11)
+
+**The owner's demand** (owner, 2026-12-11): "At my busiest with $100 tier of Claude I was running four to six chats most of the working day for most of the week to get things done as fast as possible within my limits. I'm trying to be as cheap as possible and get as much work done before the AI ecosystem just falls apart." The earlier "ten tasks a day, about 15 calls each" came from the plan's own text, not from the owner, and was never checked; the task counts per allowance above rest on it and are about 20 times too generous.
+
+**Measured from this machine's Claude Code session logs** (`~/.claude/projects/*/*.jsonl`, usage fields only, deduplicated by message id; script run 2026-12-11; cloud and other-device chats are not included, so this is a floor):
+
+| | Model calls | Cache-read input | Cache-write input | Output |
+|---|---|---|---|---|
+| Busiest day (2026-10-05) | 858 | 470.8M | 3.3M | 0.92M |
+| Median day, last 30 days | 328 | 66.3M | 1.2M | 0.24M |
+
+**That demand priced per day** (the same token mix; another model's mix will differ, unchecked):
+
+| Model | Median day | Busiest day |
+|---|---|---|
+| DeepSeek V4.1 Flash, off-peak (official) | $0.57 | $2.46 |
+| DeepSeek V4.1 Flash, peak (official) | $1.14 | $4.91 |
+| DeepSeek V4 Pro, off-peak (official) | $2.93 | $14.35 |
+| GLM-5.3 (third-party price) | $20.23 | $131.05 |
+| Kimi K3 (third-party price) | $27.90 | $164.87 |
+
+**What follows:**
+
+- No $10 plan sustains a near-Opus model at this demand. Go's $200 of GLM-5.3 is about ten median
+  days or under two busy ones; its 5-hour cap (20%) is reached within a day.
+- **DeepSeek V4.1 Flash is the only model whose full-demand cost fits:** Go's $100 Flash allowance is
+  about 175 median days or 40 busy days at list price (whether Go meters at list price is
+  unchecked); Synthetic's Infinite mode makes Flash unlimited.
+- So the shape is: **Flash as the workhorse, strong models rationed for hard steps** from the same
+  allowance. Whether Flash is good enough for the owner's work is the open question.
+- **How to find out: real work, not test runs** (owner, 2026-12-11: "How are you planning on running
+  these free checks? Like do you think you're in some AI lab?"). One paid month used on real
+  backlog work; Go's usage meter (`/v1/usage`, 5-hour, weekly and monthly percent) and the local
+  session logs measure it as a side effect. Re-run the demand script above at the month's end.
+
 ## 5. Why this pick, and what was not measured (2026-12-11)
 
 **Why OpenCode Go.** It meets the owner's four terms: $5 to $10 a month, models closer to Opus than
@@ -187,8 +222,7 @@ validated client, so the existing `.claude/` hooks are the guard.
 
 1. Quality of any candidate on our benchmark: no runs. Every strength figure is a third-party
    leaderboard, and the harness swings open models 14 to 18 points (section 3b).
-2. Demand: "ten tasks a day, about 15 calls each" is the plan's target; only the rehearsal was
-   measured.
+2. Demand: now measured (section 4b); the plan's "ten tasks a day" was not the owner's figure.
 3. What Go's allowance buys in our token mix: the task counts use third-party direct prices, not
    Go's own accounting; Go's request estimates assume "typical usage".
 4. Approval prompts per task (the owner's real goal): measured only for Cline review tasks.
@@ -206,8 +240,7 @@ are likely low. The archive's "not Kimi, Qwen or DeepSeek" rule came from older 
 is unretested. Whether the working rules for free models help or hinder a strong model is
 unmeasured.
 
-**What closes most of these:** one benchmark round on the candidates in the harness we would use,
-logging tokens, cost, approval prompts and pass or fail. Items 6 and 7 cost nothing and can run first.
+**What closes most of these:** a month of real work on the chosen plan, measured by its usage meter and the local session logs (section 4b), not separate test runs.
 
 ## Sources (read 2026-12-11 unless marked)
 
