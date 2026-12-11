@@ -282,7 +282,7 @@ _account-flows · account flows_
 
 _agent-harnesses · agent harnesses_
 
-**topics:** 2026-12-07, auto-approve, bot, claude, cline, com, command, commands, configuration, copilot, folder, hooks, https, skill, skills, task, tool, window
+**topics:** 2026-12-07, auto-approve, bot, claude, cline, com, command, configuration, copilot, folder, harness, hooks, https, skill, skills, task, tool, window
 
 - Rules files
 - Skills
@@ -2223,7 +2223,7 @@ _handoff-integration-branches · handoff integration branches_
 
 _handoff-rest-controls · handoff rest controls_
 
-**topics:** 2026-10-23, charge, charges, dawn, dismissible, drawing, dusk, item, lasts, powers, regain, regained, regains, rest, rolled, stealer, undo, wand
+**topics:** 2026-10-23, charge, charges, dawn, dismissible, drawing, dusk, item, lasts, powers, regain, regained, regains, rest, rests, rolled, undo, wand
 
 - Where it is
 - The design in one paragraph
@@ -2757,14 +2757,15 @@ _mockup-review-pages · mockup review pages_
 
 _model-supply-2026-12 · model supply 2026 12_
 
-**topics:** 2026-12-11, cline, clinepass, deepseek, flash, free, https, limits, model, models, month, opencode, openrouter, provider, task, third-party, tokens, unchecked
+**topics:** 2026-12-11, cline, clinepass, deepseek, flash, free, https, models, month, opencode, openrouter, pivot, provider, task, tasks, third-party, tokens, unchecked
 
 - 1. Why the rehearsal stopped: the limit and the task's shape, both
 - 2. The field
 - Model providers
 - Bundled plans and other harnesses
 - What a month costs at the plan's target
-- 3. Recommendation
+- 3. Pivot paths for OpenCode Go
+- 4. Ranking (best value first, none ruled out)
 - Sources (read 2026-12-11 unless marked)
 
 ## modifier-vs-trait-slots.md
@@ -3291,7 +3292,7 @@ _plan-agent-harness-archive · plan agent harness archive_
 
 _plan-agent-harness · plan agent harness_
 
-**topics:** 2026-12-11, archive, brief, claude, cline, dotfiles, finish, free, harness-plan-review-2026-12-10, model, models, owner, plan-agent-harness-archive, rehearsal, row, supply, task, tasks
+**topics:** 2026-12-11, archive, claude, cline, deepseek, dotfiles, finish, free, harness-plan-review-2026-12-10, model, models, owner, plan-agent-harness-archive, rehearsal, row, supply, task, tasks
 
 - Finish line
 - Model supply (owner, 2026-12-11)

@@ -68,9 +68,9 @@ to every option.
 
 | Option | Price and limits | Models | Guard kept | Cost of switching |
 |---|---|---|---|---|
-| **ClinePass** | $9.99/month; 5-hour rolling, weekly and monthly windows, sizes **unpublished**, "2-5x the API rate limits" (cline/cline `docs/getting-started/clinepass.mdx`, read 2026-12-11) | 15, including DeepSeek V4.1 Flash, GLM 5.3 Flash, MiniMax M3.1 Flash, Qwen3.8 Max | Yes | None: same harness. Risk: the same opaque limit that stopped the rehearsal, at $10 |
-| **OpenCode Go** | $10/month; shared 5-hour, weekly and monthly limits, priced per model in dollars, e.g. Kimi K3 about 98 requests per 5 hours (opencode.ai/go, read 2026-12-11) | 30, including DeepSeek V4.1 Flash 1017 and Claude Haiku 5.5 | **No.** Its validated clients are Claude Code, Codex, Hermes and Pi; "Apps that don't send a session ID can't use Go models" | The Cline guard would have to be rebuilt for another harness; Cline cannot use it (unchecked whether Cline sends a session ID) |
-| **OpenCode / Kilo Code / Goose / Aider** (open source, bring your own key) | Free tools; the model is paid separately | Any | **No** (Kilo is Cline-derived; whether it loads Cline plugins is unchecked) | Re-port the guard, the global rule and the task launch; the plan's "Cline alone is the floor" rests on Cline |
+| **ClinePass** | $9.99/month; 5-hour rolling, weekly and monthly windows, sizes **unpublished**. Its "2-5x the API rate limits" means more requests per minute than standard access, **not** more usage per dollar (cline/cline `docs/getting-started/clinepass.mdx`, read 2026-12-11). A third-party estimate of about $50 of API-equivalent use a month is unchecked | 15, including DeepSeek V4.1 Flash, GLM 5.3 Flash, MiniMax M3.1 Flash, Qwen3.8 Max | Yes | None: same harness. Unknown: what $9.99 buys; one paid month, measured against Cline's dashboard, would answer it |
+| **OpenCode Go** | $10/month. **Published dollar allowances per model, all models sharing one pool:** DeepSeek V4.1 Flash 1017 $100/month (about 43,300 requests per 5 hours), GLM-5.3-Flash $60, Qwen3.8 Flash $30, MiniMax M3.1 Flash $20, Claude Haiku 5.5 $15, Kimi K3 $15. A 5-hour window may use 20% of the allowance, a week 50%; weekly reset Monday 00:00 UTC. At the limit: free models, or opt-in pay-as-you-go balance. Go Plus is $40 at about 2-4x (opencode.ai/go, opencode.ai/docs/go, read 2026-12-11) | 30, including the four flash models above and Claude Haiku 5.5 | Not the Cline guard as it stands: Go needs a client that sends a session ID; validated clients include **Claude Code**, Codex, Kilo Code CLI, Hermes and Pi. Cline is in neither the validated nor the known-problem list (unchecked) | See "Pivot paths" below |
+| **OpenCode, Kilo Code, Goose, Aider** (open source, bring your own key) | Free tools; the model is paid separately | Any | OpenCode: reads `AGENTS.md` (falls back to `CLAUDE.md`), loads `.claude` skills unless `OPENCODE_DISABLE_CLAUDE_CODE=1`, and has per-pattern `allow`/`ask`/`deny` rules for shell commands (opencode.ai/docs/rules and /docs/permissions, read 2026-12-11). Whether a plugin can block a tool call is unchecked (its plugin-building page returned 404). Kilo Code and the others: unchecked | Re-express the guard's rules; see "Pivot paths" |
 | **Roo Code** | Official extension and cloud ended 2026-05-15 (third-party, unchecked) | — | — | Do not adopt |
 | **Codex CLI on ChatGPT Plus** | Free for the owner for one to two more weeks only | OpenAI | No | Nothing permanent may rest on it (plan) |
 
@@ -84,28 +84,51 @@ The plan is done when ten briefed tasks run in a day with no limit stop.
 So step 4 of the plan (tasks shaped for cheap models) decides whether the budget holds, more than
 the choice of provider does.
 
-## 3. Recommendation
+## 3. Pivot paths for OpenCode Go
 
-- **Primary: DeepSeek V4.1 Flash on DeepSeek's own API, in Cline's `deepseek` provider, with
-  about $5 prepaid and no auto top-up.** Prepaying makes the ceiling hard. It has the lowest
-  checked price (official page), caches automatically at $0.003 per 1M off-peak, has no stated
-  daily cap, and keeps Cline, so the guard, the global rule and the launch stay as they are. Run
-  heavy work outside the peak hours, 01:00-04:00 and 06:00-10:00 UTC on weekdays, where prices
-  double.
-- **Fallback: Cline's free Nemotron, as now ($0).** It is a different supplier, already tested here,
-  and needs only a model switch in Cline's settings, by hand (automatic switching is unchecked).
-- **Next, if the budget allows a one-off $10:** OpenRouter credits. They raise its free models to
-  1,000 requests a day and pay for any model it carries, which gives a third supplier.
-- **Not now:** ClinePass. It costs the whole budget for limits Cline does not publish, which is the
-  problem we are trying to leave. Not OpenCode Go either: it is good value, but it cannot run under
-  Cline, so it costs the guard.
+Go cannot run under Cline as checked so far, so using it means the cheap agent runs in another
+harness. Every path below keeps the git hooks and CI.
 
-**Before trusting the primary:** run two or three benchmark tasks
-([benchmark/README.md](benchmark/README.md)) on DeepSeek Flash and log the calls, tokens, cost
-and pass or fail. The archive's working rules
+- **Claude Code with a Go model.** Go lists Claude Code as validated: "Go recognizes its native
+  session header". Our `.claude/` hooks, skills and settings already exist and would run as they are, so
+  the guard comes from Claude Code's own hooks rather than the Cline plugin. Unchecked: the exact
+  base-URL setup (Go's harness page returned 404), and whether our hooks expect Claude-only fields.
+  Cost to us: a launch script and a test run. The plan's floor ("Cline alone") would become "a
+  cheap agent alone", which is the owner's call.
+- **OpenCode itself.** It reads `AGENTS.md` and `.claude` skills, and its permission rules cover the
+  guard's main job (ask, allow or deny shell commands by pattern, applied to each subcommand of a
+  compound command). Cost: translate the guard's allow and deny list into `opencode.json`, and
+  re-check the cases only the plugin's code handles (claim checks, task roots).
+- **Kilo Code CLI.** Validated for Go, and derived from Cline. Whether it loads Cline's plugins is
+  unchecked; if it does, this is the smallest move.
+- **Cline with Go's API** (`https://opencode.ai/inference/go`). Needs Cline to send
+  `x-opencode-session`; unchecked, so test before relying on it.
+
+## 4. Ranking (best value first, none ruled out)
+
+1. **OpenCode Go, $10/month.** It has the most published usage per dollar: $100 of DeepSeek Flash a
+   month, about 700 tasks as wasteful as the rehearsal or thousands of shaped ones, plus Haiku,
+   GLM and Qwen from the same pool. It is the only option with a published, Claude-style allowance.
+   Cost: a harness pivot (above); at the limit it falls back to free models, not a lockout.
+2. **DeepSeek V4.1 Flash direct, about $5 prepaid.** Cheapest in cash at our current volume (about
+   $5 a month for ten shaped tasks a day), no stated cap, works in Cline today with no pivot. Pay
+   per token, so wasteful tasks cost money directly.
+3. **ClinePass, $9.99/month.** Same harness, no pivot, 15 models including DeepSeek Flash; what it
+   buys is unpublished. Worth one measured month if the pivot stalls.
+4. **OpenRouter, $10 once.** 1,000 free requests a day across its free models, plus credit for its
+   paid ones. A third supplier rather than a primary.
+5. **Cline free, $0.** Daily cap of unknown size. Fallback only.
+
+Ruled out on the facts, not on preference: the Gemini free tier (about 20 requests a day, too few
+to finish one task) and Ollama Cloud (no free allowance; per token). A local model stays possible
+but is bound by WSL memory.
+
+**Before trusting any of them:** run two or three benchmark tasks
+([benchmark/README.md](benchmark/README.md)) on the chosen model and log the calls, tokens, cost and
+pass or fail. The archive's working rules
 ([plan-agent-harness-archive.md](plan-agent-harness-archive.md), "Working rules for free models")
-name DeepSeek among models not to use. That rule came from earlier free-tier trials of older
-models and stands until a benchmark run says otherwise. It is the main risk in this pick.
+name DeepSeek among models not to use. That came from earlier trials of older free versions and
+stands until a benchmark run says otherwise.
 
 ## Sources (read 2026-12-11 unless marked)
 
@@ -113,7 +136,7 @@ models and stands until a benchmark run says otherwise. It is the main risk in t
 - ClinePass: https://github.com/cline/cline/blob/main/docs/getting-started/clinepass.mdx
 - DeepSeek pricing: https://api-docs.deepseek.com/quick_start/pricing
 - OpenRouter limits: https://openrouter.ai/docs/api-reference/limits, https://openrouter.ai/docs/faq
-- OpenCode Go: https://opencode.ai/go
+- OpenCode Go: https://opencode.ai/go, https://opencode.ai/docs/go; OpenCode rules and permissions: https://opencode.ai/docs/rules, https://opencode.ai/docs/permissions
 - Third-party, not checked against the vendor: Nemotron on OpenRouter
   (https://benchlm.ai/hosts/openrouter), MiniMax and GLM prices
   (https://devtk.ai/en/blog/chinese-ai-models-api-pricing-2026/), Gemini free tier
