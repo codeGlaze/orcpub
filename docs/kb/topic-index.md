@@ -1890,7 +1890,7 @@ _error-handling-import-validation · error handling import validation_
 
 _expertise-areas · expertise areas_
 
-**topics:** 2026-12-02, 2026-12-03, agent-harnesses, chat, client-ip-behind-proxies, cline, detail, dirs, dmv, docker-swarm-compat, expertise-chats, kit, kits, owner, pdf-form-techniques, release-deploy-traps, ux-guide, writing-browser-tests
+**topics:** 2026-12-02, 2026-12-03, agent-harnesses, chat, cline, detail, dirs, dmv, docker-swarm-compat, expertise-chats, harness, kit, kits, owner, pdf-form-techniques, release-deploy-traps, ux-guide, writing-browser-tests
 
 - Agent harnesses (Claude Code, Cline, Copilot)
 - Release, deployment and DMV merges
@@ -2757,7 +2757,7 @@ _mockup-review-pages · mockup review pages_
 
 _model-supply-2026-12 · model supply 2026 12_
 
-**topics:** 2026-12-11, allowance, claude, cline, deepseek, flash, glm, glm-5, kimi, models, month, opencode, openrouter, opus, task, tasks, third-party, unchecked
+**topics:** 2026-12-11, allowance, claude, cline, deepseek, flash, glm, glm-5, kimi, model, models, month, opencode, openrouter, opus, task, third-party, unchecked
 
 - 1. Why the rehearsal stopped: the limit and the task's shape, both
 - 2. The field
@@ -3295,7 +3295,7 @@ _plan-agent-harness-archive · plan agent harness archive_
 
 _plan-agent-harness · plan agent harness_
 
-**topics:** 2026-12-11, archive, claude, cline, dotfiles, finish, free, harness-plan-review-2026-12-10, launched, model, models, owner, plan-agent-harness-archive, rehearsal, row, task, tasks, unattended
+**topics:** 2026-12-11, archive, claude, cline, dotfiles, finish, free, harness-plan-review-2026-12-10, launched, model, models, owner, plan-agent-harness-archive, rehearsal, row, supply, task, tasks
 
 - Finish line
 - Model supply (owner, 2026-12-11)
