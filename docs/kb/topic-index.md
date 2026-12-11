@@ -434,7 +434,7 @@ _auth-state-in-app-db · auth state in app db_
 
 _authoring-vocabulary · authoring vocabulary_
 
-**topics:** author, authoring, crossbow, dual, feat, form, ignored, iterating, melee, predicate, spec, table, tag, tags, three-state, vocabulary, weapon, wielder
+**topics:** author, authoring, boolean, crossbow, dual, feat, form, ignored, iterating, melee, predicate, spec, tag, tags, three-state, vocabulary, weapon, wielder
 
 - The syntax first
 - Why the map can't be derived
@@ -687,7 +687,7 @@ _builder-and-sheet-copies · builder and sheet copies_
 
 _builder-conversion-gallery · builder conversion gallery_
 
-**topics:** ---, add-bar, assets, bespoke, builder-comparison, chip, chips, controls, conversion, form, gallery, height, jpg, metric, mockup, row, rows, toggle
+**topics:** ---, add-bar, assets, bespoke, builder-comparison, chip, chips, control, controls, conversion, form, gallery, height, jpg, mockup, row, rows, toggle
 
 - Pair 1 — Language builder (tier 1): 21 lines → 1
 - The code
@@ -977,7 +977,7 @@ _class-features-and-mechanization · class features and mechanization_
 
 _class-proficiency-flags · class proficiency flags_
 
-**topics:** armor, class, cleaner, clearer, export, fighter, flags, granted, maps, multiclassing, pair, proficiency, proficient, shields, special-case, starting, starting-class, tool
+**topics:** armor, class, cleaner, clearer, export, fighter, flags, granted, maps, multiclassing, pair, proficiency, proficient, shields, special-case, srd, starting, starting-class
 
 - Who reads it, and how
 - A clearer shape (refactor, not started)
@@ -1115,7 +1115,7 @@ _content-extensibility-direction · content extensibility direction_
 
 _content-extensibility-e2e · content extensibility e2e_
 
-**topics:** appears, backend, behaviors, boon, catalog, checklist, confirm, console, errors, f12, homebrew, name-keyword, pact, phase, phases, positional-threading, read-seams, spell-selection
+**topics:** appears, backend, behaviors, boon, catalog, checklist, confirm, console, errors, f12, gate, homebrew, name-keyword, pact, phase, phases, read-seams, spell-selection
 
 - Setup (use the project's standard dev flow)
 - Checks
@@ -1230,7 +1230,7 @@ _content-to-character-pipeline · content to character pipeline_
 
 _copilot-agents · copilot agents_
 
-**topics:** agent, agents, chat, claude, commit-msg, copilot, custom-instructions-reference, finishing, folder, git, gpg, hook, hooks, nested-project-instructions, prompt, task, visualstudio, worktree
+**topics:** agent, agents, chat, claude, commit-msg, copilot, custom-instructions-reference, finishing, folder, git, gpg, hooks, nested-project-instructions, prompt, task, visualstudio, workspace, worktree
 
 - What carries over, and what does not
 - One-time setup in VS Code
@@ -1333,7 +1333,7 @@ _decision-cr-representation · decision cr representation_
 
 _decision-gate-hidden-picks · decision gate hidden picks_
 
-**topics:** caller-supplied, chosen, concatenation, condition, decision-already-held-resolution, entity-layer, filter, gate, hidden-selection-picks, mug, multiclass, nine, notice, player, sites, skill, two-pass, uncharacterized
+**topics:** caller-supplied, chosen, concatenation, condition, decision-already-held-resolution, filter, gate, hidden-selection-picks, modifier, mug, multiclass, nine, notice, player, sites, skill, two-pass, uncharacterized
 
 - Decision
 - The trace closes: there is no unknown family
@@ -1397,7 +1397,7 @@ _declarative-grant-vocabulary · declarative grant vocabulary_
 
 _demo-content-tier · demo content tier_
 
-**topics:** base, content, content-lookup, copy, copy-on-edit, demo, diff, emitter, floor, frozen, golden, graduation, pack, per-device, recipe, tier, variant, viable
+**topics:** base, content, content-lookup, copy, copy-on-edit, demo, diff, emitter, example, frozen, golden, graduation, pack, per-device, recipe, tier, variant, viable
 
 - Goal
 - Builds on the current content model
@@ -2652,7 +2652,7 @@ _lein-uberjar-hang · lein uberjar hang_
 
 _library-management-and-conflicts · library management and conflicts_
 
-**topics:** already-loaded, conflict, conflicts, content, disable, dismissal, enabled, global, import, item, library, modal, nondeterministic, radios, same-key, source, twin, winner
+**topics:** already-loaded, card, conflict, conflicts, content, disable, dismissal, enabled, import, item, library, modal, nondeterministic, radios, same-key, source, twin, winner
 
 - Data model
 - Why a duplicate key is a problem
@@ -2757,7 +2757,7 @@ _mockup-review-pages · mockup review pages_
 
 _modifier-vs-trait-slots · modifier vs trait slots_
 
-**topics:** 1342, 1925, black-screen, breath, dragon, entity-options-architecture, evasion, evasions, features-tab, fiery, hunter, inert, inertness, monk, plain, rogue, trait, vector
+**topics:** 1342, 1925, black-screen, breath, dragon, entity-options-architecture, evasion, evasions, features-tab, fiery, hunter, inert, modifier, monk, plain, rogue, trait, vector
 
 - The mechanism
 - Worked example: opt5e/evasion and the three Evasions
@@ -2768,7 +2768,7 @@ _modifier-vs-trait-slots · modifier vs trait slots_
 
 _monolith-decomposition-plan · monolith decomposition plan_
 
-**topics:** -------, builder, caret, checkbox-grid, cljc, cljs, components, domain, generic, helpers, monolith, on-click, shared, sites, split, survivor, tier, views
+**topics:** -------, builder, caret, checkbox-grid, cljc, cljs, components, domain, helpers, monolith, on-click, shared, sites, split, survivor, tier, views, wrappers
 
 - 1. Did the Builders Split Make Issues Easier to Find?
 - 2. What Files Can or Should Be Broken Down?
@@ -3231,12 +3231,13 @@ _plan-669-merge-verification · plan 669 merge verification_
 - Take it whole — decided
 - What this plan cannot cover
 
-## plan-agent-harness.md
+## plan-agent-harness-archive.md
 
-_plan-agent-harness · plan agent harness_
+_plan-agent-harness-archive · plan agent harness archive_
 
 **topics:** 6aeea4ab8d46c167855e7e96e0b3c80347437c1e, brief, claude, cline, codeglaze, command, commands, folder, githubusercontent, guard, owner, push, row, self-test, skill, task, tasks, worktree
 
+- Plan: shared agent core, thin harness layers (v4.28.0, 2026-12-03; versions are major.minor.revision, a revision only corrects or rewords)
 - Tested (2026-11-23, Cline 4.1.26 in WSL, model cline-free/nemotron-3.5-super-vl)
 - Sources for reviewers
 - Review rules (read before reviewing)
@@ -3271,6 +3272,18 @@ _plan-agent-harness · plan agent harness_
 - Later (not this version)
 - Unchecked
 - Verification prompts
+
+## plan-agent-harness.md
+
+_plan-agent-harness · plan agent harness_
+
+**topics:** 2026-12-11, archive, brief, claude, cline, dotfiles, fact, finish, global, harness-plan-review-2026-12-10, owner, plan-agent-harness-archive, review, row, skills, task, tasks, window
+
+- Finish line
+- Remaining work, in build order
+- Open decisions
+- Later (not this version)
+- Unchecked
 
 ## plan-browser-toolbox.md
 
@@ -3458,7 +3471,7 @@ _plan-homebrew-markdown-export · plan homebrew markdown export_
 
 _plan-inventory-kits · plan inventory kits_
 
-**topics:** 2026-10-22, 2026-10-23, backpack, bag, equipment, gear, inventory, items, kit, kits, owner, pack, packs, quantity, refill, restock, torches, undo
+**topics:** 2026-10-22, backpack, bag, equipment, gear, inventory, items, kit, kits, owner, pack, packs, quantity, refill, restock, sheet, torches, undo
 
 - The problems today
 - The model
@@ -3651,7 +3664,7 @@ _re-frame-subscribe-refactor · re frame subscribe refactor_
 
 _reagent-architecture-tenets · reagent architecture tenets_
 
-**topics:** 200, cache, caching, component, freeze, hand-rolled, hiccup, keyed, memoize, re-frame, react, reagent, render, spell, subscription, task, tenets, virtualise
+**topics:** 200, cache, caching, component, dom, freeze, hand-rolled, hiccup, keyed, memoize, re-frame, react, reagent, render, spell, subscription, task, virtualise
 
 - 1. Build view markup in the view, never in the data layer
 - 2. Derive lazily; do not materialise the world and filter afterwards
