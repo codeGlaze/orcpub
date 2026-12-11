@@ -33,15 +33,27 @@ A fresh Cline task, launched unattended by Claude in its own worktree with only 
 
 **Rehearsal, 2026-12-11: this cut, briefed to Cline (free model) and launched by Claude.** Launch: `code --openExternal` timed out (exit 124) but the task opened after the owner clicked Open; the worktree needed a task-root line (owner's yes), or the guard refuses every edit outside the window's folder. Cline did steps 1 and 2 (the `cp` archive and its header) exactly. On step 4 it did not overwrite the plan as told: it deleted sections a few lines at a time with its editor (32 edits in 30 minutes, 1,782 to 1,586 lines), until the free model's quota ran out at 70 tool calls and 34 minutes; one command needed the owner's approval early on. Claude finished steps 4 to 6 by script from the brief's exact text. Lessons: give a free model no whole-file rewrite; a mechanical rebuild is a script the brief runs; one task must fit in one quota window.
 
+## Model supply (owner, 2026-12-11)
+
+Every row assumed a free model would always be there; none planned the supply. The rehearsal's model (`cline-free/nemotron-3.5-super-vl`) ran out of quota after 34 minutes, and the owner reports a 24-hour cooldown. Goal: Claude hands grunt work to cheap models all day without hitting a limit, within **$5 to $10 a month** (owner). Subscriptions: Claude Pro ($20); ChatGPT Plus free for one to two more weeks, so nothing permanent rests on it.
+
+1. **Demand:** calls and tokens per briefed task (rehearsal, benchmark log); tasks per day.
+2. **Supply, each checked, none assumed:** Cline's free models (current terms); OpenRouter free (daily caps) and cheap paid models; direct provider APIs (DeepSeek); Claude Haiku by API key; a local model through Ollama within WSL's memory. For each: rate limit, cooldown, price per rehearsal-sized task (~70 calls), works in Cline, quality on two or three benchmark tasks.
+3. **Primary and fallback:** one cheap paid model and a second provider; how a run switches when limited (by hand in Cline's settings, or automatically: unchecked).
+4. **Tasks shaped for cheap models:** every step a command the guard runs or a small edit, about 15 calls at most, any assembly a script in Claude's brief.
+5. **Log every run:** model, calls, minutes, cost, limit hits, in the benchmark log.
+6. **Done when:** ten briefed tasks in a day run with no limit stop, inside the monthly ceiling.
+
 ## Remaining work, in build order
 
-1. **Finish line**: the test above (archive: rows 12 and 13).
-2. **Instruction trim**: split `BRANCH.md` and move procedure out of `AGENTS.md` into skills, measured with the benchmark before and after; a change that lowers the score is undone (archive: row 6; review change 6).
-3. **Routing and owner time**: one table in `AGENTS.md` naming the tool for each job; the hourly Stop nudge only after new work; protected pushes asked as one list (review changes 4 and 5).
-4. **Preferences home**: dotfiles `agents/preferences.md` loaded through `~/.claude/CLAUDE.md` and Cline's global rules folder (review change 7).
-5. **Multiplier checks**: can Cline start a task without a VS Code window; can a cloud session reach dotfiles (review change 9).
-6. **Budget weights**: wait for data, build nothing (archive: row 16).
-7. **Generic layer in dotfiles**: after all of the above (archive: row 14).
+1. **Model supply**: the section above; blocks the finish line.
+2. **Finish line**: the test above (archive: rows 12 and 13).
+3. **Instruction trim**: split `BRANCH.md` and move procedure out of `AGENTS.md` into skills, measured with the benchmark before and after; a change that lowers the score is undone (archive: row 6; review change 6).
+4. **Routing and owner time**: one table in `AGENTS.md` naming the tool for each job; the hourly Stop nudge only after new work; protected pushes asked as one list (review changes 4 and 5).
+5. **Preferences home**: dotfiles `agents/preferences.md` loaded through `~/.claude/CLAUDE.md` and Cline's global rules folder (review change 7).
+6. **Multiplier checks**: can Cline start a task without a VS Code window; can a cloud session reach dotfiles (review change 9).
+7. **Budget weights**: wait for data, build nothing (archive: row 16).
+8. **Generic layer in dotfiles**: after all of the above (archive: row 14).
 
 ## Open decisions
 

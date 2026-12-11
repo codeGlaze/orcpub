@@ -421,7 +421,7 @@ _auth-library-assessment · auth library assessment_
 
 _auth-state-in-app-db · auth state in app db_
 
-**topics:** 24-hour, 401, 669, account, deletes, env-and-auth, filtered-list-staleness, item-by-id, kaylee, loader, log, logged, login, reframe-subscription-patterns, response, server, token, tracked-issues
+**topics:** 401, 669, account, deletes, env-and-auth, filtered-list-staleness, item-by-id, kaylee, loader, log, logged, login, merges, reframe-subscription-patterns, response, server, token, tracked-issues
 
 - The shape
 - Read the token with get-auth-token
@@ -3277,9 +3277,10 @@ _plan-agent-harness-archive · plan agent harness archive_
 
 _plan-agent-harness · plan agent harness_
 
-**topics:** 2026-12-11, archive, brief, claude, cline, dotfiles, fact, finish, global, harness-plan-review-2026-12-10, owner, plan-agent-harness-archive, review, row, skills, task, tasks, window
+**topics:** 2026-12-11, archive, benchmark, brief, briefed, claude, cline, dotfiles, finish, harness-plan-review-2026-12-10, model, models, owner, rehearsal, row, supply, task, tasks
 
 - Finish line
+- Model supply (owner, 2026-12-11)
 - Remaining work, in build order
 - Open decisions
 - Later (not this version)
@@ -4062,7 +4063,7 @@ _spa-routing-architecture · spa routing architecture_
 
 _spell-granting-across-silos · spell granting across silos_
 
-**topics:** assembly, cast, castable, chain, class-gated, creator-declarable, magic-item, not-tested, per-silo, primitive, primitives, races, silo, spell, spells, sustainable, verified, wrapper
+**topics:** cast, castable, chain, class-gated, creator-declarable, magic-item, not-tested, per-silo, primitive, primitives, race, races, silo, spell, spells, sustainable, verified, wrapper
 
 - The two core primitives (what every bespoke spell function wraps)
 - Fixed spell — the chain per silo
