@@ -3291,10 +3291,11 @@ _plan-agent-harness-archive · plan agent harness archive_
 
 _plan-agent-harness · plan agent harness_
 
-**topics:** 2026-12-11, archive, benchmark, brief, claude, cline, dotfiles, finish, free, harness-plan-review-2026-12-10, model, models, owner, rehearsal, row, supply, task, tasks
+**topics:** 2026-12-11, archive, brief, claude, cline, dotfiles, finish, free, harness-plan-review-2026-12-10, model, models, owner, plan-agent-harness-archive, rehearsal, row, supply, task, tasks
 
 - Finish line
 - Model supply (owner, 2026-12-11)
+- Still in force, read in the archive
 - Remaining work, in build order
 - Open decisions
 - Later (not this version)
