@@ -2253,7 +2253,7 @@ _handoff-weapons-table · handoff weapons table_
 
 _harness-plan-review-2026-12-10 · harness plan review 2026 12 10_
 
-**topics:** 239, 780, benchmark, chat, claude, claude-only, cline, dotfiles, harness, laptop, plan, protected, routing, session, start-up, task, tool, unchecked
+**topics:** 239, benchmark, claude, claude-only, cline, dotfiles, harness, laptop, plan, protected, routing, rows, session, start-up, task, tool, unattended, unchecked
 
 - Verdict
 - The changes

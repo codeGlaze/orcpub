@@ -62,7 +62,9 @@ Each change has what, why, how, who does it (the cheapest capable tool) and when
   twice made related work look far apart.
 - **How:** one Claude session, coverage checked with `check-claims.py` as row 8 did: every moved
   line has a home.
-- **Who:** Claude (Sonnet subagent can do the move; the main chat checks coverage).
+- **Who:** Cline (free model) does the move from a closed brief, launched unattended by Claude;
+  Claude audits with `check-claims.py` (owner, 2026-12-03: harness rows are built by Cline,
+  reviewed by Claude).
 - **Done when:** the live plan is under 200 lines and the coverage check passes.
 
 ### 4. One routing table for every tool
