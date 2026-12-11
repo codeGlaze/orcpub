@@ -2757,7 +2757,7 @@ _mockup-review-pages · mockup review pages_
 
 _model-supply-2026-12 · model supply 2026 12_
 
-**topics:** 2026-12-11, cline, clinepass, deepseek, flash, free, glm-5, https, models, month, opencode, openrouter, pivot, provider, task, tasks, third-party, unchecked
+**topics:** 2026-12-11, about, cline, deepseek, flash, free, glm-5, https, models, month, opencode, openrouter, opus, task, tasks, third-party, unchecked, vals
 
 - 1. Why the rehearsal stopped: the limit and the task's shape, both
 - 2. The field

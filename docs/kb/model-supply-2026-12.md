@@ -113,7 +113,8 @@ No cheap model equals Opus. The closest, by the evidence found on 2026-12-11:
 | **Kimi K3** | Vals Terminal-Bench 2.1: 80.90% against Opus 5.5's 87.64%, ninth overall (vals.ai/benchmarks/terminal-bench-2-1, third-party, unchecked); most-cited open model on Arena's code and agent boards (morphllm.com, unchecked) | $15 a month, about 98 requests per 5 hours: about one rehearsal-sized task per window | About $0.49 ($3 in / $0.30 cached / $15 out, third-party, unchecked) |
 | **GLM-5.3** | Vals SWE-bench Verified 95.40% (vals.ai, unchecked; far above the others, so treat as doubtful); a December roundup's top open pick for long agentic coding (geotoolbox.ai, unchecked) | **$200 a month, about 2,640 requests per 5 hours**: the largest allowance of any strong model on Go | About $0.27 ($1.40 / $0.26 / $4.40, third-party, unchecked) |
 | **Kimi K3.1 Pro** | Tops one vendor's DeepSWE chart (gumloop.com, unchecked) | $60, about 588 per 5 hours | Unchecked |
-| **DeepSeek V4 Pro** | Listed on llm-stats Terminal-Bench 2.1 (score unchecked) | $15, about 1,040 per 5 hours | About $0.07 off-peak (official page) |
+| **Qwen3.8 Max** (Alibaba) | SWE-bench Pro 67.7 against Opus 4.8's 69.2; Vals Terminal-Bench 2.1 67.4% (benchlm.ai and buildfastwithai.com, third-party, unchecked): near the older Opus | $15, about 162 per 5 hours | Unchecked |
+| **DeepSeek V4 Pro** | Vendor Terminal-Bench 2.1 87.9, but Vals' independent run 54.7%; SWE-bench Pro 55.4 (same sources, unchecked): close to Opus only on its own numbers | $15, about 1,040 per 5 hours | About $0.07 off-peak (official page) |
 | GLM-5.4, Qwen4 Max, MiniMax M4 | New; no independent score found | $15 each, 198 / 463 / 790 per 5 hours | Unchecked |
 
 Ten shaped tasks a day on GLM-5.3 would cost about $80 a month direct. Go's $200 allowance covers
