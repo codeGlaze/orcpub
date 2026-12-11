@@ -2273,7 +2273,7 @@ _harness-plan-review-2026-12-10 · harness plan review 2026 12 10_
 
 _harness-research-2026-12 · harness research 2026 12_
 
-**topics:** 2026-12-09, 2026-12-10, anthropic, cache, claude, delegation, dotfiles, freehand, owner, percentage, sample, samples, tidemark, token, tokens, transcripts, window, windows
+**topics:** 2026-12-09, anthropic, cache, claude, delegation, dotfiles, freehand, owner, per-type, percentage, sample, samples, tidemark, token, tokens, transcripts, window, windows
 
 - Sources
 - Verdict against plan-agent-harness.md
@@ -3708,7 +3708,7 @@ _registry-before-after · registry before after_
 
 _release-deploy-traps · release deploy traps_
 
-**topics:** 2026-11-27, art, bash, changelog, coderabbit, dmv, flaky, fold, folder, gitea, graphql, insert, orcpub, push, rate, release, reply, review
+**topics:** 2026-11-27, art, bash, changelog, coderabbit, dmv, fold, folder, gitea, graphql, insert, orcpub, projects, push, rate, release, reply, review
 
 - DMV merges and release mechanics
 - Open and unchecked
@@ -4298,7 +4298,7 @@ _style-and-branding-audit-prompt · style and branding audit prompt_
 
 _subscribe-diagnosis-techniques · subscribe diagnosis techniques_
 
-**topics:** app-code, approach, atom, cljs, dispatch, function, infinite, inner, loading, namespace, patching, preload, property, recursion, stack, subscribe, trace, warnings
+**topics:** app-code, approach, atom, cljs, culprits, dispatch, function, infinite, inner, namespace, patching, preload, property, recursion, stack, subscribe, trace, warnings
 
 - The Problem
 - What Doesn't Work
