@@ -220,3 +220,9 @@ Moved word for word from `expertise-areas.md` (2026-12-03).
 - 2026-12-07, 16:38: `code --openExternal "vscode://...&windowId=1"` hung over 2 minutes and reached nothing: no `beforeRun` in `capture.log`, no new file under the VS Code logs or `/mnt/c/Users/<user>/.cline/`. Window 1 had worked earlier that day. Cause unchecked; run `code --openExternal` with `timeout 60`.
 - Moved word for word from `expertise-areas.md` (2026-12-11, second move):
 - Tooling agents need now (review-link fetching; again the same day, the claim checker in Cline's guard: "just add the py permissions needed now -_-") is not deferred to a later row just because the plan bundled it there: build it now and record it in the plan (owner, 2026-12-02).
+- 2026-12-12: deleting "my backup refs" with a loop over `git for-each-ref refs/backup` also deleted
+  three backup refs left by earlier sessions (`locale-safety-dirty`, `locale-safety-trailers-2`,
+  `summer-fixes-dirty`). Refs are shared by every worktree of a repo, and nothing recorded their
+  tips. Delete a ref by its exact name (`git update-ref -d refs/backup/<name>`), never by namespace.
+  Recovery: `git fsck --no-reflogs --dangling`, matched by subject against the branch; the 16
+  candidates sit under `refs/recovered/` in the orcpub-agents repo.
