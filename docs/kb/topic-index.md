@@ -282,7 +282,7 @@ _account-flows · account flows_
 
 _agent-harnesses · agent harnesses_
 
-**topics:** 2026-12-07, auto-approve, bot, claude, cline, com, command, commands, configuration, copilot, folder, hooks, https, skill, skills, task, tool, window
+**topics:** 2026-12-07, auto-approve, bot, claude, cline, com, command, commands, configuration, copilot, folder, harness, hooks, https, skill, skills, task, window
 
 - Rules files
 - Skills
@@ -1350,7 +1350,7 @@ _decision-gate-hidden-picks · decision gate hidden picks_
 
 _decision-vocabulary · decision vocabulary_
 
-**topics:** asi, caster, choice, choices, cross-silo, custom, feat-only, grant, innate, prereqs, prof, spell, spell-choice, spellcasting, subclass, sustainability, vocab, vocabulary
+**topics:** asi, caster, choices, cross-silo, custom, feat-only, grant, innate, prereqs, prof, rich, spell, spell-choice, spellcasting, subclass, sustainability, vocab, vocabulary
 
 - Compile paths (load-time: decision data → content), verified
 - :props has TWO sides

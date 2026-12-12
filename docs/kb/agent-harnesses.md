@@ -226,3 +226,13 @@ Moved word for word from `expertise-areas.md` (2026-12-03).
   tips. Delete a ref by its exact name (`git update-ref -d refs/backup/<name>`), never by namespace.
   Recovery: `git fsck --no-reflogs --dangling`, matched by subject against the branch; the 16
   candidates sit under `refs/recovered/` in the orcpub-agents repo.
+- 2026-12-12, owner corrections on the hub-and-spoke overhaul (dotfiles as the hub, each repo a spoke):
+  - orcpub is the spoke that matters ("the most major with the most complex code and most
+    requirements"). No second repo is touched until orcpub runs well on the hub; an example repo
+    named in a question got picked up by a reviewer as if it were the plan.
+  - Cheap paid models do the mechanical work and Claude directs and reviews. Doing everything on
+    Claude spent most of a week's usage on talk about agent file setups.
+  - Model choice per task is part of the overhaul: tiers named once in the hub, mapped to tasks in
+    the repo's routing table. It is not a separate project.
+  - A harness question once answered stays answered: no extra install is needed when the paid
+    models already run in Claude Code and Cline. Reopening it cost a turn.
