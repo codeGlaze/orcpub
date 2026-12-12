@@ -6,6 +6,56 @@ Checked 2026-11-22 against the live docs linked in each section and `agents/deve
 re-checked after two independent reviews the same day.
 A harness's docs describe its latest release: check your installed version when a fact matters.
 
+## Loading map: hub and spoke (step 1, checked 2026-12-12)
+
+Where each tool reads rules, skills and hooks: **hub** is user level (the dotfiles repo's target),
+**spoke** is repo level (what `agent-setup.sh` writes). Installed here: Claude Code CLI 2.1.311 and
+extension 2.1.340, Cline 4.1.28, Codex (VS Code extension `openai.chatgpt` 26.1204, bundled
+`codex-cli 0.176.0-alpha.10`), Copilot Chat 0.78.0 in VS Code 1.140.1; opencode is not installed
+(not needed: [plan-agent-harness.md](plan-agent-harness.md), "Next chat starts here"). Each cell
+was checked against the tool's current docs, linked below; **installed** means the path string was
+also found in the installed client's code, **tested** means a session showed it loading.
+
+| Tool | Rules: hub / spoke | Skills: hub / spoke | Hooks: hub / spoke |
+|---|---|---|---|
+| Claude Code | `~/.claude/CLAUDE.md`, `~/.claude/rules/` / `CLAUDE.md` (or `.claude/CLAUDE.md`), `CLAUDE.local.md`, `.claude/rules/`; `AGENTS.md` only with no `CLAUDE.md` (tested) | `~/.claude/skills/` / `.claude/skills/` (tested); no `.agents/skills/` | `~/.claude/settings.json` / `.claude/settings.json`, `.claude/settings.local.json`; also plugin `hooks/hooks.json` and skill frontmatter (tested) |
+| Cline | `~/Documents/Cline/Rules/*.md` (tested), `~/.agents/AGENTS.md`, `~/.cline/` / root `AGENTS.md` (tested), `.cline/rules/`, `.clinerules/` | `~/.cline/skills/` (tested) / `.claude/skills/` (tested), `.cline/skills/`, `.clinerules/skills/`, `.agents/skills/` (installed) | hook scripts never run (4.1.26, tested); plugins in `~/.cline/plugins/` (tested) / `.cline/plugins/` |
+| Codex | `~/.codex/AGENTS.md`, or `AGENTS.override.md` there, first non-empty one only / `AGENTS.override.md`, else `AGENTS.md`, else `project_doc_fallback_filenames`, one per folder from the git root down to the working folder (installed) | `~/.agents/skills/` / `.agents/skills/` in the working folder, its parent and the repo root (installed); admin `/etc/codex/skills/`; OpenAI's own skills sit on disk in `~/.codex/skills/.system/` | `~/.codex/hooks.json` or `[hooks]` in `~/.codex/config.toml` / `.codex/hooks.json`, run only in a trusted project and after `/hooks` review, re-review on every change (installed) |
+| Copilot in VS Code | `~/.copilot/copilot-instructions.md` (installed), `~/.copilot/instructions/**/*.instructions.md` / `.github/copilot-instructions.md`, root and nested `AGENTS.md`, `.github/instructions/**/*.instructions.md`; no `CLAUDE.md` | `~/.copilot/skills/` / `.github/skills/` (both installed); `.claude/skills/` is listed for the deprecated Local harness only | `~/.copilot/hooks/`, `~/.copilot/settings.json` / `.github/hooks/*.json`, `.github/copilot/settings.json`; also reads `.claude/settings.json` and `.claude/settings.local.json`; preview, trusted folder |
+| opencode | `~/.config/opencode/AGENTS.md`, else `~/.claude/CLAUDE.md` / `AGENTS.md` per folder up to the project root, `CLAUDE.md` where a folder has none; `instructions` in `opencode.jsonc` | `~/.config/opencode/skills/`, `~/.claude/skills/`, `~/.agents/skills/` / `.opencode/skills/`, `.claude/skills/`, `.agents/skills/` | no hooks; plugins in `~/.config/opencode/plugins/` / `.opencode/plugins/` |
+
+Sources, read 2026-12-12: Claude Code [memory](https://code.claude.com/docs/en/memory),
+[skills](https://code.claude.com/docs/en/skills), [hooks](https://code.claude.com/docs/en/hooks);
+Cline: the sections below; Codex [AGENTS.md](https://learn.chatgpt.com/docs/agent-configuration/agents-md),
+[skills](https://learn.chatgpt.com/docs/build-skills), [hooks](https://learn.chatgpt.com/docs/hooks)
+(developers.openai.com/codex now redirects there); Copilot
+[instructions](https://code.visualstudio.com/docs/agents/reference/custom-instructions-reference),
+[skill locations](https://code.visualstudio.com/docs/agents/reference/agent-skills-reference),
+[hooks](https://code.visualstudio.com/docs/copilot/customization/hooks); opencode
+[rules](https://opencode.ai/docs/rules/), [skills](https://opencode.ai/docs/skills/),
+[plugins](https://opencode.ai/docs/plugins/). The installed strings were read with
+`grep -a -o -F` on each client's bundled code.
+
+What step 2 has to wire around:
+
+- **Rules: root `AGENTS.md` reaches every tool but Claude Code, which gets it inlined in `CLAUDE.md`.**
+  opencode takes a folder's `AGENTS.md` over its `CLAUDE.md`, so it sees what Cline sees.
+- **Codex reads at most `project_doc_max_bytes`, 32 KiB by default, of rules.** `AGENTS.md` is
+  34,672 bytes on agents/develop and the generated root copy 51,099 (it carries `BRANCH.md` and the
+  handoff), so Codex loses the tail. The spoke has to raise the limit in a trusted project's config
+  or trim the file.
+- **Skills: no folder is read by all five.** `.claude/skills/` serves Claude Code, Cline and opencode;
+  `.agents/skills/` serves Codex, Cline and opencode; Copilot's documented folder is `.github/skills/`.
+  A copy or link in `.agents/skills/` and `.github/skills/` covers the rest.
+- **Hooks: Claude Code, Codex and Copilot share one deny shape** (`hookSpecificOutput`,
+  `permissionDecision: "deny"`, `permissionDecisionReason`; Codex also takes exit 2 with the reason on
+  stderr). Copilot already reads `.claude/settings.json`. Cline and opencode need a plugin that
+  calls the same guard script.
+- **Unchecked:** whether the Copilot harness (not only Local) reads `.claude/skills/` (its bundled
+  code holds the string twice); how an opencode plugin refuses a tool call (the docs show only a
+  permission deny inside a tool); whether Codex trims the first file that crosses the limit or drops
+  it whole; whether Copilot's `.claude/settings.json` reading matches Claude's matcher format.
+
 ## Rules files
 
 | Harness | Reads | Does not read |
@@ -24,9 +74,10 @@ A harness's docs describe its latest release: check your installed version when 
 - **On a code branch, Claude gets everything; from the repo, the others get only `AGENTS.md`** (Cline also loads its global rules). `agent-setup.sh`
   builds `CLAUDE.md` by reading `agents/develop:CLAUDE.md` line by line: `@BRANCH.md` becomes
   `BRANCH.md` plus the branch handoff, any other whole-line `@path` is inlined, and every other
-  line passes through (`scripts/agent-setup.sh:119-145`). It also drops plain copies of `AGENTS.md`
-  and `BRANCH.md` at the root (`:168-171`). Cline and Copilot never load `BRANCH.md` or the
-  handoff unless told to read them.
+  line passes through (`scripts/agent-setup.sh:119-145`). It also writes gitignored copies at the root:
+  `AGENTS.md` with `BRANCH.md` and the branch handoff appended, and a plain `BRANCH.md`
+  (`scripts/agent-setup.sh:185-196`). So every tool that reads the root `AGENTS.md` gets the plan
+  and the handoff too.
 - **Claude-only text belongs in `CLAUDE.md` below its imports:** it already reaches code branches
   through the pass-through above, with no script change.
 - **Size:** Claude Code's guidance is under 200 lines per `CLAUDE.md`; "longer files consume more

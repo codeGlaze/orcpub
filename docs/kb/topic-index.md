@@ -282,8 +282,9 @@ _account-flows · account flows_
 
 _agent-harnesses · agent harnesses_
 
-**topics:** 2026-12-07, auto-approve, bot, claude, cline, com, command, commands, configuration, copilot, folder, harness, hooks, https, skill, skills, task, window
+**topics:** 2026-12-07, claude, cline, codex, com, copilot, folder, hooks, https, hub, installed, opencode, plugins, skills, spoke, task, tested, tool
 
+- Loading map: hub and spoke (step 1, checked 2026-12-12)
 - Rules files
 - Skills
 - Hooks
@@ -3277,7 +3278,7 @@ _plan-agent-harness-archive · plan agent harness archive_
 
 _plan-agent-harness · plan agent harness_
 
-**topics:** 2026-12-11, 2026-12-12, agent-harnesses, archive, cheap, claude, cline, finish, hub, models, opencode, plan-agent-harness-archive, repo, row, skills, spoke, task, tasks
+**topics:** 2026-12-11, 2026-12-12, agent-harnesses, archive, cheap, claude, cline, finish, hub, models, opencode, owner, plan-agent-harness-archive, row, skills, spoke, task, tasks
 
 - Next chat starts here (handoff, 2026-12-12)
 - The four steps (owner, 2026-12-12)

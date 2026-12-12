@@ -1,4 +1,4 @@
-# Plan: shared agent core, thin harness layers (v6.0.0, 2026-12-12; versions are major.minor.revision, a revision only corrects or rewords)
+# Plan: shared agent core, thin harness layers (v6.1.0, 2026-12-12; versions are major.minor.revision, a revision only corrects or rewords)
 
 **Review, 2026-12-10:** [harness-plan-review-2026-12-10.md](harness-plan-review-2026-12-10.md): run the finish line (rows 12 and 13) first, freeze side work, cut this plan, one routing table for every tool. **Changes 1 to 3 adopted** (owner, 2026-12-11: "go"): **side work is frozen until the finish line passes**; new ideas go under "Later" as one line each, never a row. Next: cut this plan (change 3), then run the finish line (change 1).
 
@@ -31,16 +31,14 @@ The history, the done rows' records and every row spec are in [plan-agent-harnes
 
 ## Next chat starts here (handoff, 2026-12-12)
 
-- **Next step: step 1, the loading map** (below). Write it into [agent-harnesses.md](agent-harnesses.md), the page that already maps what each tool loads; check every path against the installed client or its current docs before planning on it.
+- **Next step: step 2, wire hub and spoke** (below), from the loading map in [agent-harnesses.md](agent-harnesses.md), "Loading map: hub and spoke"; start with its "What step 2 has to wire around" list.
 - **State:** agents/develop is pushed and clean in `orcpub-agents`; the private repo `orcpub-private` (`main`) holds the model-supply pages and arms a pre-push guard that refuses any remote but itself; the public `pre-push` refuses commits carrying the private marker ([private-repo.md](private-repo.md)).
 - **Settled, do not reopen:** OpenCode Go is the model supply (checked 2026-12-12, details in the private repo); no opencode install is needed, since Go runs through Claude Code and Cline; side work stays frozen; no inventory milestone, no Enter-key work, no second repo before the finish line. Owner corrections: [agent-harnesses.md](agent-harnesses.md), "Harness traps".
 - **Owner's optional to-dos:** point Cline at the OpenCode Go provider with a fresh key, then revoke the test key and remove its file from Documents.
 
 ## The four steps (owner, 2026-12-12)
 
-1. **Loading map.** For each tool, where it reads rules, skills and hooks, at user level (hub) and repo level (spoke). Checked for Claude Code, Cline and opencode ([agent-harnesses.md](agent-harnesses.md)). Codex and Copilot in VS Code, from a reviewer's reading of their docs, **unchecked**:
-   - Codex: rules in `~/.codex/AGENTS.md` and the repo's `AGENTS.md` (an `AGENTS.override.md` wins at its level); skills in `~/.agents/skills/` and `.agents/skills/`; hooks in `~/.codex/hooks.json` and a trusted repo's `.codex/hooks.json`.
-   - Copilot in VS Code: rules in the repo's `AGENTS.md` or `.github/copilot-instructions.md`, plus its user instructions location; skills in `~/.copilot/skills/` and `.github/skills/`; hooks in `~/.copilot/hooks/` and `.github/hooks/`.
+1. **Loading map. Done 2026-12-12:** [agent-harnesses.md](agent-harnesses.md), "Loading map: hub and spoke". All five tools were checked against their current docs, and Codex and Copilot also against their installed code. What step 2 must wire around is listed there: Codex's 32 KiB rules limit, no skills folder that all five read, and one deny shape shared by three tools.
 2. **Wire hub and spoke** into those paths with one installer (dotfiles for the hub, `agent-setup.sh` for the spoke), sorting each rule, skill and hook into hub or spoke as it is wired. No separate sorting pass.
 3. **Cheap-model help kit**, loaded when the tier is cheap: the closed-brief template, the working rules for free models (archive), and orcpub's traps (`scripts/clj-grep.py` and the `#_` discards, the narrow test commands). Tiers (cheap, standard, strong) are mapped to models once in the hub; a check fails a routing entry that names no tier.
 4. **Proof, the new finish line.** In a fresh session of each tool: it states three rules from the shared baseline, lists the shared skills, and is refused a blocked action for the shared guard's reason. The blocked action runs against a disposable local remote: an un-folded `docs/branch-changelog.md` pushed to `develop` exercises today's shared `pre-push` hook; a real owner-only `develop` push is checked at GitHub's branch protection, not locally. Then one real orcpub task done by a cheap model with the cheap tier chosen explicitly, after confirming the help kit reached the agent before it starts. Until this passes, side work stays frozen.
