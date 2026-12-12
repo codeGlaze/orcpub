@@ -200,15 +200,35 @@ stands until a benchmark run says otherwise.
 
 - No $10 plan sustains a near-Opus model at this demand. Go's $200 of GLM-5.3 is about ten median
   days or under two busy ones; its 5-hour cap (20%) is reached within a day.
-- **DeepSeek V4.1 Flash is the only model whose full-demand cost fits:** Go's $100 Flash allowance is
-  about 175 median days or 40 busy days at list price (whether Go meters at list price is
-  unchecked); Synthetic's Infinite mode makes Flash unlimited.
+- **DeepSeek V4.1 Flash is the only model whose full-demand cost fits.** Priced at Go's own token
+  prices (see "Checked against a second reviewer" below): about $0.42 a median day and $1.96 a busiest day
+  at the current 60% discount, $1.05 and $4.91 at list. Go's 5-hour cap ($20) and weekly cap ($50)
+  hold even on the busiest day, **if cache reads are metered at the cached price**; if not, the
+  busiest day costs about $57 and the 5-hour cap stops work. Synthetic's Infinite mode is **not**
+  on its $9 Go plan (its pricing page: "included with the Big or Bigger plan").
 - So the shape is: **Flash as the workhorse, strong models rationed for hard steps** from the same
   allowance. Whether Flash is good enough for the owner's work is the open question.
 - **How to find out: real work, not test runs** (owner, 2026-12-11: "How are you planning on running
   these free checks? Like do you think you're in some AI lab?"). One paid month used on real
   backlog work; Go's usage meter (`/v1/usage`, 5-hour, weekly and monthly percent) and the local
   session logs measure it as a side effect. Re-run the demand script above at the month's end.
+
+### Checked against a second reviewer (2026-12-11)
+
+The owner pasted a review of this pick; each claim was checked on the vendor's page that day.
+
+| Claim | Verdict and source |
+|---|---|
+| Go meters Flash at a 60% discount | **Confirmed:** OpenCode's Console price table (opencode.ai/docs/zen) shows "DeepSeek V4.1 Flash (60% off)", $0.12 in / $0.48 out / $0.0024 cached read, list $0.30 / $1.20 / $0.006; Go's docs say token prices "are the same for Go". No time-of-day pricing on Go |
+| Kimi K3.1 Pro on Go | $2 in / $10 out / $0.20 cached (same table): about $18 a median day, so its 5-hour cap ($12) is reached within hours. Rationed only |
+| The 5-hour cap throttles a busy day on Flash | **Only if cache reads are not discounted:** Go's pages do not say how cache reads count. Day-one check: read `opencode.allowance` on the first responses (Go: "Go responses report how much each request counted in opencode.allowance") |
+| Synthetic's Infinite mode needs Big ($90) or Bigger | **Confirmed by the page's callout;** its per-plan feature lists are inconsistent. The $9 plan is a weekly quota of unpublished size |
+| Kimi is sensitive to its own thinking history; do not hot-swap it into another model's session | **Plausible:** Kimi's K3 quickstart says to return "the complete assistant message unchanged in multi-turn conversations and tool calls"; it does not mention switching. Rule adopted: Kimi runs in its own session or subagent |
+| An Opus orchestrator burns the Claude quota | True in principle; a session run wholly on a Go model does not touch Claude Pro |
+| A Reddit report of 96% monthly use too soon | **Unchecked:** the page refused automated fetches |
+
+The measured demand is 98.2% cache reads on a median day, so how Go meters cache reads decides
+whether the pick holds.
 
 ## 5. Why this pick, and what was not measured (2026-12-11)
 

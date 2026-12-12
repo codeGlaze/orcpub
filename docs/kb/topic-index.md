@@ -2652,7 +2652,7 @@ _lein-uberjar-hang · lein uberjar hang_
 
 _library-management-and-conflicts · library management and conflicts_
 
-**topics:** already-loaded, conflict, conflicts, content, disable, dismissal, enabled, import, item, library, modal, nondeterministic, off, radios, same-key, source, twin, winner
+**topics:** already-loaded, conflict, conflicts, content, disable, dismissal, enabled, global, import, item, library, modal, nondeterministic, radios, same-key, source, twin, winner
 
 - Data model
 - Why a duplicate key is a problem
@@ -2757,7 +2757,7 @@ _mockup-review-pages · mockup review pages_
 
 _model-supply-2026-12 · model supply 2026 12_
 
-**topics:** 2026-12-11, allowance, claude, cline, deepseek, flash, glm, glm-5, kimi, model, models, month, opencode, openrouter, task, tasks, third-party, unchecked
+**topics:** 2026-12-11, 5-hour, allowance, claude, cline, day, deepseek, flash, glm-5, kimi, model, models, month, opencode, openrouter, task, third-party, unchecked
 
 - 1. Why the rehearsal stopped: the limit and the task's shape, both
 - 2. The field
@@ -2769,6 +2769,7 @@ _model-supply-2026-12 · model supply 2026 12_
 - 3c. Competing subscriptions (owner, 2026-12-11: "are there competing subs?")
 - 4. Ranking (best value first, none ruled out)
 - 4b. Measured demand, and what it does to the pick (2026-12-11)
+- Checked against a second reviewer (2026-12-11)
 - 5. Why this pick, and what was not measured (2026-12-11)
 - Sources (read 2026-12-11 unless marked)
 
