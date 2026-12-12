@@ -2742,7 +2742,7 @@ _merging-across-a-refactor · merging across a refactor_
 
 _mockup-review-pages · mockup review pages_
 
-**topics:** 2026-10-22, 2026-11-11, artifact, box, drawn, look, mock, mockup, owner, page, phone, printed, publish, seal, shot, shots, shrunk, theme-aware
+**topics:** 2026-10-22, 2026-11-11, artifact, box, drawn, look, mock, mockup, page, phone, printed, publish, seal, sheet, shot, shots, shrunk, theme-aware
 
 - The three pieces (all in scripts/design/ on this branch)
 - Steps
@@ -2757,7 +2757,7 @@ _mockup-review-pages · mockup review pages_
 
 _modifier-vs-trait-slots · modifier vs trait slots_
 
-**topics:** 1342, 1925, black-screen, breath, dragon, entity-options-architecture, evasion, evasions, features-tab, fiery, hunter, inert, modifier, monk, plain, rogue, trait, vector
+**topics:** 1342, 1925, black-screen, breath, dragon, entity-options-architecture, evasion, features-tab, fiery, hunter, inert, map, modifier, monk, plain, rogue, trait, vector
 
 - The mechanism
 - Worked example: opt5e/evasion and the three Evasions
@@ -3362,7 +3362,7 @@ _plan-chunked-library-storage · plan chunked library storage_
 
 _plan-companions-and-wild-shape · plan companions and wild shape_
 
-**topics:** 2026-09-10, beast, card, cards, companion, creature, discarded, druid, familiar, foundry, machinery, master, moon, per-form, shape, sidekicks, taxonomy, wild
+**topics:** 2026-09-10, beast, card, cards, companion, creature, discarded, druid, familiar, foundry, machinery, master, monster, moon, per-form, shape, taxonomy, wild
 
 - The domain map: seven kinds
 - What this reveals
@@ -3615,6 +3615,14 @@ _portrait-and-image-picture · portrait and image picture_
 - Decided 2026-11-10 (owner)
 - The editor
 - Notes folded from the PDF export and player-UI work (2026-11)
+
+## private-repo.md
+
+_private-repo · private repo_
+
+**topics:** 2026-12-11, 2026-12-12, bought, cloned, commits, day-one, github, marker, model-cost, model-supply, opencode, private, purges, push, ranking, repo, sha, usage
+
+
 
 ## proposal-indexeddb-storage.md
 
@@ -4313,7 +4321,7 @@ _style-and-branding-audit-prompt · style and branding audit prompt_
 
 _subscribe-diagnosis-techniques · subscribe diagnosis techniques_
 
-**topics:** app-code, approach, atom, cljs, culprits, dispatch, function, infinite, inner, namespace, patching, preload, property, recursion, stack, subscribe, trace, warnings
+**topics:** app-code, approach, atom, cljs, dispatch, function, infinite, inner, loading, namespace, patching, preload, property, recursion, stack, subscribe, trace, warnings
 
 - The Problem
 - What Doesn't Work
