@@ -1,6 +1,8 @@
-# Plan: shared agent core, thin harness layers (v5.0.0, 2026-12-11; versions are major.minor.revision, a revision only corrects or rewords)
+# Plan: shared agent core, thin harness layers (v6.0.0, 2026-12-12; versions are major.minor.revision, a revision only corrects or rewords)
 
 **Review, 2026-12-10:** [harness-plan-review-2026-12-10.md](harness-plan-review-2026-12-10.md): run the finish line (rows 12 and 13) first, freeze side work, cut this plan, one routing table for every tool. **Changes 1 to 3 adopted** (owner, 2026-12-11: "go"): **side work is frozen until the finish line passes**; new ideas go under "Later" as one line each, never a row. Next: cut this plan (change 3), then run the finish line (change 1).
+
+**v6.0.0 (owner, 2026-12-12: yes to the four steps below):** the hub-and-spoke overhaul replaces the Cline-backlog finish line. Hub: the private `codeGlaze/dotfiles` repo holds the general baseline, with extra help for cheap models. Spoke: each repo extends it; orcpub first, since it has the most complex code and the most requirements. Claude directs and cheap models do the work; which model takes a task is set by configuration, not chosen afresh by each session.
 
 **Goal.** Claude Code and Cline (Copilot as an emergency hatch) work in codeGlaze/orcpub from one
 shared core: one rules file (`AGENTS.md`), one set of checks (`scripts/`, `.githooks/`, CI), one
@@ -27,13 +29,23 @@ blockers raised early). A row need not serve all three; it must not harm one wit
 
 The history, the done rows' records and every row spec are in [plan-agent-harness-archive.md](plan-agent-harness-archive.md), frozen on 2026-12-11. Old row numbers appear only there; this file names the work instead.
 
-## Finish line
+## Next chat starts here (handoff, 2026-12-12)
 
-**"Unattended" means human in the loop** (owner, 2026-12-11: "unattended is a bit of a misnomer in this planning. Human in the Loop is the dev model here. This here human just doesn't want to be babysitting permission modals - i want to get real work done while tasks run"). Read "launched unattended" below as: launched by Claude, the owner present but not clicking through routine approvals.
+- **Next step: step 1, the loading map** (below). Write it into [agent-harnesses.md](agent-harnesses.md), the page that already maps what each tool loads; check every path against the installed client or its current docs before planning on it.
+- **State:** agents/develop is pushed and clean in `orcpub-agents`; the private repo `orcpub-private` (`main`) holds the model-supply pages and arms a pre-push guard that refuses any remote but itself; the public `pre-push` refuses commits carrying the private marker ([private-repo.md](private-repo.md)).
+- **Settled, do not reopen:** OpenCode Go is the model supply (checked 2026-12-12, details in the private repo); no opencode install is needed, since Go runs through Claude Code and Cline; side work stays frozen; no inventory milestone, no Enter-key work, no second repo before the finish line. Owner corrections: [agent-harnesses.md](agent-harnesses.md), "Harness traps".
+- **Owner's optional to-dos:** point Cline at the OpenCode Go provider with a fresh key, then revoke the test key and remove its file from Documents.
 
-A fresh Cline task, launched unattended by Claude in its own worktree with only the global rule, sets itself up and finishes one small, real backlog item from a closed brief. Done when the branch is ready for a PR with no owner help beyond Cline's own approval dialogs, and `scripts/check-claims.py`, `scripts/kb-audit.sh` and the item's tests pass. Until it passes, side work stays frozen. Source: [harness-plan-review-2026-12-10.md](harness-plan-review-2026-12-10.md), change 1.
+## The four steps (owner, 2026-12-12)
 
-**Rehearsal, 2026-12-11: this cut, briefed to Cline (free model) and launched by Claude.** Launch: `code --openExternal` timed out (exit 124) but the task opened after the owner clicked Open; the worktree needed a task-root line (owner's yes), or the guard refuses every edit outside the window's folder. Cline did steps 1 and 2 (the `cp` archive and its header) exactly. On step 4 it did not overwrite the plan as told: it deleted sections a few lines at a time with its editor (32 edits in 30 minutes, 1,782 to 1,586 lines), until the free model's quota ran out at 70 tool calls and 34 minutes; one command needed the owner's approval early on. Claude finished steps 4 to 6 by script from the brief's exact text. Lessons: give a free model no whole-file rewrite; a mechanical rebuild is a script the brief runs; one task must fit in one quota window.
+1. **Loading map.** For each tool, where it reads rules, skills and hooks, at user level (hub) and repo level (spoke). Checked for Claude Code, Cline and opencode ([agent-harnesses.md](agent-harnesses.md)). Codex and Copilot in VS Code, from a reviewer's reading of their docs, **unchecked**:
+   - Codex: rules in `~/.codex/AGENTS.md` and the repo's `AGENTS.md` (an `AGENTS.override.md` wins at its level); skills in `~/.agents/skills/` and `.agents/skills/`; hooks in `~/.codex/hooks.json` and a trusted repo's `.codex/hooks.json`.
+   - Copilot in VS Code: rules in the repo's `AGENTS.md` or `.github/copilot-instructions.md`, plus its user instructions location; skills in `~/.copilot/skills/` and `.github/skills/`; hooks in `~/.copilot/hooks/` and `.github/hooks/`.
+2. **Wire hub and spoke** into those paths with one installer (dotfiles for the hub, `agent-setup.sh` for the spoke), sorting each rule, skill and hook into hub or spoke as it is wired. No separate sorting pass.
+3. **Cheap-model help kit**, loaded when the tier is cheap: the closed-brief template, the working rules for free models (archive), and orcpub's traps (`scripts/clj-grep.py` and the `#_` discards, the narrow test commands). Tiers (cheap, standard, strong) are mapped to models once in the hub; a check fails a routing entry that names no tier.
+4. **Proof, the new finish line.** In a fresh session of each tool: it states three rules from the shared baseline, lists the shared skills, and is refused a blocked action for the shared guard's reason. The blocked action runs against a disposable local remote: an un-folded `docs/branch-changelog.md` pushed to `develop` exercises today's shared `pre-push` hook; a real owner-only `develop` push is checked at GitHub's branch protection, not locally. Then one real orcpub task done by a cheap model with the cheap tier chosen explicitly, after confirming the help kit reached the agent before it starts. Until this passes, side work stays frozen.
+
+Superseded finish line (Cline finishing one backlog item from a closed brief) and its 2026-12-11 rehearsal: the archive and git history (`ccc4b4a8e`).
 
 ## Model supply (owner, 2026-12-11)
 
@@ -51,14 +63,12 @@ These sections of [plan-agent-harness-archive.md](plan-agent-harness-archive.md)
 
 ## Remaining work, in build order
 
-1. **Model supply**: done 2026-12-12; details in the private repo (see the section above).
-2. **Finish line**: the test above (archive: rows 12 and 13).
-3. **Instruction trim**: split `BRANCH.md` and move procedure out of `AGENTS.md` into skills, measured with the benchmark before and after; a change that lowers the score is undone (archive: row 6; review change 6).
-4. **Routing and owner time**: one table in `AGENTS.md` naming the tool for each job; the hourly Stop nudge only after new work; protected pushes asked as one list (review changes 4 and 5).
-5. **Preferences home**: dotfiles `agents/preferences.md` loaded through `~/.claude/CLAUDE.md` and Cline's global rules folder (review change 7).
-6. **Multiplier checks**: can Cline start a task without a VS Code window; can a cloud session reach dotfiles (review change 9).
-7. **Budget weights**: wait for data, build nothing (archive: row 16).
-8. **Generic layer in dotfiles**: after all of the above (archive: row 14).
+1. The four steps above.
+2. **Instruction trim**: split `BRANCH.md` and move procedure out of `AGENTS.md` into skills, measured with the benchmark before and after; a change that lowers the score is undone (archive: row 6; review change 6).
+3. **Routing and owner time**: the hourly Stop nudge only after new work; protected pushes asked as one list (review changes 4 and 5). The routing table itself is step 3.
+4. **Budget weights**: wait for data, build nothing (archive: row 16).
+
+Folded into the four steps: preferences home (step 2), the dotfiles generic layer (step 2), the multiplier checks (step 1 for loading; whether Cline starts a task without a window stays under Unchecked).
 
 ## Open decisions
 
@@ -67,7 +77,8 @@ These sections of [plan-agent-harness-archive.md](plan-agent-harness-archive.md)
 
 ## Later (not this version)
 
-- Model-to-task routing and analysis of the claim log, after about 20 runs.
+- Analysis of the claim log, after about 20 runs.
+- A second repo on the hub (after the finish line).
 
 - One lein dev build or server per worktree unless ports differ (the agent-per-worktree rule is in
   row 8).

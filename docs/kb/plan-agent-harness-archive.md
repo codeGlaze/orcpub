@@ -1516,7 +1516,7 @@ Done last, so two copies are never kept in step while rows change.
   "this is my repo" check, in a small file the repo keeps (`.agents/guard-policy.json`); the guard
   acts only where that file exists. orcpub's rules, `BRANCH.md`, handoffs and `agent-setup.sh`
   stay in orcpub.
-- **Never moves:** replay data and anything derived from sessions (the dotfiles repo is public).
+- **Never moves:** replay data and anything derived from sessions (the dotfiles repo is private, checked 2026-12-12 with `gh repo view`; session data still stays out of it).
 - **dotfiles changes:** an install that updates (version-checked, as `agent-setup.sh` checks the
   guard), not a first-run seed only; WSL and plain Linux as well as Codespaces.
 

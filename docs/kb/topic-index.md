@@ -171,7 +171,7 @@ _SESSION-SUMMARY · SESSION SUMMARY_
 
 _UPGRADE_DEPENDENCIES · UPGRADE_DEPENDENCIES_
 
-**topics:** allows, clojurescript, closure, csp, dev, development, ecosystem, figwheel-main, java, loader, nonce, nonce-based, nonces, pedestal, protection, scripts, support, xss
+**topics:** allows, clojurescript, closure, csp, dev, development, doesn, ecosystem, figwheel-main, loader, nonce, nonce-based, nonces, pedestal, protection, scripts, support, xss
 
 - Java 9+/21 & Servlet API
 - Datomic Pro
@@ -2757,7 +2757,7 @@ _mockup-review-pages · mockup review pages_
 
 _modifier-vs-trait-slots · modifier vs trait slots_
 
-**topics:** 1342, 1925, black-screen, breath, dragon, entity-options-architecture, evasion, features-tab, fiery, hunter, inert, map, modifier, monk, plain, rogue, trait, vector
+**topics:** 1342, 1925, black-screen, breath, dragon, entity-options-architecture, evasion, evasions, features-tab, fiery, hunter, inert, modifier, monk, plain, rogue, trait, vector
 
 - The mechanism
 - Worked example: opt5e/evasion and the three Evasions
@@ -3277,9 +3277,10 @@ _plan-agent-harness-archive · plan agent harness archive_
 
 _plan-agent-harness · plan agent harness_
 
-**topics:** 2026-12-11, archive, brief, claude, cline, dotfiles, fact, finish, harness-plan-review-2026-12-10, launched, owner, plan-agent-harness-archive, review, row, skills, task, tasks, unattended
+**topics:** 2026-12-11, 2026-12-12, agent-harnesses, archive, cheap, claude, cline, finish, hub, models, opencode, plan-agent-harness-archive, repo, row, skills, spoke, task, tasks
 
-- Finish line
+- Next chat starts here (handoff, 2026-12-12)
+- The four steps (owner, 2026-12-12)
 - Model supply (owner, 2026-12-11)
 - Still in force, read in the archive
 - Remaining work, in build order
@@ -3525,7 +3526,7 @@ _plan-lookup-indexes · plan lookup indexes_
 
 _plan-next · plan next_
 
-**topics:** advanced, agent-dev-loop, armour, capabilities, contributor, control, creator, damage, macro, natural-armor, number, requirements, row, support-session-ledger, templates, tier, understood, warforged
+**topics:** advanced, agent-dev-loop, armour, capabilities, contributor, control, creator, damage, macro, natural-armor, number, picked, row, support-session-ledger, templates, tier, understood, warforged
 
 - 0. Standing, do these first
 - 0b. September support sessions — tracked separately
@@ -4321,7 +4322,7 @@ _style-and-branding-audit-prompt · style and branding audit prompt_
 
 _subscribe-diagnosis-techniques · subscribe diagnosis techniques_
 
-**topics:** app-code, approach, atom, cljs, dispatch, function, infinite, inner, loading, namespace, patching, preload, property, recursion, stack, subscribe, trace, warnings
+**topics:** app-code, approach, atom, cljs, culprits, dispatch, function, infinite, inner, namespace, patching, preload, property, recursion, stack, subscribe, trace, warnings
 
 - The Problem
 - What Doesn't Work
