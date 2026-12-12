@@ -167,4 +167,24 @@ if [ -f "$heavy_wf" ]; then
   done < <(printf '%s\n' "$pushed_refs")
 fi
 
+# Private text: every page of the private repo carries a marker line (docs/kb/private-repo.md).
+# Refuse any push whose new commits add it. The marker is assembled so this file does not match.
+marker="PRIVATE: codeGlaze/orcpub-"; marker="${marker}private"
+while read -r _l local_sha remote_ref _r; do
+  { [ -z "$local_sha" ] || [ "$local_sha" = "$zero" ]; } && continue
+  hit=""
+  for c in $(git rev-list "$local_sha" --not --remotes 2>/dev/null); do
+    git show --format= "$c" | grep '^+' | grep -qF "$marker" && hit="$hit$(git log -1 --format='%h %s' "$c")"$'\n'
+  done
+  hit="$(printf '%s' "$hit" | head -3)"
+  if [ -n "$hit" ]; then
+    echo "" >&2
+    echo "  pre-push blocked: commits bound for '${remote_ref#refs/heads/}' add text from the private repo:" >&2
+    echo "$hit" | sed 's/^/      /' >&2
+    echo "  It belongs in codeGlaze/orcpub-private only. Remove it from those commits before pushing." >&2
+    echo "" >&2
+    status=1
+  fi
+done < <(printf '%s\n' "$pushed_refs")
+
 exit $status
