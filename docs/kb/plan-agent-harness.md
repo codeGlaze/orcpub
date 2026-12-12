@@ -51,7 +51,7 @@ These sections of [plan-agent-harness-archive.md](plan-agent-harness-archive.md)
 
 ## Remaining work, in build order
 
-1. **Model supply**: the section above; blocks the finish line.
+1. **Model supply**: done 2026-12-12; details in the private repo (see the section above).
 2. **Finish line**: the test above (archive: rows 12 and 13).
 3. **Instruction trim**: split `BRANCH.md` and move procedure out of `AGENTS.md` into skills, measured with the benchmark before and after; a change that lowers the score is undone (archive: row 6; review change 6).
 4. **Routing and owner time**: one table in `AGENTS.md` naming the tool for each job; the hourly Stop nudge only after new work; protected pushes asked as one list (review changes 4 and 5).
