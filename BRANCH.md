@@ -20,7 +20,14 @@ else here carries live state.*
 
 ### Releases
 
-- **Summer Patch is public:** #32 into our `develop` 2026-11-05, upstream #674 2026-11-07; no tag.
+- **Only the August Summer Patch is upstream** (checked 2026-12-14 against `upstream/develop`): upstream #674
+  (`contrib/summer-fixes`, merged 2026-11-07) is our `develop` as of 2026-09-07 plus 8 sharing commits
+  from 2026-08-09 to 08-12; no tag. **None of our release PRs into `develop` has gone upstream:** #32 (2026-11-05),
+  #91, #95, #98 (all `integration`). Upstream #695 (`hotfix/locale-safety`, mirrored as our #35) is open since 2026-09-20.
+- **Trap: #32 closed 57 upstream issues without its code going upstream.** Its description says
+  "Closes Orcpub/orcpub#N"; all 57 were closed upstream 2026-11-05, the day #32 merged into our fork.
+  Never write a closing keyword for an upstream issue in a fork PR: [upstream-issues.md](docs/kb/upstream-issues.md),
+  "Closing keywords in fork PRs". Whether to reopen them is open for the owner.
   The Summer Patch Highlights paragraph does not mention the Rules tab (owner's call).
 - **The Long Rest Update is on our `develop`** (2026-11-20): #91 (`integration` into `develop`, PRs #82 to #90) merged with the owner's yes, `4ea30d5e4`. Not upstream: that needs the owner's separate yes. The DMV pre-merge (`premerge/integration-to-dmv`, gitea PR #10) carries the same `integration`.
 - **Release order (owner, 2026-11-29):** finish updating `integration` first; then #98 (`integration`

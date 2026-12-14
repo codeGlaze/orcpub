@@ -87,6 +87,27 @@ git show <that commit>:<file> | grep -F '<a removed line>'
   body has no footer or attribution. A cloud session never posts upstream; it gives the owner the
   text to post (`AGENTS.md`, "PRs and releases").
 
+## Closing keywords in fork PRs
+
+**Never write "Closes", "Fixes" or "Resolves" before an upstream issue (`Orcpub/orcpub#N`) in a PR
+on our fork.** Cite it plainly instead ("Upstream: Orcpub/orcpub#N"). When a fork PR with a closing
+keyword merges into our default branch (`develop`), the upstream issue closes even though no code
+went upstream, because codeGlaze can write to Orcpub/orcpub.
+
+What happened (checked 2026-12-14 with `gh api search/issues` and `git diff` against `upstream/develop`):
+
+- #32 (`integration` into our `develop`, merged 2026-11-05) lists 57 upstream issues as
+  "Closes Orcpub/orcpub#N", including the Summer Patch umbrellas #705-#712.
+- All 57 are closed upstream, all on 2026-11-05, and they are the only issues closed upstream that day.
+- #32's code is not upstream: upstream `develop` still matches our `develop` of 2026-09-07 plus #674's
+  8 commits. #91, #95 and #98 used no closing keywords, and #724-#738 are still open.
+- **Unchecked:** the closer shown on each issue's timeline (a cloud session cannot read upstream's
+  issue API). The timing, the exact match of the 57, and GitHub's documented cross-repo closing make
+  #32's merge the cause.
+
+Upstream readers therefore see 57 issues as fixed with no fix in upstream code. Whether to reopen
+them, or let the next upstream release PR close them, is the owner's call.
+
 ## When to do it
 
 At the fold: every line in the folded section cites its issue, or has been checked and needs none.

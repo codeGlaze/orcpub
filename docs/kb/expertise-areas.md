@@ -34,6 +34,7 @@ Detail: [plan-agent-harness.md](plan-agent-harness.md), [benchmark/README.md](be
 - **Subagent conflict resolution needs reviewing.** One flipped DMV's "empty value disables Matomo" and took a robots.txt that would de-index the live site, while reporting success. Read what it changed against live behaviour, not just its test counts.
 - **The art overlay (`profiles.clj`) breaks the art tests** in any folder that has it: 12 false failures. Keep it in the checkout the owner browses from, never in a branch folder that runs the checks.
 - **Docker releases come only from upstream `develop`, not the owner's fork.**
+- **A fork PR never says "Closes Orcpub/orcpub#N"**: merging it into our `develop` closes the upstream issue with no code upstream; #32 closed 57 that way (2026-11-05). Cite issues without a closing keyword ([upstream-issues.md](upstream-issues.md), "Closing keywords in fork PRs"). Our `develop` going live is not an upstream release: only #674 ever merged upstream.
 
 Detail: [release-deploy-traps.md](release-deploy-traps.md), [dmv-premerge.md](dmv-premerge.md), [dmv-production-changes.md](dmv-production-changes.md), [docker-swarm-compat.md](docker-swarm-compat.md), [plan-email-and-alerts.md](plan-email-and-alerts.md), [client-ip-behind-proxies.md](client-ip-behind-proxies.md)
 

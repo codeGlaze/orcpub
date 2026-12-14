@@ -90,7 +90,7 @@ _DEPENDENCY_VALIDATION · DEPENDENCY_VALIDATION_
 
 _SESSION-SUMMARY · SESSION SUMMARY_
 
-**topics:** -----, 2026, 3449, added, csp, documentation, figwheel, garden, issue, issues, january, loader, menu, port, profile, scripts, submenu, tmux
+**topics:** -----, 2026, 3449, added, clojurescript, csp, documentation, figwheel, garden, issue, january, loader, menu, port, profile, scripts, submenu, tmux
 
 - Final State
 - Key Decisions Made
@@ -4481,12 +4481,13 @@ _unsaved-knowledge-on-prunable-branches · unsaved knowledge on prunable branche
 
 _upstream-issues · upstream issues_
 
-**topics:** 728, 729, 736, area, batch, changelogs, dev-site, dmv, gets, issue, issues, owner, polish, posted, remote, testers, umbrella, upstream
+**topics:** 705-, 728, 729, 736, area, changelogs, closing, dev-site, dmv, fork, issue, issues, orcpub, owner, polish, remote, umbrella, upstream
 
 - Words used here
 - Which changes get an issue
 - Checking where a bug reached
 - Writing and posting
+- Closing keywords in fork PRs
 - When to do it
 - Notes folded from the PDF export and player-UI work (2026-11)
 
